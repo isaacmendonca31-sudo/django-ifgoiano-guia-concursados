@@ -600,13 +600,6 @@ def chapter_page(ch: dict, text: str, index: int) -> str:
       <div><dt>Ao final você terá</dt><dd>{html.escape(ch['key'])}</dd></div>
       <div><dt>Código da etapa</dt><dd><a href="{REPO}/tree/main/{etapa}" target="_blank" rel="noopener noreferrer" aria-label="Código da etapa no GitHub (abre em nova aba)">{etapa} no GitHub</a></dd></div>
     </dl></details>
-    <figure class="video-slot" data-video-slot="{ch['slug']}">
-      <div class="video-frame" role="img" aria-label="Espaço do vídeo completo deste capítulo, em produção">
-        <span class="video-play" aria-hidden="true">▶</span>
-        <span class="video-soon">Vídeo completo deste capítulo<br><small>em produção — entra aqui quando aprovado</small></span>
-      </div>
-      <figcaption>Assista e faça junto no VS Code, um passo por vez.</figcaption>
-    </figure>
   </header>
   <div class="chapter-layout">
     <div class="prose">
