@@ -665,3 +665,26 @@ html[data-theme="dark"] .login-form input{background:#111713}
 .cert-wrap{border:1px solid var(--linha-forte);border-radius:12px;overflow:hidden;margin:18px 0;background:#fff}
 .cert-wrap canvas{display:block;width:100%;height:auto}
 .cert-status{font-weight:700}
+
+/* botões deslizantes e micro-interações */
+.btn,.login-btn,.done-btn,.icon-btn{transition:transform .18s ease,background-color .18s ease,border-color .18s ease,color .18s ease}
+.btn:active,.login-btn:active,.done-btn:active,.icon-btn:active{transform:scale(.97)}
+.chapter-row{transition:background-color .18s ease,transform .18s ease}
+.chapter-row:hover{transform:translateX(4px)}
+.row-arrow{transition:transform .18s ease}
+.chapter-row:hover .row-arrow{transform:translateX(4px)}
+.sidebar{transition:transform .28s ease}
+.page{transition:margin-left .28s ease}
+.done-btn[aria-pressed="true"]{background:#2f9e41;color:#fff;border-color:#2f9e41}
+.done-btn svg{transition:transform .22s ease}
+.done-btn[aria-pressed="true"] svg{transform:translateX(3px) scale(1.15)}
+/* tema como interruptor deslizante */
+[data-theme-toggle]{position:relative;width:58px;border-radius:999px}
+[data-theme-toggle]::after{content:"";position:absolute;top:50%;left:5px;width:20px;height:20px;
+  border-radius:50%;background:#2f9e41;transform:translateY(-50%);transition:left .25s ease}
+html[data-theme="dark"] [data-theme-toggle]::after{left:31px;background:#4cc263}
+[data-theme-toggle] svg{opacity:.55}
+details>summary{transition:color .18s ease}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none!important;animation:none!important}
+}

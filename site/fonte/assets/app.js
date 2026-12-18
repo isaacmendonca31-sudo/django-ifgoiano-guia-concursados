@@ -266,9 +266,11 @@
   $("[data-close-login]")?.addEventListener("click", () => loginDialog?.close());
   loginForm?.addEventListener("submit", (ev) => {
     ev.preventDefault();
-    const nome = loginForm.nome.value.trim();
-    const email = loginForm.email.value.trim().toLowerCase();
-    if (!nome || !email) return;
+    const nome = loginForm.nome.value.trim().slice(0, 80);
+    const email = loginForm.email.value.trim().toLowerCase().slice(0, 120);
+    if (!nome || !/^[a-z0-9._%+-]+@([a-z0-9-]+\.)*ifgoiano\.edu\.br$/.test(email)) {
+      alert("Use seu e-mail institucional do IFG (@ifgoiano.edu.br)."); return;
+    }
     const key = `guia-django-concluidos:${email}`;
     const saved = new Set(store.get(key, []));
     done.forEach((id) => saved.add(id));
@@ -290,8 +292,11 @@
   $("[data-import-progress]")?.addEventListener("change", async (ev) => {
     const file = ev.target.files?.[0]; if (!file) return;
     try {
+      if (file.size > 65536) throw new Error("grande");
       const data = JSON.parse(await file.text());
-      (data.concluidos || []).forEach((id) => done.add(id));
+      (Array.isArray(data.concluidos) ? data.concluidos : [])
+        .filter((id) => chapterIds.includes(id))
+        .forEach((id) => done.add(id));
       store.set(DONE_KEY, [...done]); renderProgress(); loginDialog?.close();
     } catch (_) { alert("Arquivo de progresso inválido."); }
   });
