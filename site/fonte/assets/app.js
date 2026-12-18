@@ -258,7 +258,9 @@
   const loginExtra = $("[data-login-extra]");
   const syncLogin = () => {
     const p = store.get("guia-django-perfil", null);
-    if (loginBtn) loginBtn.textContent = p?.nome ? `Olá, ${p.nome.split(" ")[0]}` : "Entrar";
+    if (loginBtn) loginBtn.textContent = p?.nome
+      ? `${p.nome.split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase()} · Olá, ${p.nome.split(" ")[0]}`
+      : "Entrar";
     if (loginExtra) loginExtra.hidden = !p;
     if (p && loginForm) { loginForm.nome.value = p.nome || ""; loginForm.email.value = p.email || ""; }
   };
@@ -282,6 +284,23 @@
     try { localStorage.removeItem("guia-django-perfil"); } catch (_) {}
     location.reload();
   });
+  $("[data-wipe]")?.addEventListener("click", () => {
+    const p = store.get("guia-django-perfil", null);
+    try {
+      if (p?.email) localStorage.removeItem(`guia-django-concluidos:${p.email}`);
+      localStorage.removeItem("guia-django-perfil");
+      localStorage.removeItem("guia-django-concluidos");
+    } catch (_) {}
+    location.reload();
+  });
+  $$("[data-theme-set]").forEach((btn) => btn.addEventListener("click", () => {
+    document.documentElement.dataset.theme = btn.dataset.themeSet;
+    try { localStorage.setItem("guia-django-tema", btn.dataset.themeSet); } catch (_) {}
+    syncThemeLabel(); syncSegmented();
+  }));
+  const syncSegmented = () => $$("[data-theme-set]").forEach((btn) =>
+    btn.setAttribute("aria-pressed", String(btn.dataset.themeSet === document.documentElement.dataset.theme)));
+  syncSegmented();
   $("[data-export-progress]")?.addEventListener("click", () => {
     const p = store.get("guia-django-perfil", null);
     const blob = new Blob([JSON.stringify({ perfil: p, concluidos: [...done] }, null, 2)], { type: "application/json" });
@@ -315,7 +334,11 @@
     const ctx = certCanvas.getContext("2d");
     const W = 1600, H = 1131;
     ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
-    ctx.strokeStyle = "#2f9e41"; ctx.lineWidth = 10; ctx.strokeRect(36, 36, W - 72, H - 72);
+    ctx.fillStyle = "#2f9e41"; ctx.fillRect(0, 0, 92, H); ctx.fillRect(0, H - 26, W, 26);
+    ctx.fillStyle = "#ffffff";
+    for (let y = 60; y < H - 80; y += 74) { ctx.beginPath(); ctx.roundRect(24, y, 44, 44, 10); ctx.fill(); }
+    ctx.fillStyle = "#cd191e"; ctx.beginPath(); ctx.arc(46, 82, 15, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#2f9e41"; ctx.lineWidth = 6; ctx.strokeRect(120, 36, W - 156, H - 98);
     ctx.strokeStyle = "#cfe8d4"; ctx.lineWidth = 3; ctx.strokeRect(58, 58, W - 116, H - 116);
     // D modular
     const mx = 120, my = 110, m = 34, g = 7;
@@ -344,7 +367,13 @@
     ctx.font = "400 32px 'Segoe UI', sans-serif";
     ctx.fillText(`Goiânia, ${data}`, W / 2, 905);
     ctx.font = "400 26px 'Segoe UI', sans-serif"; ctx.fillStyle = "#7a877d";
-    ctx.fillText("Guia de estudo independente — não é certificado oficial do IF Goiano.", W / 2, 1020);
+    const codigo = [...(nome + (p?.email || ""))].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7)
+      .toString(16).toUpperCase().padStart(8, "0");
+    ctx.font = "700 30px 'Segoe UI', sans-serif"; ctx.fillStyle = "#1e7a34";
+    ctx.fillText(`Código de verificação: GD-${codigo}`, W / 2, 945);
+    ctx.font = "700 32px 'Segoe UI', sans-serif"; ctx.fillStyle = "#4a554d";
+    ctx.fillText("Conclusão autodeclarada no guia de estudo independente.", W / 2, 1000);
+    ctx.fillText("Não é certificado oficial do IF Goiano.", W / 2, 1042);
     const dl = $("[data-cert-download]"), sh = $("[data-cert-share]");
     if (complete) { dl.disabled = false; sh.disabled = false; }
     dl?.addEventListener("click", () => {

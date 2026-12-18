@@ -444,14 +444,14 @@ def sidebar(prefix: str, current: str | None) -> str:
     items = []
     home_current = ' aria-current="page"' if current is None else ""
     items.append(
-        f'<li><a class="nav-link{" is-current" if current is None else ""}" href="{prefix}index.html"{home_current}>'
+        f'<li><a class="nav-link{" is-current" if current is None else ""}" href="{prefix}index.html" title="Início"{home_current}>'
         f'<span class="nav-num nav-home">{ICONS["home"]}</span><span>Início</span><span class="nav-check" data-check-for="inicio" aria-hidden="true">{ICONS["check"]}</span></a></li>'
     )
     for ch in CHAPTERS:
         cur = ' aria-current="page"' if current == ch["slug"] else ""
         items.append(
-            f'<li><a class="nav-link{" is-current" if current == ch["slug"] else ""}" href="{prefix}capitulos/{ch["slug"]}.html"{cur}>'
-            f'<span class="nav-num">{ch["number"]}</span><span>{html.escape(ch["short"])}</span>'
+            f'<li><a class="nav-link{" is-current" if current == ch["slug"] else ""}" href="{prefix}capitulos/{ch["slug"]}.html" title="{html.escape(ch["short"])}"{cur}>'
+            f'<span class="nav-num">{ch["number"]}</span><span class="nav-label">{html.escape(ch["short"])}</span>'
             f'<span class="nav-check" data-check-for="{ch["slug"]}" aria-hidden="true">{ICONS["check"]}</span></a></li>'
         )
     return f"""
@@ -463,6 +463,10 @@ def sidebar(prefix: str, current: str | None) -> str:
     <p>Marque ao terminar cada capítulo. Fica salvo neste navegador.</p>
   </div>
   <nav><ol class="nav-list">{''.join(items)}</ol></nav>
+  <div class="theme-segmented" role="group" aria-label="Tema">
+    <button type="button" data-theme-set="light">Claro</button>
+    <button type="button" data-theme-set="dark">Escuro</button>
+  </div>
   <div class="sidebar-links">
     <a href="{prefix}certificado.html">Certificado de conclusão</a>
     <a href="{REPO}" target="_blank" rel="noopener noreferrer" aria-label="Repositório no GitHub (abre em nova aba)">Repositório no GitHub {ICONS['external']}</a>
@@ -518,19 +522,21 @@ def shell(*, title: str, description: str, prefix: str, current: str | None, mai
 <button type="button" class="to-top" data-to-top aria-label="Voltar ao topo">{ICONS['top']}</button>
 <dialog class="login-dialog" data-login-dialog aria-labelledby="login-titulo">
   <form method="dialog" class="login-form" data-login-form>
-    <h2 id="login-titulo">Entrar no guia</h2>
-    <p class="login-note">Use seu e-mail do IFG (<strong>@ifgoiano.edu.br</strong>) para deixar seu progresso salvo neste navegador, no seu perfil. Sem senha: este site é estático e não recebe nem guarda senha.</p>
+    <h2 id="login-titulo">Identificação local</h2>
+    <p class="login-note"><strong>Não é login do IFG</strong> e não há verificação: é só para deixar seu progresso salvo neste navegador. Em computador compartilhado, saia e apague seus dados ao terminar.</p>
     <label>Nome<input name="nome" autocomplete="name" placeholder="Seu nome" required></label>
     <label>E-mail do IFG<input name="email" type="email" autocomplete="email" placeholder="seu.nome@ifgoiano.edu.br" required></label>
     <div class="login-actions">
-      <button type="submit" class="btn btn-primary">Entrar e salvar meu progresso</button>
+      <button type="submit" class="btn btn-primary login-submit">Salvar meu progresso</button>
       <button type="button" class="btn" data-close-login>Cancelar</button>
     </div>
-    <p class="login-note">Login oficial do IFG (Google institucional/SUAP) exige registro OAuth da instituição e um servidor para validar — o caminho está documentado no README. Aqui, nada sai do seu navegador.</p>
+    <details class="login-how"><summary>Como funciona o login</summary><p class="login-note">Login oficial do IFG (Google institucional/SUAP) exige registro OAuth da instituição e um servidor para validar — o caminho está documentado no README. Aqui, nada sai do seu navegador e nenhuma senha é pedida ou guardada.</p></details>
     <div class="login-extra" data-login-extra hidden>
       <button type="button" class="btn" data-export-progress>Exportar progresso</button>
       <label class="btn import-btn">Importar progresso<input type="file" accept="application/json" data-import-progress hidden></label>
+      <a class="btn" href="{prefix}certificado.html">Certificado</a>
       <button type="button" class="btn" data-logout>Sair</button>
+      <button type="button" class="btn" data-wipe>Apagar meus dados</button>
     </div>
   </form>
 </dialog>
