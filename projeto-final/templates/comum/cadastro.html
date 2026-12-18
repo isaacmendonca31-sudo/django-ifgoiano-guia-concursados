@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Cadastro — Acadêmico{% endblock %}
+
+{% block conteudo %}
+  <h1>Criar conta</h1>
+
+  {# enctype multipart é o que permite enviar a foto junto. #}
+  <form method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+
+    <fieldset>
+      <legend>Dados de acesso</legend>
+      {% if form_user.non_field_errors %}
+        <div class="alert alert-danger" role="alert">{{ form_user.non_field_errors }}</div>
+      {% endif %}
+      {% for field in form_user %}
+        <div class="campo">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.help_text %}<p class="ajuda">{{ field.help_text }}</p>{% endif %}
+          {% for error in field.errors %}
+            <p class="erro" role="alert">{{ error }}</p>
+          {% endfor %}
+        </div>
+      {% endfor %}
+    </fieldset>
+
+    <fieldset>
+      <legend>Dados do aluno</legend>
+      {% if form_aluno.non_field_errors %}
+        <div class="alert alert-danger" role="alert">{{ form_aluno.non_field_errors }}</div>
+      {% endif %}
+      {% for field in form_aluno %}
+        <div class="campo">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.help_text %}<p class="ajuda">{{ field.help_text }}</p>{% endif %}
+          {% for error in field.errors %}
+            <p class="erro" role="alert">{{ error }}</p>
+          {% endfor %}
+        </div>
+      {% endfor %}
+    </fieldset>
+
+    <p><button type="submit" class="botao">Cadastrar</button></p>
+  </form>
+
+  <p>Já tem conta? <a href="{% url 'login' %}">Entre</a>.</p>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}Meus cursos — Acadêmico{% endblock %}
+
+{% block conteudo %}
+  <div class="perfil">
+    {% if aluno and aluno.foto_aluno %}
+      <img class="avatar" src="{{ aluno.foto_aluno.url }}"
+           alt="Foto de {{ user.get_full_name|default:user.username }}">
+    {% else %}
+      <img class="avatar" src="{% static 'img/avatar.svg' %}" alt="">
+    {% endif %}
+    <div>
+      <h1>{{ user.get_full_name|default:user.username }}</h1>
+      <p>{{ user.email }}</p>
+    </div>
+  </div>
+
+  {% if not aluno %}
+    <div class="alert alert-warning" role="alert">
+      Sua conta não tem perfil de aluno, então não aparece nenhuma matrícula aqui.
+    </div>
+  {% else %}
+    <h2>Minhas matrículas</h2>
+    {% if matriculas %}
+      <ul class="lista-matriculas">
+        {% for matricula in matriculas %}
+          <li class="cartao">
+            <p class="cartao-codigo">{{ matricula.curso.codigo }}</p>
+            <h3>
+              <a href="{% url 'curso_detalhe' matricula.curso.id %}">
+                {{ matricula.curso.descricao }}
+              </a>
+            </h3>
+            <p class="cartao-meta">
+              Matrícula {{ matricula.matricula }} ·
+              desde {{ matricula.data_matricula|date:'d/m/Y' }}
+            </p>
+            {% if matricula.observacao %}
+              <p>{{ matricula.observacao }}</p>
+            {% endif %}
+            <form action="{% url 'desmatricular' matricula.curso.id %}" method="post">
+              {% csrf_token %}
+              <button type="submit" class="botao botao-perigo">Cancelar matrícula</button>
+            </form>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>Você ainda não está matriculado em nenhum curso.</p>
+      <p><a class="botao" href="{% url 'home' %}">Ver cursos disponíveis</a></p>
+    {% endif %}
+  {% endif %}
+{% endblock %}
