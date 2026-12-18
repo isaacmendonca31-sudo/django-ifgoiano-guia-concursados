@@ -542,6 +542,15 @@ def chapter_page(ch: dict, text: str, index: int) -> str:
   <div class="chapter-layout">
     <div class="prose">
 {body}
+      <aside class="advance-check">
+        <h2>Só avance se…</h2>
+        <ul>
+          <li>rodei o passo e vi o <strong>resultado esperado</strong> na tela;</li>
+          <li>sei explicar com minhas palavras o que esse passo faz;</li>
+          <li>mudei alguma coisa sozinho (um texto, um nome, um valor) e continuou funcionando.</li>
+        </ul>
+        <p>Não deu algum dos três? Volte um passo, sem pressa. É assim que fixa.</p>
+      </aside>
       <section class="done-card" aria-label="Concluir capítulo">
         <div><h2>Terminou este capítulo?</h2><p>Marque para acompanhar seu caminho na barra lateral. Você pode desmarcar quando quiser revisar.</p></div>
         <button type="button" class="done-btn" data-done-toggle="{ch['slug']}" aria-pressed="false">{ICONS['check']}<span>Marcar como concluído</span></button>
@@ -588,6 +597,12 @@ def home_page(intro_text: str) -> str:
     <li><strong>3. Confira o resultado</strong><span>não apareceu? bloco “Se der errado”</span></li>
   </ol>
   <p class="method"><strong>Como o guia corrige o material:</strong> o curso mostra <span aria-hidden="true">→</span> por que quebra hoje <span aria-hidden="true">→</span> a correção no VS Code.</p>
+</section>
+
+<section class="modes" aria-label="Três jeitos de usar o guia">
+  <a href="capitulos/comecando.html"><strong>Aprender</strong><span>Do começo, um capítulo por vez, junto da aula.</span></a>
+  <a href="capitulos/adaptacoes-e-erros.html#10-apêndice-de-erros-rápidos"><strong>Consultar um erro</strong><span>Travou? Procure pelo sintoma e ache a correção.</span></a>
+  <a href="{REPO}/tree/main/etapas" target="_blank" rel="noopener noreferrer" aria-label="Conferir código no GitHub (abre em nova aba)"><strong>Conferir o código</strong><span>Compare com o código pronto de cada etapa.</span></a>
 </section>
 
 <section class="path-section" aria-labelledby="caminho">
