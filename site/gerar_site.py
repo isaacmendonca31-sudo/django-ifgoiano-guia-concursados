@@ -417,7 +417,8 @@ def search_entries(chapter: dict, text: str) -> list[dict]:
     return entries
 
 
-LOGO = """<svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="11"/><path d="M14 12v20M14 12h7.5a10 10 0 0 1 0 20H14" fill="none"/><circle cx="32" cy="31" r="2.6"/></svg>"""
+# Bancada Azul: D-janela com cursor âmbar (identidade do Designer)
+LOGO = """<svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="10"/><path class="logo-bar" d="M2 12h40"/><circle class="logo-dot" cx="8" cy="7" r="1.8"/><path d="M13 18v16M13 18h6.5a8 8 0 0 1 0 16H13" fill="none"/><rect class="logo-cursor" x="29" y="27" width="3.4" height="9" rx="1"/></svg>"""
 
 ICONS = {
     "menu": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',

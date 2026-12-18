@@ -80,3 +80,16 @@ resultado, capítulo marcado). Sem fade em seção, sem hover pulando.
 Oito larguras — 320, 360, 390, 430, 768, 1024, 1280 e 1440px — na
 página inicial e em capítulo, sem rolagem horizontal da página, sem
 botão cortado e sem título estourando. Prints reais antes de entregar.
+
+## Identidade Bancada Azul (Designer ✎, 2026-12-18)
+
+- Símbolo: **D-janela com cursor âmbar** — a janela do editor onde o
+  concursado digita, com o cursor aceso.
+- Base branca profissional, azul GSOF `#0F4C9C` só onde orienta;
+  âmbar é o cursor/progresso, vermelho só erro, rosa claríssimo só na
+  nota de margem de conceito ("Guarde isto").
+- Capítulos como **tracklist** com linha de rota tracejada e estrela
+  como nó; código em **aba de editor**; tema escuro é a mesa de estudo
+  noturna, azul-noite com texto quente.
+- Repertório do Luis na estrutura, sem anime, neon ou fundo escuro
+  dominante para o iniciante.

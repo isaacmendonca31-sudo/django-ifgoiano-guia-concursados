@@ -428,3 +428,53 @@ html[data-theme="dark"] .read-legend .legend-err{background:#3a1d1d;color:#f0a3a
 .advance-check h2{margin:0 0 10px;font-size:1.35rem}
 .advance-check li{line-height:1.7;margin-bottom:.4em}
 .advance-check p{color:var(--apoio);margin:.6em 0 0}
+
+/* ===== Bancada Azul — identidade do Designer ✎ =====
+   D-janela com cursor âmbar, capítulos como tracklist, linha de rota
+   do progresso com estrela, código em aba de editor, nota de margem.
+   Azul só onde orienta; vermelho só erro; rosa claríssimo só conceito. */
+:root{--ambar-vivo:#e8930c;--rosa-margem:#fdf0f4;--tinta:#10233f}
+html[data-theme="dark"]{--rosa-margem:#2b1d26;--texto:#f3ead9;--apoio:#c4b9a6}
+.logo-mark rect{fill:var(--azul-escuro);stroke:var(--azul-escuro)}
+.logo-mark .logo-bar{stroke:rgba(255,255,255,.35);stroke-width:1.6}
+.logo-mark .logo-dot{fill:var(--ambar-vivo)}
+.logo-mark .logo-cursor{fill:var(--ambar-vivo);stroke:none}
+.brand strong{letter-spacing:-.01em}
+.eyebrow{font-family:var(--mono);text-transform:uppercase;letter-spacing:.14em;font-size:.78rem}
+.hero h1,.chapter-head h1{letter-spacing:-.025em;line-height:1.04}
+.hero h1::after{content:"";display:block;width:86px;height:6px;border-radius:3px;
+  background:var(--ambar-vivo);margin-top:18px}
+.btn-primary{background:var(--azul-escuro);border-radius:10px;box-shadow:0 3px 0 var(--ambar-vivo)}
+.btn-primary:hover{background:var(--azul)}
+/* tracklist: capítulos como faixas, número mono e linha de rota */
+.chapter-list{position:relative;margin-left:14px}
+.chapter-list::before{content:"";position:absolute;left:-14px;top:26px;bottom:26px;
+  border-left:2px dashed var(--linha-forte)}
+.chapter-row{position:relative;padding:16px 8px 16px 14px}
+.chapter-row::before{content:"★";position:absolute;left:-22px;top:20px;font-size:.8rem;
+  color:var(--linha-forte);background:var(--fundo);line-height:1}
+.chapter-row:hover::before{color:var(--azul-vivo)}
+.row-number{font-family:var(--mono);font-weight:700;color:var(--azul);font-size:1rem}
+.row-meta{font-family:var(--mono);font-weight:400!important;font-size:.8rem!important}
+/* sidebar: rota do progresso */
+.nav-link .nav-number{font-family:var(--mono)}
+.progress-card{border:1.5px solid var(--linha-forte);border-radius:14px}
+.progress-bar{background:var(--azul-claro)}
+.progress-bar span{background:linear-gradient(90deg,var(--azul),var(--ambar-vivo))}
+/* código em aba de editor */
+.codeblock{border-radius:12px;overflow:hidden;border:1px solid var(--linha-forte)}
+.codeblock figcaption{background:var(--azul-fundo);padding:8px 12px;align-items:center}
+.codeblock figcaption span{background:var(--codigo-fundo);color:#fff;border-radius:7px 7px 0 0;
+  padding:.32rem .8rem;font-family:var(--mono);font-size:.82rem;font-weight:400}
+/* nota de margem: o "Guarde isto" */
+.chapter-key{background:var(--rosa-margem);border-left:4px solid #e58bb1;border-radius:0 10px 10px 0}
+.chapter-key strong{color:#a13d68}
+html[data-theme="dark"] .chapter-key strong{color:#f0a8c4}
+.modes a{border-radius:14px;border-top:5px solid var(--azul)}
+.modes a:nth-child(2){border-top-color:var(--vermelho)}
+.modes a:nth-child(3){border-top-color:var(--ambar-vivo)}
+.callout{border-radius:0 12px 12px 0}
+.advance-check{border-color:var(--ambar-vivo);background:var(--ambar-fundo)}
+html[data-theme="dark"] .advance-check{background:#241c10}
+html[data-theme="dark"] .btn-primary{color:#fff;background:var(--azul-escuro)}
+html[data-theme="dark"] .btn-primary:hover{color:#fff;background:var(--azul)}
