@@ -31,8 +31,17 @@
   /* Menu mobile */
   const openBtn = $("[data-open-menu]");
   const scrim = $("[data-close-menu]");
+  const sidebar = $(".sidebar");
+  // No celular, menu fechado sai da navegação por teclado (inert),
+  // não fica focável fora da tela.
+  const syncSidebar = () => {
+    if (!sidebar) return;
+    const hidden = window.innerWidth <= 900 && !document.body.classList.contains("menu-open");
+    if (hidden) sidebar.setAttribute("inert", ""); else sidebar.removeAttribute("inert");
+  };
   const setMenu = (open) => {
     document.body.classList.toggle("menu-open", open);
+    syncSidebar();
     openBtn?.setAttribute("aria-expanded", String(open));
     if (scrim) scrim.hidden = !open;
     document.body.style.overflow = open ? "hidden" : "";
@@ -41,6 +50,8 @@
   openBtn?.addEventListener("click", () => setMenu(true));
   scrim?.addEventListener("click", () => setMenu(false));
   $$(".sidebar a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  window.addEventListener("resize", syncSidebar);
+  syncSidebar();
 
   /* Progresso de capítulos */
   const DONE_KEY = "guia-django-concluidos";
@@ -108,10 +119,17 @@
     const normalized = normalize(text);
     let pos = normalized.indexOf(normalize(terms.join(" ")));
     if (pos < 0) for (const term of terms) { pos = normalized.indexOf(normalize(term)); if (pos >= 0) break; }
-    if (pos < 0) return text.slice(0, 190);
-    const start = Math.max(0, pos - 75);
-    const end = Math.min(text.length, pos + 155);
-    return `${start ? "…" : ""}${text.slice(start, end)}${end < text.length ? "…" : ""}`;
+    if (pos < 0) {
+      let end = Math.min(text.length, 190);
+      while (end < text.length && !/\s/.test(text[end])) end++;
+      return text.slice(0, end) + (end < text.length ? "…" : "");
+    }
+    // trecho começa e termina em palavra inteira, nunca no meio dela
+    let start = Math.max(0, pos - 75);
+    while (start > 0 && !/\s/.test(text[start - 1])) start--;
+    let end = Math.min(text.length, pos + 155);
+    while (end < text.length && !/\s/.test(text[end])) end++;
+    return `${start ? "…" : ""}${text.slice(start, end).trim()}${end < text.length ? "…" : ""}`;
   };
   const closeSearch = () => {
     if (!resultsBox || !input) return;
@@ -138,7 +156,9 @@
       }
       if (title.includes(normalize(query))) score += 14;
       return { entry, score };
-    }).filter((r) => r.score > 0).sort((a, b) => b.score - a.score).slice(0, 9).map((r) => r.entry);
+    }).filter((r) => r.score > 0).sort((a, b) => b.score - a.score)
+      .filter((r, i, all) => all.findIndex((o) => o.entry.url === r.entry.url) === i)
+      .slice(0, 9).map((r) => r.entry);
 
     activeIndex = currentResults.length ? 0 : -1;
     resultsBox.innerHTML = currentResults.length
@@ -148,7 +168,7 @@
           <strong>${highlight(entry.title, terms)}</strong>
           <span>${highlight(snippetFor(entry, terms), terms)}</span>
         </a>`).join("")
-      : `<div class="search-empty">Nada encontrado para “${escapeHtml(query)}”.<br>Tente o nome exato do erro (por exemplo, <strong>NoReverseMatch</strong>) ou uma palavra do comando.</div>`;
+      : `<div class="search-empty">Nada encontrado para “${escapeHtml(query)}”.<br>Tente uma palavra simples — <strong>senha</strong>, <strong>instalar</strong>, <strong>login</strong> — ou o nome exato do erro.</div>`;
     resultsBox.hidden = false;
     input.setAttribute("aria-expanded", "true");
   };
