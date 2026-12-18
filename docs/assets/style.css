@@ -552,3 +552,73 @@ html[data-theme="dark"] .goal strong{background:transparent;box-shadow:inset 0 -
 .search-result mark{background:var(--marca)}
 .table-wrap td:first-child{font-family:var(--mono);font-size:.94em}
 .modes a:nth-child(2),.modes a:nth-child(3){border-top-color:var(--linha-forte)}
+
+/* home limpa: pouca informação por tela, logo forte */
+.logo-mark{width:44px;height:44px}
+.logo-mark .logo-bg{fill:var(--azul);stroke:none}
+.logo-mark .logo-fold{fill:rgba(255,255,255,.28)}
+.logo-mark .logo-d{stroke:#fff;stroke-width:4.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.logo-mark .logo-cursor{fill:#f5a623;stroke:none}
+body.home-page .sidebar{display:none}
+body.home-page .main{margin-left:0}
+body.home-page .content{max-width:880px;margin:0 auto}
+.hero-clean{text-align:left;padding:56px 0 34px;border-bottom:1px solid var(--linha)}
+.hero-logo .logo-mark{width:84px;height:84px}
+.hero-clean h1{font-size:clamp(2.4rem,6vw,3.6rem);margin:22px 0 12px}
+.hero-clean h1::after{display:none}
+.hero-clean .hero-lead{font-size:1.28rem;max-width:34ch;margin:0 0 28px}
+.hero-clean .hero-actions{align-items:center;gap:20px}
+.hero-erros{font-weight:700}
+.index-title{font-family:var(--mono);text-transform:uppercase;letter-spacing:.14em;
+  font-size:.85rem;color:var(--apoio);margin:34px 0 6px}
+body.home-page .chapter-row{padding:17px 8px 17px 14px}
+body.home-page .row-text strong{font-size:1.14rem}
+.progress-card p{display:none}
+@media(max-width:900px){body.home-page .sidebar{display:block;visibility:hidden}
+  body.home-page.menu-open .sidebar{visibility:visible}}
+body.home-page .top-brand{display:flex;align-items:center;gap:9px;font-weight:800;color:var(--texto);text-decoration:none}
+body.home-page .top-brand .logo-mark{width:34px;height:34px}
+
+/* Verde IFG como principal (direção do Luis): #2f9e41 da marca IF */
+:root{
+  --azul:#1e7a34; --azul-escuro:#145c27; --azul-vivo:#2f9e41;
+  --azul-claro:#e2f2e6; --azul-fundo:#f2f8f3;
+  --vermelho:#cd191e; --vermelho-fundo:#fdf0f0;
+  --verde:#1e7a34;
+}
+html[data-theme="dark"]{
+  --azul:#5cc98a; --azul-escuro:#1e7a34; --azul-vivo:#7fd6a4;
+  --azul-claro:#1d2f24; --azul-fundo:#18251d;
+  --vermelho:#f0938a;
+}
+.logo-mark .logo-bg{fill:#2f9e41}
+.logo-mark .logo-cursor{fill:#fff}
+.btn-primary{background:#2f9e41}
+.btn-primary:hover{background:#1e7a34}
+html[data-theme="dark"] .btn-primary{background:#1e7a34}
+.logo-mark .logo-ponto{fill:#cd191e;stroke:#fdfdfb;stroke-width:1.6}
+
+/* fila Revisor: D modular, número módulo, carimbo compacto */
+.logo-mark .logo-mod{fill:#2f9e41}
+.logo-mark .logo-ponto{fill:#cd191e;stroke:none}
+.hero-clean{padding:22px 0 28px}
+.hero-logo .logo-mark{width:72px;height:72px}
+.hero-clean .hero-lead{max-width:none}
+.row-number{background:#2f9e41;color:#fff;border-radius:8px;min-width:38px;height:38px;
+  display:inline-flex;align-items:center;justify-content:center;font-weight:800;padding:0 6px}
+.chapter-list li::before{display:none}
+.objetivo{font-size:1.08rem;margin:10px 0 8px}
+.objetivo-meta{color:var(--apoio);font-size:.92rem;white-space:nowrap}
+.detalhes-capitulo{margin:0 0 18px}
+.detalhes-capitulo summary{cursor:pointer;font-weight:700;color:var(--azul);padding:6px 0}
+.detalhes-capitulo .carimbo{margin-top:8px}
+.chapter-list>li::before,.chapter-row::before{display:none!important}
+.chapter-list{border-left:none}
+.logo-mark .logo-bg{fill:#2f9e41}
+.logo-mark .logo-mod{fill:#fff}
+.logo-mark .logo-ponto{fill:#cd191e;stroke:#fff;stroke-width:1.4}
+.nav-num{background:#2f9e41;color:#fff;border-radius:7px;min-width:30px;height:30px;
+  display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:.82rem}
+.nav-num svg{width:15px;height:15px}
+.brand small{display:none}
+.prose table td:first-child{font-family:inherit;word-break:normal;overflow-wrap:normal}

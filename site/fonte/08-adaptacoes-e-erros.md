@@ -1,3 +1,52 @@
+## 10. Erros rápidos: sintoma, causa e correção
+
+Aqui você encontra o sintoma, a causa mais provável e a correção.
+Para o passo completo, volte à etapa indicada.
+
+| Sintoma | Causa provável | Correção |
+|---|---|---|
+| `python` abre a Microsoft Store ou "não é reconhecido" | Python fora do PATH | Reinstalar marcando "Add python.exe to PATH" e reabrir o VS Code (4.1) |
+| Erro de ExecutionPolicy ao ativar o `.venv` | PowerShell bloqueou o script | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` uma vez (4.5) |
+| Sem `(.venv)` no terminal | Ambiente não ativado neste terminal | `.venv\Scripts\Activate.ps1` antes de qualquer comando (4.7) |
+| `ModuleNotFoundError: No module named 'distutils'` ao instalar o Django do material | Django 3.2 não roda no Python atual | Instalar `Django==5.2.*` (4.6) |
+| `django-admin` não reconhecido | Instalação fora do `.venv` ativo | Ativar o `.venv` e instalar de novo (4.6) |
+| `manage.py` não reconhecido | Faltou `python` ou pasta errada | `python manage.py <comando>` na pasta do `manage.py` (4.7) |
+| Conexão recusada no navegador | Servidor desligado | `python manage.py runserver` e manter o terminal aberto (módulo 1) |
+| "That port is already in use" | Outro servidor rodando | Ctrl+C no outro terminal ou `runserver 8001` (módulo 1) |
+| 404 na raiz listando `edu/` | Rota registrada com prefixo | `path('', include('edu.urls'))` (módulo 2) |
+| `TemplateDoesNotExist` | Caminho ou nome do template errado | Conferir `templates/edu/home.html` e o nome no `render` (módulo 3) |
+| CSS ou favicon não carrega | Falta `{% load static %}`, caminho errado ou `static/static/` | Conferir topo do template, caminho e log do runserver (módulo 3) |
+| `NoReverseMatch` | `{% url %}` com nome inexistente, sem o identificador exigido ou com aspas curvas | Conferir nome e parâmetros da rota; aspas retas (4.1, 4.2) |
+| Registro aparece como `Matricula object (1)` | Falta `__str__` no model | Adicionar `__str__` (4.2) |
+| "No changes detected" no `makemigrations` | Model não salvo, app não registrado ou pasta errada | Salvar, conferir `INSTALLED_APPS` e rodar na pasta do `manage.py` (4.2) |
+| Admin vazio ou `FieldError` ao subir | Registro fora do `admin.py` ou campo inexistente nas listas | Registrar no `admin.py` do app, só com campos reais (4.3) |
+| Senha do `createsuperuser` não aparece | É o comportamento normal | Digite mesmo sem aparecer; e-mail completo (4.2) |
+| Migração pede valor padrão para chave estrangeira | Registros de teste existentes | Apagar os registros de teste e migrar (4.4) |
+| Foto enviada não aparece | Mídia não configurada ou campo sem `.url` | `MEDIA_ROOT`/`MEDIA_URL`, `static()` em `urls.py` e `{{ foto.url }}` (4.5) |
+| Erro 403 ao enviar formulário | Falta `{% csrf_token %}` | Token dentro do `<form method="post">` (4.7) |
+| Senha visível na barra de endereços | Formulário sem `method="post"` | Adicionar `method="post"` (4.6) |
+| Login falha com credenciais certas | E-mail diferente do cadastrado ou senha sem hash | Conferir o cadastro; criar usuário pelo Admin, `createsuperuser` ou cadastro (4.8, 4.11) |
+| Menu não muda após o login | `user.authenticated` sem o `is_` | `user.is_authenticated` (4.8) |
+| Busca retorna tudo sempre | Teste da função em vez do termo | Testar o termo recebido (4.9) |
+| Item repetido entre páginas | Paginação sem ordenação | `order_by` antes de paginar (4.9) |
+| Erro 500 ao enviar campo vazio | Validação sem tratar valor ausente | Conferir ausência antes de validar (4.10) |
+| Formulário válido mas nada salvo | Falta salvar antes de redirecionar | Salvar dentro do `if form.is_valid():` (4.11) |
+| Milhares de arquivos para commitar | `.venv` entrou no Git | `.gitignore` com ponto na raiz e `git reset` (4.8) |
+| Erro de conexão com PostgreSQL | Serviço parado, variáveis ausentes ou credenciais diferentes | Conferir serviço, variáveis `DB_*` neste terminal e banco/usuário criados (4.11) |
+| `could not connect` na porta 5432 | Serviço do PostgreSQL parado ou contêiner desligado | Ligar o serviço (ou `docker compose up -d`) e tentar de novo (4.11) |
+| `password authentication failed` | Servidor respondeu, mas usuário e senha não batem | Conferir usuário e senha criados no passo 2; não é a senha do `postgres` (4.11) |
+| `relation "..." does not exist` ou `no such table` | Banco novo ou trocado, tabelas ainda não criadas nele | `python manage.py migrate` com as variáveis `DB_*` definidas neste terminal (4.11) |
+| `No module named 'psycopg'` | Driver fora do `.venv` ativo | Ativar o `.venv` e instalar as dependências de novo (4.6) |
+| `git push` recusado ou "nothing to commit" | Commit não feito, branch errada ou repositório à frente | Conferir `git status` (branch e arquivos) e fazer `git add` + `git commit` antes do `git push`; se recusar com "rejected / non-fast-forward", o repositório remoto tem commit que você não tem: rode `git pull --rebase`, resolva conflito se houver e envie de novo — nunca `git push --force` (4.8) |
+
+---
+
+Guia de estudo independente, sem vínculo oficial com o IF Goiano
+nem com a Câmara Municipal de Goiânia. Curso oficial:
+[Desenvolvimento Web com Python e Framework Django](https://mooc.ifgoiano.edu.br/enrol/index.php?id=394).
+Material original sob licença MIT; curso, vídeos e marcas pertencem
+aos respectivos titulares.
+
 ## 9. O que muda em relação ao material do curso
 
 Aqui está, tema por tema, tudo que este guia e o repositório de
@@ -98,52 +147,3 @@ widget de data que não existe; rótulos de nome e sobrenome trocados;
 mensagem de senhas diferentes com texto de campo vazio; nomes de app
 e de campo trocados no meio do texto; e endereço local escrito com
 `https`, que não abre.
-
-## 10. Erros rápidos: sintoma, causa e correção
-
-Aqui você encontra o sintoma, a causa mais provável e a correção.
-Para o passo completo, volte à etapa indicada.
-
-| Sintoma | Causa provável | Correção |
-|---|---|---|
-| `python` abre a Microsoft Store ou "não é reconhecido" | Python fora do PATH | Reinstalar marcando "Add python.exe to PATH" e reabrir o VS Code (4.1) |
-| Erro de ExecutionPolicy ao ativar o `.venv` | PowerShell bloqueou o script | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` uma vez (4.5) |
-| Sem `(.venv)` no terminal | Ambiente não ativado neste terminal | `.venv\Scripts\Activate.ps1` antes de qualquer comando (4.7) |
-| `ModuleNotFoundError: No module named 'distutils'` ao instalar o Django do material | Django 3.2 não roda no Python atual | Instalar `Django==5.2.*` (4.6) |
-| `django-admin` não reconhecido | Instalação fora do `.venv` ativo | Ativar o `.venv` e instalar de novo (4.6) |
-| `manage.py` não reconhecido | Faltou `python` ou pasta errada | `python manage.py <comando>` na pasta do `manage.py` (4.7) |
-| Conexão recusada no navegador | Servidor desligado | `python manage.py runserver` e manter o terminal aberto (módulo 1) |
-| "That port is already in use" | Outro servidor rodando | Ctrl+C no outro terminal ou `runserver 8001` (módulo 1) |
-| 404 na raiz listando `edu/` | Rota registrada com prefixo | `path('', include('edu.urls'))` (módulo 2) |
-| `TemplateDoesNotExist` | Caminho ou nome do template errado | Conferir `templates/edu/home.html` e o nome no `render` (módulo 3) |
-| CSS ou favicon não carrega | Falta `{% load static %}`, caminho errado ou `static/static/` | Conferir topo do template, caminho e log do runserver (módulo 3) |
-| `NoReverseMatch` | `{% url %}` com nome inexistente, sem o identificador exigido ou com aspas curvas | Conferir nome e parâmetros da rota; aspas retas (4.1, 4.2) |
-| Registro aparece como `Matricula object (1)` | Falta `__str__` no model | Adicionar `__str__` (4.2) |
-| "No changes detected" no `makemigrations` | Model não salvo, app não registrado ou pasta errada | Salvar, conferir `INSTALLED_APPS` e rodar na pasta do `manage.py` (4.2) |
-| Admin vazio ou `FieldError` ao subir | Registro fora do `admin.py` ou campo inexistente nas listas | Registrar no `admin.py` do app, só com campos reais (4.3) |
-| Senha do `createsuperuser` não aparece | É o comportamento normal | Digite mesmo sem aparecer; e-mail completo (4.2) |
-| Migração pede valor padrão para chave estrangeira | Registros de teste existentes | Apagar os registros de teste e migrar (4.4) |
-| Foto enviada não aparece | Mídia não configurada ou campo sem `.url` | `MEDIA_ROOT`/`MEDIA_URL`, `static()` em `urls.py` e `{{ foto.url }}` (4.5) |
-| Erro 403 ao enviar formulário | Falta `{% csrf_token %}` | Token dentro do `<form method="post">` (4.7) |
-| Senha visível na barra de endereços | Formulário sem `method="post"` | Adicionar `method="post"` (4.6) |
-| Login falha com credenciais certas | E-mail diferente do cadastrado ou senha sem hash | Conferir o cadastro; criar usuário pelo Admin, `createsuperuser` ou cadastro (4.8, 4.11) |
-| Menu não muda após o login | `user.authenticated` sem o `is_` | `user.is_authenticated` (4.8) |
-| Busca retorna tudo sempre | Teste da função em vez do termo | Testar o termo recebido (4.9) |
-| Item repetido entre páginas | Paginação sem ordenação | `order_by` antes de paginar (4.9) |
-| Erro 500 ao enviar campo vazio | Validação sem tratar valor ausente | Conferir ausência antes de validar (4.10) |
-| Formulário válido mas nada salvo | Falta salvar antes de redirecionar | Salvar dentro do `if form.is_valid():` (4.11) |
-| Milhares de arquivos para commitar | `.venv` entrou no Git | `.gitignore` com ponto na raiz e `git reset` (4.8) |
-| Erro de conexão com PostgreSQL | Serviço parado, variáveis ausentes ou credenciais diferentes | Conferir serviço, variáveis `DB_*` neste terminal e banco/usuário criados (4.11) |
-| `could not connect` na porta 5432 | Serviço do PostgreSQL parado ou contêiner desligado | Ligar o serviço (ou `docker compose up -d`) e tentar de novo (4.11) |
-| `password authentication failed` | Servidor respondeu, mas usuário e senha não batem | Conferir usuário e senha criados no passo 2; não é a senha do `postgres` (4.11) |
-| `relation "..." does not exist` ou `no such table` | Banco novo ou trocado, tabelas ainda não criadas nele | `python manage.py migrate` com as variáveis `DB_*` definidas neste terminal (4.11) |
-| `No module named 'psycopg'` | Driver fora do `.venv` ativo | Ativar o `.venv` e instalar as dependências de novo (4.6) |
-| `git push` recusado ou "nothing to commit" | Commit não feito, branch errada ou repositório à frente | Conferir `git status` (branch e arquivos) e fazer `git add` + `git commit` antes do `git push`; se recusar com "rejected / non-fast-forward", o repositório remoto tem commit que você não tem: rode `git pull --rebase`, resolva conflito se houver e envie de novo — nunca `git push --force` (4.8) |
-
----
-
-Guia de estudo independente, sem vínculo oficial com o IF Goiano
-nem com a Câmara Municipal de Goiânia. Curso oficial:
-[Desenvolvimento Web com Python e Framework Django](https://mooc.ifgoiano.edu.br/enrol/index.php?id=394).
-Material original sob licença MIT; curso, vídeos e marcas pertencem
-aos respectivos titulares.

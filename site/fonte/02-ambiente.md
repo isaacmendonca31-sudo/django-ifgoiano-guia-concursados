@@ -1,16 +1,14 @@
 ## 4. Ambiente no Windows 11 com VS Code
 
-No curso, o PyCharm cria o ambiente virtual, escolhe o
-interpretador e abre o terminal sozinho. O VS Code não faz nada
-disso por conta própria, então você faz os passos abaixo uma única
-vez. Cada passo mostra o que fazer, o comando e o que deve
-acontecer.
+**Faça agora:** instale Python 3.12 e VS Code pelos passos abaixo,
+uma única vez. No curso o PyCharm fazia isso sozinho; no VS Code
+você faz na mão, e cada passo mostra o comando e o resultado.
 
 ### 4.1 Instalar as ferramentas
 
 | Ferramenta | Versão recomendada | Para quê |
 |---|---|---|
-| Python | **3.12 (64 bits)** — é a versão dos comandos deste guia; 3.13 também funciona | Linguagem do curso |
+| Python | **3.12 (64 bits)** — é a versão dos comandos deste guia; 3.13 também funciona; **não use 3.14/3.15** com o Django 5.2 deste guia | Linguagem do curso |
 | VS Code | Última | Editor (substitui o PyCharm Edu do curso) |
 | Git | Última | Versionamento (opcional, recomendado) |
 | PostgreSQL | 16 ou 17, com pgAdmin 4 | **Opcional.** Só para a subseção 4.11; o padrão deste guia é SQLite (seção 4.10) |

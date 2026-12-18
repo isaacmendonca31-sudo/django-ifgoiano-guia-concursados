@@ -109,7 +109,7 @@
     let out = escapeHtml(text);
     terms.forEach((term) => {
       if (!term) return;
-      const pattern = new RegExp(`(${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "ig");
+      const pattern = new RegExp(`\\b(${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "ig");
       out = out.replace(pattern, "<mark>$1</mark>");
     });
     return out;
