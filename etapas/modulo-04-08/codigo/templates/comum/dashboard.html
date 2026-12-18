@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Minha área — Sistema de Matrículas{% endblock %}
+
+{% block conteudo %}
+    <h1>Olá, {{ user.first_name|default:user.username }}</h1>
+    {% if matriculas %}
+        <ul>
+            {% for matricula in matriculas %}
+                <li>
+                    <a href="{% url 'curso_detalhe' matricula.curso.id %}">
+                        {{ matricula.curso.nome }}
+                    </a>
+                    <form method="post"
+                          action="{% url 'desmatricular' matricula.curso.id %}">
+                        {% csrf_token %}
+                        <button type="submit">Desmatricular</button>
+                    </form>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Você ainda não está matriculado em nenhum curso.</p>
+    {% endif %}
+{% endblock %}
