@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Cursos — Acadêmico{% endblock %}
+
+{% block conteudo %}
+  <h1>Cursos disponíveis</h1>
+
+  {% if cursos %}
+    <ul class="grade-cursos">
+      {% for curso in cursos %}
+        <li class="cartao">
+          <p class="cartao-codigo">{{ curso.codigo }}</p>
+          <h2><a href="{% url 'curso_detalhe' curso.id %}">{{ curso.descricao }}</a></h2>
+          <p class="cartao-meta">
+            {% if curso.ch_total %}{{ curso.ch_total }}h{% endif %}
+            {% if curso.periodicidade %} · {{ curso.get_periodicidade_display }}{% endif %}
+          </p>
+          <a class="botao" href="{% url 'curso_detalhe' curso.id %}">Ver curso</a>
+        </li>
+      {% endfor %}
+    </ul>
+
+    {% if cursos.has_other_pages %}
+      <nav class="paginacao" aria-label="Páginas de cursos">
+        {% if cursos.has_previous %}
+          <a href="?page={{ cursos.previous_page_number }}">Anterior</a>
+        {% endif %}
+        {% for numero in cursos.paginator.page_range %}
+          {% if numero == cursos.number %}
+            <span aria-current="page">{{ numero }}</span>
+          {% else %}
+            <a href="?page={{ numero }}">{{ numero }}</a>
+          {% endif %}
+        {% endfor %}
+        {% if cursos.has_next %}
+          <a href="?page={{ cursos.next_page_number }}">Próxima</a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  {% else %}
+    <p>Nenhum curso ativo no momento.</p>
+  {% endif %}
+{% endblock %}
