@@ -95,9 +95,9 @@ html[data-theme="dark"] .nav-check{color:#0e1a12}
 .scrim{position:fixed;inset:0;background:rgba(18,24,20,.5);z-index:80}
 
 /* Alças de redimensionar */
-.resize-handle{position:absolute;top:0;bottom:0;width:12px;z-index:5;cursor:col-resize;touch-action:none}
-.handle-left{right:-6px}
-.handle-toc{left:-6px}
+.resize-handle{position:absolute;top:0;bottom:0;width:14px;z-index:5;cursor:col-resize;touch-action:none}
+.handle-left{right:0}
+.handle-toc{left:0}
 .resize-handle::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:3px;
   transform:translateX(-50%);border-radius:3px;background:transparent;transition:background .15s}
 .resize-handle:hover::after,.resize-handle:focus-visible::after,body.resizing .resize-handle::after{background:var(--primary)}
@@ -149,9 +149,9 @@ body.left-collapsed .page{margin-left:var(--sidebar-rail)}
 .search-result span{display:block;color:var(--muted);font-size:.9rem;line-height:1.45;margin-top:3px}
 .search-result mark{background:color-mix(in srgb,var(--accent) 32%,transparent);color:inherit;border-radius:3px;padding:0 .08em}
 .search-empty{padding:18px;color:var(--muted);text-align:center}
-.main{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:clamp(26px,4vw,48px) clamp(18px,4vw,44px) 64px}
+.main{flex:1;width:100%;max-width:1220px;margin:0 auto;padding:clamp(26px,4vw,48px) clamp(18px,4vw,44px) 64px}
 .footer{border-top:1px solid var(--line);padding:24px clamp(18px,4vw,44px) 34px;color:var(--muted);
-  font-size:.92rem;max-width:1180px;width:100%;margin:0 auto}
+  font-size:.92rem;max-width:1220px;width:100%;margin:0 auto}
 .footer p{margin:.25rem 0}
 .to-top{position:fixed;right:20px;bottom:20px;z-index:75;width:46px;height:46px;border:1px solid var(--line);
   border-radius:13px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow);
@@ -227,7 +227,7 @@ html[data-theme="dark"] .row-check{color:#0e1a12}
   padding:.55rem 1rem;border:1px solid var(--line-strong);border-radius:11px;background:var(--surface);
   color:var(--ink);font-weight:700}
 .toc-open-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-.chapter-layout{display:grid;grid-template-columns:minmax(0,760px) var(--toc-w);
+.chapter-layout{display:grid;grid-template-columns:minmax(0,760px) min(var(--toc-w),32vw);
   gap:clamp(30px,4.5vw,60px);align-items:start;justify-content:space-between;transition:grid-template-columns .22s ease}
 body.toc-collapsed .chapter-layout{grid-template-columns:minmax(0,760px) var(--toc-rail)}
 .toc{position:sticky;top:calc(var(--topbar) + 24px);max-height:calc(100vh - var(--topbar) - 48px);
@@ -329,8 +329,9 @@ html[data-theme="dark"] .done-btn[aria-pressed="true"]{color:#0e1a12}
 }
 @media(max-width:900px){
   :root{--topbar:58px}
-  .sidebar{width:min(88vw,320px);transform:translateX(-105%);transition:transform .26s ease;box-shadow:var(--shadow)}
-  body.menu-open .sidebar{transform:none}
+  .sidebar{width:min(88vw,320px);transform:translateX(-105%);visibility:hidden;
+    transition:transform .26s ease,visibility 0s linear .26s;box-shadow:var(--shadow)}
+  body.menu-open .sidebar{transform:none;visibility:visible;transition:transform .26s ease}
   body.left-collapsed .sidebar{width:min(88vw,320px);padding:18px 14px 22px}
   body.left-collapsed .brand-text,body.left-collapsed .nav-label,
   body.left-collapsed .progress-head .nav-label{display:block}
@@ -351,8 +352,9 @@ html[data-theme="dark"] .done-btn[aria-pressed="true"]{color:#0e1a12}
   .toc-open-btn{display:inline-flex}
   .toc{position:fixed;top:0;right:0;bottom:0;z-index:95;width:min(88vw,330px);max-height:none;
     background:var(--surface);border-left:1px solid var(--line);box-shadow:var(--shadow);
-    padding:20px 18px;transform:translateX(105%);transition:transform .26s ease}
-  body.toc-open .toc{transform:none}
+    padding:20px 18px;transform:translateX(105%);visibility:hidden;
+    transition:transform .26s ease,visibility 0s linear .26s}
+  body.toc-open .toc{transform:none;visibility:visible;transition:transform .26s ease}
   body.toc-collapsed .toc{padding:20px 18px}
   body.toc-collapsed .toc-list{display:grid}
   body.toc-collapsed .toc-head p{display:block}
