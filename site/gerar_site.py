@@ -500,6 +500,8 @@ def shell(*, title: str, description: str, prefix: str, current: str | None, mai
       <kbd>/</kbd>
       <div class="search-results" id="resultados-busca" role="listbox" aria-label="Resultados da busca" hidden></div>
     </div>
+    <button type="button" class="icon-btn collapse-btn" data-collapse-sidebar aria-label="Minimizar barra lateral" aria-pressed="false" title="Minimizar barra lateral">⇤</button>
+    <button type="button" class="login-btn" data-open-login>Entrar</button>
     <button type="button" class="icon-btn" data-theme-toggle aria-label="Alternar tema claro e escuro">{ICONS['theme']}</button>
   </header>
   <main id="conteudo" class="main">
@@ -511,6 +513,24 @@ def shell(*, title: str, description: str, prefix: str, current: str | None, mai
   </footer>
 </div>
 <button type="button" class="to-top" data-to-top aria-label="Voltar ao topo">{ICONS['top']}</button>
+<dialog class="login-dialog" data-login-dialog aria-labelledby="login-titulo">
+  <form method="dialog" class="login-form" data-login-form>
+    <h2 id="login-titulo">Entrar no guia</h2>
+    <p class="login-note">Use seu e-mail do IFG (<strong>@ifgoiano.edu.br</strong>) para deixar seu progresso salvo neste navegador, no seu perfil. Sem senha: este site é estático e não recebe nem guarda senha.</p>
+    <label>Nome<input name="nome" autocomplete="name" placeholder="Seu nome" required></label>
+    <label>E-mail do IFG<input name="email" type="email" autocomplete="email" placeholder="seu.nome@ifgoiano.edu.br" required></label>
+    <div class="login-actions">
+      <button type="submit" class="btn btn-primary">Entrar e salvar meu progresso</button>
+      <button type="button" class="btn" data-close-login>Cancelar</button>
+    </div>
+    <p class="login-note">Login oficial do IFG (Google institucional/SUAP) exige registro OAuth da instituição e um servidor para validar — o caminho está documentado no README. Aqui, nada sai do seu navegador.</p>
+    <div class="login-extra" data-login-extra hidden>
+      <button type="button" class="btn" data-export-progress>Exportar progresso</button>
+      <label class="btn import-btn">Importar progresso<input type="file" accept="application/json" data-import-progress hidden></label>
+      <button type="button" class="btn" data-logout>Sair</button>
+    </div>
+  </form>
+</dialog>
 <script src="{prefix}assets/search-index.js"></script>
 <script src="{prefix}assets/app.js"></script>
 </body>
