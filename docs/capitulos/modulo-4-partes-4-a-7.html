@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulo 4, partes 4.4 a 4.7 · Guia Django</title>
+<meta name="description" content="Aluno ligado ao usuário, modelo Curso com upload, telas de cadastro e login e a diferença prática entre GET, POST e CSRF.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='11' fill='%23092e20'/%3E%3Cpath d='M14 11v22M14 11h8a11 11 0 0 1 0 22h-8' fill='none' stroke='%237ee2a8' stroke-width='4'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('guia-django-tema');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="chapter-page" data-current="modulo-4-partes-4-a-7">
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>
+
+<aside class="sidebar" id="sidebar" aria-label="Capítulos do guia">
+  <a class="brand" href="../index.html"><svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="11"/><path d="M14 12v20M14 12h7.5a10 10 0 0 1 0 20H14" fill="none"/><circle cx="32" cy="31" r="2.6"/></svg><span><strong>Guia Django</strong><small>IF Goiano · VS Code</small></span></a>
+  <div class="progress-card">
+    <div class="progress-head"><span>Seu caminho</span><strong data-progress-label>0 de 8 capítulos</strong></div>
+    <div class="progress-track" role="progressbar" aria-label="Progresso nos capítulos" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" data-progress-bar><span></span></div>
+    <p>Marque cada capítulo ao terminar. Fica salvo neste navegador.</p>
+  </div>
+  <nav><ol class="nav-list"><li><a class="nav-link" href="../index.html"><span class="nav-num">⌂</span><span>Início</span><span class="nav-check" data-check-for="inicio" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/comecando.html"><span class="nav-num">01</span><span>Começando</span><span class="nav-check" data-check-for="comecando" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/ambiente.html"><span class="nav-num">02</span><span>Ambiente</span><span class="nav-check" data-check-for="ambiente" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/modulos-1-a-3.html"><span class="nav-num">03</span><span>Módulos 1–3</span><span class="nav-check" data-check-for="modulos-1-a-3" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/modulo-4-partes-1-a-3.html"><span class="nav-num">04</span><span>Módulo 4 · 4.1–4.3</span><span class="nav-check" data-check-for="modulo-4-partes-1-a-3" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link is-current" href="../capitulos/modulo-4-partes-4-a-7.html" aria-current="page"><span class="nav-num">05</span><span>Módulo 4 · 4.4–4.7</span><span class="nav-check" data-check-for="modulo-4-partes-4-a-7" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/modulo-4-partes-8-a-11.html"><span class="nav-num">06</span><span>Módulo 4 · 4.8–4.11</span><span class="nav-check" data-check-for="modulo-4-partes-8-a-11" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/avaliacao-e-suap.html"><span class="nav-num">07</span><span>Avaliação e SUAP</span><span class="nav-check" data-check-for="avaliacao-e-suap" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/adaptacoes-e-erros.html"><span class="nav-num">08</span><span>Adaptações e erros</span><span class="nav-check" data-check-for="adaptacoes-e-erros" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li></ol></nav>
+  <div class="sidebar-links">
+    <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados" target="_blank" rel="noopener noreferrer">Repositório <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg></a>
+    <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/projeto-final" target="_blank" rel="noopener noreferrer">Projeto final <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg></a>
+    <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/etapas" target="_blank" rel="noopener noreferrer">Código por etapa <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg></a>
+    <a href="https://mooc.ifgoiano.edu.br/enrol/index.php?id=394" target="_blank" rel="noopener noreferrer">Curso oficial <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg></a>
+  </div>
+</aside>
+<div class="scrim" data-close-menu hidden></div>
+<div class="page">
+  <header class="topbar">
+    <button type="button" class="icon-btn menu-btn" data-open-menu aria-label="Abrir capítulos" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="top-brand" href="../index.html"><svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="11"/><path d="M14 12v20M14 12h7.5a10 10 0 0 1 0 20H14" fill="none"/><circle cx="32" cy="31" r="2.6"/></svg><span>Guia Django</span></a>
+    <div class="search" role="search">
+      <label class="sr-only" for="busca">Buscar no guia</label>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input id="busca" type="search" placeholder="Buscar: venv, CSRF, NoReverseMatch…" autocomplete="off" aria-expanded="false" aria-controls="resultados-busca">
+      <kbd>/</kbd>
+      <div class="search-results" id="resultados-busca" role="listbox" aria-label="Resultados da busca" hidden></div>
+    </div>
+    <button type="button" class="icon-btn" data-theme-toggle aria-label="Alternar tema claro e escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></button>
+  </header>
+  <main id="conteudo" class="main">
+
+<article class="chapter">
+  <nav class="breadcrumb" aria-label="Você está aqui"><a href="../index.html">Início</a><span aria-hidden="true">/</span><span>Capítulo 05</span></nav>
+  <header class="chapter-head">
+    <p class="eyebrow">Modelos, cursos e formulários</p>
+    <h1>Módulo 4, partes 4.4 a 4.7</h1>
+    <p class="chapter-summary">Aluno ligado ao usuário, modelo Curso com upload, telas de cadastro e login e a diferença prática entre GET, POST e CSRF.</p>
+    <div class="chapter-meta"><span>Relacionamentos · mídia · CSRF</span><span>Windows 11 · VS Code · Django 5.2 LTS</span></div>
+  </header>
+  <div class="chapter-layout">
+    <div class="prose">
+<h2 id="parte-44-novos-modelos-e-relacionamentos"><a class="anchor" href="#parte-44-novos-modelos-e-relacionamentos" aria-label="Link direto para esta seção">#</a>Parte 4.4 Novos modelos e relacionamentos</h2>
+<p class="lead-label"><strong>Objetivo:</strong> criar o app <code>comum</code>, com o model <code>Aluno</code> ligado ao usuário do Django, e relacionar <code>Matricula</code> com <code>Aluno</code>.</p>
+<p class="lead-label"><strong>Arquivos:</strong> <code>comum/models.py</code>, <code>comum/admin.py</code>, <code>edu/models.py</code>, <code>edu/admin.py</code>, <code>academico/settings.py</code>. Conferência: <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/blob/main/etapas/modulo-04-04/README.md"> 5 </a> e <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/etapas/modulo-04-04/codigo"> 6 </a>; versão final em <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/blob/main/projeto-final/comum/models.py"> 7 </a>.</p>
+<p><strong>Passos:</strong></p>
+<ol>
+<li><p>Crie o app e registre em <code>INSTALLED_APPS</code>, ao lado de <code>&#x27;edu&#x27;</code>:</p>
+<figure class="codeblock"><figcaption><span>powershell</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-powershell">python manage.py startapp comum</code></pre></figure>
+<p>O material chama o app de &quot;curso&quot; em um trecho e de &quot;comum&quot; no resto. O nome certo aqui é <code>comum</code>.</p></li>
+<li><p>Defina <code>Aluno</code> em <code>comum/models.py</code>. A ideia aqui é simples: nome e e-mail já existem no usuário do Django (<code>auth_user</code>), então <code>Aluno</code> não repete esses campos. Ele aponta para o usuário, numa relação de um para um, e guarda só o que é específico do aluno:</p>
+<figure class="codeblock"><figcaption><span>python</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-python">from django.contrib.auth.models import User
+from django.db import models
+
+
+class Aluno(models.Model):
+    SEXO_CHOICES = [
+        (&#x27;Masculino&#x27;, &#x27;Masculino&#x27;),
+        (&#x27;Feminino&#x27;, &#x27;Feminino&#x27;),
+        (&#x27;Outro&#x27;, &#x27;Outro&#x27;),
+    ]
+
+    user = models.OneToOneField(
+        User, on_delete=models.CASCADE, related_name=&#x27;aluno&#x27;)
+    data_nascimento = models.DateField(
+        &#x27;Data de nascimento&#x27;, null=True, blank=True)
+    sexo = models.CharField(
+        &#x27;Sexo&#x27;, choices=SEXO_CHOICES, max_length=30,
+        null=True, blank=True)
+    telefone = models.CharField(
+        &#x27;Telefone&#x27;, max_length=15, null=True, blank=True)
+
+    class Meta:
+        verbose_name = &#x27;Aluno&#x27;
+        verbose_name_plural = &#x27;Alunos&#x27;
+        ordering = (&#x27;user__first_name&#x27;,)
+
+    def __str__(self):
+        return f&#x27;{self.user.first_name} {self.user.last_name}&#x27;</code></pre></figure>
+<p>Correções importantes: campo opcional de verdade usa <code>null=True, blank=True</code> juntos. O <code>null</code> libera o banco e o <code>blank</code> libera o formulário; só <code>null=True</code> deixa o Admin exigindo o campo. A notação <code>modelo__campo</code>, com dois sublinhados, atravessa o relacionamento, como em <code>ordering = (&#x27;user__first_name&#x27;,)</code>. E o <code>related_name=&#x27;aluno&#x27;</code> cria o caminho de volta, <code>request.user.aluno</code>, que a dashboard usa depois.</p></li>
+<li>Registre <code>Aluno</code> no Admin (<code>comum/admin.py</code>), com busca atravessando o relacionamento: <code>search_fields = (&#x27;user__username&#x27;, &#x27;user__first_name&#x27;, &#x27;user__last_name&#x27;)</code>.</li>
+<li><p>Agora relacione a matrícula ao aluno. Em <code>edu/models.py</code>, tire o campo <code>nome_aluno</code> e adicione a chave estrangeira — um aluno pode ter várias matrículas:</p>
+<figure class="codeblock"><figcaption><span>python</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-python">aluno = models.ForeignKey(
+    &#x27;comum.Aluno&#x27;, verbose_name=&#x27;Aluno&#x27;,
+    related_name=&#x27;matriculas&#x27;, on_delete=models.CASCADE)</code></pre></figure>
+<p>O <code>related_name=&#x27;matriculas&#x27;</code> é o caminho de volta: a partir de um aluno, <code>aluno.matriculas.all()</code> lista as matrículas dele. O material usa um nome que não diz o que volta e mostra o acesso pela classe, o que está errado. Relação reversa se acessa pela instância, ou seja, por um aluno concreto. Ajuste também o Admin de matrículas, trocando <code>nome_aluno</code> por <code>aluno</code>, e o <code>__str__</code> e a ordenação do model.</p></li>
+<li><p>Antes de migrar, apague as matrículas de teste pelo Admin. Depois:</p>
+<figure class="codeblock"><figcaption><span>powershell</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-powershell">python manage.py makemigrations
+python manage.py migrate</code></pre></figure></li>
+</ol>
+<aside class="callout callout-success"><p class="callout-label">Resultado esperado</p><p><strong>Resultado esperado:</strong> as tabelas <code>comum_aluno</code> e <code>edu_matricula</code> relacionadas, com <code>user_id</code> apontando para <code>auth_user</code> e <code>aluno_id</code> apontando para <code>comum_aluno</code>. E o Admin de alunos funcionando, com busca por nome.</p></aside>
+<aside class="callout callout-danger"><p class="callout-label">Se der errado</p><p><strong>Se der errado:</strong> ao rodar <code>makemigrations</code>, o Django pergunta qual valor padrão usar nas linhas que já existem. O material manda informar texto vazio para um campo de chave estrangeira, o que não faz sentido: <code>aluno_id</code> espera o identificador de um aluno que existe. Em estudo, o caminho limpo é o do passo 5: apague os registros de teste antes de migrar, e a pergunta nem aparece. Sobre as opções de <code>on_delete</code>: <code>CASCADE</code> apaga junto, <code>PROTECT</code> impede apagar quem tem relação, <code>SET_NULL</code> anula a referência (e exige <code>null=True</code>), <code>SET_DEFAULT</code> usa um padrão e <code>DO_NOTHING</code> não faz nada, o que pode gerar erro de integridade.</p></aside>
+<h2 id="parte-45-evoluindo-o-sistema"><a class="anchor" href="#parte-45-evoluindo-o-sistema" aria-label="Link direto para esta seção">#</a>Parte 4.5 Evoluindo o sistema</h2>
+<p class="lead-label"><strong>Objetivo:</strong> transformar o curso em tabela própria (<code>Curso</code>), filtrar e ordenar a listagem e trabalhar com upload de arquivo e de foto, que é a mídia.</p>
+<p class="lead-label"><strong>Arquivos:</strong> <code>edu/models.py</code>, <code>edu/admin.py</code>, <code>edu/views.py</code>, <code>comum/models.py</code>, <code>academico/settings.py</code>, <code>academico/urls.py</code>. Conferência: <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/blob/main/etapas/modulo-04-05/README.md"> 6 </a> e <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/etapas/modulo-04-05/codigo"> 7 </a>; versão final em <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/blob/main/projeto-final/edu/models.py"> 8 </a>.</p>
+<p><strong>Passos:</strong></p>
+<ol>
+<li><p>Crie o model <code>Curso</code> em <code>edu/models.py</code>. Os campos essenciais:</p>
+<figure class="codeblock"><figcaption><span>python</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-python">from decimal import Decimal
+
+from django.core.validators import MaxValueValidator, MinValueValidator
+from django.db import models
+
+
+class Curso(models.Model):
+    PERIODICIDADE_CHOICES = [(1, &#x27;Anual&#x27;), (2, &#x27;Semestral&#x27;), (3, &#x27;Livre&#x27;)]
+    TIPO_HORA_AULA_CHOICES = [(45, &#x27;45 min&#x27;), (60, &#x27;60 min&#x27;)]
+
+    codigo = models.CharField(
+        &#x27;Código do curso&#x27;, max_length=10, unique=True,
+        help_text=&#x27;Código usado para composição de turmas e matrículas&#x27;)
+    descricao = models.CharField(
+        &#x27;Descrição&#x27;, max_length=500, null=True, blank=True)
+    ativo = models.BooleanField(&#x27;Ativo&#x27;, default=True)
+    ppc = models.FileField(&#x27;PPC&#x27;, upload_to=&#x27;ppc/&#x27;, null=True, blank=True)
+    ch_total = models.PositiveIntegerField(
+        &#x27;Carga horária total&#x27;, null=True, blank=True)
+    tipo_hora_aula = models.PositiveIntegerField(
+        &#x27;Tipo de hora-aula&#x27;, choices=TIPO_HORA_AULA_CHOICES,
+        null=True, blank=True)
+    periodicidade = models.PositiveIntegerField(
+        &#x27;Periodicidade&#x27;, choices=PERIODICIDADE_CHOICES,
+        null=True, blank=True)
+    media_aprovacao = models.DecimalField(
+        &#x27;Média para aprovação&#x27;, max_digits=5, decimal_places=2,
+        null=True, blank=True, help_text=&#x27;Valor entre 0 e 10.&#x27;,
+        validators=[MinValueValidator(Decimal(0)),
+                    MaxValueValidator(Decimal(10))])
+    conteudo = models.TextField(&#x27;Conteúdo&#x27;, null=True, blank=True)
+
+    class Meta:
+        verbose_name = &#x27;Curso&#x27;
+        verbose_name_plural = &#x27;Cursos&#x27;
+        ordering = (&#x27;codigo&#x27;,)
+
+    def __str__(self):
+        return f&#x27;{self.codigo} - {self.descricao}&#x27;</code></pre></figure>
+<p>O que há de novo aqui: <code>unique</code> impede código repetido, <code>help_text</code> é o texto de ajuda que aparece sob o campo no Admin, <code>FileField</code> é upload de arquivo, <code>DecimalField</code> é número decimal de precisão fixa, com validadores de faixa, e <code>choices</code> limita os valores aceitos. Correção importante: upload <strong>não</strong> vai para <code>static/</code>, como manda o material. Arquivo enviado por usuário é mídia e vai para <code>ppc/</code>, dentro da pasta de mídia.</p></li>
+<li><p>Troque o campo <code>curso</code> texto da matrícula por chave estrangeira:</p>
+<figure class="codeblock"><figcaption><span>python</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-python">curso = models.ForeignKey(
+    Curso, verbose_name=&#x27;Curso&#x27;,
+    related_name=&#x27;matriculas&#x27;, on_delete=models.CASCADE)</code></pre></figure>
+<p>Limpe as matrículas de teste e migre, com <code>makemigrations</code> e <code>migrate</code>.</p></li>
+<li>Registre <code>Curso</code> no Admin com <code>list_editable = (&#x27;ativo&#x27;,)</code>. Assim você liga e desliga o curso direto na listagem. Repare que campo em <code>list_editable</code> não pode estar em <code>list_display_links</code>. Corrija também o <code>search_fields</code> do Admin de matrículas, que o material mantém com <code>nome_aluno</code>, um campo que não existe mais: <code>(&#x27;aluno__user__first_name&#x27;, &#x27;matricula&#x27;)</code>.</li>
+<li><p>Liste só cursos ativos, ordenados, na página inicial:</p>
+<figure class="codeblock"><figcaption><span>python</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-python">cursos = Curso.objects.filter(ativo=True).order_by(&#x27;codigo&#x27;)</code></pre></figure>
+<p>O <code>filter</code> seleciona, o <code>order_by</code> ordena e <code>-codigo</code> inverte a ordem. Cuidado com o link do material, que aponta o curso para a rota de detalhe da matrícula: identificador de curso em rota de matrícula abre o registro errado ou dá 404. O curso ganha a rota própria dele na parte 4.8.</p></li>
+<li><p>Adicione a foto do aluno em <code>comum/models.py</code>:</p>
+<figure class="codeblock"><figcaption><span>python</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-python">foto_aluno = models.ImageField(
+    &#x27;Foto do aluno&#x27;, upload_to=&#x27;fotos/%Y/%m/%d/&#x27;, blank=True)</code></pre></figure>
+<p>O <code>ImageField</code> exige a biblioteca Pillow, que você já instalou na seção 4.6. Configure a mídia em <code>academico/settings.py</code>, separada dos estáticos:</p>
+<figure class="codeblock"><figcaption><span>python</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-python">MEDIA_ROOT = BASE_DIR / &#x27;media&#x27;
+MEDIA_URL = &#x27;/media/&#x27;</code></pre></figure>
+<p>E, em <code>academico/urls.py</code>, sirva a mídia só em desenvolvimento:</p>
+<figure class="codeblock"><figcaption><span>python</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-python">from django.conf import settings
+from django.conf.urls.static import static
+
+urlpatterns = [
+    path(&#x27;admin/&#x27;, admin.site.urls),
+    path(&#x27;&#x27;, include(&#x27;edu.urls&#x27;)),
+] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)</code></pre></figure>
+<p>Migre, suba o servidor, envie uma foto pelo Admin e mostre no template com uma verificação, caindo para uma imagem padrão quando não houver foto. Repare que o banco guarda o caminho do arquivo, não a imagem. E adicione <code>media/</code> ao <code>.gitignore</code>: upload de usuário não vai para o Git.</p></li>
+<li><p>Popule cursos de exemplo para testar a listagem:</p>
+<figure class="codeblock"><figcaption><span>powershell</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-powershell">python manage.py criar_cursos_exemplo</code></pre></figure>
+<p>O comando está comentado em <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/blob/main/projeto-final/edu/management/commands/criar_cursos_exemplo.py"> 0 </a>. Para usar no projeto que você está construindo etapa a etapa, copie a pasta <code>management/</code> da etapa ou do projeto final para dentro do app <code>edu</code>.</p></li>
+</ol>
+<aside class="callout callout-success"><p class="callout-label">Resultado esperado</p><p><strong>Resultado esperado:</strong> cursos cadastrados pelo Admin, a página inicial listando só os ativos, em ordem de código, o curso podendo ser ligado e desligado na listagem do Admin e a foto do aluno aparecendo a partir da pasta de mídia.</p></aside>
+<aside class="callout callout-danger"><p class="callout-label">Se der errado</p><p><strong>Se der errado:</strong> a foto foi enviada, mas não aparece na página. Se der errado assim, geralmente é <code>MEDIA_URL</code>/<code>MEDIA_ROOT</code> não configurados, a linha <code>static()</code> faltando em <code>urls.py</code>, ou o template imprimindo o campo sem <code>.url</code> (<code>{{ aluno.foto_aluno.url }}</code>). Em produção, quem serve <code>media/</code> é o servidor web; o <code>static()</code> acima só funciona com <code>DEBUG = True</code>.</p></aside>
+<h2 id="parte-46-rotas-e-telas-de-cadastro-login-e-dashboard"><a class="anchor" href="#parte-46-rotas-e-telas-de-cadastro-login-e-dashboard" aria-label="Link direto para esta seção">#</a>Parte 4.6 Rotas e telas de cadastro, login e dashboard</h2>
+<p class="lead-label"><strong>Objetivo:</strong> criar as rotas e as telas de cadastro, login, logout e dashboard fora do Admin. A autenticação de verdade vem nas próximas partes; aqui, você só prepara o terreno.</p>
+<p class="lead-label"><strong>Arquivos:</strong> <code>comum/urls.py</code> (novo), <code>comum/views.py</code>, <code>academico/urls.py</code>, <code>templates/comum/login.html</code>, <code>templates/comum/cadastro.html</code>, <code>templates/comum/dashboard.html</code>, <code>templates/partials/_header.html</code>. Conferência: <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/blob/main/etapas/modulo-04-06/README.md"> 7 </a> e <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/etapas/modulo-04-06/codigo"> 8 </a>.</p>
+<p><strong>Passos:</strong></p>
+<ol>
+<li><p>Crie <code>comum/urls.py</code> com as rotas do app, todas com barra no fim. O material escreve sem barra e ainda esquece o import do <code>path</code>:</p>
+<figure class="codeblock"><figcaption><span>python</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-python">from django.urls import path
+
+from . import views
+
+urlpatterns = [
+    path(&#x27;cadastro/&#x27;, views.cadastrar, name=&#x27;cadastro&#x27;),
+    path(&#x27;login/&#x27;, views.entrar, name=&#x27;login&#x27;),
+    path(&#x27;logout/&#x27;, views.sair, name=&#x27;logout&#x27;),
+    path(&#x27;dashboard/&#x27;, views.dashboard, name=&#x27;dashboard&#x27;),
+]</code></pre></figure>
+<p>E inclua em <code>academico/urls.py</code>: <code>path(&#x27;comum/&#x27;, include(&#x27;comum.urls&#x27;))</code>. Com isso, as páginas ficam em <code>/comum/cadastro/</code>, <code>/comum/login/</code> e assim por diante.</p></li>
+<li>Dê às views os nomes <code>cadastrar</code>, <code>entrar</code> e <code>sair</code>, e não <code>cadastro</code>, <code>login</code> e <code>logout</code>. Chamar a view de <code>login</code> bate de frente com a função <code>login</code> de <code>django.contrib.auth</code>, que você importa na parte 4.8: uma sobrescreve a outra. É o erro clássico desta parte, e o material não avisa.</li>
+<li>Crie os três templates em <code>templates/comum/</code>, estendendo <code>base.html</code>. Comece com um título em cada um, só para conferir se a rota abre, e crie as views correspondentes em <code>comum/views.py</code>, renderizando cada template. A view <code>sair</code> fica provisória até a parte 4.8.</li>
+<li>Adicione Cadastro e Login ao menu em <code>templates/partials/_header.html</code>, com <code>{% url &#x27;cadastro&#x27; %}</code> e <code>{% url &#x27;login&#x27; %}</code>.</li>
+<li><p>Monte o formulário de login já do jeito correto:</p>
+<figure class="codeblock"><figcaption><span>html</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-html">&lt;form action=&quot;{% url &#x27;login&#x27; %}&quot; method=&quot;post&quot;&gt;
+    {% csrf_token %}
+    &lt;label for=&quot;email&quot;&gt;E-mail&lt;/label&gt;
+    &lt;input type=&quot;email&quot; name=&quot;email&quot; id=&quot;email&quot; required&gt;
+    &lt;label for=&quot;senha&quot;&gt;Senha&lt;/label&gt;
+    &lt;input type=&quot;password&quot; name=&quot;senha&quot; id=&quot;senha&quot; required&gt;
+    &lt;button type=&quot;submit&quot;&gt;Entrar&lt;/button&gt;
+&lt;/form&gt;
+&lt;a href=&quot;{% url &#x27;cadastro&#x27; %}&quot;&gt;Ainda não tem conta? Cadastre-se&lt;/a&gt;</code></pre></figure>
+<p>Correções em relação ao HTML do material: sem <code>method=&quot;post&quot;</code>, o formulário envia por GET e a senha vai parar na URL, no histórico e no log do servidor. Sem <code>{% csrf_token %}</code>, o POST volta 403. E o botão &quot;Ainda não tem conta?&quot; não precisa de JavaScript: um link comum faz o mesmo.</p></li>
+</ol>
+<aside class="callout callout-success"><p class="callout-label">Resultado esperado</p><p><strong>Resultado esperado:</strong> o menu com Início, Cadastro e Login, e as três páginas abrindo em <code>/comum/cadastro/</code>, <code>/comum/login/</code> e <code>/comum/dashboard/</code>, ainda sem autenticar ninguém.</p></aside>
+<aside class="callout callout-danger"><p class="callout-label">Se der errado</p><p><strong>Se der errado:</strong> 404 em <code>/comum/login/</code> geralmente é a inclusão <code>path(&#x27;comum/&#x27;, include(&#x27;comum.urls&#x27;))</code> faltando em <code>academico/urls.py</code>, ou a rota cadastrada sem a barra final sendo acessada com barra.</p></aside>
+<h2 id="parte-47-requisições-get-post-e-token-csrf"><a class="anchor" href="#parte-47-requisições-get-post-e-token-csrf" aria-label="Link direto para esta seção">#</a>Parte 4.7 Requisições GET, POST e token CSRF</h2>
+<p class="lead-label"><strong>Objetivo:</strong> entender a diferença entre GET e POST e para que serve o token CSRF, recebendo o formulário de login na view.</p>
+<p class="lead-label"><strong>Arquivos:</strong> <code>templates/comum/login.html</code>, <code>comum/views.py</code>. Conferência: <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/blob/main/etapas/modulo-04-07/README.md"> 2 </a> e <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/etapas/modulo-04-07/codigo"> 3 </a>.</p>
+<p><strong>A ideia:</strong> o GET coloca os dados na URL e serve para ler: buscar, filtrar, paginar. A URL pode ser salva e compartilhada. O POST envia os dados no corpo da requisição, fora da URL, e serve para criar ou mudar algo: login, cadastro, matrícula. Na prática, a regra é esta: se a ação muda algo no sistema, é POST; se só lê, é GET. E senha nunca vai por GET, porque a URL fica no histórico, no log e em qualquer captura de tela.</p>
+<p><strong>Passos:</strong></p>
+<ol>
+<li>Confira o formulário de login com <code>method=&quot;post&quot;</code> e <code>{% csrf_token %}</code> (passo 5 da parte 4.6). O material primeiro mostra a tag sem aspas no nome da rota (<code>{% url login %}</code>), e isso quebra: nome de rota em <code>{% url %}</code> é texto, com aspas. Ele também deixa o envio dar erro 403 de propósito, para ensinar o CSRF. O Django recusa POST sem token porque outro site poderia forjar um envio usando a sessão de quem está logado. O <code>{% csrf_token %}</code> gera um campo escondido que o servidor confere. Todo formulário POST no Django leva esse token, sem exceção.</li>
+<li><p>Trate os dois métodos na view, em <code>comum/views.py</code>:</p>
+<figure class="codeblock"><figcaption><span>python</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-python">from django.shortcuts import redirect, render
+
+
+def entrar(request):
+    if request.method == &#x27;POST&#x27;:
+        email = request.POST.get(&#x27;email&#x27;)
+        # A autenticação entra na parte 4.8.
+        return redirect(&#x27;home&#x27;)
+    return render(request, &#x27;comum/login.html&#x27;)</code></pre></figure>
+<p>Correções: use <code>request.POST.get(&#x27;email&#x27;)</code> em vez de <code>request.POST[&#x27;email&#x27;]</code>, que levanta erro se o campo não vier. E <strong>nunca imprima a senha no terminal</strong>, nem para testar. O material manda imprimir e-mail e senha para conferir, mas senha em log é vazamento: em sistema real, isso fica gravado. Para saber se o envio chegou, basta o redirecionamento acontecer.</p></li>
+<li>Repare no padrão: depois do POST, vem um <code>redirect</code> para outra página. É o padrão Post/Redirect/Get. Ele evita que atualizar a página reenvie o formulário.</li>
+</ol>
+<aside class="callout callout-success"><p class="callout-label">Resultado esperado</p><p><strong>Resultado esperado:</strong> ao enviar o formulário de login, você é redirecionado para a página inicial, sem erro 403 e sem a senha aparecer na URL ou no terminal.</p></aside>
+<aside class="callout callout-danger"><p class="callout-label">Se der errado</p><p><strong>Se der errado:</strong> erro 403 ao enviar geralmente é o <code>{% csrf_token %}</code> faltando ou fora do <code>&lt;form&gt;</code>. E senha visível na barra de endereços quer dizer formulário sem <code>method=&quot;post&quot;</code>.</p></aside>
+      <section class="done-card" aria-label="Concluir capítulo">
+        <div><h2>Terminou este capítulo?</h2><p>Marque para acompanhar seu caminho na barra lateral. Você pode desmarcar quando quiser revisar.</p></div>
+        <button type="button" class="done-btn" data-done-toggle="modulo-4-partes-4-a-7" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Marcar como concluído</span></button>
+      </section>
+      <nav class="pager" aria-label="Capítulo anterior e próximo"><a class="pager-card" href="modulo-4-partes-1-a-3.html"><span>← Anterior</span><strong>Módulo 4, partes 4.1 a 4.3</strong></a><a class="pager-card pager-next" href="modulo-4-partes-8-a-11.html"><span>Próximo →</span><strong>Módulo 4, partes 4.8 a 4.11</strong></a></nav>
+    </div>
+    <aside class="toc" aria-label="Neste capítulo">
+      <p>Neste capítulo</p>
+      <ol><li class="toc-level-2"><a href="#parte-44-novos-modelos-e-relacionamentos" data-toc-link="parte-44-novos-modelos-e-relacionamentos">Parte 4.4 Novos modelos e relacionamentos</a></li><li class="toc-level-2"><a href="#parte-45-evoluindo-o-sistema" data-toc-link="parte-45-evoluindo-o-sistema">Parte 4.5 Evoluindo o sistema</a></li><li class="toc-level-2"><a href="#parte-46-rotas-e-telas-de-cadastro-login-e-dashboard" data-toc-link="parte-46-rotas-e-telas-de-cadastro-login-e-dashboard">Parte 4.6 Rotas e telas de cadastro, login e dashboard</a></li><li class="toc-level-2"><a href="#parte-47-requisições-get-post-e-token-csrf" data-toc-link="parte-47-requisições-get-post-e-token-csrf">Parte 4.7 Requisições GET, POST e token CSRF</a></li></ol>
+    </aside>
+  </div>
+</article>
+  </main>
+  <footer class="footer">
+    <p><strong>Guia de estudo independente.</strong> Não é material oficial do IF Goiano nem da Câmara Municipal de Goiânia e não substitui o curso.</p>
+    <p><a href="https://mooc.ifgoiano.edu.br/enrol/index.php?id=394" target="_blank" rel="noopener noreferrer">Curso oficial no IF Goiano</a> · <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados" target="_blank" rel="noopener noreferrer">Repositório de referência</a> · Material original sob licença MIT.</p>
+  </footer>
+</div>
+<button type="button" class="to-top" data-to-top aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
