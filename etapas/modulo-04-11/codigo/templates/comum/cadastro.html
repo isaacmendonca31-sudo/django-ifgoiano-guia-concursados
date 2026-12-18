@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Cadastro — Sistema de Matrículas{% endblock %}
+
+{% block conteudo %}
+    <h1>Cadastro</h1>
+    {# enctype multipart: necessário por causa do campo de foto. #}
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ user_form.as_p }}
+        {{ aluno_form.as_p }}
+        <button type="submit">Cadastrar</button>
+    </form>
+    <p>Já tem conta? <a href="{% url 'login' %}">Entrar</a>.</p>
+{% endblock %}
