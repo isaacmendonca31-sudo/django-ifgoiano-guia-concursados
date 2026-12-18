@@ -593,6 +593,7 @@ def chapter_page(ch: dict, text: str, index: int) -> str:
   <header class="chapter-head">
     <h1>{html.escape(ch['title'])}</h1>
     <p class="objetivo"><strong>Objetivo:</strong> {objetivo_curto} <span class="objetivo-meta">Capítulo {ch['number']} de 8 · {html.escape(ch['time'])}</span></p>
+    <p class="cola-falada"><strong>Cola falada — repete em voz alta:</strong> {html.escape(ch['key'])}</p>
     <details class="detalhes-capitulo"><summary>Detalhes do capítulo</summary>
     <dl class="carimbo">
       <div><dt>Antes dele</dt><dd>{antes}</dd></div>
@@ -605,6 +606,8 @@ def chapter_page(ch: dict, text: str, index: int) -> str:
     <div class="prose">
 {body}
       <aside class="advance-check">
+        <p class="cola-falada"><strong>Cola falada, de novo:</strong> {html.escape(ch['key'])}</p>
+        <p><strong>Exercício mínimo:</strong> feche o guia e refaça o último passo sozinho, explicando em voz alta o que cada parte faz. Travou? Volte um passo — é assim que fixa pra trabalhar na Câmara sem depender de ninguém.</p>
         <h2>Só avance se…</h2>
         <ul>
           <li>rodei o passo e vi o <strong>resultado esperado</strong> na tela;</li>

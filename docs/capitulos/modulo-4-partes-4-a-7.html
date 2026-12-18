@@ -65,6 +65,7 @@
   <header class="chapter-head">
     <h1>Modelos, cadastro e login</h1>
     <p class="objetivo"><strong>Objetivo:</strong> Cadastrar, entrar e proteger páginas. <span class="objetivo-meta">Capítulo 05 de 8 · 2 a 3 h</span></p>
+    <p class="cola-falada"><strong>Cola falada — repete em voz alta:</strong> Formulário que muda dados usa POST com o token CSRF.</p>
     <details class="detalhes-capitulo"><summary>Detalhes do capítulo</summary>
     <dl class="carimbo">
       <div><dt>Antes dele</dt><dd>capítulo 04 — Templates e Admin</dd></div>
@@ -258,6 +259,8 @@ def entrar(request):
 <aside class="callout callout-success"><p class="callout-label">✓ Resultado esperado — confira antes de avançar</p><p>Ao enviar o formulário de login, você é redirecionado para a página inicial, sem erro 403 e sem a senha aparecer na URL ou no terminal.</p></aside>
 <details class="callout callout-danger"><summary class="callout-label">Se der errado — abrir a correção</summary><p>Erro 403 ao enviar geralmente é o <code>{% csrf_token %}</code> faltando ou fora do <code>&lt;form&gt;</code>. E senha visível na barra de endereços quer dizer formulário sem <code>method=&quot;post&quot;</code>.</p></details>
       <aside class="advance-check">
+        <p class="cola-falada"><strong>Cola falada, de novo:</strong> Formulário que muda dados usa POST com o token CSRF.</p>
+        <p><strong>Exercício mínimo:</strong> feche o guia e refaça o último passo sozinho, explicando em voz alta o que cada parte faz. Travou? Volte um passo — é assim que fixa pra trabalhar na Câmara sem depender de ninguém.</p>
         <h2>Só avance se…</h2>
         <ul>
           <li>rodei o passo e vi o <strong>resultado esperado</strong> na tela;</li>
