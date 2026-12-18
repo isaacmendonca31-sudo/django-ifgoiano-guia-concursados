@@ -79,6 +79,10 @@
     done.has(id) ? done.delete(id) : done.add(id);
     store.set(DONE_KEY, [...done]);
     renderProgress();
+    if (done.has(id)) {
+      btn.classList.add("just-done");
+      btn.addEventListener("animationend", () => btn.classList.remove("just-done"), { once: true });
+    }
   }));
   renderProgress();
 
@@ -220,7 +224,12 @@
     if (progress) progress.style.transform = `scaleX(${pct / 100})`;
     toTop?.classList.toggle("is-visible", window.scrollY > 700);
   };
-  window.addEventListener("scroll", onScroll, { passive: true });
+  let scrollTick = false;
+  window.addEventListener("scroll", () => {
+    if (scrollTick) return;
+    scrollTick = true;
+    requestAnimationFrame(() => { onScroll(); scrollTick = false; });
+  }, { passive: true });
   onScroll();
   toTop?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
 
