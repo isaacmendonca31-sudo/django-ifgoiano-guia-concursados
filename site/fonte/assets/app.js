@@ -28,19 +28,139 @@
     syncThemeLabel();
   });
 
-  /* Menu mobile */
+  /* Layout: barras laterais recolhíveis e redimensionáveis */
+  const LAYOUT_KEY = "guia-django-layout-v2";
+  const LIMITS = { left: { min: 220, max: 360, def: 264 }, toc: { min: 180, max: 340, def: 240 } };
+  const clampW = (side, w) => Math.round(Math.min(LIMITS[side].max, Math.max(LIMITS[side].min, w)));
+  const savedLayout = store.get(LAYOUT_KEY, null);
+  const layout = {
+    leftW: clampW("left", savedLayout?.leftW || LIMITS.left.def),
+    leftCollapsed: Boolean(savedLayout?.leftCollapsed),
+    tocW: clampW("toc", savedLayout?.tocW || LIMITS.toc.def),
+    // Em telas médias, sem preferência salva, o sumário começa recolhido.
+    tocCollapsed: savedLayout ? Boolean(savedLayout.tocCollapsed)
+      : window.innerWidth <= 1180 && window.innerWidth > 900,
+  };
+  const collapseLeftBtn = $("[data-collapse-left]");
+  const collapseTocBtn = $("[data-collapse-toc]");
+  const focusBtn = $("[data-focus-toggle]");
+  const applyLayout = (save = true) => {
+    document.documentElement.style.setProperty("--sidebar-w", `${layout.leftW}px`);
+    document.documentElement.style.setProperty("--toc-w", `${layout.tocW}px`);
+    document.body.classList.toggle("left-collapsed", layout.leftCollapsed);
+    document.body.classList.toggle("toc-collapsed", layout.tocCollapsed);
+    collapseLeftBtn?.setAttribute("aria-expanded", String(!layout.leftCollapsed));
+    collapseLeftBtn?.setAttribute("aria-label", layout.leftCollapsed ? "Expandir barra de capítulos" : "Recolher barra de capítulos");
+    collapseLeftBtn?.setAttribute("title", layout.leftCollapsed ? "Expandir capítulos" : "Recolher capítulos");
+    collapseTocBtn?.setAttribute("aria-expanded", String(!layout.tocCollapsed));
+    collapseTocBtn?.setAttribute("aria-label", layout.tocCollapsed ? "Expandir sumário" : "Recolher sumário");
+    collapseTocBtn?.setAttribute("title", layout.tocCollapsed ? "Expandir sumário" : "Recolher sumário");
+    const both = layout.leftCollapsed && layout.tocCollapsed;
+    focusBtn?.setAttribute("aria-pressed", String(both));
+    focusBtn?.setAttribute("aria-label", both ? "Sair do modo foco" : "Modo foco: recolher as barras laterais");
+    $$("[data-resize]").forEach((h) => {
+      const side = h.dataset.resize;
+      h.setAttribute("aria-valuenow", String(side === "left" ? layout.leftW : layout.tocW));
+    });
+    if (save) store.set(LAYOUT_KEY, layout);
+  };
+  collapseLeftBtn?.addEventListener("click", () => { layout.leftCollapsed = !layout.leftCollapsed; applyLayout(); });
+  collapseTocBtn?.addEventListener("click", () => { layout.tocCollapsed = !layout.tocCollapsed; applyLayout(); });
+  let beforeFocus = null;
+  focusBtn?.addEventListener("click", () => {
+    if (layout.leftCollapsed && layout.tocCollapsed) {
+      const prev = beforeFocus || { leftCollapsed: false, tocCollapsed: false };
+      layout.leftCollapsed = prev.leftCollapsed;
+      layout.tocCollapsed = prev.tocCollapsed;
+      beforeFocus = null;
+    } else {
+      beforeFocus = { leftCollapsed: layout.leftCollapsed, tocCollapsed: layout.tocCollapsed };
+      layout.leftCollapsed = true;
+      layout.tocCollapsed = true;
+    }
+    applyLayout();
+  });
+  $$("[data-resize]").forEach((handle) => {
+    const side = handle.dataset.resize;
+    handle.addEventListener("pointerdown", (event) => {
+      if (window.innerWidth <= 900) return;
+      event.preventDefault();
+      const startX = event.clientX;
+      const startW = side === "left" ? layout.leftW : layout.tocW;
+      document.body.classList.add("resizing");
+      handle.setPointerCapture?.(event.pointerId);
+      const move = (e) => {
+        const delta = e.clientX - startX;
+        const next = clampW(side, side === "left" ? startW + delta : startW - delta);
+        if (side === "left") { layout.leftW = next; layout.leftCollapsed = false; }
+        else { layout.tocW = next; layout.tocCollapsed = false; }
+        applyLayout(false);
+      };
+      const up = () => {
+        document.body.classList.remove("resizing");
+        handle.removeEventListener("pointermove", move);
+        handle.removeEventListener("pointerup", up);
+        handle.removeEventListener("pointercancel", up);
+        applyLayout();
+      };
+      handle.addEventListener("pointermove", move);
+      handle.addEventListener("pointerup", up);
+      handle.addEventListener("pointercancel", up);
+    });
+    handle.addEventListener("dblclick", () => {
+      if (side === "left") { layout.leftW = LIMITS.left.def; layout.leftCollapsed = false; }
+      else { layout.tocW = LIMITS.toc.def; layout.tocCollapsed = false; }
+      applyLayout();
+    });
+    handle.addEventListener("keydown", (event) => {
+      const step = event.shiftKey ? 28 : 12;
+      let handled = true;
+      if (event.key === "ArrowRight") {
+        if (side === "left") layout.leftW = clampW(side, layout.leftW + step);
+        else layout.tocW = clampW(side, layout.tocW - step);
+      } else if (event.key === "ArrowLeft") {
+        if (side === "left") layout.leftW = clampW(side, layout.leftW - step);
+        else layout.tocW = clampW(side, layout.tocW + step);
+      } else if (event.key === "Home") {
+        if (side === "left") layout.leftW = LIMITS.left.min; else layout.tocW = LIMITS.toc.min;
+      } else if (event.key === "End") {
+        if (side === "left") layout.leftW = LIMITS.left.max; else layout.tocW = LIMITS.toc.max;
+      } else if (event.key === "Enter" || event.key === " ") {
+        if (side === "left") layout.leftCollapsed = !layout.leftCollapsed;
+        else layout.tocCollapsed = !layout.tocCollapsed;
+      } else handled = false;
+      if (handled) { event.preventDefault(); applyLayout(); }
+    });
+  });
+  applyLayout(false);
+
+  /* Gavetas mobile: capítulos e sumário */
   const openBtn = $("[data-open-menu]");
   const scrim = $("[data-close-menu]");
+  const tocOpenBtn = $("[data-open-toc]");
+  const syncScrim = () => {
+    const anyOpen = document.body.classList.contains("menu-open") || document.body.classList.contains("toc-open");
+    if (scrim) scrim.hidden = !anyOpen;
+    document.body.style.overflow = anyOpen ? "hidden" : "";
+  };
   const setMenu = (open) => {
     document.body.classList.toggle("menu-open", open);
     openBtn?.setAttribute("aria-expanded", String(open));
-    if (scrim) scrim.hidden = !open;
-    document.body.style.overflow = open ? "hidden" : "";
+    syncScrim();
     if (open) $(".sidebar .nav-link.is-current, .sidebar .nav-link")?.focus();
   };
+  const setTocDrawer = (open) => {
+    document.body.classList.toggle("toc-open", open);
+    tocOpenBtn?.setAttribute("aria-expanded", String(open));
+    syncScrim();
+    if (open) $("[data-close-toc]")?.focus();
+  };
   openBtn?.addEventListener("click", () => setMenu(true));
-  scrim?.addEventListener("click", () => setMenu(false));
+  scrim?.addEventListener("click", () => { setMenu(false); setTocDrawer(false); });
   $$(".sidebar a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  tocOpenBtn?.addEventListener("click", () => setTocDrawer(true));
+  $("[data-close-toc]")?.addEventListener("click", () => setTocDrawer(false));
+  $$(".toc a").forEach((a) => a.addEventListener("click", () => setTocDrawer(false)));
 
   /* Progresso de capítulos */
   const DONE_KEY = "guia-django-concluidos";
@@ -49,7 +169,7 @@
   const renderProgress = () => {
     const count = chapterIds.filter((id) => done.has(id)).length;
     $$("[data-check-for]").forEach((el) => el.classList.toggle("is-done", done.has(el.dataset.checkFor)));
-    $$("[data-progress-label]").forEach((el) => { el.textContent = `${count} de ${chapterIds.length} capítulos`; });
+    $$("[data-progress-label]").forEach((el) => { el.textContent = `${count} de ${chapterIds.length}`; });
     $$("[data-progress-bar]").forEach((bar) => {
       bar.setAttribute("aria-valuenow", String(count));
       const fill = bar.querySelector("span");
@@ -187,7 +307,7 @@
   document.addEventListener("keydown", (event) => {
     const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || "") || document.activeElement?.isContentEditable;
     if (event.key === "/" && !typing) { event.preventDefault(); input?.focus(); input?.select(); }
-    if (event.key === "Escape" && document.body.classList.contains("menu-open")) setMenu(false);
+    if (event.key === "Escape") { setMenu(false); setTocDrawer(false); }
   });
 
   /* Progresso de leitura e voltar ao topo */
