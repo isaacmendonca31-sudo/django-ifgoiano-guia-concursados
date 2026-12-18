@@ -59,7 +59,7 @@ o que você deve fazer.
 | Tema | Material | Referência |
 |---|---|---|
 | Sistema e editor | Ubuntu 18.04 e PyCharm Edu | Windows 11 e VS Code, com extensões Python, Pylance e Django |
-| Versões | Python 3.9.7, Django 3.2.7, PostgreSQL 13, todos fora de suporte | Python 3.12 ou 3.13, Django 5.2 LTS, PostgreSQL 16 ou 17 quando usado |
+| Versões | Python 3.9.7, Django 3.2.7, PostgreSQL 13, todos fora de suporte | Python 3.12, Django 5.2 LTS, PostgreSQL 16 ou 17 quando usado |
 | Driver de PostgreSQL | `psycopg2` | `psycopg[binary]`, o driver atual |
 | Comandos | Linux: `python3`, `source venv/bin/activate`, `sudo apt-get` | PowerShell: `python`, `.venv\Scripts\Activate.ps1`, instaladores do Windows |
 | Ambiente virtual | Supõe que o editor já criou | `.venv` criado por você, ativado a cada sessão, com liberação da ExecutionPolicy quando precisa |
