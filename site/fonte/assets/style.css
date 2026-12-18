@@ -388,3 +388,33 @@ html[data-theme="dark"] .btn-primary:hover{color:#0d1622}
   html[data-theme="dark"] .table-wrap td:first-child{color:var(--azul)}
 }
 @media print{.done-btn-top{display:none!important}}
+
+/* didático: um passo por vez, nada de parede de texto */
+.prose{font-size:1.06rem}
+.prose p{line-height:1.78;margin:0 0 1.05em;max-width:68ch}
+.prose li{line-height:1.72;margin-bottom:.45em;max-width:66ch}
+.prose h2{margin-top:2em;padding-top:.9em;border-top:2px solid var(--linha)}
+.prose h3{font-size:1.32rem;margin:1.9em 0 .55em;color:var(--azul-escuro)}
+html[data-theme="dark"] .prose h3{color:var(--texto)}
+.prose strong{color:var(--texto)}
+.callout-action{border-left-color:var(--azul);background:var(--azul-fundo)}
+.callout-action .callout-label{color:var(--azul)}
+.goal{font-size:1.12rem;line-height:1.65;max-width:64ch}
+.goal strong{color:var(--azul)}
+.files-line{color:var(--apoio);font-size:.97rem}
+.files-line code{background:var(--azul-fundo);padding:.12em .45em;border-radius:6px}
+.steps-label{font-weight:800;color:var(--azul);text-transform:uppercase;letter-spacing:.04em;font-size:.92rem;margin:1.4em 0 .5em}
+.steps-label+ol{counter-reset:passo;list-style:none;padding-left:0}
+.steps-label+ol>li{counter-increment:passo;position:relative;padding-left:3rem;margin-bottom:.9em}
+.steps-label+ol>li::before{content:counter(passo);position:absolute;left:0;top:.05em;
+  width:2rem;height:2rem;border-radius:50%;background:var(--azul);color:#fff;
+  display:grid;place-items:center;font-weight:800;font-size:.95rem}
+.read-legend{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:16px 0 4px;font-size:.94rem}
+.read-legend span{font-weight:700;padding:.28rem .7rem;border-radius:999px}
+.read-legend .legend-action{background:var(--azul-fundo);color:var(--azul)}
+.read-legend .legend-ok{background:#e7f4ec;color:#146c3c}
+.read-legend .legend-err{background:#fdecec;color:#9c2b2b}
+html[data-theme="dark"] .read-legend .legend-ok{background:#17301f;color:#7fd6a4}
+html[data-theme="dark"] .read-legend .legend-err{background:#3a1d1d;color:#f0a3a3}
+.read-legend small{color:var(--apoio);flex-basis:100%}
+.codeblock figcaption span{font-weight:700}

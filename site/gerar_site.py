@@ -250,8 +250,12 @@ def render_blocks(lines: list[str], offset: int = 0, in_list: bool = False) -> s
             i += 1
             code_no += 1
             code = "\n".join(buf).rstrip("\n")
+            caption = {"powershell": "Digite no terminal (PowerShell)",
+                       "python": "Código Python — digite no arquivo indicado",
+                       "html": "Código do template — digite no arquivo indicado",
+                       "texto": "Exemplo"}.get(lang, lang)
             out.append(
-                f'<figure class="codeblock"><figcaption><span>{html.escape(lang)}</span>'
+                f'<figure class="codeblock"><figcaption><span>{html.escape(caption)}</span>'
                 f'<button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption>'
                 f'<pre><code class="language-{html.escape(lang, quote=True)}">{html.escape(code)}</code></pre></figure>'
             )
@@ -331,14 +335,24 @@ def render_blocks(lines: list[str], offset: int = 0, in_list: bool = False) -> s
             i += 1
         text = " ".join(buf)
         rendered = inline(text)
+        def sem_rotulo(rotulo):
+            texto = re.sub(rf"^<strong>{rotulo}:</strong>\s*", "", rendered, count=1)
+            return texto[:1].upper() + texto[1:] if texto[:1].islower() else texto
         if text.startswith("**Resultado esperado:**"):
-            out.append(f'<aside class="callout callout-success"><p class="callout-label">Resultado esperado</p><p>{rendered}</p></aside>')
+            out.append(f'<aside class="callout callout-success"><p class="callout-label">✓ Resultado esperado — confira antes de avançar</p><p>{sem_rotulo("Resultado esperado")}</p></aside>')
         elif text.startswith("**Se der errado:**") and text.rstrip().endswith(":**"):
-            # título do bloco; a lista seguinte é agrupada no pós-processamento
             out.append('<div class="callout callout-danger"><p class="callout-label">Se der errado</p><!--danger-list--></div>')
         elif text.startswith("**Se der errado:**"):
-            out.append(f'<aside class="callout callout-danger"><p class="callout-label">Se der errado</p><p>{rendered}</p></aside>')
-        elif re.match(r"^\*\*(Objetivo|Arquivos|Ação|Resultado|Importante|Atenção|Dica):\*\*", text):
+            out.append(f'<aside class="callout callout-danger"><p class="callout-label">Se der errado</p><p>{sem_rotulo("Se der errado")}</p></aside>')
+        elif text.startswith("**Ação:**"):
+            out.append(f'<aside class="callout callout-action"><p class="callout-label">Faça agora</p><p>{sem_rotulo("Ação")}</p></aside>')
+        elif text.startswith("**Objetivo:**"):
+            out.append(f'<p class="goal"><strong>Neste passo você vai:</strong> {sem_rotulo("Objetivo")}</p>')
+        elif text.startswith("**Arquivos:**"):
+            out.append(f'<p class="files-line"><strong>Arquivos desta parte:</strong> {sem_rotulo("Arquivos")}</p>')
+        elif text.startswith("**Passos:**"):
+            out.append('<p class="steps-label">Passo a passo</p>')
+        elif re.match(r"^\*\*(Resultado|Importante|Atenção|Dica):\*\*", text):
             out.append(f'<p class="lead-label">{rendered}</p>')
         else:
             out.append(f"<p>{rendered}</p>")
@@ -522,6 +536,7 @@ def chapter_page(ch: dict, text: str, index: int) -> str:
     <p class="chapter-summary">{html.escape(ch['summary'])}</p>
     <div class="chapter-meta"><span><strong>Nesta página:</strong> {html.escape(ch['scope'])}</span><span>Tempo estimado: {html.escape(ch['time'])}</span><span>Capítulo {ch['number']} do guia · {html.escape(ch['sections'])} do material</span></div>
     <p class="chapter-key"><strong>Guarde isto:</strong> {html.escape(ch['key'])}</p>
+    <p class="read-legend"><span class="legend-action">Faça agora</span><span aria-hidden="true">→</span><span class="legend-ok">✓ Resultado esperado</span><span aria-hidden="true">→</span><span class="legend-err">Se der errado</span><small>Um passo por vez: só avance quando o resultado aparecer.</small></p>
     <button type="button" class="done-btn done-btn-top" data-done-toggle="{ch['slug']}" aria-pressed="false">{ICONS['check']}<span>Marcar como concluído</span></button>
   </header>
   <div class="chapter-layout">
@@ -561,7 +576,7 @@ def home_page(intro_text: str) -> str:
 <section class="hero">
   <p class="eyebrow">Curso de Django do IF Goiano · Windows 11 · VS Code</p>
   <h1>Guia Django para concursados</h1>
-  <p class="hero-lead">Acompanhe as aulas no seu computador de hoje, com <strong>Django 5.2 LTS</strong> (versão de suporte longo) — sem instalar as versões antigas do material.</p>
+  <p class="hero-lead">Não é documentação: é uma aula guiada, <strong>um passo por vez</strong>, com exemplo e resultado esperado em cada etapa. Acompanhe as aulas no seu computador de hoje, com <strong>Django 5.2 LTS</strong> (versão de suporte longo), sem instalar as versões antigas do material.</p>
   <p class="hero-prereq"><strong>Antes de começar, você precisa de:</strong> noções básicas de Python e HTML e um Windows 11. <strong>Não precisa</strong> saber Django, banco de dados ou Git.</p>
   <div class="hero-actions">
     <a class="btn btn-primary" href="capitulos/comecando.html">Começar pelo capítulo 1 {ICONS['arrow']}</a>
