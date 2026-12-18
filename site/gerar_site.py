@@ -464,6 +464,7 @@ def sidebar(prefix: str, current: str | None) -> str:
   </div>
   <nav><ol class="nav-list">{''.join(items)}</ol></nav>
   <div class="sidebar-links">
+    <a href="{prefix}certificado.html">Certificado de conclusão</a>
     <a href="{REPO}" target="_blank" rel="noopener noreferrer" aria-label="Repositório no GitHub (abre em nova aba)">Repositório no GitHub {ICONS['external']}</a>
     <a href="{REPO}/tree/main/projeto-final" target="_blank" rel="noopener noreferrer" aria-label="Projeto final no GitHub (abre em nova aba)">Projeto final no GitHub {ICONS['external']}</a>
     <a href="{REPO}/tree/main/etapas" target="_blank" rel="noopener noreferrer" aria-label="Código por etapa no GitHub (abre em nova aba)">Código por etapa no GitHub {ICONS['external']}</a>
@@ -645,6 +646,23 @@ def home_page(intro_text: str) -> str:
                  prefix="", current=None, main=main, body_class="home-page")
 
 
+def certificate_page() -> str:
+    main = """
+<section class="cert-page">
+  <h1>Certificado</h1>
+  <p class="cert-status" data-cert-status>Conclua os 8 capítulos para liberar seu certificado.</p>
+  <div class="cert-wrap"><canvas id="certificado" width="1600" height="1131" aria-label="Certificado de conclusão do Guia Django"></canvas></div>
+  <div class="login-actions">
+    <button type="button" class="btn btn-primary" data-cert-download disabled>Baixar certificado (PNG)</button>
+    <button type="button" class="btn" data-cert-share disabled>Compartilhar</button>
+    <a class="btn" href="index.html">Voltar aos capítulos</a>
+  </div>
+  <p class="login-note">Certificado do guia de estudo independente, gerado no seu navegador com o nome do seu login. Não é certificado oficial do IF Goiano.</p>
+</section>"""
+    return shell(title="Certificado · Guia Django", description="Certificado de conclusão do Guia Django para concursados.",
+                 prefix="", current=None, main=main, body_class="cert-body")
+
+
 def main() -> None:
     texts = {ch["slug"]: (FONTE / ch["file"]).read_text(encoding="utf-8") for ch in CHAPTERS}
     intro = (FONTE / "inicio.md").read_text(encoding="utf-8")
@@ -662,6 +680,7 @@ def main() -> None:
             shutil.copyfile(asset, out_assets / asset.name)
 
     (SAIDA / "index.html").write_text(home_page(intro), encoding="utf-8")
+    (SAIDA / "certificado.html").write_text(certificate_page(), encoding="utf-8")
     entries: list[dict] = []
     for idx, ch in enumerate(CHAPTERS):
         page = chapter_page(ch, texts[ch["slug"]], idx)

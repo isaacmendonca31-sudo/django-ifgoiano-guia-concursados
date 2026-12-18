@@ -658,3 +658,10 @@ html[data-theme="dark"] .login-btn{background:#1a221c}
 html[data-theme="dark"] .login-form input{background:#111713}
 
 .login-extra[hidden]{display:none}
+
+/* certificado */
+.cert-page{max-width:980px;margin:0 auto;padding:28px 20px 48px}
+.cert-page h1{font-size:clamp(1.65rem,4.2vw,2.25rem)}
+.cert-wrap{border:1px solid var(--linha-forte);border-radius:12px;overflow:hidden;margin:18px 0;background:#fff}
+.cert-wrap canvas{display:block;width:100%;height:auto}
+.cert-status{font-weight:700}

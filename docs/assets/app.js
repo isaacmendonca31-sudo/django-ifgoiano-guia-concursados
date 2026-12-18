@@ -296,4 +296,62 @@
     } catch (_) { alert("Arquivo de progresso inválido."); }
   });
   syncLogin();
+
+  /* Certificado ao concluir todos os capítulos */
+  const certCanvas = $("#certificado");
+  if (certCanvas) {
+    const complete = chapterIds.every((id) => done.has(id));
+    const p = store.get("guia-django-perfil", null);
+    const nome = p?.nome || "Seu nome";
+    const status = $("[data-cert-status]");
+    if (status) status.textContent = complete
+      ? `Parabéns, ${nome.split(" ")[0]}! Você concluiu os 8 capítulos.`
+      : `Faltam ${chapterIds.filter((id) => !done.has(id)).length} capítulo(s). Conclua todos para liberar o certificado com seu nome.`;
+    const ctx = certCanvas.getContext("2d");
+    const W = 1600, H = 1131;
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = "#2f9e41"; ctx.lineWidth = 10; ctx.strokeRect(36, 36, W - 72, H - 72);
+    ctx.strokeStyle = "#cfe8d4"; ctx.lineWidth = 3; ctx.strokeRect(58, 58, W - 116, H - 116);
+    // D modular
+    const mx = 120, my = 110, m = 34, g = 7;
+    ctx.fillStyle = "#2f9e41";
+    ctx.beginPath(); ctx.roundRect(mx - 18, my - 18, m * 3 + g * 2 + 36, m * 3 + g * 2 + 36, 26); ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    [[0,0],[1,0],[0,1],[2,1],[0,2],[1,2],[2,2]].forEach(([c, r]) => {
+      ctx.beginPath(); ctx.roundRect(mx + c * (m + g), my + r * (m + g), m, m, 7); ctx.fill();
+    });
+    ctx.fillStyle = "#cd191e";
+    ctx.beginPath(); ctx.arc(mx + 2 * (m + g) + m / 2, my + m / 2, 17, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#1f2421"; ctx.textAlign = "center";
+    ctx.font = "700 34px 'Segoe UI', sans-serif";
+    ctx.fillText("GUIA DJANGO PARA CONCURSADOS", W / 2, 250);
+    ctx.font = "800 84px 'Segoe UI', sans-serif";
+    ctx.fillText("Certificado de conclusão", W / 2, 355);
+    ctx.font = "400 36px 'Segoe UI', sans-serif"; ctx.fillStyle = "#4a554d";
+    ctx.fillText("Certificamos que", W / 2, 465);
+    ctx.font = "800 76px 'Segoe UI', sans-serif"; ctx.fillStyle = complete ? "#1e7a34" : "#9aa79d";
+    ctx.fillText(complete ? nome : "— conclua o guia —", W / 2, 575);
+    ctx.font = "400 34px 'Segoe UI', sans-serif"; ctx.fillStyle = "#4a554d";
+    ctx.fillText("concluiu os 8 capítulos do guia de estudo do curso", W / 2, 670);
+    ctx.fillText("Desenvolvimento Web com Python e Framework Django (IF Goiano),", W / 2, 722);
+    ctx.fillText("no Windows com VS Code e Django 5.2 LTS.", W / 2, 774);
+    const data = new Date().toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
+    ctx.font = "400 32px 'Segoe UI', sans-serif";
+    ctx.fillText(`Goiânia, ${data}`, W / 2, 905);
+    ctx.font = "400 26px 'Segoe UI', sans-serif"; ctx.fillStyle = "#7a877d";
+    ctx.fillText("Guia de estudo independente — não é certificado oficial do IF Goiano.", W / 2, 1020);
+    const dl = $("[data-cert-download]"), sh = $("[data-cert-share]");
+    if (complete) { dl.disabled = false; sh.disabled = false; }
+    dl?.addEventListener("click", () => {
+      const a = document.createElement("a");
+      a.href = certCanvas.toDataURL("image/png");
+      a.download = "certificado-guia-django.png"; a.click();
+    });
+    sh?.addEventListener("click", async () => {
+      const blob = await new Promise((r) => certCanvas.toBlob(r, "image/png"));
+      const file = new File([blob], "certificado-guia-django.png", { type: "image/png" });
+      if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], title: "Certificado Guia Django" });
+      else dl?.click();
+    });
+  }
 })();
