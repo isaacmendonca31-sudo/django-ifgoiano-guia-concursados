@@ -1,0 +1,19 @@
+# PostgreSQL OPCIONAL, só para quem quiser estudar com o mesmo tipo de
+# banco do curso/SUAP. O projeto roda sem Docker usando SQLite.
+# Uso: docker compose up -d  (na raiz do repositório)
+# Depois defina DB_ENGINE=postgresql e as variáveis DB_* (veja o GUIA.md).
+# Os valores abaixo são apenas para estudo local; não use em produção.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ${DB_NAME:-academico}
+      POSTGRES_USER: ${DB_USER:-academico}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-academico_dev}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
