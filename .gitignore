@@ -1,0 +1,27 @@
+# Ambiente virtual (nunca versionar: é grande e específico da máquina)
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Django
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+
+# Segredos e configuração local
+.env
+.env.*
+
+# Ferramentas e sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Observação: migrations/ e templates/ DEVEM ser versionados.
+# Não adicione regras que os ignorem.
