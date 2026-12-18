@@ -1,10 +1,14 @@
 ## 7. Avaliação do curso
 
-### 7.1 A régua de avaliação
+### 7.1 Critérios de avaliação: nota de 1 a 5
 
-Para esta avaliação não virar só uma impressão solta, cada módulo e
-cada parte do módulo 4 passou pelos mesmos cinco critérios, com nota
-de 1 a 5. A ideia é você conseguir ver de onde cada nota saiu:
+Para esta avaliação não virar só uma impressão solta:
+
+- cada módulo e cada parte do módulo 4 passou pelos **mesmos cinco
+  critérios**;
+- cada critério recebeu **nota de 1 a 5**.
+
+Assim, você consegue ver de onde cada nota saiu:
 
 | Critério | Pergunta que responde |
 |---|---|
@@ -21,14 +25,14 @@ de 1 a 5. A ideia é você conseguir ver de onde cada nota saiu:
 | 1 — Introdução e primeira aplicação | 4 | 3 | 5 | 3 | 2 |
 | 2 — Apps, rotas e views | 5 | 4 | 5 | 4 | 5 |
 | 3 — Templates e arquivos estáticos | 5 | 3 | 5 | 3 | 3 |
-| 4.1 — Otimizando templates | 5 | 3 | 4 | 3 | 5 |
+| 4.1 — Herança, partials, contexto e URLs nomeadas | 5 | 3 | 4 | 3 | 5 |
 | 4.2 — Admin, dados e detalhe | 5 | 3 | 5 | 2 | 5 |
-| 4.3 — Melhorando o Admin | 4 | 4 | 4 | 4 | 5 |
-| 4.4 — Novos modelos e relacionamentos | 5 | 3 | 4 | 3 | 5 |
-| 4.5 — Evoluindo o sistema | 5 | 4 | 5 | 3 | 4 |
+| 4.3 — Admin: colunas, busca, filtros e paginação | 4 | 4 | 4 | 4 | 5 |
+| 4.4 — App comum, model Aluno e relacionamentos | 5 | 3 | 4 | 3 | 5 |
+| 4.5 — Model Curso, filtros e mídia (upload) | 5 | 4 | 5 | 3 | 4 |
 | 4.6 — Rotas e telas de cadastro, login e dashboard | 5 | 3 | 4 | 3 | 4 |
 | 4.7 — GET, POST e CSRF | 5 | 4 | 4 | 3 | 5 |
-| 4.8 — Autenticação e melhorias | 5 | 4 | 5 | 2 | 4 |
+| 4.8 — Autenticação, dashboard, matrícula e desmatrícula | 5 | 4 | 5 | 2 | 4 |
 | 4.9 — Busca, mensagens e paginação | 5 | 4 | 5 | 4 | 5 |
 | 4.10 — Django Forms e validação | 5 | 4 | 4 | 3 | 5 |
 | 4.11 — ModelForms e salvando o cadastro | 5 | 4 | 5 | 2 | 4 |
@@ -197,7 +201,7 @@ ambiente.
   publicação em produção, nem de ler e manter um sistema grande que
   já existe — que é o trabalho de verdade sobre o SUAP.
 
-### 7.5 Para quem se recomenda
+### 7.5 Quem deve fazer o curso — e quem não deve
 
 - **Quem já programa e nunca fez web com Django:** é o perfil ideal.
   Aproveita a progressão inteira e sai com o mapa completo de um
@@ -216,25 +220,38 @@ ambiente.
 
 **Recomendo com ressalvas.**
 
-Na minha avaliação, o curso vale o tempo de quem vai trabalhar com
-Django. Os assuntos escolhidos são os certos, a progressão é bem
-desenhada e você pratica o tempo todo. As ressalvas são duas, e as
-duas têm contorno conhecido: não usar as versões e o ambiente do
-material, seguindo a seção 4 deste guia, e não copiar o código do
-material sem conferir, seguindo os trechos corrigidos da seção 6 e o
-código comentado do repositório. Com esses dois cuidados, o curso
-entrega uma ambientação sólida e honesta em Django. Sem eles, a
-experiência tende a ser de atrito com a instalação e com erros de
-digitação dos outros.
+Na minha avaliação, o curso **vale o tempo** de quem vai trabalhar
+com Django:
+
+- os assuntos escolhidos são os certos;
+- a progressão é bem desenhada;
+- você pratica o tempo todo.
+
+**As ressalvas são duas** — e as duas têm contorno conhecido:
+
+1. **Não use as versões e o ambiente do material.** Siga a seção 4
+   deste guia.
+2. **Não copie o código do material sem conferir.** Siga os trechos
+   corrigidos da seção 6 e o código comentado do repositório.
+
+Com esses dois cuidados, o curso entrega uma ambientação sólida e
+honesta em Django. Sem eles, a experiência tende a ser de atrito com
+a instalação e com erros de digitação dos outros.
 
 ## 8. Relação com o SUAP e estudos seguintes
 
 O SUAP (Sistema Unificado de Administração Pública, criado no IFRN)
 é feito em **Python com Django e banco PostgreSQL**, organizado em
-módulos. Ou seja, a pilha do curso é a mesma do SUAP, inclusive o
-PostgreSQL. É por isso que a subseção opcional 4.11 existe, e vale
-fazê-la pelo menos uma vez, mesmo que no dia a dia você estude no
-SQLite. A base do curso se transfere direto:
+módulos.
+
+Ou seja: **a pilha do curso é a mesma do SUAP**, inclusive o
+PostgreSQL.
+
+- É por isso que a subseção opcional **4.11** existe.
+- Vale fazê-la pelo menos uma vez, mesmo que no dia a dia você estude
+  no SQLite.
+
+A base do curso se transfere direto:
 
 - **MVT e rotas:** qualquer tela do SUAP segue o fluxo rota → view →
   model → template que você aprendeu nos módulos 1 e 2.

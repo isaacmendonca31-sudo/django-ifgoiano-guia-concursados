@@ -1,19 +1,26 @@
 # Guia do curso de Django do IF Goiano no Windows 11 com VS Code
 
-Este guia acompanha o curso **Desenvolvimento Web com Python e
-Framework Django** (IF Goiano, 40 horas), mas no seu computador de
-hoje: Windows 11, Visual Studio Code, Python atual e Django 5.2 LTS.
-Ele segue a mesma ordem dos vídeos e do material, corrige os trechos
-que não funcionam mais nas versões atuais e, no caminho, você monta
-um sistema de matrículas completo: cursos, cadastro de aluno, login,
-dashboard, matrícula, busca, mensagens, paginação e formulários com
-validação.
+**O curso:** **Desenvolvimento Web com Python e Framework Django**
+(IF Goiano, 40 horas).
 
-O material do curso usa versões e ferramentas antigas (Python
-3.9.7, Django 3.2.7, Ubuntu 18.04, PostgreSQL 13 e PyCharm Edu), que
-já saíram de suporte. **Não instale as versões do material.** Use as
-versões indicadas aqui. O que as aulas ensinam continua valendo; só
-mudam as versões e o lugar dos cliques.
+**Aqui, você faz no seu computador de hoje:** Windows 11, Visual
+Studio Code, Python 3.12 e **Django 5.2 LTS** (versão de suporte longo).
+
+**A ordem é a mesma** dos vídeos e do material — com os trechos que
+não funcionam mais nas versões atuais corrigidos no caminho.
+
+**Você constrói um sistema de matrículas completo:**
+
+- cursos e cadastro de aluno;
+- login e dashboard;
+- matrícula e desmatrícula;
+- busca, mensagens e paginação;
+- formulários com validação.
+
+> **Não instale as versões do material.** O curso usa Python 3.9.7,
+> Django 3.2.7, Ubuntu 18.04, PostgreSQL 13 e PyCharm Edu — tudo fora
+> de suporte. Use as versões indicadas aqui. O que as aulas ensinam
+> continua valendo; só mudam as versões e o lugar dos cliques.
 
 > Este guia acompanha o repositório público de referência
 > `django-ifgoiano-guia-concursados`. Os links daqui são relativos à
@@ -41,22 +48,22 @@ mudam as versões e o lugar dos cliques.
 
 - [1. Público, objetivo e pré-requisitos](#1-público-objetivo-e-pré-requisitos)
 - [2. Como usar este guia](#2-como-usar-este-guia)
-- [3. Conceitos essenciais](#3-conceitos-essenciais)
+- [3. Conceitos: venv, rota, view, model, migration e template](#3-conceitos-venv-rota-view-model-migration-e-template)
 - [4. Ambiente no Windows 11 com VS Code](#4-ambiente-no-windows-11-com-vs-code)
   - [4.9 Dois servidores diferentes: aplicação e banco de dados](#49-dois-servidores-diferentes-aplicação-e-banco-de-dados)
   - [4.10 Banco padrão: SQLite, sem servidor de banco](#410-banco-padrão-sqlite-sem-servidor-de-banco)
   - [4.11 Opcional: PostgreSQL, como no curso e no SUAP](#411-opcional-postgresql-como-no-curso-e-no-suap)
   - [4.12 Desenvolvimento e produção são ambientes diferentes](#412-desenvolvimento-e-produção-são-ambientes-diferentes)
-- [5. Arquitetura do projeto final](#5-arquitetura-do-projeto-final)
+- [5. Projeto final: apps, pastas e rotas](#5-projeto-final-apps-pastas-e-rotas)
 - [6. Passo a passo por módulo](#6-passo-a-passo-por-módulo)
   - [Módulo 1 Introdução e primeira aplicação](#módulo-1-introdução-e-primeira-aplicação)
   - [Módulo 2 Apps, rotas e views](#módulo-2-apps-rotas-e-views)
   - [Módulo 3 Templates e arquivos estáticos](#módulo-3-templates-e-arquivos-estáticos)
-  - [Parte 4.1 Otimizando templates](#parte-41-otimizando-templates)
+  - [Parte 4.1 Herança, partials, contexto e URLs nomeadas](#parte-41-herança-partials-contexto-e-urls-nomeadas)
   - [Parte 4.2 Admin, dados e página de detalhe](#parte-42-admin-dados-e-página-de-detalhe)
-  - [Parte 4.3 Melhorando o Admin](#parte-43-melhorando-o-admin)
-  - [Parte 4.4 Novos modelos e relacionamentos](#parte-44-novos-modelos-e-relacionamentos)
-  - [Parte 4.5 Evoluindo o sistema](#parte-45-evoluindo-o-sistema)
+  - [Parte 4.3 Admin: colunas, busca, filtros e paginação](#parte-43-admin-colunas-busca-filtros-e-paginação)
+  - [Parte 4.4 App comum, model Aluno e relacionamentos](#parte-44-app-comum-model-aluno-e-relacionamentos)
+  - [Parte 4.5 Model Curso, filtros e mídia (upload)](#parte-45-model-curso-filtros-e-mídia-upload)
   - [Parte 4.6 Rotas e telas de cadastro, login e dashboard](#parte-46-rotas-e-telas-de-cadastro-login-e-dashboard)
   - [Parte 4.7 Requisições GET, POST e token CSRF](#parte-47-requisições-get-post-e-token-csrf)
   - [Parte 4.8 Autenticação, dashboard, matrícula e desmatrícula](#parte-48-autenticação-dashboard-matrícula-e-desmatrícula)
@@ -65,19 +72,21 @@ mudam as versões e o lugar dos cliques.
   - [Parte 4.11 ModelForms e salvando o cadastro](#parte-411-modelforms-e-salvando-o-cadastro)
 - [7. Avaliação do curso](#7-avaliação-do-curso)
 - [8. Relação com o SUAP e estudos seguintes](#8-relação-com-o-suap-e-estudos-seguintes)
-- [9. Adaptações e correções em relação ao material](#9-adaptações-e-correções-em-relação-ao-material)
-- [10. Apêndice de erros rápidos](#10-apêndice-de-erros-rápidos)
+- [9. O que muda em relação ao material do curso](#9-o-que-muda-em-relação-ao-material-do-curso)
+- [10. Erros rápidos: sintoma, causa e correção](#10-erros-rápidos-sintoma-causa-e-correção)
 
 ## 1. Público, objetivo e pré-requisitos
 
 ### Público
 
-Este guia é para quem acabou de entrar no serviço público — e para
-qualquer pessoa que vai trabalhar com sistemas web em Python e
-Django, em especial com o SUAP (Sistema Unificado de Administração
-Pública) — e vai fazer o curso do IF Goiano no Windows 11, com o VS
-Code. Também serve se você já programa em outra linguagem e quer uma
-primeira experiência prática e completa com Django.
+Este guia é para você se:
+
+- acabou de entrar no **serviço público** e vai fazer o curso do
+  IF Goiano no Windows 11, com o VS Code;
+- vai trabalhar com sistemas web em **Python e Django** — em especial
+  com o **SUAP** (Sistema Unificado de Administração Pública);
+- já programa em outra linguagem e quer uma primeira experiência
+  prática e completa com Django.
 
 ### Objetivo
 
@@ -113,11 +122,29 @@ Você não precisa saber Django, banco de dados ou Git para começar.
 
 ## 2. Como usar este guia
 
-Deixe a aula (vídeo ou texto) de um lado e este guia do outro. As
-seções 4 e 6 seguem a ordem das aulas. Quando a aula fizer algo no
-PyCharm ou no Ubuntu, procure o passo correspondente aqui e faça do
-jeito Windows/VS Code. Na prática, a ideia é a mesma; só mudam o
-lugar do clique e o comando.
+1. Deixe a aula (vídeo ou texto) de um lado e este guia do outro.
+2. Siga as seções 4 e 6 — elas acompanham a ordem das aulas.
+3. Quando a aula fizer algo no PyCharm ou no Ubuntu, procure o passo
+   correspondente aqui e faça do jeito **Windows/VS Code**.
+
+Na prática, a ideia é a mesma; só mudam o lugar do clique e o
+comando.
+
+### Como ler cada passo
+
+Cada passo deste guia segue a mesma ordem, para você nunca ficar no
+escuro:
+
+1. **O curso mostra** — o que a aula faz, no PyCharm, no Ubuntu ou
+   nas versões antigas.
+2. **Por que quebra hoje** — versão fora de suporte, comando de outro
+   sistema ou clique que não existe no VS Code.
+3. **A correção** — o comando ou o código certo para Windows, VS Code
+   e Django 5.2 LTS, com o **resultado esperado** logo depois.
+
+Se o resultado esperado não apareceu, pare ali e abra o bloco **Se
+der errado** do próprio passo. Não avance com o ambiente quebrado:
+erro de ambiente ignorado vira erro misterioso três aulas à frente.
 
 ### O que há no repositório de referência
 
@@ -127,11 +154,12 @@ lugar do clique e o comando.
 | `etapas/modulo-01/` a `etapas/modulo-03/` | `README.md` da etapa e pasta `codigo/` com o projeto como ele fica no fim do módulo | Conferir o código esperado ao terminar cada módulo |
 | `etapas/modulo-04-01/` a `etapas/modulo-04-11/` | Idem, uma pasta para cada parte do módulo 4 | Conferir o código esperado ao terminar cada parte |
 
-A ideia aqui é você digitar o código junto com a aula e com este
-guia. Use `etapas/` e `projeto-final/` para conferir e para
-destravar quando algo não sair — não para copiar tudo sem ler. Os
-arquivos do projeto final são comentados justamente para essa
-conferência.
+**Digite o código junto com a aula e com este guia.**
+
+- Use `etapas/` e `projeto-final/` para **conferir** o resultado.
+- Use os dois para **destravar** quando algo não sair.
+- Não copie tudo sem ler: os arquivos do projeto final são comentados
+  justamente para essa conferência.
 
 ### Segurança, privacidade e licença do material de referência
 
@@ -209,7 +237,7 @@ com busca e paginação. O cadastro em `/comum/cadastro/` cria uma
 conta de aluno e, depois do login, a dashboard mostra as
 matrículas.
 
-## 3. Conceitos essenciais
+## 3. Conceitos: venv, rota, view, model, migration e template
 
 Aqui vão definições curtas, em linguagem simples. Cada conceito
 volta a aparecer na etapa em que ele entra em cena pela primeira
@@ -256,14 +284,22 @@ acontecer.
 
 | Ferramenta | Versão recomendada | Para quê |
 |---|---|---|
-| Python | 3.12 ou 3.13 (64 bits) | Linguagem do curso |
+| Python | **3.12 (64 bits)** — é a versão dos comandos deste guia; 3.13 também funciona | Linguagem do curso |
 | VS Code | Última | Editor (substitui o PyCharm Edu do curso) |
 | Git | Última | Versionamento (opcional, recomendado) |
 | PostgreSQL | 16 ou 17, com pgAdmin 4 | **Opcional.** Só para a subseção 4.11; o padrão deste guia é SQLite (seção 4.10) |
 
-**Ação:** instale o Python pelo site oficial e marque
-**"Add python.exe to PATH"** logo na primeira tela do instalador. Se
-preferir, dá para instalar pelo terminal do Windows (PowerShell):
+**Caminho recomendado (um só, para não misturar):** baixe o Python
+3.12 no site oficial (python.org). Na **primeira tela** do
+instalador, antes de clicar em qualquer botão, marque a caixinha
+**"Add python.exe to PATH"** no rodapé da janela — PATH é a lista
+de pastas onde o Windows procura programas pelo nome; sem essa
+caixinha, o comando `python` não é encontrado depois. Só então
+clique em **Install Now**. Instale também o VS Code e o Git pelos
+sites oficiais.
+
+**Alternativa, só se você já usa terminal:** instalar os três de
+uma vez pelo PowerShell. Escolha um caminho ou outro, não os dois:
 
 ```powershell
 winget install Python.Python.3.12
@@ -289,11 +325,17 @@ junto com a extensão Python) e **Django** (Baptiste Darthenay).
 
 ### 4.3 Criar a pasta de trabalho e abrir no VS Code
 
-**Ação:** crie uma pasta para o trabalho do curso, por exemplo
-`Documentos\curso-django`. Se você for usar o repositório de
-referência, essa pasta é a raiz dele, clonado ou descompactado. No
-VS Code, vá em **Arquivo > Abrir Pasta** e selecione a pasta. Se ele
-perguntar se você confia nos autores, confirme.
+**Decida a pasta agora (uma das duas):**
+
+- **Acompanhando o curso (recomendado):** crie a pasta
+  `Documentos\curso-django`. É nela que você digita tudo.
+- **Só conferindo o código pronto:** abra a raiz do repositório de
+  referência, clonado ou descompactado. Não misture os dois: o
+  projeto que você digita não vai dentro do repositório de
+  referência.
+
+No VS Code, vá em **Arquivo > Abrir Pasta** e selecione a pasta
+escolhida. Se ele perguntar se você confia nos autores, confirme.
 
 **Resultado esperado:** o nome da pasta aparece no topo do Explorer,
 à esquerda.
@@ -322,7 +364,7 @@ Python. Essa pasta não é código do projeto e nunca vai para o Git
 ### 4.5 Ativar o ambiente virtual
 
 Criar não basta. Cada terminal novo começa **sem** o ambiente
-ativo, então ativar faz parte do ritual de cada sessão (seção 4.7).
+ativo, então ativar faz parte do início de cada sessão (seção 4.7).
 
 **Ação:**
 
@@ -344,29 +386,39 @@ Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 .venv\Scripts\Activate.ps1
 ```
 
-Você não precisa trocar para o Command Prompt. Liberar a política
-uma vez resolve de vez.
+**O que esse comando faz, sem susto:** o Windows bloqueia scripts
+por segurança. `RemoteSigned`, só para o seu usuário
+(`-Scope CurrentUser`), permite rodar scripts criados no seu
+computador — como o de ativar o `.venv` — e continua exigindo
+assinatura de scripts baixados da internet. Não desliga antivírus
+nem abre o computador inteiro. Você não precisa trocar para o
+Command Prompt; liberar uma vez resolve de vez.
 
 ### 4.6 Instalar as dependências
 
 **Ação:** com `(.venv)` visível no terminal:
 
+**Decida pelo seu caso (um caminho só):** pasta própria do curso,
+use o comando direto abaixo. Clonou o repositório de referência,
+use o `requirements.txt` dele, mais abaixo. Não rode os dois.
+
 ```powershell
 python -m pip install --upgrade pip
-pip install "Django==5.2.*" "psycopg[binary]" pillow
+pip install "Django==5.2.*" pillow
 ```
 
 - **Django 5.2 LTS** é a versão atual de suporte longo. Não instale
   o Django 3.2.7 do material, que nem roda no Python 3.12, nem o 5.1
   de alguns manuais, que já saiu de suporte.
-- **psycopg** é o driver atual de PostgreSQL para Python, no lugar
-  do `psycopg2` do material. Mesmo com o SQLite como padrão, deixar
-  o driver instalado prepara o ambiente para a seção 4.11.
+- **psycopg** é o driver de PostgreSQL para Python (substitui o
+  `psycopg2` do material). Ele é **opcional** e só entra na seção
+  4.11, se você for usar PostgreSQL. Para estudar com SQLite, não
+  instale agora.
 - **Pillow** é exigido pelo campo de imagem (`ImageField`) da foto do
   aluno (parte 4.5).
 
-**Resultado esperado:** linhas `Successfully installed Django-5.2.x`,
-`psycopg-3.x` e `pillow-...`. Confira com
+**Resultado esperado:** linhas `Successfully installed Django-5.2.x`
+e `pillow-...`. Confira com
 `python -m django --version`, que responde `5.2.x`.
 
 Se a sua pasta já tem um `requirements.txt`, como no repositório de
@@ -392,7 +444,7 @@ instalação. Se der errado assim, geralmente é porque o `.venv` não
 estava ativo na hora de instalar. Confira o `(.venv)`, ative e
 instale de novo.
 
-### 4.7 Selecionar o interpretador e o ritual de cada sessão
+### 4.7 Interpretador do VS Code e início de cada sessão
 
 **Ação:** pressione **Ctrl+Shift+P**, digite
 `Python: Select Interpreter` e escolha a opção com `.venv` no caminho
@@ -593,12 +645,27 @@ páginas em `http://127.0.0.1:8000/`, como sempre. Repare na divisão
 de papéis: quem guarda os dados agora é o PostgreSQL; quem entrega
 as páginas continua sendo o runserver.
 
-**Se der errado:** erro de conexão (`could not connect`, `password
-authentication failed`) geralmente é, nesta ordem: serviço do
-PostgreSQL parado, variáveis não definidas neste terminal, ou nome
-de banco, usuário e senha diferentes dos que você criou no passo 2.
-Já `No module named 'psycopg'` quer dizer que o driver não está
-instalado no `.venv` ativo.
+**Se der errado:** confira nesta ordem, sem chutar:
+
+1. **Serviço ligado?** `could not connect` na porta 5432 quase
+   sempre é o serviço do PostgreSQL parado (ou o contêiner do Docker
+   desligado). Ligue o serviço e tente de novo.
+2. **Variáveis neste terminal?** As variáveis `DB_*` valem só para o
+   terminal em que foram definidas. Terminal novo, variáveis novas.
+3. **Banco, usuário e senha batem?** `password authentication
+   failed` quer dizer que o servidor respondeu, mas recusou a
+   combinação usuário e senha. Confira o que foi criado no passo 2 —
+   a senha é a do usuário do projeto, não a do `postgres`.
+4. **Driver instalado?** `No module named 'psycopg'` quer dizer que
+   o driver não está no `.venv` ativo. Ative o `.venv` e instale as
+   dependências de novo (seção 4.6).
+5. **Tabelas criadas neste banco?** Trocar de banco não leva as
+   tabelas junto: o PostgreSQL novo começa vazio, mesmo com as
+   migrations antigas no projeto. Rode `python manage.py migrate`
+   com as variáveis definidas. Se aparecer `relation "..." does not
+   exist`, é exatamente isso: falta migrar neste banco. Os dados do
+   SQLite também não migram sozinhos — crie o superusuário e os
+   dados de exemplo de novo neste banco.
 
 ### 4.12 Desenvolvimento e produção são ambientes diferentes
 
@@ -627,7 +694,28 @@ O curso não cobre publicação em produção. O ponto aqui é você
 reconhecer essa fronteira: comando e configuração de estudo não se
 copiam para um servidor real sem essa troca de ambiente.
 
-## 5. Arquitetura do projeto final
+### 4.13 Confira: o ambiente está pronto?
+
+Antes de ir para o módulo 1, confira estes cinco sinais. Se algum
+faltar, volte à subseção indicada:
+
+- [ ] `python --version` responde 3.12.x ou 3.13.x (4.1).
+- [ ] A pasta `.venv` existe e o terminal mostra `(.venv)` (4.4 e 4.5).
+- [ ] `python -m django --version` responde `5.2.x` (4.6).
+- [ ] O canto do VS Code mostra o interpretador com `.venv` (4.7).
+- [ ] Você sabe em qual pasta está trabalhando: o prompt do
+  terminal mostra `Documentos\curso-django` (ou a raiz do
+  repositório de referência) (4.3).
+
+O `runserver` ainda **não** entra aqui: o projeto Django só é
+criado no módulo 1. Lá, o sinal de que deu certo é o servidor subir
+e o navegador abrir `http://127.0.0.1:8000/`.
+
+Com os cinco sinais, o ambiente está pronto. PostgreSQL continua
+opcional: ele é a ponte para o ambiente do curso original e do
+SUAP, não um requisito para estudar.
+
+## 5. Projeto final: apps, pastas e rotas
 
 Esta é a estrutura em que o passo a passo termina. Ela é um pouco
 diferente da que aparece nas aulas — templates e estáticos na raiz,
@@ -1005,7 +1093,7 @@ exatamente o caminho que não foi encontrado.
   sem UTF-8. Salve pelo VS Code conferindo a codificação no canto
   inferior direito, que deve ser UTF-8.
 
-### Parte 4.1 Otimizando templates
+### Parte 4.1 Herança, partials, contexto e URLs nomeadas
 
 O módulo 4 é o módulo grande do curso. Ele começa otimizando os
 templates e segue por Admin, modelos e relacionamentos,
@@ -1243,7 +1331,7 @@ detalhe.
   salvo, o app está fora do `INSTALLED_APPS` ou o comando rodou fora
   da pasta do `manage.py`.
 
-### Parte 4.3 Melhorando o Admin
+### Parte 4.3 Admin: colunas, busca, filtros e paginação
 
 **Objetivo:** configurar a listagem do Admin com colunas, busca,
 filtro e paginação.
@@ -1294,7 +1382,7 @@ comporta mal. Tupla de um item só precisa da vírgula:
 precisa ser exatamente o nome do campo no model, senão o Django
 levanta `FieldError` ao subir.
 
-### Parte 4.4 Novos modelos e relacionamentos
+### Parte 4.4 App comum, model Aluno e relacionamentos
 
 **Objetivo:** criar o app `comum`, com o model `Aluno` ligado ao
 usuário do Django, e relacionar `Matricula` com `Aluno`.
@@ -1403,7 +1491,7 @@ apagar quem tem relação, `SET_NULL` anula a referência (e exige
 `null=True`), `SET_DEFAULT` usa um padrão e `DO_NOTHING` não faz
 nada, o que pode gerar erro de integridade.
 
-### Parte 4.5 Evoluindo o sistema
+### Parte 4.5 Model Curso, filtros e mídia (upload)
 
 **Objetivo:** transformar o curso em tabela própria (`Curso`),
 filtrar e ordenar a listagem e trabalhar com upload de arquivo e de
@@ -2226,11 +2314,15 @@ sistema inteiro, do módulo 1 à parte 4.11, trabalhando junto.
 
 ## 7. Avaliação do curso
 
-### 7.1 A régua de avaliação
+### 7.1 Critérios de avaliação: nota de 1 a 5
 
-Para esta avaliação não virar só uma impressão solta, cada módulo e
-cada parte do módulo 4 passou pelos mesmos cinco critérios, com nota
-de 1 a 5. A ideia é você conseguir ver de onde cada nota saiu:
+Para esta avaliação não virar só uma impressão solta:
+
+- cada módulo e cada parte do módulo 4 passou pelos **mesmos cinco
+  critérios**;
+- cada critério recebeu **nota de 1 a 5**.
+
+Assim, você consegue ver de onde cada nota saiu:
 
 | Critério | Pergunta que responde |
 |---|---|
@@ -2247,14 +2339,14 @@ de 1 a 5. A ideia é você conseguir ver de onde cada nota saiu:
 | 1 — Introdução e primeira aplicação | 4 | 3 | 5 | 3 | 2 |
 | 2 — Apps, rotas e views | 5 | 4 | 5 | 4 | 5 |
 | 3 — Templates e arquivos estáticos | 5 | 3 | 5 | 3 | 3 |
-| 4.1 — Otimizando templates | 5 | 3 | 4 | 3 | 5 |
+| 4.1 — Herança, partials, contexto e URLs nomeadas | 5 | 3 | 4 | 3 | 5 |
 | 4.2 — Admin, dados e detalhe | 5 | 3 | 5 | 2 | 5 |
-| 4.3 — Melhorando o Admin | 4 | 4 | 4 | 4 | 5 |
-| 4.4 — Novos modelos e relacionamentos | 5 | 3 | 4 | 3 | 5 |
-| 4.5 — Evoluindo o sistema | 5 | 4 | 5 | 3 | 4 |
+| 4.3 — Admin: colunas, busca, filtros e paginação | 4 | 4 | 4 | 4 | 5 |
+| 4.4 — App comum, model Aluno e relacionamentos | 5 | 3 | 4 | 3 | 5 |
+| 4.5 — Model Curso, filtros e mídia (upload) | 5 | 4 | 5 | 3 | 4 |
 | 4.6 — Rotas e telas de cadastro, login e dashboard | 5 | 3 | 4 | 3 | 4 |
 | 4.7 — GET, POST e CSRF | 5 | 4 | 4 | 3 | 5 |
-| 4.8 — Autenticação e melhorias | 5 | 4 | 5 | 2 | 4 |
+| 4.8 — Autenticação, dashboard, matrícula e desmatrícula | 5 | 4 | 5 | 2 | 4 |
 | 4.9 — Busca, mensagens e paginação | 5 | 4 | 5 | 4 | 5 |
 | 4.10 — Django Forms e validação | 5 | 4 | 4 | 3 | 5 |
 | 4.11 — ModelForms e salvando o cadastro | 5 | 4 | 5 | 2 | 4 |
@@ -2423,7 +2515,7 @@ ambiente.
   publicação em produção, nem de ler e manter um sistema grande que
   já existe — que é o trabalho de verdade sobre o SUAP.
 
-### 7.5 Para quem se recomenda
+### 7.5 Quem deve fazer o curso — e quem não deve
 
 - **Quem já programa e nunca fez web com Django:** é o perfil ideal.
   Aproveita a progressão inteira e sai com o mapa completo de um
@@ -2442,25 +2534,38 @@ ambiente.
 
 **Recomendo com ressalvas.**
 
-Na minha avaliação, o curso vale o tempo de quem vai trabalhar com
-Django. Os assuntos escolhidos são os certos, a progressão é bem
-desenhada e você pratica o tempo todo. As ressalvas são duas, e as
-duas têm contorno conhecido: não usar as versões e o ambiente do
-material, seguindo a seção 4 deste guia, e não copiar o código do
-material sem conferir, seguindo os trechos corrigidos da seção 6 e o
-código comentado do repositório. Com esses dois cuidados, o curso
-entrega uma ambientação sólida e honesta em Django. Sem eles, a
-experiência tende a ser de atrito com a instalação e com erros de
-digitação dos outros.
+Na minha avaliação, o curso **vale o tempo** de quem vai trabalhar
+com Django:
+
+- os assuntos escolhidos são os certos;
+- a progressão é bem desenhada;
+- você pratica o tempo todo.
+
+**As ressalvas são duas** — e as duas têm contorno conhecido:
+
+1. **Não use as versões e o ambiente do material.** Siga a seção 4
+   deste guia.
+2. **Não copie o código do material sem conferir.** Siga os trechos
+   corrigidos da seção 6 e o código comentado do repositório.
+
+Com esses dois cuidados, o curso entrega uma ambientação sólida e
+honesta em Django. Sem eles, a experiência tende a ser de atrito com
+a instalação e com erros de digitação dos outros.
 
 ## 8. Relação com o SUAP e estudos seguintes
 
 O SUAP (Sistema Unificado de Administração Pública, criado no IFRN)
 é feito em **Python com Django e banco PostgreSQL**, organizado em
-módulos. Ou seja, a pilha do curso é a mesma do SUAP, inclusive o
-PostgreSQL. É por isso que a subseção opcional 4.11 existe, e vale
-fazê-la pelo menos uma vez, mesmo que no dia a dia você estude no
-SQLite. A base do curso se transfere direto:
+módulos.
+
+Ou seja: **a pilha do curso é a mesma do SUAP**, inclusive o
+PostgreSQL.
+
+- É por isso que a subseção opcional **4.11** existe.
+- Vale fazê-la pelo menos uma vez, mesmo que no dia a dia você estude
+  no SQLite.
+
+A base do curso se transfere direto:
 
 - **MVT e rotas:** qualquer tela do SUAP segue o fluxo rota → view →
   model → template que você aprendeu nos módulos 1 e 2.
@@ -2531,7 +2636,7 @@ Depois de concluir o curso, esta é uma ordem que faz sentido:
    módulos e o acompanhamento de quem já o mantém. É essa etapa que
    transforma a base do curso em capacidade de trabalho.
 
-## 9. Adaptações e correções em relação ao material
+## 9. O que muda em relação ao material do curso
 
 Aqui está, tema por tema, tudo que este guia e o repositório de
 referência fazem de diferente em relação ao material do curso. Na
@@ -2632,7 +2737,7 @@ mensagem de senhas diferentes com texto de campo vazio; nomes de app
 e de campo trocados no meio do texto; e endereço local escrito com
 `https`, que não abre.
 
-## 10. Apêndice de erros rápidos
+## 10. Erros rápidos: sintoma, causa e correção
 
 Aqui você encontra o sintoma, a causa mais provável e a correção.
 Para o passo completo, volte à etapa indicada.
@@ -2667,6 +2772,11 @@ Para o passo completo, volte à etapa indicada.
 | Formulário válido mas nada salvo | Falta salvar antes de redirecionar | Salvar dentro do `if form.is_valid():` (4.11) |
 | Milhares de arquivos para commitar | `.venv` entrou no Git | `.gitignore` com ponto na raiz e `git reset` (4.8) |
 | Erro de conexão com PostgreSQL | Serviço parado, variáveis ausentes ou credenciais diferentes | Conferir serviço, variáveis `DB_*` neste terminal e banco/usuário criados (4.11) |
+| `could not connect` na porta 5432 | Serviço do PostgreSQL parado ou contêiner desligado | Ligar o serviço (ou `docker compose up -d`) e tentar de novo (4.11) |
+| `password authentication failed` | Servidor respondeu, mas usuário e senha não batem | Conferir usuário e senha criados no passo 2; não é a senha do `postgres` (4.11) |
+| `relation "..." does not exist` ou `no such table` | Banco novo ou trocado, tabelas ainda não criadas nele | `python manage.py migrate` com as variáveis `DB_*` definidas neste terminal (4.11) |
+| `No module named 'psycopg'` | Driver fora do `.venv` ativo | Ativar o `.venv` e instalar as dependências de novo (4.6) |
+| `git push` recusado ou "nothing to commit" | Commit não feito, branch errada ou repositório à frente | Conferir `git status` (branch e arquivos) e fazer `git add` + `git commit` antes do `git push`; se recusar com "rejected / non-fast-forward", o repositório remoto tem commit que você não tem: rode `git pull --rebase`, resolva conflito se houver e envie de novo — nunca `git push --force` (4.8) |
 
 ---
 

@@ -1,19 +1,32 @@
 # Guia do curso de Django do IF Goiano no Windows 11 com VS Code
 
-Este guia acompanha o curso **Desenvolvimento Web com Python e
-Framework Django** (IF Goiano, 40 horas), mas no seu computador de
-hoje: Windows 11, Visual Studio Code, Python atual e Django 5.2 LTS.
-Ele segue a mesma ordem dos vídeos e do material, corrige os trechos
-que não funcionam mais nas versões atuais e, no caminho, você monta
-um sistema de matrículas completo: cursos, cadastro de aluno, login,
-dashboard, matrícula, busca, mensagens, paginação e formulários com
-validação.
+**O curso:** **Desenvolvimento Web com Python e Framework Django**
+(IF Goiano, 40 horas).
 
-O material do curso usa versões e ferramentas antigas (Python
-3.9.7, Django 3.2.7, Ubuntu 18.04, PostgreSQL 13 e PyCharm Edu), que
-já saíram de suporte. **Não instale as versões do material.** Use as
-versões indicadas aqui. O que as aulas ensinam continua valendo; só
-mudam as versões e o lugar dos cliques.
+**Aqui, você faz no seu computador de hoje:** Windows 11, Visual
+Studio Code, Python 3.12 e **Django 5.2 LTS** (versão de suporte longo).
+
+**A ordem é a mesma** dos vídeos e do material — com os trechos que
+não funcionam mais nas versões atuais corrigidos no caminho.
+
+**Você constrói um sistema de matrículas completo:**
+
+- cursos e cadastro de aluno;
+- login e dashboard;
+- matrícula e desmatrícula;
+- busca, mensagens e paginação;
+- formulários com validação.
+
+> **Não instale as versões do material.** O curso usa Python 3.9.7,
+> Django 3.2.7, Ubuntu 18.04, PostgreSQL 13 e PyCharm Edu — tudo fora
+> de suporte. Use as versões indicadas aqui. O que as aulas ensinam
+> continua valendo; só mudam as versões e o lugar dos cliques.
+
+O método é sempre o mesmo: **o curso mostra** do jeito antigo,
+este guia explica **por que aquilo quebra hoje** e entrega **a
+correção** para Windows, VS Code e Django 5.2 LTS. Se travar,
+procure pelo nome do erro na busca do site ou na tabela de erros
+rápidos do último capítulo.
 
 > Este guia acompanha o repositório público de referência
 > `django-ifgoiano-guia-concursados`. Os links daqui são relativos à

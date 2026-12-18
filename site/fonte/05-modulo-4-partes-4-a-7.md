@@ -1,4 +1,4 @@
-### Parte 4.4 Novos modelos e relacionamentos
+### Parte 4.4 App comum, model Aluno e relacionamentos
 
 **Objetivo:** criar o app `comum`, com o model `Aluno` ligado ao
 usuário do Django, e relacionar `Matricula` com `Aluno`.
@@ -107,7 +107,7 @@ apagar quem tem relação, `SET_NULL` anula a referência (e exige
 `null=True`), `SET_DEFAULT` usa um padrão e `DO_NOTHING` não faz
 nada, o que pode gerar erro de integridade.
 
-### Parte 4.5 Evoluindo o sistema
+### Parte 4.5 Model Curso, filtros e mídia (upload)
 
 **Objetivo:** transformar o curso em tabela própria (`Curso`),
 filtrar e ordenar a listagem e trabalhar com upload de arquivo e de

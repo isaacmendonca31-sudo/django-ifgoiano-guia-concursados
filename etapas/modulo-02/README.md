@@ -22,8 +22,8 @@ site chama a view, e a view devolve a resposta.
 5. Em `academico/urls.py`, conecte com `path('', include('edu.urls'))`.
 6. Com o `runserver` ligado, atualize <http://127.0.0.1:8000/>.
 
-Se quiser ver cada passo com calma, com o que deve aparecer na tela e as
-caixas "Quebrou?", abra a parte correspondente do [GUIA.md](../../GUIA.md).
+Se quiser ver cada passo com calma, com o que deve aparecer na tela e os
+blocos **Se der errado**, abra a parte correspondente do [GUIA.md](../../GUIA.md).
 
 ## Resultado esperado
 

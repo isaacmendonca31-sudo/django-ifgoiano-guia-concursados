@@ -1,4 +1,4 @@
-### Parte 4.1 Otimizando templates
+### Parte 4.1 Herança, partials, contexto e URLs nomeadas
 
 O módulo 4 é o módulo grande do curso. Ele começa otimizando os
 templates e segue por Admin, modelos e relacionamentos,
@@ -236,7 +236,7 @@ detalhe.
   salvo, o app está fora do `INSTALLED_APPS` ou o comando rodou fora
   da pasta do `manage.py`.
 
-### Parte 4.3 Melhorando o Admin
+### Parte 4.3 Admin: colunas, busca, filtros e paginação
 
 **Objetivo:** configurar a listagem do Admin com colunas, busca,
 filtro e paginação.

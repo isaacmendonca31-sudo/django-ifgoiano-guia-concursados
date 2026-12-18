@@ -2,158 +2,132 @@
 <html lang="pt-BR" data-theme="light">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guia Django do IF Goiano no VS Code</title>
-<meta name="description" content="Mini site de estudo para acompanhar o curso de Django do IF Goiano no Windows 11 com VS Code e Django 5.2 LTS.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='11' fill='%23092e20'/%3E%3Cpath d='M14 11v22M14 11h8a11 11 0 0 1 0 22h-8' fill='none' stroke='%237ee2a8' stroke-width='4'/%3E%3C/svg%3E">
+<title>Guia Django para concursados · IF Goiano no VS Code</title>
+<meta name="description" content="Guia de estudo para acompanhar o curso de Django do IF Goiano no Windows 11 com VS Code e Django 5.2 LTS: passo a passo, resultado esperado e erros rápidos.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2044%2044%27%3E%3Crect%20width%3D%2744%27%20height%3D%2744%27%20rx%3D%2711%27%20fill%3D%27%232f9e41%27%2F%3E%3Cg%20fill%3D%27%23ffffff%27%3E%3Crect%20x%3D%279%27%20y%3D%279%27%20width%3D%278%27%20height%3D%278%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%2719%27%20y%3D%279%27%20width%3D%278%27%20height%3D%278%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%279%27%20y%3D%2719%27%20width%3D%278%27%20height%3D%278%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%2729%27%20y%3D%2719%27%20width%3D%278%27%20height%3D%278%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%279%27%20y%3D%2729%27%20width%3D%278%27%20height%3D%278%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%2719%27%20y%3D%2729%27%20width%3D%278%27%20height%3D%278%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%2729%27%20y%3D%2729%27%20width%3D%278%27%20height%3D%278%27%20rx%3D%272%27%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2733%27%20cy%3D%2713%27%20r%3D%274.5%27%20fill%3D%27%23cd191e%27%2F%3E%3C%2Fsvg%3E">
 <script>try{var t=localStorage.getItem('guia-django-tema');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
 <link rel="stylesheet" href="assets/style.css">
+<script type="speculationrules">{"prefetch":[{"source":"document","where":{"selector_matches":".pager-next,.chapter-row,.nav-link"},"eagerness":"moderate"}]}</script>
 </head>
 <body class="home-page" data-current="inicio">
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>
 
 <aside class="sidebar" id="sidebar" aria-label="Capítulos do guia">
-  <a class="brand" href="index.html"><svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="11"/><path d="M14 12v20M14 12h7.5a10 10 0 0 1 0 20H14" fill="none"/><circle cx="32" cy="31" r="2.6"/></svg><span><strong>Guia Django</strong><small>IF Goiano · VS Code</small></span></a>
+  <a class="brand" href="index.html"><svg class="logo-mark" viewBox="0 0 45 45" aria-hidden="true"><rect class="logo-bg" x="1" y="1" width="43" height="43" rx="9"/><rect class="logo-mod" x="7" y="7" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="18" y="7" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="7" y="18" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="29" y="18" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="7" y="29" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="18" y="29" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="29" y="29" width="9.5" height="9.5" rx="2"/><circle class="logo-ponto" cx="33.8" cy="11.8" r="4.8"/></svg><span><strong>Guia Django</strong></span></a>
   <div class="progress-card">
-    <div class="progress-head"><span>Seu caminho</span><strong data-progress-label>0 de 8 capítulos</strong></div>
+    <div class="progress-head"><span>Progresso</span><strong data-progress-label>0 de 8 capítulos</strong></div>
     <div class="progress-track" role="progressbar" aria-label="Progresso nos capítulos" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" data-progress-bar><span></span></div>
-    <p>Marque cada capítulo ao terminar. Fica salvo neste navegador.</p>
+    <p>Marque ao terminar cada capítulo. Fica salvo neste navegador.</p>
   </div>
-  <nav><ol class="nav-list"><li><a class="nav-link is-current" href="index.html" aria-current="page"><span class="nav-num">⌂</span><span>Início</span><span class="nav-check" data-check-for="inicio" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="capitulos/comecando.html"><span class="nav-num">01</span><span>Começando</span><span class="nav-check" data-check-for="comecando" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="capitulos/ambiente.html"><span class="nav-num">02</span><span>Ambiente</span><span class="nav-check" data-check-for="ambiente" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="capitulos/modulos-1-a-3.html"><span class="nav-num">03</span><span>Módulos 1–3</span><span class="nav-check" data-check-for="modulos-1-a-3" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="capitulos/modulo-4-partes-1-a-3.html"><span class="nav-num">04</span><span>Módulo 4 · 4.1–4.3</span><span class="nav-check" data-check-for="modulo-4-partes-1-a-3" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="capitulos/modulo-4-partes-4-a-7.html"><span class="nav-num">05</span><span>Módulo 4 · 4.4–4.7</span><span class="nav-check" data-check-for="modulo-4-partes-4-a-7" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="capitulos/modulo-4-partes-8-a-11.html"><span class="nav-num">06</span><span>Módulo 4 · 4.8–4.11</span><span class="nav-check" data-check-for="modulo-4-partes-8-a-11" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="capitulos/avaliacao-e-suap.html"><span class="nav-num">07</span><span>Avaliação e SUAP</span><span class="nav-check" data-check-for="avaliacao-e-suap" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="capitulos/adaptacoes-e-erros.html"><span class="nav-num">08</span><span>Adaptações e erros</span><span class="nav-check" data-check-for="adaptacoes-e-erros" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li></ol></nav>
+  <nav><ol class="nav-list"><li><a class="nav-link is-current" href="index.html" title="Início" aria-current="page"><span class="nav-num nav-home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11 8-7 8 7v9h-6v-6h-4v6H4Z"/></svg></span><span>Início</span><span class="nav-check" data-check-for="inicio" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="capitulos/comecando.html" title="Antes de começar" aria-label="Capítulo 01: Antes de começar" data-tooltip="Antes de começar"><span class="nav-num">01</span><span class="nav-label">Antes de começar</span><span class="nav-check" data-check-for="comecando" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="capitulos/ambiente.html" title="Preparar o computador" aria-label="Capítulo 02: Preparar o computador" data-tooltip="Preparar o computador"><span class="nav-num">02</span><span class="nav-label">Preparar o computador</span><span class="nav-check" data-check-for="ambiente" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="capitulos/modulos-1-a-3.html" title="Módulos 1 a 3" aria-label="Capítulo 03: Módulos 1 a 3" data-tooltip="Módulos 1 a 3"><span class="nav-num">03</span><span class="nav-label">Módulos 1 a 3</span><span class="nav-check" data-check-for="modulos-1-a-3" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="capitulos/modulo-4-partes-1-a-3.html" title="Módulo 4 · 4.1 a 4.3" aria-label="Capítulo 04: Módulo 4 · 4.1 a 4.3" data-tooltip="Módulo 4 · 4.1 a 4.3"><span class="nav-num">04</span><span class="nav-label">Módulo 4 · 4.1 a 4.3</span><span class="nav-check" data-check-for="modulo-4-partes-1-a-3" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="capitulos/modulo-4-partes-4-a-7.html" title="Módulo 4 · 4.4 a 4.7" aria-label="Capítulo 05: Módulo 4 · 4.4 a 4.7" data-tooltip="Módulo 4 · 4.4 a 4.7"><span class="nav-num">05</span><span class="nav-label">Módulo 4 · 4.4 a 4.7</span><span class="nav-check" data-check-for="modulo-4-partes-4-a-7" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="capitulos/modulo-4-partes-8-a-11.html" title="Módulo 4 · 4.8 a 4.11" aria-label="Capítulo 06: Módulo 4 · 4.8 a 4.11" data-tooltip="Módulo 4 · 4.8 a 4.11"><span class="nav-num">06</span><span class="nav-label">Módulo 4 · 4.8 a 4.11</span><span class="nav-check" data-check-for="modulo-4-partes-8-a-11" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="capitulos/avaliacao-e-suap.html" title="Avaliação e SUAP" aria-label="Capítulo 07: Avaliação e SUAP" data-tooltip="Avaliação e SUAP"><span class="nav-num">07</span><span class="nav-label">Avaliação e SUAP</span><span class="nav-check" data-check-for="avaliacao-e-suap" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="capitulos/adaptacoes-e-erros.html" title="Erros rápidos" aria-label="Capítulo 08: Erros rápidos" data-tooltip="Erros rápidos"><span class="nav-num">08</span><span class="nav-label">Erros rápidos</span><span class="nav-check" data-check-for="adaptacoes-e-erros" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li></ol></nav>
+  <div class="theme-segmented" role="group" aria-label="Tema">
+    <button type="button" data-theme-set="light">Claro</button>
+    <button type="button" data-theme-set="dark">Escuro</button>
+  </div>
+  <details class="prefs"><summary>Personalizar</summary>
+    <label class="pref-row"><span>Texto maior</span><button type="button" class="switch" role="switch" aria-checked="false" data-pref="fonte-grande" aria-label="Texto maior"></button></label>
+    <label class="pref-row"><span>Reduzir movimento</span><button type="button" class="switch" role="switch" aria-checked="false" data-pref="sem-movimento" aria-label="Reduzir movimento"></button></label>
+    <p class="login-note">Tema, sidebar, progresso e estas preferências ficam salvos neste navegador.</p>
+  </details>
   <div class="sidebar-links">
-    <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados" target="_blank" rel="noopener noreferrer">Repositório <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg></a>
-    <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/projeto-final" target="_blank" rel="noopener noreferrer">Projeto final <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg></a>
-    <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/etapas" target="_blank" rel="noopener noreferrer">Código por etapa <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg></a>
-    <a href="https://mooc.ifgoiano.edu.br/enrol/index.php?id=394" target="_blank" rel="noopener noreferrer">Curso oficial <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg></a>
+    <a href="certificado.html">Certificado de conclusão</a>
+    <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados" target="_blank" rel="noopener noreferrer" aria-label="Repositório no GitHub (abre em nova aba)">Repositório no GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg></a>
+    <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/projeto-final" target="_blank" rel="noopener noreferrer" aria-label="Projeto final no GitHub (abre em nova aba)">Projeto final no GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg></a>
+    <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/etapas" target="_blank" rel="noopener noreferrer" aria-label="Código por etapa no GitHub (abre em nova aba)">Código por etapa no GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg></a>
+    <a href="https://mooc.ifgoiano.edu.br/enrol/index.php?id=394" target="_blank" rel="noopener noreferrer" aria-label="Curso oficial no IF Goiano (abre em nova aba)">Curso oficial no IF Goiano <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg></a>
   </div>
 </aside>
 <div class="scrim" data-close-menu hidden></div>
 <div class="page">
   <header class="topbar">
     <button type="button" class="icon-btn menu-btn" data-open-menu aria-label="Abrir capítulos" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <a class="top-brand" href="index.html"><svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="11"/><path d="M14 12v20M14 12h7.5a10 10 0 0 1 0 20H14" fill="none"/><circle cx="32" cy="31" r="2.6"/></svg><span>Guia Django</span></a>
+    <a class="top-brand" href="index.html"><svg class="logo-mark" viewBox="0 0 45 45" aria-hidden="true"><rect class="logo-bg" x="1" y="1" width="43" height="43" rx="9"/><rect class="logo-mod" x="7" y="7" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="18" y="7" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="7" y="18" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="29" y="18" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="7" y="29" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="18" y="29" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="29" y="29" width="9.5" height="9.5" rx="2"/><circle class="logo-ponto" cx="33.8" cy="11.8" r="4.8"/></svg><span>Guia Django</span></a>
     <div class="search" role="search">
       <label class="sr-only" for="busca">Buscar no guia</label>
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-      <input id="busca" type="search" placeholder="Buscar: venv, CSRF, NoReverseMatch…" autocomplete="off" aria-expanded="false" aria-controls="resultados-busca">
+      <input id="busca" type="search" placeholder="Buscar: erro, senha, instalar, login" autocomplete="off" aria-expanded="false" aria-controls="resultados-busca">
       <kbd>/</kbd>
       <div class="search-results" id="resultados-busca" role="listbox" aria-label="Resultados da busca" hidden></div>
     </div>
+    <button type="button" class="icon-btn collapse-btn" data-collapse-sidebar aria-label="Minimizar barra lateral" aria-pressed="false" title="Minimizar barra lateral">⇤</button>
+    <button type="button" class="login-btn" data-open-login aria-label="Meu progresso e identificação local">Meu progresso</button>
     <button type="button" class="icon-btn" data-theme-toggle aria-label="Alternar tema claro e escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></button>
   </header>
   <main id="conteudo" class="main">
 
-<section class="hero">
-  <div class="hero-copy">
-    <p class="eyebrow">Curso do IF Goiano · Windows 11 · VS Code · Django 5.2 LTS</p>
-    <h1>Aprenda Django sem brigar com o ambiente.</h1>
-    <p class="hero-lead">Um guia leve para acompanhar os vídeos e o material do curso no seu computador de hoje: passo a passo no VS Code, código corrigido para as versões atuais, resultado esperado em cada etapa e ajuda rápida quando algo quebra.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="capitulos/ambiente.html">Começar pelo ambiente <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-      <a class="btn btn-ghost" href="capitulos/comecando.html">Entender o caminho</a>
-    </div>
-    <ul class="hero-points">
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> Feito para concursados e para quem está chegando ao Django</li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> SQLite por padrão, sem servidor de banco para instalar</li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> Código de cada etapa e projeto final comentado no GitHub</li>
-    </ul>
-  </div>
-  <div class="hero-panel" aria-label="Como uma página do Django funciona">
-    <p class="panel-label">O caminho de cada página</p>
-    <ol class="flow">
-      <li><span>rota</span><small>o endereço</small></li>
-      <li><span>view</span><small>recebe e decide</small></li>
-      <li><span>model</span><small>dados e banco</small></li>
-      <li><span>template</span><small>a tela</small></li>
-    </ol>
-    <div class="terminal" aria-hidden="true">
-      <p><span class="prompt">(.venv) PS&gt;</span> python manage.py runserver</p>
-      <p class="terminal-ok">Starting development server at http://127.0.0.1:8000/</p>
-    </div>
-    <p class="panel-note">É esse ciclo — rota, view, model e template — que organiza o projeto do curso e também sistemas grandes como o SUAP.</p>
+<section class="hero hero-clean">
+  <div class="hero-logo"><svg class="logo-mark" viewBox="0 0 45 45" aria-hidden="true"><rect class="logo-bg" x="1" y="1" width="43" height="43" rx="9"/><rect class="logo-mod" x="7" y="7" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="18" y="7" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="7" y="18" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="29" y="18" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="7" y="29" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="18" y="29" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="29" y="29" width="9.5" height="9.5" rx="2"/><circle class="logo-ponto" cx="33.8" cy="11.8" r="4.8"/></svg></div>
+  <h1>Guia Django para concursados</h1>
+  <p class="hero-lead">Curso do IF Goiano no VS Code, <strong>um passo por vez</strong>.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="capitulos/comecando.html">Começar pelo capítulo 1 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+    <a class="hero-erros" href="capitulos/adaptacoes-e-erros.html#10-apêndice-de-erros-rápidos">Travou num erro? Ir direto à correção</a>
   </div>
 </section>
-
 <section class="path-section" aria-labelledby="caminho">
-  <div class="section-head">
-    <div><p class="eyebrow">Caminho recomendado</p><h2 id="caminho">Um capítulo de cada vez, junto da aula</h2></div>
-    <p>Deixe o vídeo de um lado e o capítulo do outro. Quando a aula fizer algo no PyCharm ou no Ubuntu, faça aqui do jeito Windows e VS Code.</p>
-  </div>
-  <div class="cards">
-<a class="chapter-card" href="capitulos/comecando.html">
-  <span class="card-top"><span class="card-number">01</span><span class="card-check" data-check-for="comecando" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></span>
-  <strong>Começando pelo começo</strong>
-  <span class="card-summary">Para quem é o guia, o que você vai construir, como estudar junto dos vídeos e os conceitos que voltam o curso inteiro.</span>
-  <span class="card-foot"><span>Público · método · conceitos</span><span class="card-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></span>
-</a>
-<a class="chapter-card" href="capitulos/ambiente.html">
-  <span class="card-top"><span class="card-number">02</span><span class="card-check" data-check-for="ambiente" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></span>
-  <strong>Ambiente no Windows 11 com VS Code</strong>
-  <span class="card-summary">Python, VS Code, .venv, dependências, Git, SQLite e o caminho opcional com PostgreSQL — sem instalar as versões antigas do material.</span>
-  <span class="card-foot"><span>Instalação · .venv · banco</span><span class="card-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></span>
-</a>
-<a class="chapter-card" href="capitulos/modulos-1-a-3.html">
-  <span class="card-top"><span class="card-number">03</span><span class="card-check" data-check-for="modulos-1-a-3" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></span>
-  <strong>Módulos 1 a 3: a base do sistema</strong>
-  <span class="card-summary">O mapa do projeto final e os primeiros passos: subir o servidor, criar o app edu e trocar a tela padrão por páginas suas com estilo.</span>
-  <span class="card-foot"><span>Arquitetura · MVT · estáticos</span><span class="card-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></span>
-</a>
-<a class="chapter-card" href="capitulos/modulo-4-partes-1-a-3.html">
-  <span class="card-top"><span class="card-number">04</span><span class="card-check" data-check-for="modulo-4-partes-1-a-3" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></span>
-  <strong>Módulo 4, partes 4.1 a 4.3</strong>
-  <span class="card-summary">Herança e partials sem repetir cabeçalho, dados aparecendo na tela, página de detalhe e um Admin configurado para trabalhar de verdade.</span>
-  <span class="card-foot"><span>Partials · dados · Admin</span><span class="card-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></span>
-</a>
-<a class="chapter-card" href="capitulos/modulo-4-partes-4-a-7.html">
-  <span class="card-top"><span class="card-number">05</span><span class="card-check" data-check-for="modulo-4-partes-4-a-7" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></span>
-  <strong>Módulo 4, partes 4.4 a 4.7</strong>
-  <span class="card-summary">Aluno ligado ao usuário, modelo Curso com upload, telas de cadastro e login e a diferença prática entre GET, POST e CSRF.</span>
-  <span class="card-foot"><span>Relacionamentos · mídia · CSRF</span><span class="card-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></span>
-</a>
-<a class="chapter-card" href="capitulos/modulo-4-partes-8-a-11.html">
-  <span class="card-top"><span class="card-number">06</span><span class="card-check" data-check-for="modulo-4-partes-8-a-11" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></span>
-  <strong>Módulo 4, partes 4.8 a 4.11</strong>
-  <span class="card-summary">Autenticação, dashboard, matrícula, busca, mensagens, paginação e o cadastro completo com Forms e ModelForms validados.</span>
-  <span class="card-foot"><span>Login · matrícula · validação</span><span class="card-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></span>
-</a>
-<a class="chapter-card" href="capitulos/avaliacao-e-suap.html">
-  <span class="card-top"><span class="card-number">07</span><span class="card-check" data-check-for="avaliacao-e-suap" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></span>
-  <strong>Avaliação do curso e relação com o SUAP</strong>
-  <span class="card-summary">Notas por módulo com o porquê de cada uma, pontos fortes, limitações, veredito e o que o curso realmente ajuda a entender do SUAP.</span>
-  <span class="card-foot"><span>Notas · veredito · próximos estudos</span><span class="card-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></span>
-</a>
-<a class="chapter-card" href="capitulos/adaptacoes-e-erros.html">
-  <span class="card-top"><span class="card-number">08</span><span class="card-check" data-check-for="adaptacoes-e-erros" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></span>
-  <strong>Adaptações e erros rápidos</strong>
-  <span class="card-summary">Tudo que foi corrigido em relação ao material original e uma tabela de sintomas para destravar sem reler o guia inteiro.</span>
-  <span class="card-foot"><span>Correções · sintomas · soluções</span><span class="card-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></span>
-</a></div>
-</section>
-
-<section class="home-grid">
-  <article class="info-card">
-    <p class="eyebrow">Código para conferir</p>
-    <h2>Não precisa copiar tudo sem ler</h2>
-    <p>A ideia é digitar junto com a aula. Use o código das etapas para conferir o resultado de cada fase e o projeto final para ver o sistema completo, comentado e testado.</p>
-    <div class="link-list">
-      <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/etapas" target="_blank" rel="noopener noreferrer">Código por etapa <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg></a>
-      <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/projeto-final" target="_blank" rel="noopener noreferrer">Projeto final <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg></a>
-      <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados" target="_blank" rel="noopener noreferrer">Repositório completo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg></a>
-    </div>
-  </article>
-  <article class="info-card info-card-dark">
-    <p class="eyebrow">Travou em algum erro?</p>
-    <h2>Procure pelo sintoma, não pelo capítulo</h2>
-    <p>Use a busca no topo — experimente <button type="button" class="inline-search" data-search-term="NoReverseMatch">NoReverseMatch</button>, <button type="button" class="inline-search" data-search-term="ExecutionPolicy">ExecutionPolicy</button> ou <button type="button" class="inline-search" data-search-term="TemplateDoesNotExist">TemplateDoesNotExist</button> — ou abra a tabela de erros rápidos.</p>
-    <a class="btn btn-light" href="capitulos/adaptacoes-e-erros.html#10-apêndice-de-erros-rápidos">Abrir erros rápidos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-  </article>
-</section>
-
-<section class="intro-section" aria-labelledby="sobre-guia">
-  <div class="section-head"><div><p class="eyebrow">Sobre este guia</p><h2 id="sobre-guia">O que ele faz — e o que ele não faz</h2></div></div>
-  <div class="prose intro-prose"><aside class="callout callout-note"><p class="callout-label">Para situar</p><p>Este guia acompanha o repositório público de referência <code>django-ifgoiano-guia-concursados</code>. Os links daqui são relativos à raiz desse repositório: em <code>projeto-final/</code> está o sistema pronto e comentado, e em <code>etapas/</code> está o código como ele fica ao fim de cada módulo ou parte.</p></aside>
-<aside class="callout callout-warning"><p class="callout-label">Aviso</p><p><strong>Aviso:</strong> este é um guia de estudo <strong>independente</strong>. Não é material oficial do IF Goiano nem da Câmara Municipal de Goiânia, e não substitui o curso. O curso oficial, com vídeos, material e certificação, está na plataforma do IF Goiano: <a href="https://mooc.ifgoiano.edu.br/enrol/index.php?id=394" target="_blank" rel="noopener noreferrer">Desenvolvimento Web com Python e Framework Django</a>. O texto, o código e o visual deste guia e do repositório são originais, escritos para acompanhar o curso. Nenhum arquivo, imagem ou trecho do material do curso é redistribuído aqui. O sistema de referência usa CSS próprio e leve, sem bibliotecas visuais de fora nem CDN, para funcionar sozinho, sem depender de arquivos de terceiros.</p></aside></div>
+  <h2 id="caminho" class="index-title">Capítulos</h2>
+  <ol class="chapter-list">
+<li><a class="chapter-row" href="capitulos/comecando.html">
+  <span class="row-number" aria-hidden="true">01</span>
+  <span class="row-text"><strong>Antes de começar</strong>
+  <span class="row-meta">Preparação · cerca de 20 min · seções 1 a 3</span></span>
+  <span class="row-check" data-check-for="comecando" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+  <span class="row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+</a></li>
+<li><a class="chapter-row" href="capitulos/ambiente.html">
+  <span class="row-number" aria-hidden="true">02</span>
+  <span class="row-text"><strong>Preparar o computador</strong>
+  <span class="row-meta">Preparação · 40 a 60 min · seção 4</span></span>
+  <span class="row-check" data-check-for="ambiente" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+  <span class="row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+</a></li>
+<li><a class="chapter-row" href="capitulos/modulos-1-a-3.html">
+  <span class="row-number" aria-hidden="true">03</span>
+  <span class="row-text"><strong>Primeira página: projeto, rotas e templates</strong>
+  <span class="row-meta">Missão A — a primeira página · 2 a 3 h · seções 5 e 6</span></span>
+  <span class="row-check" data-check-for="modulos-1-a-3" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+  <span class="row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+</a></li>
+<li><a class="chapter-row" href="capitulos/modulo-4-partes-1-a-3.html">
+  <span class="row-number" aria-hidden="true">04</span>
+  <span class="row-text"><strong>Templates e Admin</strong>
+  <span class="row-meta">Missão B — dados de verdade · cerca de 2 h · partes 4.1 a 4.3</span></span>
+  <span class="row-check" data-check-for="modulo-4-partes-1-a-3" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+  <span class="row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+</a></li>
+<li><a class="chapter-row" href="capitulos/modulo-4-partes-4-a-7.html">
+  <span class="row-number" aria-hidden="true">05</span>
+  <span class="row-text"><strong>Modelos, cadastro e login</strong>
+  <span class="row-meta">Missão B/C — dados e usuário · 2 a 3 h · partes 4.4 a 4.7</span></span>
+  <span class="row-check" data-check-for="modulo-4-partes-4-a-7" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+  <span class="row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+</a></li>
+<li><a class="chapter-row" href="capitulos/modulo-4-partes-8-a-11.html">
+  <span class="row-number" aria-hidden="true">06</span>
+  <span class="row-text"><strong>Matrícula, busca e validação</strong>
+  <span class="row-meta">Missão C/D — usuário e sistema utilizável · cerca de 3 h · partes 4.8 a 4.11</span></span>
+  <span class="row-check" data-check-for="modulo-4-partes-8-a-11" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+  <span class="row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+</a></li>
+<li><a class="chapter-row" href="capitulos/avaliacao-e-suap.html">
+  <span class="row-number" aria-hidden="true">07</span>
+  <span class="row-text"><strong>Avaliação e SUAP</strong>
+  <span class="row-meta">Missão E — trabalho real · cerca de 30 min · seções 7 e 8</span></span>
+  <span class="row-check" data-check-for="avaliacao-e-suap" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+  <span class="row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+</a></li>
+<li><a class="chapter-row" href="capitulos/adaptacoes-e-erros.html">
+  <span class="row-number" aria-hidden="true">08</span>
+  <span class="row-text"><strong>Erros rápidos</strong>
+  <span class="row-meta">Consulta — erros rápidos · consulta rápida · seções 9 e 10</span></span>
+  <span class="row-check" data-check-for="adaptacoes-e-erros" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+  <span class="row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+</a></li></ol>
+  <p class="home-note">Guia independente, sem vínculo oficial com o IF Goiano. Curso oficial na <a href="https://mooc.ifgoiano.edu.br/enrol/index.php?id=394" target="_blank" rel="noopener noreferrer">plataforma do IF Goiano</a>.</p>
 </section>
   </main>
   <footer class="footer">
@@ -162,6 +136,27 @@
   </footer>
 </div>
 <button type="button" class="to-top" data-to-top aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+<dialog class="login-dialog" data-login-dialog aria-labelledby="login-titulo">
+  <form method="dialog" class="login-form" data-login-form>
+    <h2 id="login-titulo">Identificação local</h2>
+    <p class="login-note"><strong>Não é login do IFG</strong> e não há verificação: é só para deixar seu progresso salvo neste navegador. Em computador compartilhado, saia e apague seus dados ao terminar.</p>
+    <label>Nome<input name="nome" autocomplete="name" placeholder="Seu nome" required></label>
+    <label>E-mail do IFG<input name="email" type="email" autocomplete="email" placeholder="seu.nome@ifgoiano.edu.br" required></label>
+    <div class="login-actions">
+      <p class="login-error" data-login-error role="alert" hidden></p>
+      <button type="submit" class="btn btn-primary login-submit">Salvar meu progresso</button>
+      <button type="button" class="btn" data-close-login>Cancelar</button>
+    </div>
+    <details class="login-how"><summary>Como funciona a identificação</summary><p class="login-note">Login oficial do IFG (Google institucional/SUAP) exige registro OAuth da instituição e um servidor para validar — o caminho está documentado no README. Aqui, nada sai do seu navegador e nenhuma senha é pedida ou guardada.</p></details>
+    <div class="login-extra" data-login-extra hidden>
+      <button type="button" class="btn" data-export-progress>Exportar progresso</button>
+      <label class="btn import-btn">Importar progresso<input type="file" accept="application/json" data-import-progress hidden></label>
+      <a class="btn" href="certificado.html">Certificado</a>
+      <button type="button" class="btn" data-logout>Sair</button>
+      <button type="button" class="btn" data-wipe>Apagar meus dados</button>
+    </div>
+  </form>
+</dialog>
 <script src="assets/search-index.js"></script>
 <script src="assets/app.js"></script>
 </body>

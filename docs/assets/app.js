@@ -31,8 +31,17 @@
   /* Menu mobile */
   const openBtn = $("[data-open-menu]");
   const scrim = $("[data-close-menu]");
+  const sidebar = $(".sidebar");
+  // No celular, menu fechado sai da navegação por teclado (inert),
+  // não fica focável fora da tela.
+  const syncSidebar = () => {
+    if (!sidebar) return;
+    const hidden = window.innerWidth <= 900 && !document.body.classList.contains("menu-open");
+    if (hidden) sidebar.setAttribute("inert", ""); else sidebar.removeAttribute("inert");
+  };
   const setMenu = (open) => {
     document.body.classList.toggle("menu-open", open);
+    syncSidebar();
     openBtn?.setAttribute("aria-expanded", String(open));
     if (scrim) scrim.hidden = !open;
     document.body.style.overflow = open ? "hidden" : "";
@@ -41,9 +50,12 @@
   openBtn?.addEventListener("click", () => setMenu(true));
   scrim?.addEventListener("click", () => setMenu(false));
   $$(".sidebar a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  window.addEventListener("resize", syncSidebar);
+  syncSidebar();
 
   /* Progresso de capítulos */
-  const DONE_KEY = "guia-django-concluidos";
+  const profile = store.get("guia-django-perfil", null);
+  const DONE_KEY = profile?.email ? `guia-django-concluidos:${profile.email}` : "guia-django-concluidos";
   const chapterIds = ["comecando","ambiente","modulos-1-a-3","modulo-4-partes-1-a-3","modulo-4-partes-4-a-7","modulo-4-partes-8-a-11","avaliacao-e-suap","adaptacoes-e-erros"];
   let done = new Set(store.get(DONE_KEY, []));
   const renderProgress = () => {
@@ -53,7 +65,7 @@
     $$("[data-progress-bar]").forEach((bar) => {
       bar.setAttribute("aria-valuenow", String(count));
       const fill = bar.querySelector("span");
-      if (fill) fill.style.width = `${(count / chapterIds.length) * 100}%`;
+      if (fill) fill.style.transform = `scaleX(${count / chapterIds.length})`;
     });
     $$("[data-done-toggle]").forEach((btn) => {
       const isDone = done.has(btn.dataset.doneToggle);
@@ -98,7 +110,7 @@
     let out = escapeHtml(text);
     terms.forEach((term) => {
       if (!term) return;
-      const pattern = new RegExp(`(${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "ig");
+      const pattern = new RegExp(`\\b(${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "ig");
       out = out.replace(pattern, "<mark>$1</mark>");
     });
     return out;
@@ -106,12 +118,19 @@
   const snippetFor = (entry, terms) => {
     const text = entry.text || "";
     const normalized = normalize(text);
-    let pos = -1;
-    for (const term of terms) { pos = normalized.indexOf(normalize(term)); if (pos >= 0) break; }
-    if (pos < 0) return text.slice(0, 190);
-    const start = Math.max(0, pos - 75);
-    const end = Math.min(text.length, pos + 155);
-    return `${start ? "…" : ""}${text.slice(start, end)}${end < text.length ? "…" : ""}`;
+    let pos = normalized.indexOf(normalize(terms.join(" ")));
+    if (pos < 0) for (const term of terms) { pos = normalized.indexOf(normalize(term)); if (pos >= 0) break; }
+    if (pos < 0) {
+      let end = Math.min(text.length, 190);
+      while (end < text.length && !/\s/.test(text[end])) end++;
+      return text.slice(0, end) + (end < text.length ? "…" : "");
+    }
+    // trecho começa e termina em palavra inteira, nunca no meio dela
+    let start = Math.max(0, pos - 75);
+    while (start > 0 && !/\s/.test(text[start - 1])) start--;
+    let end = Math.min(text.length, pos + 155);
+    while (end < text.length && !/\s/.test(text[end])) end++;
+    return `${start ? "…" : ""}${text.slice(start, end).trim()}${end < text.length ? "…" : ""}`;
   };
   const closeSearch = () => {
     if (!resultsBox || !input) return;
@@ -138,7 +157,9 @@
       }
       if (title.includes(normalize(query))) score += 14;
       return { entry, score };
-    }).filter((r) => r.score > 0).sort((a, b) => b.score - a.score).slice(0, 9).map((r) => r.entry);
+    }).filter((r) => r.score > 0).sort((a, b) => b.score - a.score)
+      .filter((r, i, all) => all.findIndex((o) => o.entry.url === r.entry.url) === i)
+      .slice(0, 9).map((r) => r.entry);
 
     activeIndex = currentResults.length ? 0 : -1;
     resultsBox.innerHTML = currentResults.length
@@ -148,7 +169,7 @@
           <strong>${highlight(entry.title, terms)}</strong>
           <span>${highlight(snippetFor(entry, terms), terms)}</span>
         </a>`).join("")
-      : `<div class="search-empty">Nada por aqui com “${escapeHtml(query)}”. Tente o nome do erro ou do conceito.</div>`;
+      : `<div class="search-empty">Nada encontrado para “${escapeHtml(query)}”.<br>Tente uma palavra simples — <strong>senha</strong>, <strong>instalar</strong>, <strong>login</strong> — ou o nome exato do erro.</div>`;
     resultsBox.hidden = false;
     input.setAttribute("aria-expanded", "true");
   };
@@ -180,7 +201,7 @@
     input.value = btn.dataset.searchTerm;
     input.focus();
     renderSearch();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }));
 
   /* Atalhos */
@@ -196,12 +217,12 @@
   const onScroll = () => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const pct = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0;
-    if (progress) progress.style.width = `${pct}%`;
+    if (progress) progress.style.transform = `scaleX(${pct / 100})`;
     toTop?.classList.toggle("is-visible", window.scrollY > 700);
   };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
-  toTop?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  toTop?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
 
   /* Destacar seção atual no sumário */
   const tocLinks = new Map($$("[data-toc-link]").map((a) => [a.dataset.tocLink, a]));
@@ -215,4 +236,183 @@
     }, { rootMargin: "-18% 0px -72% 0px" });
     tocLinks.forEach((_, id) => { const el = document.getElementById(id); if (el) observer.observe(el); });
   }
+  /* Sidebar minimizável (lembra o estado) */
+  const collapseBtn = $("[data-collapse-sidebar]");
+  const syncCollapse = () => {
+    const collapsed = store.get("guia-django-sidebar", false) === true;
+    document.body.classList.toggle("sidebar-collapsed", collapsed);
+    collapseBtn?.setAttribute("aria-pressed", String(collapsed));
+    collapseBtn?.setAttribute("aria-label", collapsed ? "Mostrar barra lateral" : "Minimizar barra lateral");
+    if (collapseBtn) collapseBtn.textContent = collapsed ? "⇥" : "⇤";
+  };
+  collapseBtn?.addEventListener("click", () => {
+    store.set("guia-django-sidebar", !(store.get("guia-django-sidebar", false) === true));
+    syncCollapse();
+  });
+  syncCollapse();
+
+  /* Login local: perfil + progresso salvo por e-mail, sem senha */
+  const loginBtn = $("[data-open-login]");
+  const loginDialog = $("[data-login-dialog]");
+  const loginForm = $("[data-login-form]");
+  const loginExtra = $("[data-login-extra]");
+  const syncLogin = () => {
+    const p = store.get("guia-django-perfil", null);
+    if (loginBtn) loginBtn.textContent = p?.nome
+      ? `${p.nome.split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase()} · Olá, ${p.nome.split(" ")[0]}`
+      : "Meu progresso";
+    if (loginExtra) loginExtra.hidden = !p;
+    if (p && loginForm) { loginForm.nome.value = p.nome || ""; loginForm.email.value = p.email || ""; }
+  };
+  loginBtn?.addEventListener("click", () => { syncLogin(); loginDialog?.showModal(); });
+  $("[data-close-login]")?.addEventListener("click", () => loginDialog?.close());
+  loginForm?.addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const nome = loginForm.nome.value.trim().slice(0, 80);
+    const email = loginForm.email.value.trim().toLowerCase().slice(0, 120);
+    if (!nome || !/^[a-z0-9._%+-]+@([a-z0-9-]+\.)*ifgoiano\.edu\.br$/.test(email)) {
+      const err = $("[data-login-error]");
+      if (err) { err.textContent = "Use seu e-mail institucional do IFG (@ifgoiano.edu.br)."; err.hidden = false; }
+      return;
+    }
+    const key = `guia-django-concluidos:${email}`;
+    const saved = new Set(store.get(key, []));
+    done.forEach((id) => saved.add(id));
+    store.set(key, [...saved]);
+    store.set("guia-django-perfil", { nome, email });
+    location.reload();
+  });
+  $("[data-logout]")?.addEventListener("click", () => {
+    try { localStorage.removeItem("guia-django-perfil"); } catch (_) {}
+    location.reload();
+  });
+  $("[data-wipe]")?.addEventListener("click", () => {
+    const p = store.get("guia-django-perfil", null);
+    try {
+      if (p?.email) localStorage.removeItem(`guia-django-concluidos:${p.email}`);
+      localStorage.removeItem("guia-django-perfil");
+      localStorage.removeItem("guia-django-concluidos");
+    } catch (_) {}
+    location.reload();
+  });
+  $$("[data-theme-set]").forEach((btn) => btn.addEventListener("click", () => {
+    document.documentElement.dataset.theme = btn.dataset.themeSet;
+    try { localStorage.setItem("guia-django-tema", btn.dataset.themeSet); } catch (_) {}
+    syncThemeLabel(); syncSegmented();
+  }));
+  const syncSegmented = () => $$("[data-theme-set]").forEach((btn) =>
+    btn.setAttribute("aria-pressed", String(btn.dataset.themeSet === document.documentElement.dataset.theme)));
+  syncSegmented();
+  $("[data-export-progress]")?.addEventListener("click", () => {
+    const p = store.get("guia-django-perfil", null);
+    const blob = new Blob([JSON.stringify({ perfil: p, concluidos: [...done] }, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "progresso-guia-django.json"; a.click();
+    URL.revokeObjectURL(a.href);
+  });
+  $("[data-import-progress]")?.addEventListener("change", async (ev) => {
+    const file = ev.target.files?.[0]; if (!file) return;
+    try {
+      if (file.size > 65536) throw new Error("grande");
+      const data = JSON.parse(await file.text());
+      (Array.isArray(data.concluidos) ? data.concluidos : [])
+        .filter((id) => chapterIds.includes(id))
+        .forEach((id) => done.add(id));
+      store.set(DONE_KEY, [...done]); renderProgress(); loginDialog?.close();
+    } catch (_) { alert("Arquivo de progresso inválido."); }
+  });
+  syncLogin();
+
+  /* Certificado ao concluir todos os capítulos */
+  const certCanvas = $("#certificado");
+  if (certCanvas) {
+    const complete = chapterIds.every((id) => done.has(id));
+    const p = store.get("guia-django-perfil", null);
+    const nome = p?.nome || "Seu nome";
+    const status = $("[data-cert-status]");
+    if (status) status.textContent = complete
+      ? `Parabéns, ${nome.split(" ")[0]}! Você concluiu os 8 capítulos.`
+      : `Faltam ${chapterIds.filter((id) => !done.has(id)).length} capítulo(s). Conclua todos para liberar o certificado com seu nome.`;
+    const ctx = certCanvas.getContext("2d");
+    const W = 1600, H = 1131;
+    // Certificado profissional: faixa lateral sólida com cubos como textura da logo
+    ctx.fillStyle = "#fdfdfb"; ctx.fillRect(0, 0, W, H);
+    const band = ctx.createLinearGradient(0, 0, 0, H);
+    band.addColorStop(0, "#14532d"); band.addColorStop(1, "#1e7a34");
+    ctx.fillStyle = band; ctx.fillRect(0, 0, 300, H);
+    // cubos da logo como textura discreta na faixa (não furos de caderno)
+    for (let r = 0; r < 14; r++) for (let c = 0; c < 4; c++) {
+      const a = 0.05 + ((r * 4 + c) % 5) * 0.035;
+      ctx.fillStyle = `rgba(255,255,255,${a})`;
+      ctx.beginPath(); ctx.roundRect(28 + c * 66, 300 + r * 60, 46, 46, 10); ctx.fill();
+    }
+    ctx.fillStyle = "#c9a227"; ctx.fillRect(300, 0, 6, H);
+    // D modular branco no topo da faixa
+    const mx = 78, my = 84, m = 44, g = 10;
+    ctx.fillStyle = "#ffffff";
+    [[0,0],[1,0],[0,1],[2,1],[0,2],[1,2],[2,2]].forEach(([c, r]) => {
+      ctx.beginPath(); ctx.roundRect(mx + c * (m + g), my + r * (m + g), m, m, 9); ctx.fill();
+    });
+    ctx.fillStyle = "#cd191e";
+    ctx.beginPath(); ctx.arc(mx + 2 * (m + g) + m / 2, my + m / 2, 21, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,.92)"; ctx.textAlign = "left";
+    ctx.font = "700 27px 'Segoe UI', sans-serif";
+    ctx.fillText("GUIA DJANGO", 78, 292);
+    ctx.font = "400 23px 'Segoe UI', sans-serif"; ctx.fillStyle = "rgba(255,255,255,.72)";
+    ctx.fillText("para concursados", 78, 328);
+    // conteúdo alinhado à esquerda, respiro de documento oficial
+    const X = 430;
+    ctx.fillStyle = "#1e7a34"; ctx.font = "700 30px 'Segoe UI', sans-serif";
+    ctx.fillText("CERTIFICADO DE CONCLUSÃO", X, 210);
+    ctx.fillStyle = "#c9a227"; ctx.fillRect(X, 238, 120, 5);
+    ctx.fillStyle = "#5a665e"; ctx.font = "400 34px 'Segoe UI', sans-serif";
+    ctx.fillText("Certificamos que", X, 340);
+    ctx.fillStyle = complete ? "#16241a" : "#9aa79d";
+    ctx.font = "700 78px Georgia, 'Times New Roman', serif";
+    ctx.fillText(complete ? nome : "— conclua o guia —", X, 448);
+    ctx.fillStyle = "#3d4740"; ctx.font = "400 35px 'Segoe UI', sans-serif";
+    ctx.fillText("concluiu os 8 capítulos do guia de estudo do curso", X, 548);
+    ctx.fillText("Desenvolvimento Web com Python e Framework Django", X, 604);
+    ctx.fillText("(IF Goiano), no Windows com VS Code e Django 5.2 LTS.", X, 660);
+    const data = new Date().toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
+    ctx.fillStyle = "#5a665e"; ctx.font = "400 32px 'Segoe UI', sans-serif";
+    ctx.fillText(`Goiânia, ${data}.`, X, 790);
+    ctx.strokeStyle = "#b9c6bc"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(X, 930); ctx.lineTo(X + 420, 930); ctx.stroke();
+    ctx.fillStyle = "#5a665e"; ctx.font = "400 25px 'Segoe UI', sans-serif";
+    ctx.fillText("Guia Django para concursados", X, 972);
+    ctx.font = "700 27px 'Segoe UI', sans-serif"; ctx.fillStyle = "#3d4740";
+    ctx.fillText("Conclusão autodeclarada no guia de estudo independente.", X, 1046);
+    ctx.font = "400 27px 'Segoe UI', sans-serif"; ctx.fillStyle = "#5a665e";
+    ctx.fillText("Não é certificado oficial do IF Goiano.", X, 1088);
+    const dl = $("[data-cert-download]"), sh = $("[data-cert-share]");
+    if (complete) { dl.disabled = false; sh.disabled = false; }
+    dl?.addEventListener("click", () => {
+      const a = document.createElement("a");
+      a.href = certCanvas.toDataURL("image/png");
+      a.download = "certificado-guia-django.png"; a.click();
+    });
+    sh?.addEventListener("click", async () => {
+      const blob = await new Promise((r) => certCanvas.toBlob(r, "image/png"));
+      const file = new File([blob], "certificado-guia-django.png", { type: "image/png" });
+      if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], title: "Certificado Guia Django" });
+      else dl?.click();
+    });
+  }
+
+  /* Preferências pessoais salvas */
+  const prefs = store.get("guia-django-prefs", {});
+  $$("[data-pref]").forEach((btn) => {
+    const key = btn.dataset.pref;
+    const apply = () => {
+      btn.setAttribute("aria-checked", String(Boolean(prefs[key])));
+      document.body.classList.toggle(key, Boolean(prefs[key]));
+    };
+    apply();
+    btn.addEventListener("click", () => {
+      prefs[key] = !prefs[key];
+      store.set("guia-django-prefs", prefs);
+      apply();
+    });
+  });
 })();

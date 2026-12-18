@@ -4,6 +4,9 @@ Este é o site de leitura do guia, publicado no GitHub Pages:
 
 <https://isaacmendonca31-sudo.github.io/django-ifgoiano-guia-concursados/>
 
+O visual segue o plano em `PLANO-DESIGN.md`: identidade profissional
+pesquisável padrão GSOF, clareza acima de efeito.
+
 Os textos ficam em capítulos Markdown dentro de `fonte/`. O HTML publicado
 fica em `../docs/` e é gerado pelo script `gerar_site.py`, usando só a
 biblioteca padrão do Python.
