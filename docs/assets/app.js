@@ -80,11 +80,22 @@
     store.set(DONE_KEY, [...done]);
     renderProgress();
     if (done.has(id)) {
+      toast(`Capítulo concluído — ${done.size} de ${chapterIds.length}`);
       btn.classList.add("just-done");
       btn.addEventListener("animationend", () => btn.classList.remove("just-done"), { once: true });
     }
   }));
   renderProgress();
+
+  const semMov = () => matchMedia("(prefers-reduced-motion: reduce)").matches || document.body.classList.contains("sem-movimento");
+  function toast(msg) {
+    let el = document.querySelector(".toast");
+    if (!el) { el = document.createElement("div"); el.className = "toast"; el.setAttribute("role", "status"); document.body.appendChild(el); }
+    el.textContent = msg;
+    requestAnimationFrame(() => el.classList.add("show"));
+    clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 1800);
+  }
+  window.__toast = toast;
 
   /* Copiar código */
   $$("[data-copy]").forEach((btn) => btn.addEventListener("click", async () => {
@@ -281,7 +292,7 @@
     const email = loginForm.email.value.trim().toLowerCase().slice(0, 120);
     if (!nome || !/^[a-z0-9._%+-]+@([a-z0-9-]+\.)*ifgoiano\.edu\.br$/.test(email)) {
       const err = $("[data-login-error]");
-      if (err) { err.textContent = "Use seu e-mail institucional do IFG (@ifgoiano.edu.br)."; err.hidden = false; }
+      if (err) { loginDialog?.classList.remove("shake"); void loginDialog?.offsetWidth; loginDialog?.classList.add("shake"); err.textContent = "Use seu e-mail institucional do IFG (@ifgoiano.edu.br)."; err.hidden = false; }
       return;
     }
     const key = `guia-django-concluidos:${email}`;

@@ -859,3 +859,42 @@ html[data-theme="dark"] .login-extra .btn{background:#223028}
 body:not(.sidebar-collapsed) .nav-num{display:none}
 .chapter-row .row-number{display:none}
 body:not(.sidebar-collapsed) .nav-link .nav-num{display:none}
+
+/* Camada Duolingo contida — Animador ≋, ordem Luis 19h31 */
+.btn-primary,.done-btn{box-shadow:0 4px 0 #1e7a34;transition:transform 90ms var(--curva),box-shadow 90ms var(--curva),background-color 140ms var(--curva)}
+.btn-primary:hover,.done-btn:hover{filter:brightness(1.06)}
+.btn-primary:active,.done-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #1e7a34}
+.btn:not(.btn-primary),.login-btn{box-shadow:0 3px 0 var(--linha-forte,#c4d8c8);transition:transform 90ms var(--curva),box-shadow 90ms var(--curva)}
+.btn:not(.btn-primary):active,.login-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--linha-forte,#c4d8c8)}
+.progress-track span,.progress-bar span{transition:transform 400ms var(--curva);
+  background:linear-gradient(180deg,rgba(255,255,255,.45) 0 35%,transparent 36%),var(--azul)}
+@keyframes check-draw{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+.just-done svg path,.nav-check.just-done path{stroke-dasharray:24;animation:check-draw 300ms var(--curva)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,8px);opacity:0;z-index:200;
+  background:#1f2421;color:#fff;padding:12px 20px;border-radius:12px;font-weight:700;pointer-events:none;
+  transition:transform 200ms var(--curva),opacity 200ms var(--curva)}
+.toast.show{transform:translate(-50%,0);opacity:1}
+@keyframes shake-once{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.shake{animation:shake-once 240ms var(--curva)}
+.nav-link.is-current{view-transition-name:cap-atual}
+::view-transition-group(cap-atual){animation-duration:240ms}
+[data-toc-link]{transition:background-color 140ms var(--curva),transform 140ms var(--curva)}
+.search-results a{transition:background-color 100ms var(--curva)}
+@keyframes linha-entra{from{opacity:0;transform:translateY(6px)}}
+.home-page .chapter-row{animation:linha-entra 240ms var(--curva) both}
+.home-page .chapter-list li:nth-child(2) .chapter-row{animation-delay:30ms}
+.home-page .chapter-list li:nth-child(3) .chapter-row{animation-delay:60ms}
+.home-page .chapter-list li:nth-child(4) .chapter-row{animation-delay:90ms}
+.home-page .chapter-list li:nth-child(5) .chapter-row{animation-delay:120ms}
+.home-page .chapter-list li:nth-child(6) .chapter-row{animation-delay:150ms}
+.home-page .chapter-list li:nth-child(7) .chapter-row{animation-delay:180ms}
+.home-page .chapter-list li:nth-child(8) .chapter-row{animation-delay:210ms}
+.chapter-row:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(20,60,35,.12)}
+.switch::after{transition:transform 220ms cubic-bezier(.34,1.4,.64,1)}
+.cert-wrap{animation:fade-in 240ms var(--curva)}
+@media (prefers-reduced-motion: reduce){
+  .home-page .chapter-row,.cert-wrap{animation:none}
+  .toast{transition:none}
+}
+body.sem-movimento .home-page .chapter-row,body.sem-movimento .cert-wrap{animation:none}
+body.sem-movimento .toast{transition:none}
