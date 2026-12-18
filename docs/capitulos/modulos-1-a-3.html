@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulos 1 a 3: a base do sistema · Guia Django</title>
+<meta name="description" content="O mapa do projeto final e os primeiros passos: subir o servidor, criar o app edu e trocar a tela padrão por páginas suas com estilo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='11' fill='%23092e20'/%3E%3Cpath d='M14 11v22M14 11h8a11 11 0 0 1 0 22h-8' fill='none' stroke='%237ee2a8' stroke-width='4'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('guia-django-tema');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="chapter-page" data-current="modulos-1-a-3">
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>
+
+<aside class="sidebar" id="sidebar" aria-label="Capítulos do guia">
+  <a class="brand" href="../index.html"><svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="11"/><path d="M14 12v20M14 12h7.5a10 10 0 0 1 0 20H14" fill="none"/><circle cx="32" cy="31" r="2.6"/></svg><span><strong>Guia Django</strong><small>IF Goiano · VS Code</small></span></a>
+  <div class="progress-card">
+    <div class="progress-head"><span>Seu caminho</span><strong data-progress-label>0 de 8 capítulos</strong></div>
+    <div class="progress-track" role="progressbar" aria-label="Progresso nos capítulos" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" data-progress-bar><span></span></div>
+    <p>Marque cada capítulo ao terminar. Fica salvo neste navegador.</p>
+  </div>
+  <nav><ol class="nav-list"><li><a class="nav-link" href="../index.html"><span class="nav-num">⌂</span><span>Início</span><span class="nav-check" data-check-for="inicio" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/comecando.html"><span class="nav-num">01</span><span>Começando</span><span class="nav-check" data-check-for="comecando" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/ambiente.html"><span class="nav-num">02</span><span>Ambiente</span><span class="nav-check" data-check-for="ambiente" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link is-current" href="../capitulos/modulos-1-a-3.html" aria-current="page"><span class="nav-num">03</span><span>Módulos 1–3</span><span class="nav-check" data-check-for="modulos-1-a-3" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/modulo-4-partes-1-a-3.html"><span class="nav-num">04</span><span>Módulo 4 · 4.1–4.3</span><span class="nav-check" data-check-for="modulo-4-partes-1-a-3" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/modulo-4-partes-4-a-7.html"><span class="nav-num">05</span><span>Módulo 4 · 4.4–4.7</span><span class="nav-check" data-check-for="modulo-4-partes-4-a-7" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/modulo-4-partes-8-a-11.html"><span class="nav-num">06</span><span>Módulo 4 · 4.8–4.11</span><span class="nav-check" data-check-for="modulo-4-partes-8-a-11" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/avaliacao-e-suap.html"><span class="nav-num">07</span><span>Avaliação e SUAP</span><span class="nav-check" data-check-for="avaliacao-e-suap" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/adaptacoes-e-erros.html"><span class="nav-num">08</span><span>Adaptações e erros</span><span class="nav-check" data-check-for="adaptacoes-e-erros" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li></ol></nav>
+  <div class="sidebar-links">
+    <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados" target="_blank" rel="noopener noreferrer">Repositório <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg></a>
+    <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/projeto-final" target="_blank" rel="noopener noreferrer">Projeto final <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg></a>
+    <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/etapas" target="_blank" rel="noopener noreferrer">Código por etapa <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg></a>
+    <a href="https://mooc.ifgoiano.edu.br/enrol/index.php?id=394" target="_blank" rel="noopener noreferrer">Curso oficial <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg></a>
+  </div>
+</aside>
+<div class="scrim" data-close-menu hidden></div>
+<div class="page">
+  <header class="topbar">
+    <button type="button" class="icon-btn menu-btn" data-open-menu aria-label="Abrir capítulos" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="top-brand" href="../index.html"><svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="11"/><path d="M14 12v20M14 12h7.5a10 10 0 0 1 0 20H14" fill="none"/><circle cx="32" cy="31" r="2.6"/></svg><span>Guia Django</span></a>
+    <div class="search" role="search">
+      <label class="sr-only" for="busca">Buscar no guia</label>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input id="busca" type="search" placeholder="Buscar: venv, CSRF, NoReverseMatch…" autocomplete="off" aria-expanded="false" aria-controls="resultados-busca">
+      <kbd>/</kbd>
+      <div class="search-results" id="resultados-busca" role="listbox" aria-label="Resultados da busca" hidden></div>
+    </div>
+    <button type="button" class="icon-btn" data-theme-toggle aria-label="Alternar tema claro e escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></button>
+  </header>
+  <main id="conteudo" class="main">
+
+<article class="chapter">
+  <nav class="breadcrumb" aria-label="Você está aqui"><a href="../index.html">Início</a><span aria-hidden="true">/</span><span>Capítulo 03</span></nav>
+  <header class="chapter-head">
+    <p class="eyebrow">Projeto, rotas, views e templates</p>
+    <h1>Módulos 1 a 3: a base do sistema</h1>
+    <p class="chapter-summary">O mapa do projeto final e os primeiros passos: subir o servidor, criar o app edu e trocar a tela padrão por páginas suas com estilo.</p>
+    <div class="chapter-meta"><span>Arquitetura · MVT · estáticos</span><span>Windows 11 · VS Code · Django 5.2 LTS</span></div>
+  </header>
+  <div class="chapter-layout">
+    <div class="prose">
+<h2 id="5-arquitetura-do-projeto-final"><a class="anchor" href="#5-arquitetura-do-projeto-final" aria-label="Link direto para esta seção">#</a>5. Arquitetura do projeto final</h2>
+<p>Esta é a estrutura em que o passo a passo termina. Ela é um pouco diferente da que aparece nas aulas — templates e estáticos na raiz, nomes de rota padronizados — e as diferenças estão listadas na seção 9. Se você construir acompanhando este guia, chega exatamente nesta arquitetura. Se preferir só conferir, o mesmo desenho está em <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/projeto-final"> 0 </a>.</p>
+<figure class="codeblock"><figcaption><span>text</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-text">projeto-final/
+├── manage.py                  # entrada de todos os comandos
+├── academico/                 # pacote de configuração do projeto
+│   ├── settings.py
+│   ├── urls.py                # rotas principais
+│   ├── wsgi.py
+│   └── asgi.py
+├── edu/                       # app de cursos e matrículas
+│   ├── models.py              # Curso e Matricula
+│   ├── views.py
+│   ├── urls.py
+│   ├── admin.py
+│   └── management/commands/criar_cursos_exemplo.py
+├── comum/                     # app de aluno e autenticação
+│   ├── models.py              # Aluno
+│   ├── views.py
+│   ├── urls.py
+│   ├── forms.py
+│   ├── validations.py
+│   └── admin.py
+├── templates/                 # templates na raiz, compartilhados
+│   ├── base.html
+│   ├── partials/
+│   │   ├── _header.html
+│   │   └── _alertas.html
+│   ├── edu/
+│   │   ├── home.html
+│   │   ├── curso_detail.html
+│   │   ├── buscar.html
+│   │   └── matricular.html
+│   └── comum/
+│       ├── login.html
+│       ├── cadastro.html
+│       └── dashboard.html
+├── static/                    # CSS, JavaScript e imagens do projeto
+└── media/                     # uploads (criada ao primeiro envio)</code></pre></figure>
+<p>Algumas decisões valem para o projeto inteiro:</p>
+<ul>
+<li>O <code>manage.py</code> fica na raiz de <code>projeto-final/</code>, e todos os comandos rodam de lá.</li>
+<li>O pacote de configuração se chama <code>academico</code>, em minúsculas e sem acento, como manda a convenção de pacotes Python.</li>
+<li>Templates e estáticos ficam na raiz, compartilhados pelos dois apps, configurados no <code>settings.py</code> com <code>DIRS</code> apontando para <code>templates/</code> e <code>STATICFILES_DIRS</code> para <code>static/</code>. É um desenho só, sem template duplicado dentro dos apps.</li>
+<li>Idioma <code>pt-br</code> e fuso <code>America/Sao_Paulo</code> desde o início.</li>
+</ul>
+<h3 id="rotas-e-nomes"><a class="anchor" href="#rotas-e-nomes" aria-label="Link direto para esta seção">#</a>Rotas e nomes</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Tabela rolável"><table><thead><tr><th scope="col" style="text-align:left">Nome da rota</th><th scope="col" style="text-align:left">Caminho</th><th scope="col" style="text-align:left">View</th><th scope="col" style="text-align:left">Template</th></tr></thead><tbody><tr><td style="text-align:left"><code>home</code></td><td style="text-align:left"><code>&#x27;&#x27;</code> (raiz)</td><td style="text-align:left">lista de cursos ativos, paginada</td><td style="text-align:left"><code>edu/home.html</code></td></tr><tr><td style="text-align:left"><code>buscar</code></td><td style="text-align:left"><code>buscar/</code></td><td style="text-align:left">busca de cursos por termo (GET)</td><td style="text-align:left"><code>edu/buscar.html</code></td></tr><tr><td style="text-align:left"><code>curso_detalhe</code></td><td style="text-align:left"><code>cursos/&lt;int:curso_id&gt;/</code></td><td style="text-align:left">detalhe do curso e situação da pessoa</td><td style="text-align:left"><code>edu/curso_detail.html</code></td></tr><tr><td style="text-align:left"><code>matricular</code></td><td style="text-align:left"><code>cursos/&lt;int:curso_id&gt;/matricular/</code></td><td style="text-align:left">confirmação e criação da matrícula (POST)</td><td style="text-align:left"><code>edu/matricular.html</code></td></tr><tr><td style="text-align:left"><code>desmatricular</code></td><td style="text-align:left"><code>cursos/&lt;int:curso_id&gt;/desmatricular/</code></td><td style="text-align:left">cancelamento da matrícula (POST)</td><td style="text-align:left">— (redireciona)</td></tr><tr><td style="text-align:left"><code>cadastro</code></td><td style="text-align:left"><code>comum/cadastro/</code></td><td style="text-align:left">cadastro de usuário e aluno</td><td style="text-align:left"><code>comum/cadastro.html</code></td></tr><tr><td style="text-align:left"><code>login</code></td><td style="text-align:left"><code>comum/login/</code></td><td style="text-align:left">entrada com e-mail e senha</td><td style="text-align:left"><code>comum/login.html</code></td></tr><tr><td style="text-align:left"><code>logout</code></td><td style="text-align:left"><code>comum/logout/</code></td><td style="text-align:left">saída (somente POST)</td><td style="text-align:left">— (redireciona)</td></tr><tr><td style="text-align:left"><code>dashboard</code></td><td style="text-align:left"><code>comum/dashboard/</code></td><td style="text-align:left">matrículas do aluno logado</td><td style="text-align:left"><code>comum/dashboard.html</code></td></tr><tr><td style="text-align:left"><code>admin</code></td><td style="text-align:left"><code>admin/</code></td><td style="text-align:left">painel administrativo do Django</td><td style="text-align:left">—</td></tr></tbody></table></div>
+<p>Todas as rotas terminam com barra. Nos templates, você aponta para elas pelo nome (<code>{% url &#x27;curso_detalhe&#x27; curso.id %}</code>), nunca pelo caminho escrito na mão.</p>
+<h3 id="comando-de-dados-de-exemplo"><a class="anchor" href="#comando-de-dados-de-exemplo" aria-label="Link direto para esta seção">#</a>Comando de dados de exemplo</h3>
+<figure class="codeblock"><figcaption><span>powershell</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-powershell">python manage.py criar_cursos_exemplo</code></pre></figure>
+<p>Ele cria cursos de exemplo para a página inicial, a busca e a paginação já terem conteúdo no primeiro acesso. O comando fica em <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/blob/main/projeto-final/edu/management/commands/criar_cursos_exemplo.py"> 0 </a> e você pode rodar mais de uma vez sem duplicar os cursos.</p>
+<h2 id="6-passo-a-passo-por-módulo"><a class="anchor" href="#6-passo-a-passo-por-módulo" aria-label="Link direto para esta seção">#</a>6. Passo a passo por módulo</h2>
+<p>Cada etapa mostra o objetivo, os arquivos envolvidos, os passos, o resultado esperado e os erros conhecidos. Os trechos de código aqui são só os essenciais. O código completo e comentado de cada estado está na pasta da etapa, em <code>etapas/</code>, e na versão final, em <code>projeto-final/</code>.</p>
+<h3 id="módulo-1-introdução-e-primeira-aplicação"><a class="anchor" href="#módulo-1-introdução-e-primeira-aplicação" aria-label="Link direto para esta seção">#</a>Módulo 1 Introdução e primeira aplicação</h3>
+<p class="lead-label"><strong>Objetivo:</strong> entender o padrão MVT, criar o projeto Django e subir o servidor de desenvolvimento pela primeira vez.</p>
+<p class="lead-label"><strong>Arquivos:</strong> estrutura gerada pelo Django (<code>manage.py</code>, <code>academico/settings.py</code>, <code>academico/urls.py</code>). Conferência: <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/blob/main/etapas/modulo-01/README.md"> 3 </a> e <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/etapas/modulo-01/codigo"> 4 </a>.</p>
+<p><strong>Passos:</strong></p>
+<ol>
+<li><p>Com o ambiente da seção 4 pronto e o <code>(.venv)</code> ativo, dentro da pasta de trabalho, crie o projeto <strong>com o ponto no fim</strong>. É o ponto que faz o <code>manage.py</code> nascer na raiz da pasta atual:</p>
+<figure class="codeblock"><figcaption><span>powershell</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-powershell">django-admin startproject academico .</code></pre></figure>
+<p>Sem o ponto, o Django cria uma pasta a mais e o <code>manage.py</code> fica um nível abaixo. Os dois jeitos funcionam, mas aqui e no projeto final o <code>manage.py</code> fica na raiz.</p></li>
+<li><p>Abra <code>academico/settings.py</code> e ajuste idioma e fuso:</p>
+<figure class="codeblock"><figcaption><span>python</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-python">LANGUAGE_CODE = &#x27;pt-br&#x27;
+TIME_ZONE = &#x27;America/Sao_Paulo&#x27;</code></pre></figure>
+<p>Repare que esse arquivo é código Python: comentário só com <code>#</code> na frente, e nenhum texto solto.</p></li>
+<li><p>Crie as tabelas iniciais (usuários, sessões e as outras tabelas do próprio Django) e suba o servidor:</p>
+<figure class="codeblock"><figcaption><span>powershell</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-powershell">python manage.py migrate
+python manage.py runserver</code></pre></figure></li>
+<li>Abra <code>http://127.0.0.1:8000/</code> no navegador. É <code>http</code>, sem &quot;s&quot;; o endereço com <code>https://localhost:8000</code> que aparece no material não abre.</li>
+</ol>
+<aside class="callout callout-success"><p class="callout-label">Resultado esperado</p><p><strong>Resultado esperado:</strong> no terminal, a linha <code>Starting development server at http://127.0.0.1:8000/</code>. No navegador, a página inicial padrão do Django, a tela do foguete. E, no Explorer, o <code>manage.py</code> na raiz e a pasta <code>academico/</code> com <code>settings.py</code>, <code>urls.py</code>, <code>wsgi.py</code> e <code>asgi.py</code>.</p></aside>
+<aside class="callout callout-danger"><p class="callout-label">Se der errado</p><ul>
+<li>Aviso de migrações não aplicadas (&quot;unapplied migration(s)&quot;): rode <code>python manage.py migrate</code> antes do <code>runserver</code>.</li>
+<li>&quot;That port is already in use&quot;: já tem um servidor rodando em outro terminal. Encerre lá com Ctrl+C ou use outra porta: <code>python manage.py runserver 8001</code>.</li>
+<li>Conexão recusada no navegador: o servidor está desligado. Suba de novo e deixe o terminal aberto enquanto você usa a página.</li>
+<li><code>SyntaxError</code> ao subir: se der errado assim, geralmente é texto solto colado no <code>settings.py</code> junto do código.</li>
+</ul></aside>
+<h3 id="módulo-2-apps-rotas-e-views"><a class="anchor" href="#módulo-2-apps-rotas-e-views" aria-label="Link direto para esta seção">#</a>Módulo 2 Apps, rotas e views</h3>
+<p class="lead-label"><strong>Objetivo:</strong> criar o app <code>edu</code>, registrar uma rota e responder com uma view sua, no lugar da página padrão do Django.</p>
+<p class="lead-label"><strong>Arquivos:</strong> <code>edu/views.py</code>, <code>edu/urls.py</code> (novo), <code>academico/urls.py</code>, <code>academico/settings.py</code>. Conferência: <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/blob/main/etapas/modulo-02/README.md"> 4 </a> e <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/etapas/modulo-02/codigo"> 5 </a>.</p>
+<p><strong>Passos:</strong></p>
+<ol>
+<li><p>Crie o app, na pasta do <code>manage.py</code>, com <code>(.venv)</code> ativo:</p>
+<figure class="codeblock"><figcaption><span>powershell</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-powershell">python manage.py startapp edu</code></pre></figure></li>
+<li><p>Registre o app em <code>academico/settings.py</code>, dentro de <code>INSTALLED_APPS</code>, com a vírgula:</p>
+<figure class="codeblock"><figcaption><span>python</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-python">INSTALLED_APPS = [
+    # ... apps do Django ...
+    &#x27;edu&#x27;,
+]</code></pre></figure>
+<p>Não escreva <code>django.contrib.edu</code>. App do seu projeto entra só com o nome.</p></li>
+<li><p>Escreva a primeira view em <code>edu/views.py</code>:</p>
+<figure class="codeblock"><figcaption><span>python</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-python">from django.http import HttpResponse
+
+
+def home(request):
+    return HttpResponse(&#x27;&lt;h1&gt;Matrículas&lt;/h1&gt;&#x27;)</code></pre></figure>
+<p>Montar HTML na mão dentro da view serve só para testar rápido. O caminho de verdade são os templates, no módulo 3.</p></li>
+<li><p>Crie <code>edu/urls.py</code> com a rota da página inicial:</p>
+<figure class="codeblock"><figcaption><span>python</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-python">from django.urls import path
+
+from . import views
+
+urlpatterns = [
+    path(&#x27;&#x27;, views.home, name=&#x27;home&#x27;),
+]</code></pre></figure>
+<p>O <code>name=&#x27;home&#x27;</code> é o apelido da rota, que você usa depois nos links. O material chama isso de &quot;namespace&quot;, o que confunde: namespace é outra coisa, um prefixo para agrupar os nomes de um app.</p></li>
+<li><p>Conecte as rotas do app em <code>academico/urls.py</code>:</p>
+<figure class="codeblock"><figcaption><span>python</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-python">from django.contrib import admin
+from django.urls import include, path
+
+urlpatterns = [
+    path(&#x27;admin/&#x27;, admin.site.urls),
+    path(&#x27;&#x27;, include(&#x27;edu.urls&#x27;)),
+]</code></pre></figure>
+<p>Repare: rota fora de <code>urlpatterns</code>, ou import depois da lista, simplesmente não é lida.</p></li>
+<li>Com o servidor rodando, atualize <code>http://127.0.0.1:8000/</code>.</li>
+</ol>
+<aside class="callout callout-success"><p class="callout-label">Resultado esperado</p><p><strong>Resultado esperado:</strong> o título &quot;Matrículas&quot; no lugar da tela do foguete. Pronto: o ciclo rota → view → resposta está funcionando.</p></aside>
+<aside class="callout callout-danger"><p class="callout-label">Se der errado</p><ul>
+<li>O PowerShell diz que <code>manage.py</code> não é reconhecido: faltou o <code>python</code> na frente — e estar na pasta do <code>manage.py</code>. Quem executa é o Python; o <code>manage.py</code> é o arquivo que ele roda.</li>
+<li>404 na raiz, e a tela de erro lista <code>admin/</code> e <code>edu/</code>: a rota foi registrada com prefixo (<code>path(&#x27;edu/&#x27;, ...)</code>), então a página mora em <code>/edu/</code>. Para abrir na raiz, use <code>path(&#x27;&#x27;, include(&#x27;edu.urls&#x27;))</code>. A própria tela de erro, com <code>DEBUG = True</code>, lista as rotas que o Django conhece. Leia essa lista antes de mexer no código.</li>
+<li>Código da view colado no terminal gera erro de PowerShell, porque terminal roda comando, não código do projeto. <code>def</code> e <code>return</code> vão em arquivo <code>.py</code>, aberto pelo Explorer. Confira a pasta, e não só o nome do arquivo.</li>
+</ul></aside>
+<h3 id="módulo-3-templates-e-arquivos-estáticos"><a class="anchor" href="#módulo-3-templates-e-arquivos-estáticos" aria-label="Link direto para esta seção">#</a>Módulo 3 Templates e arquivos estáticos</h3>
+<p class="lead-label"><strong>Objetivo:</strong> sair do HTML montado na mão, passar para template de verdade e dar estilo à página com arquivos estáticos (CSS, JavaScript, imagens).</p>
+<p class="lead-label"><strong>Arquivos:</strong> <code>templates/edu/home.html</code> (novo), <code>static/</code> (novo), <code>edu/views.py</code>, <code>academico/settings.py</code>. Conferência: <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/blob/main/etapas/modulo-03/README.md"> 4 </a> e <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/etapas/modulo-03/codigo"> 5 </a>; versão final em <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/blob/main/projeto-final/templates/edu/home.html"> 6 </a>.</p>
+<p><strong>Passos:</strong></p>
+<ol>
+<li><p>Crie as pastas <code>templates/edu/</code> e <code>static/</code> na raiz do projeto e configure os caminhos em <code>academico/settings.py</code>:</p>
+<figure class="codeblock"><figcaption><span>python</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-python">TEMPLATES = [
+    {
+        # ...
+        &#x27;DIRS&#x27;: [BASE_DIR / &#x27;templates&#x27;],
+        &#x27;APP_DIRS&#x27;: True,
+        # ...
+    },
+]
+
+STATIC_URL = &#x27;static/&#x27;
+STATICFILES_DIRS = [BASE_DIR / &#x27;static&#x27;]</code></pre></figure>
+<p>Templates e estáticos na raiz são compartilhados por todos os apps. O que não pode é misturar dois desenhos sem saber qual arquivo está em uso. Com o mesmo nome em dois lugares, o Django usa o primeiro que encontra, e a sua edição no outro parece não salvar.</p></li>
+<li><p>Crie <code>templates/edu/home.html</code> com HTML válido e em português:</p>
+<figure class="codeblock"><figcaption><span>html</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pt-BR&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+    &lt;title&gt;Sistema de Matrículas&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Matrículas&lt;/h1&gt;
+    &lt;h2&gt;Boas-vindas ao site&lt;/h2&gt;
+    &lt;table&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th&gt;Nome do aluno&lt;/th&gt;
+                &lt;th&gt;Matrícula&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;
+                &lt;td&gt;João Batista&lt;/td&gt;
+                &lt;td&gt;123456&lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></figure>
+<p>Correções em relação ao material: <code>lang=&quot;pt-BR&quot;</code> (o curso usa <code>&quot;en&quot;</code>), sem a meta <code>X-UA-Compatible</code>, que era para o Internet Explorer, com <code>&lt;/html&gt;</code> no fim e cabeçalho de tabela com <code>&lt;th&gt;</code>, que é o elemento certo para título de coluna.</p></li>
+<li><p>Renderize o template na view, em <code>edu/views.py</code>:</p>
+<figure class="codeblock"><figcaption><span>python</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-python">from django.shortcuts import render
+
+
+def home(request):
+    return render(request, &#x27;edu/home.html&#x27;)</code></pre></figure></li>
+<li><p>Coloque os arquivos estáticos do material dentro de <code>static/</code> (<code>css/</code>, <code>img/</code>, <code>js/</code> e assim por diante). Dois cuidados:</p>
+<ul>
+<li>arquivo HTML de página <strong>não</strong> mora em <code>static/</code>, mora em <code>templates/</code>. Não copie para dentro de <code>static/</code> o HTML que vem junto no pacote de estáticos;</li>
+<li>não crie <code>static/static/</code>. Se, ao descompactar, nasceu uma pasta dentro da outra, mova o conteúdo um nível para cima. Pasta duplicada é a causa clássica do &quot;o favicon não carrega&quot;.</li>
+</ul></li>
+<li><strong>Não rode <code>collectstatic</code> agora.</strong> Ele e o <code>STATIC_ROOT</code> são para produção (seção 4.12). Em desenvolvimento, o <code>runserver</code> serve os estáticos direto. Se você coletar agora, cria uma cópia e depois ninguém sabe qual das duas editar.</li>
+<li><p>Ligue os estáticos no template: <code>{% load static %}</code> no topo do arquivo, antes de qualquer uso, e <code>{% static &#x27;...&#x27; %}</code> em cada referência:</p>
+<figure class="codeblock"><figcaption><span>html</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-html">{% load static %}
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pt-BR&quot;&gt;
+&lt;head&gt;
+    &lt;link rel=&quot;icon&quot; href=&quot;{% static &#x27;img/core-img/favicon.ico&#x27; %}&quot;&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;{% static &#x27;css/site.css&#x27; %}&quot;&gt;</code></pre></figure>
+<p>O material chama <code>{% %}</code> de &quot;instrução Python no HTML&quot;. Não é Python, não: é a linguagem de template do Django.</p></li>
+</ol>
+<aside class="callout callout-success"><p class="callout-label">Resultado esperado</p><p><strong>Resultado esperado:</strong> a página inicial com o template e o estilo aplicados, e o favicon na aba do navegador. No terminal do <code>runserver</code>, linhas como <code>GET /static/css/... 200</code> confirmam cada arquivo carregado. Se aparecer um <code>404</code> nessa linha, ele mostra exatamente o caminho que não foi encontrado.</p></aside>
+<aside class="callout callout-danger"><p class="callout-label">Se der errado</p><ul>
+<li><code>TemplateDoesNotExist</code>: o template está fora do caminho procurado ou foi salvo como <code>.htm</code>, sem o &quot;l&quot;. Confira <code>templates/edu/home.html</code> e o nome usado no <code>render</code>.</li>
+<li>O CSS não pinta ou o favicon não carrega: falta <code>{% load static %}</code> no topo, o caminho dentro de <code>{% static %}</code> não bate com a pasta real, ou nasceu a pasta duplicada <code>static/static/</code>. O log do runserver mostra o caminho procurado.</li>
+<li><code>UnicodeDecodeError</code> em template com acento: o arquivo foi salvo sem UTF-8. Salve pelo VS Code conferindo a codificação no canto inferior direito, que deve ser UTF-8.</li>
+</ul></aside>
+      <section class="done-card" aria-label="Concluir capítulo">
+        <div><h2>Terminou este capítulo?</h2><p>Marque para acompanhar seu caminho na barra lateral. Você pode desmarcar quando quiser revisar.</p></div>
+        <button type="button" class="done-btn" data-done-toggle="modulos-1-a-3" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Marcar como concluído</span></button>
+      </section>
+      <nav class="pager" aria-label="Capítulo anterior e próximo"><a class="pager-card" href="ambiente.html"><span>← Anterior</span><strong>Ambiente no Windows 11 com VS Code</strong></a><a class="pager-card pager-next" href="modulo-4-partes-1-a-3.html"><span>Próximo →</span><strong>Módulo 4, partes 4.1 a 4.3</strong></a></nav>
+    </div>
+    <aside class="toc" aria-label="Neste capítulo">
+      <p>Neste capítulo</p>
+      <ol><li class="toc-level-2"><a href="#5-arquitetura-do-projeto-final" data-toc-link="5-arquitetura-do-projeto-final">5. Arquitetura do projeto final</a></li><li class="toc-level-3"><a href="#rotas-e-nomes" data-toc-link="rotas-e-nomes">Rotas e nomes</a></li><li class="toc-level-3"><a href="#comando-de-dados-de-exemplo" data-toc-link="comando-de-dados-de-exemplo">Comando de dados de exemplo</a></li><li class="toc-level-2"><a href="#6-passo-a-passo-por-módulo" data-toc-link="6-passo-a-passo-por-módulo">6. Passo a passo por módulo</a></li><li class="toc-level-3"><a href="#módulo-1-introdução-e-primeira-aplicação" data-toc-link="módulo-1-introdução-e-primeira-aplicação">Módulo 1 Introdução e primeira aplicação</a></li><li class="toc-level-3"><a href="#módulo-2-apps-rotas-e-views" data-toc-link="módulo-2-apps-rotas-e-views">Módulo 2 Apps, rotas e views</a></li><li class="toc-level-3"><a href="#módulo-3-templates-e-arquivos-estáticos" data-toc-link="módulo-3-templates-e-arquivos-estáticos">Módulo 3 Templates e arquivos estáticos</a></li></ol>
+    </aside>
+  </div>
+</article>
+  </main>
+  <footer class="footer">
+    <p><strong>Guia de estudo independente.</strong> Não é material oficial do IF Goiano nem da Câmara Municipal de Goiânia e não substitui o curso.</p>
+    <p><a href="https://mooc.ifgoiano.edu.br/enrol/index.php?id=394" target="_blank" rel="noopener noreferrer">Curso oficial no IF Goiano</a> · <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados" target="_blank" rel="noopener noreferrer">Repositório de referência</a> · Material original sob licença MIT.</p>
+  </footer>
+</div>
+<button type="button" class="to-top" data-to-top aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

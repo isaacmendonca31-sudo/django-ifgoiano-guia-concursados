@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Começando pelo começo · Guia Django</title>
+<meta name="description" content="Para quem é o guia, o que você vai construir, como estudar junto dos vídeos e os conceitos que voltam o curso inteiro.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='11' fill='%23092e20'/%3E%3Cpath d='M14 11v22M14 11h8a11 11 0 0 1 0 22h-8' fill='none' stroke='%237ee2a8' stroke-width='4'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('guia-django-tema');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="chapter-page" data-current="comecando">
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>
+
+<aside class="sidebar" id="sidebar" aria-label="Capítulos do guia">
+  <a class="brand" href="../index.html"><svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="11"/><path d="M14 12v20M14 12h7.5a10 10 0 0 1 0 20H14" fill="none"/><circle cx="32" cy="31" r="2.6"/></svg><span><strong>Guia Django</strong><small>IF Goiano · VS Code</small></span></a>
+  <div class="progress-card">
+    <div class="progress-head"><span>Seu caminho</span><strong data-progress-label>0 de 8 capítulos</strong></div>
+    <div class="progress-track" role="progressbar" aria-label="Progresso nos capítulos" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" data-progress-bar><span></span></div>
+    <p>Marque cada capítulo ao terminar. Fica salvo neste navegador.</p>
+  </div>
+  <nav><ol class="nav-list"><li><a class="nav-link" href="../index.html"><span class="nav-num">⌂</span><span>Início</span><span class="nav-check" data-check-for="inicio" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link is-current" href="../capitulos/comecando.html" aria-current="page"><span class="nav-num">01</span><span>Começando</span><span class="nav-check" data-check-for="comecando" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/ambiente.html"><span class="nav-num">02</span><span>Ambiente</span><span class="nav-check" data-check-for="ambiente" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/modulos-1-a-3.html"><span class="nav-num">03</span><span>Módulos 1–3</span><span class="nav-check" data-check-for="modulos-1-a-3" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/modulo-4-partes-1-a-3.html"><span class="nav-num">04</span><span>Módulo 4 · 4.1–4.3</span><span class="nav-check" data-check-for="modulo-4-partes-1-a-3" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/modulo-4-partes-4-a-7.html"><span class="nav-num">05</span><span>Módulo 4 · 4.4–4.7</span><span class="nav-check" data-check-for="modulo-4-partes-4-a-7" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/modulo-4-partes-8-a-11.html"><span class="nav-num">06</span><span>Módulo 4 · 4.8–4.11</span><span class="nav-check" data-check-for="modulo-4-partes-8-a-11" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/avaliacao-e-suap.html"><span class="nav-num">07</span><span>Avaliação e SUAP</span><span class="nav-check" data-check-for="avaliacao-e-suap" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/adaptacoes-e-erros.html"><span class="nav-num">08</span><span>Adaptações e erros</span><span class="nav-check" data-check-for="adaptacoes-e-erros" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li></ol></nav>
+  <div class="sidebar-links">
+    <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados" target="_blank" rel="noopener noreferrer">Repositório <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg></a>
+    <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/projeto-final" target="_blank" rel="noopener noreferrer">Projeto final <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg></a>
+    <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/etapas" target="_blank" rel="noopener noreferrer">Código por etapa <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg></a>
+    <a href="https://mooc.ifgoiano.edu.br/enrol/index.php?id=394" target="_blank" rel="noopener noreferrer">Curso oficial <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg></a>
+  </div>
+</aside>
+<div class="scrim" data-close-menu hidden></div>
+<div class="page">
+  <header class="topbar">
+    <button type="button" class="icon-btn menu-btn" data-open-menu aria-label="Abrir capítulos" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="top-brand" href="../index.html"><svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="11"/><path d="M14 12v20M14 12h7.5a10 10 0 0 1 0 20H14" fill="none"/><circle cx="32" cy="31" r="2.6"/></svg><span>Guia Django</span></a>
+    <div class="search" role="search">
+      <label class="sr-only" for="busca">Buscar no guia</label>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input id="busca" type="search" placeholder="Buscar: venv, CSRF, NoReverseMatch…" autocomplete="off" aria-expanded="false" aria-controls="resultados-busca">
+      <kbd>/</kbd>
+      <div class="search-results" id="resultados-busca" role="listbox" aria-label="Resultados da busca" hidden></div>
+    </div>
+    <button type="button" class="icon-btn" data-theme-toggle aria-label="Alternar tema claro e escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></button>
+  </header>
+  <main id="conteudo" class="main">
+
+<article class="chapter">
+  <nav class="breadcrumb" aria-label="Você está aqui"><a href="../index.html">Início</a><span aria-hidden="true">/</span><span>Capítulo 01</span></nav>
+  <header class="chapter-head">
+    <p class="eyebrow">Antes da primeira aula</p>
+    <h1>Começando pelo começo</h1>
+    <p class="chapter-summary">Para quem é o guia, o que você vai construir, como estudar junto dos vídeos e os conceitos que voltam o curso inteiro.</p>
+    <div class="chapter-meta"><span>Público · método · conceitos</span><span>Windows 11 · VS Code · Django 5.2 LTS</span></div>
+  </header>
+  <div class="chapter-layout">
+    <div class="prose">
+<h2 id="1-público-objetivo-e-pré-requisitos"><a class="anchor" href="#1-público-objetivo-e-pré-requisitos" aria-label="Link direto para esta seção">#</a>1. Público, objetivo e pré-requisitos</h2>
+<h3 id="público"><a class="anchor" href="#público" aria-label="Link direto para esta seção">#</a>Público</h3>
+<p>Este guia é para quem acabou de entrar no serviço público — e para qualquer pessoa que vai trabalhar com sistemas web em Python e Django, em especial com o SUAP (Sistema Unificado de Administração Pública) — e vai fazer o curso do IF Goiano no Windows 11, com o VS Code. Também serve se você já programa em outra linguagem e quer uma primeira experiência prática e completa com Django.</p>
+<h3 id="objetivo"><a class="anchor" href="#objetivo" aria-label="Link direto para esta seção">#</a>Objetivo</h3>
+<p>No fim do caminho, você deve conseguir:</p>
+<ul>
+<li>preparar o ambiente de desenvolvimento no Windows (Python, VS Code, ambiente virtual, dependências e Git);</li>
+<li>criar um projeto Django e explicar o papel de projeto, app, rota, view, model, migration e template;</li>
+<li>construir telas com templates, herança, partials e arquivos estáticos;</li>
+<li>modelar dados com relacionamentos, usar o Admin e consultar o banco pelo ORM do Django;</li>
+<li>implementar cadastro, login, logout, área do usuário, matrícula e desmatrícula;</li>
+<li>implementar busca, mensagens de sucesso e erro e paginação;</li>
+<li>validar formulários com Django Forms e ModelForms, salvando o cadastro com senha protegida por hash;</li>
+<li>reconhecer o que o curso tem em comum com o SUAP e saber o que estudar depois.</li>
+</ul>
+<h3 id="pré-requisitos"><a class="anchor" href="#pré-requisitos" aria-label="Link direto para esta seção">#</a>Pré-requisitos</h3>
+<ul>
+<li>Noções básicas de Python (variáveis, funções, classes, listas e dicionários). O curso não ensina Python do zero.</li>
+<li>Noções básicas de HTML. CSS e JavaScript aparecem só como arquivos prontos do material.</li>
+<li>Um computador com Windows 11 e permissão para instalar programas.</li>
+<li>Conta no ambiente do curso do IF Goiano, para ver os vídeos e o material. Este guia não substitui o curso: ele anda junto com ele.</li>
+</ul>
+<p>Você não precisa saber Django, banco de dados ou Git para começar.</p>
+<h2 id="2-como-usar-este-guia"><a class="anchor" href="#2-como-usar-este-guia" aria-label="Link direto para esta seção">#</a>2. Como usar este guia</h2>
+<p>Deixe a aula (vídeo ou texto) de um lado e este guia do outro. As seções 4 e 6 seguem a ordem das aulas. Quando a aula fizer algo no PyCharm ou no Ubuntu, procure o passo correspondente aqui e faça do jeito Windows/VS Code. Na prática, a ideia é a mesma; só mudam o lugar do clique e o comando.</p>
+<h3 id="o-que-há-no-repositório-de-referência"><a class="anchor" href="#o-que-há-no-repositório-de-referência" aria-label="Link direto para esta seção">#</a>O que há no repositório de referência</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Tabela rolável"><table><thead><tr><th scope="col" style="text-align:left">Pasta</th><th scope="col" style="text-align:left">Conteúdo</th><th scope="col" style="text-align:left">Quando usar</th></tr></thead><tbody><tr><td style="text-align:left"><code>projeto-final/</code></td><td style="text-align:left">Sistema completo e comentado, com <code>manage.py</code> na raiz</td><td style="text-align:left">Conferir o resultado final, comparar arquivos e rodar o sistema pronto</td></tr><tr><td style="text-align:left"><code>etapas/modulo-01/</code> a <code>etapas/modulo-03/</code></td><td style="text-align:left"><code>README.md</code> da etapa e pasta <code>codigo/</code> com o projeto como ele fica no fim do módulo</td><td style="text-align:left">Conferir o código esperado ao terminar cada módulo</td></tr><tr><td style="text-align:left"><code>etapas/modulo-04-01/</code> a <code>etapas/modulo-04-11/</code></td><td style="text-align:left">Idem, uma pasta para cada parte do módulo 4</td><td style="text-align:left">Conferir o código esperado ao terminar cada parte</td></tr></tbody></table></div>
+<p>A ideia aqui é você digitar o código junto com a aula e com este guia. Use <code>etapas/</code> e <code>projeto-final/</code> para conferir e para destravar quando algo não sair — não para copiar tudo sem ler. Os arquivos do projeto final são comentados justamente para essa conferência.</p>
+<h3 id="segurança-privacidade-e-licença-do-material-de-referência"><a class="anchor" href="#segurança-privacidade-e-licença-do-material-de-referência" aria-label="Link direto para esta seção">#</a>Segurança, privacidade e licença do material de referência</h3>
+<ul>
+<li><strong>Nenhum dado real.</strong> Os cursos de exemplo criados por <code>criar_cursos_exemplo</code> são inventados, e nenhum dado pessoal real acompanha o repositório. O CPF aparece só como identificador de estudo, do jeito que o curso desenha: <strong>não use CPF, e-mail, senha ou foto reais</strong> em testes, capturas de tela ou repositórios públicos. Para testar, invente os dados.</li>
+<li><strong>Arquivos fora do Git.</strong> Banco local (<code>db.sqlite3</code>), uploads (<code>media/</code>), segredos (<code>.env</code>) e ambiente virtual (<code>.venv/</code>) ficam ignorados pelo <code>.gitignore</code> (seção 4.8).</li>
+<li><strong>Chave do Django.</strong> A <code>SECRET_KEY</code> que acompanha a referência é uma chave de desenvolvimento, marcada como tal no código, e serve só para estudo no seu computador. Em qualquer uso real, a chave e as outras credenciais têm que vir de variáveis de ambiente, nunca do código versionado. O mesmo vale para a senha do PostgreSQL opcional (seção 4.11).</li>
+<li><strong>Licença.</strong> O material original deste guia e do repositório (texto, código e CSS próprios) é distribuído sob a licença MIT, conforme o arquivo <code>LICENSE</code> do repositório. O curso, seus vídeos, seu material e as marcas do IF Goiano e da Câmara pertencem aos respectivos titulares e <strong>não</strong> estão cobertos por essa licença.</li>
+<li><strong>Testes automatizados.</strong> O repositório tem integração contínua no GitHub Actions (<code>.github/workflows/testes.yml</code>): a cada push ou pull request, ela verifica o projeto, confere as migrations e roda os testes do <code>projeto-final/</code>. Docker não é requisito para seguir o guia. O <code>docker-compose.yml</code> da raiz é só um caminho opcional para subir um PostgreSQL de estudo (seção 4.11).</li>
+</ul>
+<h3 id="regras-de-tradução-válidas-para-o-curso-inteiro"><a class="anchor" href="#regras-de-tradução-válidas-para-o-curso-inteiro" aria-label="Link direto para esta seção">#</a>Regras de tradução válidas para o curso inteiro</h3>
+<ul>
+<li><strong>Prints do PyCharm:</strong> os itens External Libraries, Scratches and Consoles e <code>.idea</code> não existem no VS Code. Ignore os três. A árvore de arquivos é o <strong>Explorer</strong>, primeiro ícone da barra esquerda do VS Code.</li>
+<li><strong>Comandos de Linux viram Windows:</strong> <code>python3</code> vira <code>python</code>; <code>source venv/bin/activate</code> vira <code>.venv\Scripts\Activate.ps1</code>; <code>sudo apt-get</code> não se aplica. No terminal do Windows, os caminhos usam <code>\</code>; dentro do código Python, usam <code>/</code> ou o operador <code>/</code> sobre <code>BASE_DIR</code>.</li>
+<li><strong>O código do material pode vir com erros</strong> (aspas curvas, <code>lang=&quot;en&quot;</code>, rota sem barra final, nomes trocados). Aqui e no repositório, o código já vem corrigido para o Django 5.2. Copie daqui, não do PDF da aula.</li>
+<li>Cada etapa da seção 6 traz <strong>objetivo</strong>, <strong>arquivos</strong>, <strong>passos numerados</strong>, <strong>resultado esperado</strong> e um bloco <strong>Se der errado</strong>. Se o resultado esperado não apareceu, pare e resolva ali mesmo. Erro de ambiente que você deixa para depois vira um erro misterioso três aulas à frente.</li>
+</ul>
+<h3 id="como-executar-o-projeto-final-pronto"><a class="anchor" href="#como-executar-o-projeto-final-pronto" aria-label="Link direto para esta seção">#</a>Como executar o projeto final pronto</h3>
+<p>Se você só quer ver o sistema funcionando, sem montar etapa por etapa:</p>
+<ol>
+<li>Abra a pasta do repositório no VS Code e prepare o ambiente como mostra a seção 4 (ambiente virtual e dependências).</li>
+<li>No terminal, entre na pasta do projeto final: <code>cd projeto-final</code></li>
+<li><p>Crie as tabelas e os cursos de exemplo:</p>
+<figure class="codeblock"><figcaption><span>powershell</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-powershell">python manage.py migrate
+python manage.py criar_cursos_exemplo</code></pre></figure></li>
+<li>Crie um usuário administrador, se quiser acessar o Admin: <code>python manage.py createsuperuser</code></li>
+<li>Suba o servidor de desenvolvimento: <code>python manage.py runserver</code></li>
+<li>Abra <code>http://127.0.0.1:8000/</code> no navegador.</li>
+</ol>
+<aside class="callout callout-success"><p class="callout-label">Resultado esperado</p><p><strong>Resultado esperado:</strong> a página inicial lista os cursos de exemplo, com busca e paginação. O cadastro em <code>/comum/cadastro/</code> cria uma conta de aluno e, depois do login, a dashboard mostra as matrículas.</p></aside>
+<h2 id="3-conceitos-essenciais"><a class="anchor" href="#3-conceitos-essenciais" aria-label="Link direto para esta seção">#</a>3. Conceitos essenciais</h2>
+<p>Aqui vão definições curtas, em linguagem simples. Cada conceito volta a aparecer na etapa em que ele entra em cena pela primeira vez.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Tabela rolável"><table><thead><tr><th scope="col" style="text-align:left">Conceito</th><th scope="col" style="text-align:left">O que é</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Ambiente virtual (venv)</strong></td><td style="text-align:left">Uma pasta (<code>.venv</code>) com uma cópia isolada do Python e das bibliotecas do projeto. Cada projeto tem a sua, para a versão de um não quebrar o outro. Não é código do projeto e nunca vai para o Git.</td></tr><tr><td style="text-align:left"><strong>Projeto Django</strong></td><td style="text-align:left">A configuração geral do sistema: <code>settings.py</code> (as opções), <code>urls.py</code> principal e <code>wsgi.py</code>/<code>asgi.py</code> (a entrada do servidor).</td></tr><tr><td style="text-align:left"><strong>App</strong></td><td style="text-align:left">Um módulo do projeto que cuida de uma área. Aqui são dois: <code>edu</code>, para cursos e matrículas, e <code>comum</code>, para aluno e autenticação. Um projeto pode ter vários apps.</td></tr><tr><td style="text-align:left"><strong>Rota (URL)</strong></td><td style="text-align:left">O endereço de uma página e a ligação dele com uma view, registrada com <code>path(...)</code>. Cada rota tem um <strong>nome</strong> (<code>name=&#x27;home&#x27;</code>), usado nos links. Assim, o endereço pode mudar sem quebrar os templates.</td></tr><tr><td style="text-align:left"><strong>View</strong></td><td style="text-align:left">A função Python que recebe o pedido do navegador, busca ou salva dados e devolve uma resposta — em geral, um template já preenchido.</td></tr><tr><td style="text-align:left"><strong>Model</strong></td><td style="text-align:left">Uma classe Python que representa uma tabela do banco. Cada atributo é uma coluna; cada objeto é uma linha.</td></tr><tr><td style="text-align:left"><strong>Migration</strong></td><td style="text-align:left">O arquivo de receita que traduz mudanças nos models para mudanças nas tabelas. O <code>makemigrations</code> escreve a receita; o <code>migrate</code> aplica no banco.</td></tr><tr><td style="text-align:left"><strong>ORM</strong></td><td style="text-align:left">A camada do Django que transforma código Python (<code>Curso.objects.filter(ativo=True)</code>) em comandos SQL no banco. Quem escreve o SQL é o Django; no seu código, você trabalha com objetos.</td></tr><tr><td style="text-align:left"><strong>Template</strong></td><td style="text-align:left">O arquivo HTML com marcações da linguagem de template do Django (<code>{{ variavel }}</code>, <code>{% for %}</code>, <code>{% url %}</code>). Repare: não é Python dentro do HTML. É uma linguagem própria, com regras próprias.</td></tr><tr><td style="text-align:left"><strong>Contexto</strong></td><td style="text-align:left">O dicionário de dados que a view entrega ao template para ele preencher a página.</td></tr><tr><td style="text-align:left"><strong>Arquivos estáticos</strong></td><td style="text-align:left">CSS, JavaScript, imagens e fontes que acompanham as páginas. Ficam em <code>static/</code> e você aponta para eles com <code>{% static %}</code>.</td></tr><tr><td style="text-align:left"><strong>Mídia</strong></td><td style="text-align:left">Arquivos enviados por usuários, como a foto do aluno e o PPC do curso. Ficam em <code>media/</code>, separados dos estáticos. No banco vai só o caminho do arquivo.</td></tr><tr><td style="text-align:left"><strong>GET</strong></td><td style="text-align:left">Tipo de pedido que coloca os dados na URL. Serve para ler: buscar, filtrar, paginar. A URL pode ser salva e compartilhada.</td></tr><tr><td style="text-align:left"><strong>POST</strong></td><td style="text-align:left">Tipo de pedido que envia os dados no corpo da requisição, fora da URL. Serve para criar ou mudar algo: login, cadastro, matrícula. Senha nunca vai por GET.</td></tr><tr><td style="text-align:left"><strong>CSRF</strong></td><td style="text-align:left">Proteção contra um site malicioso que tenta enviar um formulário fingindo ser você, usando a sua sessão. Todo formulário POST no Django leva <code>{% csrf_token %}</code>; sem o token, o servidor responde 403.</td></tr><tr><td style="text-align:left"><strong>Autenticação</strong></td><td style="text-align:left">Confirmar quem a pessoa é (login e senha). O Django guarda a senha com <strong>hash</strong> (resumo irreversível), nunca em texto puro.</td></tr><tr><td style="text-align:left"><strong>Sessão</strong></td><td style="text-align:left">O registro, no servidor, de que aquela pessoa já fez login. O navegador guarda só um cookie com o identificador da sessão. É a sessão que permite ao menu mostrar &quot;Olá&quot; e à dashboard saber de quem são as matrículas.</td></tr><tr><td style="text-align:left"><strong>Form</strong></td><td style="text-align:left">Uma classe que define um formulário, seus campos e suas validações. Ela valida no servidor e devolve os dados já limpos em <code>cleaned_data</code>.</td></tr><tr><td style="text-align:left"><strong>ModelForm</strong></td><td style="text-align:left">Um form gerado a partir de um model. Tipo, tamanho e opções dos campos vêm do model, sem você repetir as definições.</td></tr><tr><td style="text-align:left"><strong>Paginação</strong></td><td style="text-align:left">Dividir uma lista longa em páginas (por exemplo, 3 cursos por página) e navegar entre elas. A lista precisa estar ordenada antes de paginar.</td></tr><tr><td style="text-align:left"><strong>Admin</strong></td><td style="text-align:left">O painel administrativo pronto do Django (<code>/admin/</code>), para cadastrar, editar, buscar e apagar registros dos models registrados.</td></tr></tbody></table></div>
+<p>O caminho de uma página, do clique até a tela, é sempre o mesmo: <strong>rota → view → model/banco → template → navegador</strong>. Esse é o padrão MVT (Model-View-Template), que o módulo 1 apresenta. É ele que organiza também sistemas grandes, como o SUAP.</p>
+      <section class="done-card" aria-label="Concluir capítulo">
+        <div><h2>Terminou este capítulo?</h2><p>Marque para acompanhar seu caminho na barra lateral. Você pode desmarcar quando quiser revisar.</p></div>
+        <button type="button" class="done-btn" data-done-toggle="comecando" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Marcar como concluído</span></button>
+      </section>
+      <nav class="pager" aria-label="Capítulo anterior e próximo"><a class="pager-card" href="../index.html"><span>← Voltar</span><strong>Página inicial</strong></a><a class="pager-card pager-next" href="ambiente.html"><span>Próximo →</span><strong>Ambiente no Windows 11 com VS Code</strong></a></nav>
+    </div>
+    <aside class="toc" aria-label="Neste capítulo">
+      <p>Neste capítulo</p>
+      <ol><li class="toc-level-2"><a href="#1-público-objetivo-e-pré-requisitos" data-toc-link="1-público-objetivo-e-pré-requisitos">1. Público, objetivo e pré-requisitos</a></li><li class="toc-level-3"><a href="#público" data-toc-link="público">Público</a></li><li class="toc-level-3"><a href="#objetivo" data-toc-link="objetivo">Objetivo</a></li><li class="toc-level-3"><a href="#pré-requisitos" data-toc-link="pré-requisitos">Pré-requisitos</a></li><li class="toc-level-2"><a href="#2-como-usar-este-guia" data-toc-link="2-como-usar-este-guia">2. Como usar este guia</a></li><li class="toc-level-3"><a href="#o-que-há-no-repositório-de-referência" data-toc-link="o-que-há-no-repositório-de-referência">O que há no repositório de referência</a></li><li class="toc-level-3"><a href="#segurança-privacidade-e-licença-do-material-de-referência" data-toc-link="segurança-privacidade-e-licença-do-material-de-referência">Segurança, privacidade e licença do material de referência</a></li><li class="toc-level-3"><a href="#regras-de-tradução-válidas-para-o-curso-inteiro" data-toc-link="regras-de-tradução-válidas-para-o-curso-inteiro">Regras de tradução válidas para o curso inteiro</a></li><li class="toc-level-3"><a href="#como-executar-o-projeto-final-pronto" data-toc-link="como-executar-o-projeto-final-pronto">Como executar o projeto final pronto</a></li><li class="toc-level-2"><a href="#3-conceitos-essenciais" data-toc-link="3-conceitos-essenciais">3. Conceitos essenciais</a></li></ol>
+    </aside>
+  </div>
+</article>
+  </main>
+  <footer class="footer">
+    <p><strong>Guia de estudo independente.</strong> Não é material oficial do IF Goiano nem da Câmara Municipal de Goiânia e não substitui o curso.</p>
+    <p><a href="https://mooc.ifgoiano.edu.br/enrol/index.php?id=394" target="_blank" rel="noopener noreferrer">Curso oficial no IF Goiano</a> · <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados" target="_blank" rel="noopener noreferrer">Repositório de referência</a> · Material original sob licença MIT.</p>
+  </footer>
+</div>
+<button type="button" class="to-top" data-to-top aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
