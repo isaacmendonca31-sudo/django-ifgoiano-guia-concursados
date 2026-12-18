@@ -333,7 +333,9 @@
       : `Faltam ${chapterIds.filter((id) => !done.has(id)).length} capítulo(s). Conclua todos para liberar o certificado com seu nome.`;
     const ctx = certCanvas.getContext("2d");
     const W = 1600, H = 1131;
-    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
+    const grad = ctx.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, "#ffffff"); grad.addColorStop(1, "#eef7f0");
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = "#2f9e41"; ctx.fillRect(0, 0, 92, H); ctx.fillRect(0, H - 26, W, 26);
     ctx.fillStyle = "#ffffff";
     for (let y = 60; y < H - 80; y += 74) { ctx.beginPath(); ctx.roundRect(24, y, 44, 44, 10); ctx.fill(); }
@@ -357,8 +359,11 @@
     ctx.fillText("Certificado de conclusão", W / 2, 355);
     ctx.font = "400 36px 'Segoe UI', sans-serif"; ctx.fillStyle = "#4a554d";
     ctx.fillText("Certificamos que", W / 2, 465);
-    ctx.font = "800 76px 'Segoe UI', sans-serif"; ctx.fillStyle = complete ? "#1e7a34" : "#9aa79d";
+    ctx.font = "italic 800 82px Georgia, 'Times New Roman', serif"; ctx.fillStyle = complete ? "#14532d" : "#9aa79d";
     ctx.fillText(complete ? nome : "— conclua o guia —", W / 2, 575);
+    ctx.strokeStyle = "#2f9e41"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(W / 2 - 340, 612); ctx.lineTo(W / 2 + 340, 612); ctx.stroke();
+    ctx.fillStyle = "#cd191e"; ctx.beginPath(); ctx.arc(W / 2, 612, 8, 0, Math.PI * 2); ctx.fill();
     ctx.font = "400 34px 'Segoe UI', sans-serif"; ctx.fillStyle = "#4a554d";
     ctx.fillText("concluiu os 8 capítulos do guia de estudo do curso", W / 2, 670);
     ctx.fillText("Desenvolvimento Web com Python e Framework Django (IF Goiano),", W / 2, 722);
@@ -367,6 +372,14 @@
     ctx.font = "400 32px 'Segoe UI', sans-serif";
     ctx.fillText(`Goiânia, ${data}`, W / 2, 905);
     ctx.font = "400 26px 'Segoe UI', sans-serif"; ctx.fillStyle = "#7a877d";
+    ctx.save(); ctx.translate(W - 230, H - 250);
+    ctx.fillStyle = "#1e7a34"; ctx.beginPath(); ctx.arc(0, 0, 86, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 3; ctx.setLineDash([6, 6]);
+    ctx.beginPath(); ctx.arc(0, 0, 72, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = "#ffffff"; ctx.font = "800 64px 'Segoe UI', sans-serif"; ctx.textAlign = "center";
+    ctx.fillText("D", 0, 22);
+    ctx.font = "700 19px 'Segoe UI', sans-serif"; ctx.fillText("GUIA DJANGO", 0, 52);
+    ctx.restore(); ctx.textAlign = "center";
     const codigo = [...(nome + (p?.email || ""))].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7)
       .toString(16).toUpperCase().padStart(8, "0");
     ctx.font = "700 30px 'Segoe UI', sans-serif"; ctx.fillStyle = "#1e7a34";

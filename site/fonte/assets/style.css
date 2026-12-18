@@ -735,3 +735,9 @@ details>summary{transition:color .18s ease}
 body.fonte-grande{font-size:19px}
 body.sem-movimento *{transition:none!important;animation:none!important}
 @media(min-width:901px){body.sidebar-collapsed .prefs{display:none}}
+
+/* Luis preferia o botão de tema anterior (ícone, sem deslizante) */
+[data-theme-toggle]{width:auto;height:auto;min-height:44px;border-radius:10px;padding:0 12px}
+[data-theme-toggle]::after{display:none}
+[data-theme-toggle] svg{opacity:1}
+.theme-segmented{display:none}
