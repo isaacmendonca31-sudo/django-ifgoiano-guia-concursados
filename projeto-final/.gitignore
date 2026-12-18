@@ -1,0 +1,18 @@
+# Ambiente virtual: cada máquina cria o seu a partir do requirements.txt.
+.venv/
+venv/
+
+# Banco local de desenvolvimento e arquivos enviados por usuários.
+db.sqlite3
+media/
+
+# Saída do collectstatic (gerada no deploy, não versionada).
+staticfiles/
+
+# Bytecode do Python e caches de ferramentas.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Segredos locais nunca vão para o repositório.
+.env
