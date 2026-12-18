@@ -453,3 +453,70 @@
     });
   });
 })();
+
+  /* Trilha + XP + celebração + checkpoint (Designer) */
+  const xpCheck = new Set(store.get("guia-django-checkpoints", []));
+  const xpTotal = () => done.size * 20 + xpCheck.size * 5;
+  const topbar = document.querySelector(".topbar");
+  if (topbar && !document.querySelector(".xp-pill")) {
+    const pill = document.createElement("span");
+    pill.className = "xp-pill"; pill.textContent = `★ ${xpTotal()} XP`;
+    pill.setAttribute("aria-label", `${xpTotal()} pontos de experiência`);
+    topbar.appendChild(pill);
+  }
+  const rows = $$(".chapter-row");
+  const atual = chapterIds.find((id) => !done.has(id));
+  rows.forEach((row, i) => {
+    const id = chapterIds[i];
+    if (done.has(id)) row.classList.add("is-done");
+    if (id === atual) row.classList.add("is-current");
+  });
+  const QUIZ = {
+    "comecando": ["Qual é a regra de ouro do guia?", ["Avançar mesmo com resultado errado", "Só avançar com o resultado esperado na tela", "Decorar tudo antes de codar"], 1, "Resultado esperado na tela antes de avançar."],
+    "ambiente": ["Sem (.venv) no terminal, você…", ["Roda o comando mesmo assim", "Não roda comando nenhum: ativa o .venv antes", "Apaga o projeto"], 1, "Sem (.venv) ativo, nenhum comando do projeto."],
+    "modulos-1-a-3": ["Quem chama a view?", ["O template", "A rota (URL)", "O banco de dados"], 1, "Rota chama a view, que entrega o template."],
+    "modulo-4-partes-1-a-3": ["O que se repete em toda página fica…", ["Copiado em cada template", "No base.html, com herança", "No Admin"], 1, "Herança: o repetido mora no base.html."],
+    "modulo-4-partes-4-a-7": ["Formulário que muda dados usa…", ["GET sem token", "POST com token CSRF", "Só HTML"], 1, "POST + CSRF protege o envio."],
+    "modulo-4-partes-8-a-11": ["Depois de salvar um formulário válido, o certo é…", ["Ficar na mesma tela sem mensagem", "Mensagem de sucesso e redirecionar", "Apagar os dados"], 1, "Validar, avisar e redirecionar."],
+    "avaliacao-e-suap": ["O curso sozinho te prepara pra manter o SUAP?", ["Sim, totalmente", "Dá a base do Django; SUAP exige estudar o SUAP", "Não ensina nada"], 1, "Base sim, SUAP é estudo próprio."],
+    "adaptacoes-e-erros": ["Travou num erro. Primeiro passo?", ["Reinstalar tudo", "Copiar o nome exato do erro e procurar pelo sintoma", "Ignorar"], 1, "Sintoma exato acha a correção rápido."],
+  };
+  const doneBtn = document.querySelector("[data-done-toggle]");
+  if (doneBtn && QUIZ[doneBtn.dataset.doneToggle]) {
+    const [pergunta, opcoes, certa, explica] = QUIZ[doneBtn.dataset.doneToggle];
+    const box = document.createElement("section");
+    box.className = "checkpoint";
+    box.innerHTML = `<h2>Checkpoint rápido</h2><p><strong>${pergunta}</strong></p>` +
+      opcoes.map((o, i) => `<button type="button" data-op="${i}">${o}</button>`).join("") +
+      `<p data-feedback role="status"></p>`;
+    doneBtn.closest(".done-card")?.before(box);
+    box.addEventListener("click", (ev) => {
+      const b = ev.target.closest("[data-op]"); if (!b) return;
+      const fb = box.querySelector("[data-feedback]");
+      if (Number(b.dataset.op) === certa) {
+        b.classList.add("certa");
+        if (!xpCheck.has(doneBtn.dataset.doneToggle)) {
+          xpCheck.add(doneBtn.dataset.doneToggle);
+          store.set("guia-django-checkpoints", [...xpCheck]);
+          toast("+5 XP — checkpoint certo!");
+        }
+        fb.textContent = `✓ Isso! ${explica}`;
+      } else {
+        b.classList.add("errada");
+        fb.textContent = `Ainda não. ${explica} Tenta de novo.`;
+      }
+    });
+  }
+  $$("[data-done-toggle]").forEach((btn) => btn.addEventListener("click", () => {
+    if (!done.has(btn.dataset.doneToggle)) return;
+    const dlg = document.createElement("dialog");
+    dlg.className = "celebra";
+    const prox = document.querySelector(".pager-next");
+    dlg.innerHTML = `<div style="font-size:3rem">★</div><h2>Capítulo concluído!</h2>` +
+      `<p class="xp-ganho">+20 XP</p><p>${done.size} de ${chapterIds.length} capítulos · ${xpTotal()} XP no total</p>` +
+      (prox ? `<a class="btn btn-primary" href="${prox.getAttribute("href")}">Próximo capítulo</a>` : `<a class="btn btn-primary" href="../certificado.html">Ver meu certificado</a>`) +
+      ` <button type="button" class="btn" data-fecha>Ficar aqui</button>`;
+    document.body.appendChild(dlg);
+    dlg.querySelector("[data-fecha]").addEventListener("click", () => dlg.close());
+    dlg.showModal();
+  }));
