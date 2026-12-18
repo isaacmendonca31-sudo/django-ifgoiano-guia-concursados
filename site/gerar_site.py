@@ -671,7 +671,7 @@ def certificate_page() -> str:
     <button type="button" class="btn" data-cert-share disabled>Compartilhar</button>
     <a class="btn" href="index.html">Voltar aos capítulos</a>
   </div>
-  <p class="login-note">Certificado do guia de estudo independente, gerado no seu navegador com o nome do seu login. Não é certificado oficial do IF Goiano.</p>
+  <p class="login-note">Certificado do guia de estudo independente, gerado no seu navegador com o nome da sua identificação local. Não é certificado oficial do IF Goiano.</p>
 </section>"""
     return shell(title="Certificado · Guia Django", description="Certificado de conclusão do Guia Django para concursados.",
                  prefix="", current=None, main=main, body_class="cert-body")
