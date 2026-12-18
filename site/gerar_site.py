@@ -43,7 +43,7 @@ CHAPTERS = [
     },
     {
         "file": "03-modulos-1-a-3.md", "slug": "modulos-1-a-3", "number": "03",
-        "title": "Primeira página: projeto, rotas e templates", "short": "Módulos 1 a 3",
+        "title": "Primeira página", "short": "Primeira página",
         "kicker": "A base do sistema",
         "summary": "O mapa do projeto final e os primeiros passos: subir o servidor, criar o app edu e trocar a tela padrão por páginas suas com estilo.",
         "scope": "Projeto, rotas, views e templates",
@@ -53,7 +53,7 @@ CHAPTERS = [
     },
     {
         "file": "04-modulo-4-partes-1-a-3.md", "slug": "modulo-4-partes-1-a-3", "number": "04",
-        "title": "Templates e Admin", "short": "Módulo 4 · 4.1 a 4.3",
+        "title": "Templates e Admin", "short": "Templates e Admin",
         "kicker": "Menos repetição, dados na tela",
         "summary": "Herança e partials sem repetir cabeçalho, dados aparecendo na tela, página de detalhe e um Admin configurado para trabalhar de verdade.",
         "scope": "Herança, partials, dados e Admin",
@@ -63,7 +63,7 @@ CHAPTERS = [
     },
     {
         "file": "05-modulo-4-partes-4-a-7.md", "slug": "modulo-4-partes-4-a-7", "number": "05",
-        "title": "Modelos, cadastro e login", "short": "Módulo 4 · 4.4 a 4.7",
+        "title": "Modelos, cadastro e login", "short": "Modelos, cadastro e login",
         "kicker": "Aluno, cursos e formulários",
         "summary": "Aluno ligado ao usuário, modelo Curso com upload, telas de cadastro e login e a diferença prática entre GET, POST e CSRF.",
         "scope": "Relacionamentos, mídia, GET, POST e CSRF",
@@ -73,7 +73,7 @@ CHAPTERS = [
     },
     {
         "file": "06-modulo-4-partes-8-a-11.md", "slug": "modulo-4-partes-8-a-11", "number": "06",
-        "title": "Matrícula, busca e validação", "short": "Módulo 4 · 4.8 a 4.11",
+        "title": "Formulários e listas", "short": "Formulários e listas",
         "kicker": "O sistema funcionando inteiro",
         "summary": "Autenticação, dashboard, matrícula, busca, mensagens, paginação e o cadastro completo com Forms e ModelForms validados.",
         "scope": "Login, matrícula, busca e Forms",
@@ -638,7 +638,7 @@ def home_page(intro_text: str) -> str:
 <li><a class="chapter-row" href="capitulos/{ch['slug']}.html">
   <span class="row-number" aria-hidden="true">{ch['number']}</span>
   <span class="row-text"><strong>{html.escape(ch['title'])}</strong>
-  <span class="row-meta">{html.escape(ch['time'])}</span></span>
+  <span class="row-meta">{html.escape(ch['scope'])}</span></span>
   <span class="row-check" data-check-for="{ch['slug']}" aria-hidden="true">{ICONS['check']}</span>
   <span class="row-arrow" aria-hidden="true">{ICONS['arrow']}</span>
 </a></li>""")
