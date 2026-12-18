@@ -23,7 +23,7 @@ CURSO = "https://mooc.ifgoiano.edu.br/enrol/index.php?id=394"
 CHAPTERS = [
     {
         "file": "01-comecando.md", "slug": "comecando", "number": "01",
-        "title": "Antes de começar: para quem é e como usar", "short": "Antes de começar",
+        "title": "Antes de começar", "short": "Antes de começar",
         "kicker": "Leia antes da primeira aula",
         "summary": "Para quem é o guia, o que você vai construir, como estudar junto dos vídeos e os conceitos que voltam o curso inteiro.",
         "scope": "Público, método e conceitos",
@@ -33,7 +33,7 @@ CHAPTERS = [
     },
     {
         "file": "02-ambiente.md", "slug": "ambiente", "number": "02",
-        "title": "Preparar o computador: Windows, VS Code e .venv", "short": "Preparar o computador",
+        "title": "Preparar o computador", "short": "Preparar o computador",
         "kicker": "Faça uma vez, use em todas as aulas",
         "summary": "Instalar Python e VS Code, criar e ativar o .venv, instalar o Django 5.2 LTS e deixar o banco pronto — sem as versões antigas do material do curso.",
         "scope": "Instalação, .venv e banco",
@@ -43,7 +43,7 @@ CHAPTERS = [
     },
     {
         "file": "03-modulos-1-a-3.md", "slug": "modulos-1-a-3", "number": "03",
-        "title": "Módulos 1 a 3: projeto, rotas e templates", "short": "Módulos 1 a 3",
+        "title": "Primeira página: projeto, rotas e templates", "short": "Módulos 1 a 3",
         "kicker": "A base do sistema",
         "summary": "O mapa do projeto final e os primeiros passos: subir o servidor, criar o app edu e trocar a tela padrão por páginas suas com estilo.",
         "scope": "Projeto, rotas, views e templates",
@@ -53,7 +53,7 @@ CHAPTERS = [
     },
     {
         "file": "04-modulo-4-partes-1-a-3.md", "slug": "modulo-4-partes-1-a-3", "number": "04",
-        "title": "Módulo 4, partes 4.1 a 4.3: templates e Admin", "short": "Módulo 4 · 4.1 a 4.3",
+        "title": "Templates e Admin", "short": "Módulo 4 · 4.1 a 4.3",
         "kicker": "Menos repetição, dados na tela",
         "summary": "Herança e partials sem repetir cabeçalho, dados aparecendo na tela, página de detalhe e um Admin configurado para trabalhar de verdade.",
         "scope": "Herança, partials, dados e Admin",
@@ -63,7 +63,7 @@ CHAPTERS = [
     },
     {
         "file": "05-modulo-4-partes-4-a-7.md", "slug": "modulo-4-partes-4-a-7", "number": "05",
-        "title": "Módulo 4, partes 4.4 a 4.7: modelos, cadastro e login", "short": "Módulo 4 · 4.4 a 4.7",
+        "title": "Modelos, cadastro e login", "short": "Módulo 4 · 4.4 a 4.7",
         "kicker": "Aluno, cursos e formulários",
         "summary": "Aluno ligado ao usuário, modelo Curso com upload, telas de cadastro e login e a diferença prática entre GET, POST e CSRF.",
         "scope": "Relacionamentos, mídia, GET, POST e CSRF",
@@ -73,7 +73,7 @@ CHAPTERS = [
     },
     {
         "file": "06-modulo-4-partes-8-a-11.md", "slug": "modulo-4-partes-8-a-11", "number": "06",
-        "title": "Módulo 4, partes 4.8 a 4.11: matrícula, busca e validação", "short": "Módulo 4 · 4.8 a 4.11",
+        "title": "Matrícula, busca e validação", "short": "Módulo 4 · 4.8 a 4.11",
         "kicker": "O sistema funcionando inteiro",
         "summary": "Autenticação, dashboard, matrícula, busca, mensagens, paginação e o cadastro completo com Forms e ModelForms validados.",
         "scope": "Login, matrícula, busca e Forms",
@@ -83,7 +83,7 @@ CHAPTERS = [
     },
     {
         "file": "07-avaliacao-e-suap.md", "slug": "avaliacao-e-suap", "number": "07",
-        "title": "O curso vale a pena? E o que ele tem a ver com o SUAP", "short": "Avaliação e SUAP",
+        "title": "Avaliação e SUAP", "short": "Avaliação e SUAP",
         "kicker": "Notas, limites e próximos estudos",
         "summary": "Notas por módulo com o porquê de cada uma, pontos fortes, limitações, veredito e o que o curso realmente ajuda a entender do SUAP.",
         "scope": "Notas por módulo, veredito e SUAP",
@@ -93,7 +93,7 @@ CHAPTERS = [
     },
     {
         "file": "08-adaptacoes-e-erros.md", "slug": "adaptacoes-e-erros", "number": "08",
-        "title": "Erros rápidos e o que mudou do curso original", "short": "Erros rápidos",
+        "title": "Erros rápidos", "short": "Erros rápidos",
         "kicker": "Consulta rápida quando algo quebra",
         "summary": "Procure pelo sintoma e ache a causa provável e a correção. Também traz a lista do que foi corrigido em relação ao material do curso.",
         "scope": "Sintomas, correções e adaptações",
