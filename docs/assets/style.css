@@ -758,3 +758,6 @@ body.sem-movimento *{transition:none!important;animation:none!important}
 }
 .login-error{background:#fdecec;color:#8f1216;border:1px solid #f3b8ba;border-radius:10px;padding:10px 12px;font-weight:700}
 @media(max-width:480px){.search-results{top:calc(100% + 6px)}}
+@media(max-width:640px){
+  .search-results{position:fixed;left:12px;right:12px;top:126px;max-height:72vh;overflow:auto;z-index:90}
+}
