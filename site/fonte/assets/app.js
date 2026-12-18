@@ -12,6 +12,7 @@
   const normalize = (s) => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const escapeHtml = (s) => s.replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const prefix = document.body.dataset.current === "inicio" ? "" : "../";
+  const scrollBehavior = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
 
   /* Tema */
   const themeBtn = $("[data-theme-toggle]");
@@ -32,11 +33,12 @@
   const LAYOUT_KEY = "guia-django-layout-v2";
   const LIMITS = { left: { min: 220, max: 360, def: 264 }, toc: { min: 180, max: 340, def: 240 } };
   const clampW = (side, w) => Math.round(Math.min(LIMITS[side].max, Math.max(LIMITS[side].min, w)));
-  const savedLayout = store.get(LAYOUT_KEY, null);
+  const rawLayout = store.get(LAYOUT_KEY, null);
+  const savedLayout = rawLayout && typeof rawLayout === "object" && !Array.isArray(rawLayout) ? rawLayout : null;
   const layout = {
-    leftW: clampW("left", savedLayout?.leftW || LIMITS.left.def),
+    leftW: clampW("left", Number(savedLayout?.leftW) || LIMITS.left.def),
     leftCollapsed: Boolean(savedLayout?.leftCollapsed),
-    tocW: clampW("toc", savedLayout?.tocW || LIMITS.toc.def),
+    tocW: clampW("toc", Number(savedLayout?.tocW) || LIMITS.toc.def),
     // Em telas médias, sem preferência salva, o sumário começa recolhido.
     tocCollapsed: savedLayout ? Boolean(savedLayout.tocCollapsed)
       : window.innerWidth <= 1180 && window.innerWidth > 900,
@@ -44,6 +46,8 @@
   const collapseLeftBtn = $("[data-collapse-left]");
   const collapseTocBtn = $("[data-collapse-toc]");
   const focusBtn = $("[data-focus-toggle]");
+  const hasToc = Boolean($(".toc"));
+  let focusActive = false;
   const applyLayout = (save = true) => {
     document.documentElement.style.setProperty("--sidebar-w", `${layout.leftW}px`);
     document.documentElement.style.setProperty("--toc-w", `${layout.tocW}px`);
@@ -55,28 +59,30 @@
     collapseTocBtn?.setAttribute("aria-expanded", String(!layout.tocCollapsed));
     collapseTocBtn?.setAttribute("aria-label", layout.tocCollapsed ? "Expandir sumário" : "Recolher sumário");
     collapseTocBtn?.setAttribute("title", layout.tocCollapsed ? "Expandir sumário" : "Recolher sumário");
-    const both = layout.leftCollapsed && layout.tocCollapsed;
-    focusBtn?.setAttribute("aria-pressed", String(both));
-    focusBtn?.setAttribute("aria-label", both ? "Sair do modo foco" : "Modo foco: recolher as barras laterais");
+    focusBtn?.setAttribute("aria-pressed", String(focusActive));
+    focusBtn?.setAttribute("aria-label", focusActive ? "Sair do modo foco" : "Modo foco: recolher as barras laterais");
+    focusBtn?.setAttribute("title", focusActive ? "Sair do modo foco" : "Modo foco");
     $$("[data-resize]").forEach((h) => {
       const side = h.dataset.resize;
       h.setAttribute("aria-valuenow", String(side === "left" ? layout.leftW : layout.tocW));
     });
     if (save) store.set(LAYOUT_KEY, layout);
   };
-  collapseLeftBtn?.addEventListener("click", () => { layout.leftCollapsed = !layout.leftCollapsed; applyLayout(); });
-  collapseTocBtn?.addEventListener("click", () => { layout.tocCollapsed = !layout.tocCollapsed; applyLayout(); });
+  collapseLeftBtn?.addEventListener("click", () => { focusActive = false; layout.leftCollapsed = !layout.leftCollapsed; applyLayout(); });
+  collapseTocBtn?.addEventListener("click", () => { focusActive = false; layout.tocCollapsed = !layout.tocCollapsed; applyLayout(); });
   let beforeFocus = null;
   focusBtn?.addEventListener("click", () => {
-    if (layout.leftCollapsed && layout.tocCollapsed) {
+    if (focusActive) {
       const prev = beforeFocus || { leftCollapsed: false, tocCollapsed: false };
       layout.leftCollapsed = prev.leftCollapsed;
-      layout.tocCollapsed = prev.tocCollapsed;
+      if (hasToc) layout.tocCollapsed = prev.tocCollapsed;
       beforeFocus = null;
+      focusActive = false;
     } else {
       beforeFocus = { leftCollapsed: layout.leftCollapsed, tocCollapsed: layout.tocCollapsed };
       layout.leftCollapsed = true;
-      layout.tocCollapsed = true;
+      if (hasToc) layout.tocCollapsed = true;
+      focusActive = true;
     }
     applyLayout();
   });
@@ -92,6 +98,7 @@
       const move = (e) => {
         const delta = e.clientX - startX;
         const next = clampW(side, side === "left" ? startW + delta : startW - delta);
+        focusActive = false;
         if (side === "left") { layout.leftW = next; layout.leftCollapsed = false; }
         else { layout.tocW = next; layout.tocCollapsed = false; }
         applyLayout(false);
@@ -108,6 +115,7 @@
       handle.addEventListener("pointercancel", up);
     });
     handle.addEventListener("dblclick", () => {
+      focusActive = false;
       if (side === "left") { layout.leftW = LIMITS.left.def; layout.leftCollapsed = false; }
       else { layout.tocW = LIMITS.toc.def; layout.tocCollapsed = false; }
       applyLayout();
@@ -129,6 +137,10 @@
         if (side === "left") layout.leftCollapsed = !layout.leftCollapsed;
         else layout.tocCollapsed = !layout.tocCollapsed;
       } else handled = false;
+      if (handled && event.key !== "Enter" && event.key !== " ") {
+        focusActive = false;
+        if (side === "left") layout.leftCollapsed = false; else layout.tocCollapsed = false;
+      }
       if (handled) { event.preventDefault(); applyLayout(); }
     });
   });
@@ -143,29 +155,52 @@
     if (scrim) scrim.hidden = !anyOpen;
     document.body.style.overflow = anyOpen ? "hidden" : "";
   };
-  const setMenu = (open) => {
+  const setMenu = (open, returnFocus = true) => {
+    const wasOpen = document.body.classList.contains("menu-open");
+    if (open) setTocDrawer(false, false);
     document.body.classList.toggle("menu-open", open);
     openBtn?.setAttribute("aria-expanded", String(open));
     syncScrim();
     if (open) $(".sidebar .nav-link.is-current, .sidebar .nav-link")?.focus();
+    else if (wasOpen && returnFocus) openBtn?.focus();
   };
-  const setTocDrawer = (open) => {
+  const setTocDrawer = (open, returnFocus = true) => {
+    const wasOpen = document.body.classList.contains("toc-open");
+    if (open && document.body.classList.contains("menu-open")) setMenu(false, false);
     document.body.classList.toggle("toc-open", open);
     tocOpenBtn?.setAttribute("aria-expanded", String(open));
     syncScrim();
     if (open) $("[data-close-toc]")?.focus();
+    else if (wasOpen && returnFocus) tocOpenBtn?.focus();
   };
+  const trapDrawerTab = (event) => {
+    if (event.key !== "Tab") return;
+    const drawer = document.body.classList.contains("menu-open") ? $(".sidebar")
+      : document.body.classList.contains("toc-open") ? $(".toc") : null;
+    if (!drawer) return;
+    const focusable = $$("a[href], button:not([disabled]), [tabindex]:not([tabindex='-1'])", drawer)
+      .filter((el) => el.offsetParent !== null);
+    if (!focusable.length) return;
+    const first = focusable[0], last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  };
+  document.addEventListener("keydown", trapDrawerTab);
+  window.matchMedia("(min-width: 901px)").addEventListener?.("change", (event) => {
+    if (event.matches) { setMenu(false, false); setTocDrawer(false, false); }
+  });
   openBtn?.addEventListener("click", () => setMenu(true));
   scrim?.addEventListener("click", () => { setMenu(false); setTocDrawer(false); });
-  $$(".sidebar a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  $$(".sidebar a").forEach((a) => a.addEventListener("click", () => setMenu(false, false)));
   tocOpenBtn?.addEventListener("click", () => setTocDrawer(true));
   $("[data-close-toc]")?.addEventListener("click", () => setTocDrawer(false));
-  $$(".toc a").forEach((a) => a.addEventListener("click", () => setTocDrawer(false)));
+  $$(".toc a").forEach((a) => a.addEventListener("click", () => setTocDrawer(false, false)));
 
   /* Progresso de capítulos */
   const DONE_KEY = "guia-django-concluidos";
   const chapterIds = ["comecando","ambiente","modulos-1-a-3","modulo-4-partes-1-a-3","modulo-4-partes-4-a-7","modulo-4-partes-8-a-11","avaliacao-e-suap","adaptacoes-e-erros"];
-  let done = new Set(store.get(DONE_KEY, []));
+  const savedDone = store.get(DONE_KEY, []);
+  let done = new Set(Array.isArray(savedDone) ? savedDone.filter((id) => chapterIds.includes(id)) : []);
   const renderProgress = () => {
     const count = chapterIds.filter((id) => done.has(id)).length;
     $$("[data-check-for]").forEach((el) => el.classList.toggle("is-done", done.has(el.dataset.checkFor)));
@@ -193,7 +228,9 @@
   /* Copiar código */
   $$("[data-copy]").forEach((btn) => btn.addEventListener("click", async () => {
     const code = btn.closest(".codeblock")?.querySelector("code")?.innerText || "";
-    const original = btn.textContent;
+    const original = btn.dataset.originalLabel || btn.textContent;
+    btn.dataset.originalLabel = original;
+    clearTimeout(Number(btn.dataset.copyTimer || 0));
     try {
       if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(code);
       else {
@@ -204,7 +241,7 @@
       btn.textContent = "Copiado ✓";
     } catch (_) { btn.textContent = "Não consegui copiar"; }
     btn.classList.add("is-copied");
-    setTimeout(() => { btn.textContent = original; btn.classList.remove("is-copied"); }, 1800);
+    btn.dataset.copyTimer = String(setTimeout(() => { btn.textContent = original; btn.classList.remove("is-copied"); }, 1800));
   }));
 
   /* Busca instantânea */
@@ -214,12 +251,14 @@
   let activeIndex = -1;
   let currentResults = [];
 
+  const accentPattern = (term) => [...normalize(term)].map((ch) => ({
+    a: "[aáàâãä]", e: "[eéèêë]", i: "[iíìîï]", o: "[oóòôõö]", u: "[uúùûü]", c: "[cç]", n: "[nñ]",
+  }[ch] || ch.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))).join("");
   const highlight = (text, terms) => {
     let out = escapeHtml(text);
     terms.forEach((term) => {
       if (!term) return;
-      const pattern = new RegExp(`(${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "ig");
-      out = out.replace(pattern, "<mark>$1</mark>");
+      out = out.replace(new RegExp(`(${accentPattern(term)})`, "ig"), "<mark>$1</mark>");
     });
     return out;
   };
@@ -237,6 +276,7 @@
     if (!resultsBox || !input) return;
     resultsBox.hidden = true;
     input.setAttribute("aria-expanded", "false");
+    input.removeAttribute("aria-activedescendant");
     activeIndex = -1;
   };
   const renderSearch = () => {
@@ -251,10 +291,10 @@
       const text = normalize(entry.text);
       let score = 0;
       for (const term of normalizedTerms) {
+        if (!title.includes(term) && !chapter.includes(term) && !text.includes(term)) return { entry, score: 0 };
         if (title.includes(term)) score += 12;
         if (chapter.includes(term)) score += 5;
         if (text.includes(term)) score += 2;
-        else score -= 8;
       }
       if (title.includes(normalize(query))) score += 14;
       return { entry, score };
@@ -263,7 +303,7 @@
     activeIndex = currentResults.length ? 0 : -1;
     resultsBox.innerHTML = currentResults.length
       ? currentResults.map((entry, i) => `
-        <a class="search-result${i === activeIndex ? " is-active" : ""}" role="option" aria-selected="${i === activeIndex}" href="${prefix}${escapeHtml(entry.url)}">
+        <a id="resultado-busca-${i}" class="search-result${i === activeIndex ? " is-active" : ""}" role="option" aria-selected="${i === activeIndex}" href="${prefix}${escapeHtml(entry.url)}">
           <small>${escapeHtml(entry.chapter)}</small>
           <strong>${highlight(entry.title, terms)}</strong>
           <span>${highlight(snippetFor(entry, terms), terms)}</span>
@@ -271,6 +311,8 @@
       : `<div class="search-empty">Nada por aqui com “${escapeHtml(query)}”. Tente o nome do erro ou do conceito.</div>`;
     resultsBox.hidden = false;
     input.setAttribute("aria-expanded", "true");
+    if (activeIndex >= 0) input.setAttribute("aria-activedescendant", `resultado-busca-${activeIndex}`);
+    else input.removeAttribute("aria-activedescendant");
   };
   input?.addEventListener("input", renderSearch);
   input?.addEventListener("focus", () => { if (input.value.trim().length >= 2) renderSearch(); });
@@ -284,6 +326,7 @@
         link.classList.toggle("is-active", i === activeIndex);
         link.setAttribute("aria-selected", String(i === activeIndex));
       });
+      input.setAttribute("aria-activedescendant", links[activeIndex].id);
       links[activeIndex].scrollIntoView({ block: "nearest" });
     } else if (event.key === "Enter" && activeIndex >= 0 && links[activeIndex]) {
       event.preventDefault();
@@ -300,7 +343,7 @@
     input.value = btn.dataset.searchTerm;
     input.focus();
     renderSearch();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: scrollBehavior() });
   }));
 
   /* Atalhos */
@@ -321,7 +364,7 @@
   };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
-  toTop?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  toTop?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: scrollBehavior() }));
 
   /* Destacar seção atual no sumário */
   const tocLinks = new Map($$("[data-toc-link]").map((a) => [a.dataset.tocLink, a]));
@@ -329,8 +372,10 @@
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        tocLinks.forEach((link) => link.classList.remove("is-active"));
-        tocLinks.get(entry.target.id)?.classList.add("is-active");
+        tocLinks.forEach((link) => { link.classList.remove("is-active"); link.removeAttribute("aria-current"); });
+        const active = tocLinks.get(entry.target.id);
+        active?.classList.add("is-active");
+        active?.setAttribute("aria-current", "location");
       });
     }, { rootMargin: "-18% 0px -72% 0px" });
     tocLinks.forEach((_, id) => { const el = document.getElementById(id); if (el) observer.observe(el); });
