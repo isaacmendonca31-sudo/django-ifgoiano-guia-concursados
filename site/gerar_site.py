@@ -247,7 +247,7 @@ def render_blocks(lines: list[str], offset: int = 0, in_list: bool = False) -> s
             anchor = slugify(title)
             out.append(
                 f'<h{level} id="{anchor}"><a class="anchor" href="#{anchor}" '
-                f'aria-label="Link direto para esta seção">#</a>{inline(title)}</h{level}>'
+                f'aria-label="Link direto para {html.escape(title, quote=True)}">#</a>{inline(title)}</h{level}>'
             )
             i += 1
             continue
@@ -287,7 +287,7 @@ def render_blocks(lines: list[str], offset: int = 0, in_list: bool = False) -> s
                 for idx, cell in enumerate(row):
                     align = aligns[idx] if idx < len(aligns) else "left"
                     if re.fullmatch(r"[1-5]", cell):
-                        cells.append(f'<td style="text-align:{align}"><span class="score score-{cell}" aria-label="nota {cell} de 5">{cell}</span></td>')
+                        cells.append(f'<td style="text-align:{align}"><span class="score score-{cell}" role="img" aria-label="nota {cell} de 5">{cell}</span></td>')
                     else:
                         cells.append(f'<td style="text-align:{align}">{inline(cell)}</td>')
                 body_rows.append("<tr>" + "".join(cells) + "</tr>")
@@ -423,7 +423,7 @@ def sidebar(prefix: str, current: str | None) -> str:
         (CURSO, "Curso oficial"),
     ]
     links_html = "".join(
-        f'<a href="{url}" target="_blank" rel="noopener noreferrer" title="{name} (abre em nova aba)"><span class="nav-label">{name}</span>{ICONS["external"]}</a>'
+        f'<a href="{url}" target="_blank" rel="noopener noreferrer" aria-label="{name} (abre em nova aba)" title="{name} (abre em nova aba)"><span class="nav-label">{name}</span>{ICONS["external"]}</a>'
         for url, name in links
     )
     return f"""
@@ -451,7 +451,7 @@ def shell(*, title: str, description: str, prefix: str, current: str | None, mai
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(description, quote=True)}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='10' fill='%2314532d'/%3E%3Cpath d='M15 13v18M15 13h7a9 9 0 0 1 0 18h-7' fill='none' stroke='%23ffffff' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
-<script>try{{var t=localStorage.getItem('guia-django-tema');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';var l=JSON.parse(localStorage.getItem('guia-django-layout-v2')||'null');if(l){{if(l.leftW)document.documentElement.style.setProperty('--sidebar-w',l.leftW+'px');if(l.tocW)document.documentElement.style.setProperty('--toc-w',l.tocW+'px');}}}}catch(e){{}}</script>
+<script>try{{var t=localStorage.getItem('guia-django-tema');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';var l=JSON.parse(localStorage.getItem('guia-django-layout-v2')||'null');if(l&&typeof l==='object'){{var lw=Math.min(360,Math.max(220,Number(l.leftW)||264));var tw=Math.min(340,Math.max(180,Number(l.tocW)||240));document.documentElement.style.setProperty('--sidebar-w',lw+'px');document.documentElement.style.setProperty('--toc-w',tw+'px');}}}}catch(e){{}}</script>
 <link rel="stylesheet" href="{prefix}assets/style.css">
 </head>
 <body class="{body_class}" data-current="{current or 'inicio'}">
@@ -465,14 +465,14 @@ def shell(*, title: str, description: str, prefix: str, current: str | None, mai
     <div class="search" role="search">
       <label class="sr-only" for="busca">Buscar no guia</label>
       {ICONS['search']}
-      <input id="busca" type="search" placeholder="Buscar no guia…" autocomplete="off" aria-expanded="false" aria-controls="resultados-busca">
+      <input id="busca" type="search" placeholder="Buscar no guia…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="resultados-busca">
       <kbd aria-hidden="true">/</kbd>
       <div class="search-results" id="resultados-busca" role="listbox" aria-label="Resultados da busca" hidden></div>
     </div>
     <button type="button" class="icon-btn" data-focus-toggle aria-pressed="false" aria-label="Modo foco: recolher as barras laterais" title="Modo foco">{ICONS['focus']}</button>
     <button type="button" class="icon-btn" data-theme-toggle aria-label="Alternar tema claro e escuro">{ICONS['theme']}</button>
   </header>
-  <main id="conteudo" class="main">
+  <main id="conteudo" class="main" tabindex="-1">
 {main}
   </main>
   <footer class="footer">
