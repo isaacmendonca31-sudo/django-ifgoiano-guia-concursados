@@ -467,6 +467,11 @@ def sidebar(prefix: str, current: str | None) -> str:
     <button type="button" data-theme-set="light">Claro</button>
     <button type="button" data-theme-set="dark">Escuro</button>
   </div>
+  <details class="prefs"><summary>Personalizar</summary>
+    <label class="pref-row"><span>Texto maior</span><button type="button" class="switch" role="switch" aria-checked="false" data-pref="fonte-grande" aria-label="Texto maior"></button></label>
+    <label class="pref-row"><span>Reduzir movimento</span><button type="button" class="switch" role="switch" aria-checked="false" data-pref="sem-movimento" aria-label="Reduzir movimento"></button></label>
+    <p class="login-note">Tema, sidebar, progresso e estas preferências ficam salvos neste navegador.</p>
+  </details>
   <div class="sidebar-links">
     <a href="{prefix}certificado.html">Certificado de conclusão</a>
     <a href="{REPO}" target="_blank" rel="noopener noreferrer" aria-label="Repositório no GitHub (abre em nova aba)">Repositório no GitHub {ICONS['external']}</a>

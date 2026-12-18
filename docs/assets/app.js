@@ -388,4 +388,20 @@
       else dl?.click();
     });
   }
+
+  /* Preferências pessoais salvas */
+  const prefs = store.get("guia-django-prefs", {});
+  $$("[data-pref]").forEach((btn) => {
+    const key = btn.dataset.pref;
+    const apply = () => {
+      btn.setAttribute("aria-checked", String(Boolean(prefs[key])));
+      document.body.classList.toggle(key, Boolean(prefs[key]));
+    };
+    apply();
+    btn.addEventListener("click", () => {
+      prefs[key] = !prefs[key];
+      store.set("guia-django-prefs", prefs);
+      apply();
+    });
+  });
 })();
