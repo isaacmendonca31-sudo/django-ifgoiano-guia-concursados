@@ -450,7 +450,7 @@ def sidebar(prefix: str, current: str | None) -> str:
     for ch in CHAPTERS:
         cur = ' aria-current="page"' if current == ch["slug"] else ""
         items.append(
-            f'<li><a class="nav-link{" is-current" if current == ch["slug"] else ""}" href="{prefix}capitulos/{ch["slug"]}.html" title="{html.escape(ch["short"])}"{cur}>'
+            f'<li><a class="nav-link{" is-current" if current == ch["slug"] else ""}" href="{prefix}capitulos/{ch["slug"]}.html" title="{html.escape(ch["short"])}" aria-label="Capítulo {ch["number"]}: {html.escape(ch["short"])}" data-tooltip="{html.escape(ch["short"])}"{cur}>'
             f'<span class="nav-num">{ch["number"]}</span><span class="nav-label">{html.escape(ch["short"])}</span>'
             f'<span class="nav-check" data-check-for="{ch["slug"]}" aria-hidden="true">{ICONS["check"]}</span></a></li>'
         )
@@ -493,7 +493,7 @@ def shell(*, title: str, description: str, prefix: str, current: str | None, mai
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(description, quote=True)}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='11' fill='%230f4c9c'/%3E%3Cpath d='M14 11v22M14 11h8a11 11 0 0 1 0 22h-8' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2044%2044%27%3E%3Crect%20width%3D%2744%27%20height%3D%2744%27%20rx%3D%2711%27%20fill%3D%27%232f9e41%27%2F%3E%3Cg%20fill%3D%27%23ffffff%27%3E%3Crect%20x%3D%279%27%20y%3D%279%27%20width%3D%278%27%20height%3D%278%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%2719%27%20y%3D%279%27%20width%3D%278%27%20height%3D%278%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%279%27%20y%3D%2719%27%20width%3D%278%27%20height%3D%278%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%2729%27%20y%3D%2719%27%20width%3D%278%27%20height%3D%278%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%279%27%20y%3D%2729%27%20width%3D%278%27%20height%3D%278%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%2719%27%20y%3D%2729%27%20width%3D%278%27%20height%3D%278%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%2729%27%20y%3D%2729%27%20width%3D%278%27%20height%3D%278%27%20rx%3D%272%27%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2733%27%20cy%3D%2713%27%20r%3D%274.5%27%20fill%3D%27%23cd191e%27%2F%3E%3C%2Fsvg%3E">
 <script>try{{var t=localStorage.getItem('guia-django-tema');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}}catch(e){{}}</script>
 <link rel="stylesheet" href="{prefix}assets/style.css">
 </head>
@@ -513,7 +513,7 @@ def shell(*, title: str, description: str, prefix: str, current: str | None, mai
       <div class="search-results" id="resultados-busca" role="listbox" aria-label="Resultados da busca" hidden></div>
     </div>
     <button type="button" class="icon-btn collapse-btn" data-collapse-sidebar aria-label="Minimizar barra lateral" aria-pressed="false" title="Minimizar barra lateral">⇤</button>
-    <button type="button" class="login-btn" data-open-login>Entrar</button>
+    <button type="button" class="login-btn" data-open-login aria-label="Meu progresso e identificação local">Meu progresso</button>
     <button type="button" class="icon-btn" data-theme-toggle aria-label="Alternar tema claro e escuro">{ICONS['theme']}</button>
   </header>
   <main id="conteudo" class="main">
@@ -532,10 +532,11 @@ def shell(*, title: str, description: str, prefix: str, current: str | None, mai
     <label>Nome<input name="nome" autocomplete="name" placeholder="Seu nome" required></label>
     <label>E-mail do IFG<input name="email" type="email" autocomplete="email" placeholder="seu.nome@ifgoiano.edu.br" required></label>
     <div class="login-actions">
+      <p class="login-error" data-login-error role="alert" hidden></p>
       <button type="submit" class="btn btn-primary login-submit">Salvar meu progresso</button>
       <button type="button" class="btn" data-close-login>Cancelar</button>
     </div>
-    <details class="login-how"><summary>Como funciona o login</summary><p class="login-note">Login oficial do IFG (Google institucional/SUAP) exige registro OAuth da instituição e um servidor para validar — o caminho está documentado no README. Aqui, nada sai do seu navegador e nenhuma senha é pedida ou guardada.</p></details>
+    <details class="login-how"><summary>Como funciona a identificação</summary><p class="login-note">Login oficial do IFG (Google institucional/SUAP) exige registro OAuth da instituição e um servidor para validar — o caminho está documentado no README. Aqui, nada sai do seu navegador e nenhuma senha é pedida ou guardada.</p></details>
     <div class="login-extra" data-login-extra hidden>
       <button type="button" class="btn" data-export-progress>Exportar progresso</button>
       <label class="btn import-btn">Importar progresso<input type="file" accept="application/json" data-import-progress hidden></label>

@@ -260,7 +260,7 @@
     const p = store.get("guia-django-perfil", null);
     if (loginBtn) loginBtn.textContent = p?.nome
       ? `${p.nome.split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase()} · Olá, ${p.nome.split(" ")[0]}`
-      : "Entrar";
+      : "Meu progresso";
     if (loginExtra) loginExtra.hidden = !p;
     if (p && loginForm) { loginForm.nome.value = p.nome || ""; loginForm.email.value = p.email || ""; }
   };
@@ -271,7 +271,9 @@
     const nome = loginForm.nome.value.trim().slice(0, 80);
     const email = loginForm.email.value.trim().toLowerCase().slice(0, 120);
     if (!nome || !/^[a-z0-9._%+-]+@([a-z0-9-]+\.)*ifgoiano\.edu\.br$/.test(email)) {
-      alert("Use seu e-mail institucional do IFG (@ifgoiano.edu.br)."); return;
+      const err = $("[data-login-error]");
+      if (err) { err.textContent = "Use seu e-mail institucional do IFG (@ifgoiano.edu.br)."; err.hidden = false; }
+      return;
     }
     const key = `guia-django-concluidos:${email}`;
     const saved = new Set(store.get(key, []));
@@ -339,11 +341,10 @@
     ctx.fillStyle = "#2f9e41"; ctx.fillRect(0, 0, 92, H); ctx.fillRect(0, H - 26, W, 26);
     ctx.fillStyle = "#ffffff";
     for (let y = 60; y < H - 80; y += 74) { ctx.beginPath(); ctx.roundRect(24, y, 44, 44, 10); ctx.fill(); }
-    ctx.fillStyle = "#cd191e"; ctx.beginPath(); ctx.arc(46, 82, 15, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = "#2f9e41"; ctx.lineWidth = 6; ctx.strokeRect(120, 36, W - 156, H - 98);
+        ctx.strokeStyle = "#2f9e41"; ctx.lineWidth = 6; ctx.strokeRect(120, 36, W - 156, H - 98);
     ctx.strokeStyle = "#cfe8d4"; ctx.lineWidth = 3; ctx.strokeRect(58, 58, W - 116, H - 116);
     // D modular
-    const mx = 120, my = 110, m = 34, g = 7;
+    const mx = 185, my = 115, m = 34, g = 7;
     ctx.fillStyle = "#2f9e41";
     ctx.beginPath(); ctx.roundRect(mx - 18, my - 18, m * 3 + g * 2 + 36, m * 3 + g * 2 + 36, 26); ctx.fill();
     ctx.fillStyle = "#ffffff";
@@ -380,10 +381,6 @@
     ctx.fillText("D", 0, 22);
     ctx.font = "700 19px 'Segoe UI', sans-serif"; ctx.fillText("GUIA DJANGO", 0, 52);
     ctx.restore(); ctx.textAlign = "center";
-    const codigo = [...(nome + (p?.email || ""))].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7)
-      .toString(16).toUpperCase().padStart(8, "0");
-    ctx.font = "700 30px 'Segoe UI', sans-serif"; ctx.fillStyle = "#1e7a34";
-    ctx.fillText(`Código de verificação: GD-${codigo}`, W / 2, 945);
     ctx.font = "700 32px 'Segoe UI', sans-serif"; ctx.fillStyle = "#4a554d";
     ctx.fillText("Conclusão autodeclarada no guia de estudo independente.", W / 2, 1000);
     ctx.fillText("Não é certificado oficial do IF Goiano.", W / 2, 1042);
