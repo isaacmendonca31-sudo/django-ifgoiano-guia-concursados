@@ -27,3 +27,10 @@ E abra <http://127.0.0.1:8000/>.
 Não edite os HTML de `docs/` na mão: a próxima geração sobrescreve. Edite
 os capítulos em `site/fonte/`, o CSS/JS em `site/fonte/assets/` ou o modelo
 em `site/gerar_site.py`, gere de novo e publique a pasta `docs/` atualizada.
+
+## Leitura ajustável
+
+No computador, a barra de capítulos e o sumário “Nesta página” podem ser
+recolhidos pelos botões nas próprias barras e redimensionados arrastando a
+borda. O botão de modo foco no topo recolhe as duas de uma vez. Larguras e
+estados ficam salvos no navegador; duplo clique na borda restaura o padrão.

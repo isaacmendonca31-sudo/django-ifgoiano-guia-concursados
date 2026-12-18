@@ -383,7 +383,7 @@ def search_entries(chapter: dict, text: str) -> list[dict]:
     return entries
 
 
-LOGO = """<svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="11"/><path d="M14 12v20M14 12h7.5a10 10 0 0 1 0 20H14" fill="none"/><circle cx="32" cy="31" r="2.6"/></svg>"""
+LOGO = """<svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true"><rect x="3" y="3" width="38" height="38" rx="10"/><path d="M15 13v18M15 13h7a9 9 0 0 1 0 18h-7" fill="none"/></svg>"""
 
 ICONS = {
     "menu": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
@@ -393,6 +393,11 @@ ICONS = {
     "arrow": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>',
     "external": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg>',
     "top": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>',
+    "collapse-left": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6M20 5v14"/></svg>',
+    "collapse-right": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6M4 5v14"/></svg>',
+    "focus": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
+    "toc": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>',
+    "close": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>',
 }
 
 
@@ -400,34 +405,42 @@ def sidebar(prefix: str, current: str | None) -> str:
     items = []
     home_current = ' aria-current="page"' if current is None else ""
     items.append(
-        f'<li><a class="nav-link{" is-current" if current is None else ""}" href="{prefix}index.html"{home_current}>'
-        f'<span class="nav-num">⌂</span><span>Início</span><span class="nav-check" data-check-for="inicio" aria-hidden="true">{ICONS["check"]}</span></a></li>'
+        f'<li><a class="nav-link{" is-current" if current is None else ""}" href="{prefix}index.html"{home_current} aria-label="Início" title="Início">'
+        f'<span class="nav-num" aria-hidden="true">⌂</span><span class="nav-label">Início</span></a></li>'
     )
     for ch in CHAPTERS:
         cur = ' aria-current="page"' if current == ch["slug"] else ""
+        label = html.escape(ch["short"])
         items.append(
-            f'<li><a class="nav-link{" is-current" if current == ch["slug"] else ""}" href="{prefix}capitulos/{ch["slug"]}.html"{cur}>'
-            f'<span class="nav-num">{ch["number"]}</span><span>{html.escape(ch["short"])}</span>'
+            f'<li><a class="nav-link{" is-current" if current == ch["slug"] else ""}" href="{prefix}capitulos/{ch["slug"]}.html"{cur} aria-label="Capítulo {ch["number"]}: {label}" title="Capítulo {ch["number"]}: {label}">'
+            f'<span class="nav-num" aria-hidden="true">{ch["number"]}</span><span class="nav-label">{label}</span>'
             f'<span class="nav-check" data-check-for="{ch["slug"]}" aria-hidden="true">{ICONS["check"]}</span></a></li>'
         )
+    links = [
+        (REPO, "Repositório"),
+        (f"{REPO}/tree/main/projeto-final", "Projeto final"),
+        (f"{REPO}/tree/main/etapas", "Código por etapa"),
+        (CURSO, "Curso oficial"),
+    ]
+    links_html = "".join(
+        f'<a href="{url}" target="_blank" rel="noopener noreferrer" title="{name} (abre em nova aba)"><span class="nav-label">{name}</span>{ICONS["external"]}</a>'
+        for url, name in links
+    )
     return f"""
 <aside class="sidebar" id="sidebar" aria-label="Capítulos do guia">
-  <a class="brand" href="{prefix}index.html">{LOGO}<span><strong>Guia Django</strong><small>IF Goiano · VS Code</small></span></a>
-  <div class="progress-card">
-    <div class="progress-head"><span>Seu caminho</span><strong data-progress-label>0 de {len(CHAPTERS)} capítulos</strong></div>
-    <div class="progress-track" role="progressbar" aria-label="Progresso nos capítulos" aria-valuemin="0" aria-valuemax="{len(CHAPTERS)}" aria-valuenow="0" data-progress-bar><span></span></div>
-    <p>Marque cada capítulo ao terminar. Fica salvo neste navegador.</p>
+  <div class="sidebar-head">
+    <a class="brand" href="{prefix}index.html" aria-label="Guia Django, página inicial">{LOGO}<span class="brand-text"><strong>Guia Django</strong><small>IF Goiano · VS Code</small></span></a>
+    <button type="button" class="rail-btn" data-collapse-left aria-expanded="true" aria-controls="sidebar" aria-label="Recolher barra de capítulos" title="Recolher capítulos">{ICONS['collapse-left']}</button>
   </div>
-  <nav><ol class="nav-list">{''.join(items)}</ol></nav>
-  <div class="sidebar-links">
-    <a href="{REPO}" target="_blank" rel="noopener noreferrer">Repositório {ICONS['external']}</a>
-    <a href="{REPO}/tree/main/projeto-final" target="_blank" rel="noopener noreferrer">Projeto final {ICONS['external']}</a>
-    <a href="{REPO}/tree/main/etapas" target="_blank" rel="noopener noreferrer">Código por etapa {ICONS['external']}</a>
-    <a href="{CURSO}" target="_blank" rel="noopener noreferrer">Curso oficial {ICONS['external']}</a>
+  <div class="progress" aria-label="Progresso nos capítulos">
+    <div class="progress-head"><span class="nav-label">Progresso</span><strong data-progress-label>0 de {len(CHAPTERS)}</strong></div>
+    <div class="progress-track" role="progressbar" aria-label="Capítulos concluídos" aria-valuemin="0" aria-valuemax="{len(CHAPTERS)}" aria-valuenow="0" data-progress-bar><span></span></div>
   </div>
+  <nav aria-label="Capítulos"><ol class="nav-list">{''.join(items)}</ol></nav>
+  <div class="sidebar-links">{links_html}</div>
+  <div class="resize-handle handle-left" data-resize="left" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Redimensionar barra de capítulos. Use as setas do teclado ou arraste. Duplo clique restaura o padrão." aria-valuemin="220" aria-valuemax="360" aria-valuenow="264" title="Arraste para redimensionar · duplo clique restaura"></div>
 </aside>
 <div class="scrim" data-close-menu hidden></div>"""
-
 
 def shell(*, title: str, description: str, prefix: str, current: str | None, main: str, body_class: str = "") -> str:
     return f"""<!DOCTYPE html>
@@ -437,8 +450,8 @@ def shell(*, title: str, description: str, prefix: str, current: str | None, mai
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(description, quote=True)}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='11' fill='%23092e20'/%3E%3Cpath d='M14 11v22M14 11h8a11 11 0 0 1 0 22h-8' fill='none' stroke='%237ee2a8' stroke-width='4'/%3E%3C/svg%3E">
-<script>try{{var t=localStorage.getItem('guia-django-tema');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}}catch(e){{}}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='10' fill='%2314532d'/%3E%3Cpath d='M15 13v18M15 13h7a9 9 0 0 1 0 18h-7' fill='none' stroke='%23ffffff' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>try{{var t=localStorage.getItem('guia-django-tema');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';var l=JSON.parse(localStorage.getItem('guia-django-layout-v2')||'null');if(l){{if(l.leftW)document.documentElement.style.setProperty('--sidebar-w',l.leftW+'px');if(l.tocW)document.documentElement.style.setProperty('--toc-w',l.tocW+'px');}}}}catch(e){{}}</script>
 <link rel="stylesheet" href="{prefix}assets/style.css">
 </head>
 <body class="{body_class}" data-current="{current or 'inicio'}">
@@ -452,10 +465,11 @@ def shell(*, title: str, description: str, prefix: str, current: str | None, mai
     <div class="search" role="search">
       <label class="sr-only" for="busca">Buscar no guia</label>
       {ICONS['search']}
-      <input id="busca" type="search" placeholder="Buscar: venv, CSRF, NoReverseMatch…" autocomplete="off" aria-expanded="false" aria-controls="resultados-busca">
-      <kbd>/</kbd>
+      <input id="busca" type="search" placeholder="Buscar no guia…" autocomplete="off" aria-expanded="false" aria-controls="resultados-busca">
+      <kbd aria-hidden="true">/</kbd>
       <div class="search-results" id="resultados-busca" role="listbox" aria-label="Resultados da busca" hidden></div>
     </div>
+    <button type="button" class="icon-btn" data-focus-toggle aria-pressed="false" aria-label="Modo foco: recolher as barras laterais" title="Modo foco">{ICONS['focus']}</button>
     <button type="button" class="icon-btn" data-theme-toggle aria-label="Alternar tema claro e escuro">{ICONS['theme']}</button>
   </header>
   <main id="conteudo" class="main">
@@ -472,7 +486,6 @@ def shell(*, title: str, description: str, prefix: str, current: str | None, mai
 </body>
 </html>
 """
-
 
 def chapter_page(ch: dict, text: str, index: int) -> str:
     global CURRENT_CHAPTER
@@ -499,7 +512,8 @@ def chapter_page(ch: dict, text: str, index: int) -> str:
     <p class="eyebrow">{html.escape(ch['kicker'])}</p>
     <h1>{html.escape(ch['title'])}</h1>
     <p class="chapter-summary">{html.escape(ch['summary'])}</p>
-    <div class="chapter-meta"><span>{html.escape(ch['scope'])}</span><span>Windows 11 · VS Code · Django 5.2 LTS</span></div>
+    <p class="chapter-meta">{html.escape(ch['scope'])} · Windows 11 · VS Code · Django 5.2 LTS</p>
+    <button type="button" class="toc-open-btn" data-open-toc aria-expanded="false" aria-controls="toc">{ICONS['toc']} Nesta página</button>
   </header>
   <div class="chapter-layout">
     <div class="prose">
@@ -510,9 +524,15 @@ def chapter_page(ch: dict, text: str, index: int) -> str:
       </section>
       <nav class="pager" aria-label="Capítulo anterior e próximo">{prev_link}{next_link}</nav>
     </div>
-    <aside class="toc" aria-label="Neste capítulo">
-      <p>Neste capítulo</p>
-      <ol>{toc_items}</ol>
+    <aside class="toc" id="toc" aria-label="Neste capítulo">
+      <div class="resize-handle handle-toc" data-resize="toc" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Redimensionar sumário. Use as setas do teclado ou arraste. Duplo clique restaura o padrão." aria-valuemin="180" aria-valuemax="340" aria-valuenow="240" title="Arraste para redimensionar · duplo clique restaura"></div>
+      <div class="toc-head">
+        <p>Neste capítulo</p>
+        <button type="button" class="rail-btn" data-collapse-toc aria-expanded="true" aria-controls="toc" aria-label="Recolher sumário" title="Recolher sumário">{ICONS['collapse-right']}</button>
+        <button type="button" class="rail-btn toc-close" data-close-toc aria-label="Fechar sumário">{ICONS['close']}</button>
+      </div>
+      <ol class="toc-list">{toc_items}</ol>
+      <span class="toc-rail-label" aria-hidden="true">Nesta página</span>
     </aside>
   </div>
 </article>"""
@@ -523,87 +543,74 @@ def chapter_page(ch: dict, text: str, index: int) -> str:
 def home_page(intro_text: str) -> str:
     global CURRENT_CHAPTER
     CURRENT_CHAPTER = ""
-    # tira o H1 e os blockquotes finais do intro: viram hero e aviso próprios
     lines = intro_text.splitlines()
-    # O hero já apresenta o guia; aqui ficam os avisos de origem e independência.
     start = next((i for i, l in enumerate(lines) if l.startswith(">")), 0)
     intro_html = render_blocks(lines[start:], 0)
-    cards = []
+    rows = []
     for ch in CHAPTERS:
-        cards.append(f"""
-<a class="chapter-card" href="capitulos/{ch['slug']}.html">
-  <span class="card-top"><span class="card-number">{ch['number']}</span><span class="card-check" data-check-for="{ch['slug']}" aria-hidden="true">{ICONS['check']}</span></span>
-  <strong>{html.escape(ch['title'])}</strong>
-  <span class="card-summary">{html.escape(ch['summary'])}</span>
-  <span class="card-foot"><span>{html.escape(ch['scope'])}</span><span class="card-arrow">{ICONS['arrow']}</span></span>
+        rows.append(f"""
+<a class="chapter-row" href="capitulos/{ch['slug']}.html">
+  <span class="row-number" aria-hidden="true">{ch['number']}</span>
+  <span class="row-main"><strong>{html.escape(ch['title'])}</strong><span>{html.escape(ch['summary'])}</span></span>
+  <span class="row-scope">{html.escape(ch['scope'])}</span>
+  <span class="row-check" data-check-for="{ch['slug']}" aria-hidden="true">{ICONS['check']}</span>
+  <span class="row-arrow" aria-hidden="true">{ICONS['arrow']}</span>
 </a>""")
     main = f"""
 <section class="hero">
-  <div class="hero-copy">
-    <p class="eyebrow">Curso do IF Goiano · Windows 11 · VS Code · Django 5.2 LTS</p>
-    <h1>Aprenda Django sem brigar com o ambiente.</h1>
-    <p class="hero-lead">Um guia leve para acompanhar os vídeos e o material do curso no seu computador de hoje: passo a passo no VS Code, código corrigido para as versões atuais, resultado esperado em cada etapa e ajuda rápida quando algo quebra.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="capitulos/ambiente.html">Começar pelo ambiente {ICONS['arrow']}</a>
-      <a class="btn btn-ghost" href="capitulos/comecando.html">Entender o caminho</a>
-    </div>
-    <ul class="hero-points">
-      <li>{ICONS['check']} Feito para concursados e para quem está chegando ao Django</li>
-      <li>{ICONS['check']} SQLite por padrão, sem servidor de banco para instalar</li>
-      <li>{ICONS['check']} Código de cada etapa e projeto final comentado no GitHub</li>
-    </ul>
+  <p class="eyebrow">Curso do IF Goiano · Windows 11 · VS Code · Django 5.2 LTS</p>
+  <h1>Aprenda Django sem brigar com o ambiente.</h1>
+  <p class="hero-lead">Um guia leve para acompanhar os vídeos e o material do curso no seu computador de hoje: passo a passo no VS Code, código corrigido para as versões atuais, resultado esperado em cada etapa e ajuda rápida quando algo quebra.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="capitulos/ambiente.html">Começar pelo ambiente {ICONS['arrow']}</a>
+    <a class="btn btn-ghost" href="capitulos/comecando.html">Entender o caminho</a>
   </div>
-  <div class="hero-panel" aria-label="Como uma página do Django funciona">
-    <p class="panel-label">O caminho de cada página</p>
-    <ol class="flow">
-      <li><span>rota</span><small>o endereço</small></li>
-      <li><span>view</span><small>recebe e decide</small></li>
-      <li><span>model</span><small>dados e banco</small></li>
-      <li><span>template</span><small>a tela</small></li>
-    </ol>
-    <div class="terminal" aria-hidden="true">
-      <p><span class="prompt">(.venv) PS&gt;</span> python manage.py runserver</p>
-      <p class="terminal-ok">Starting development server at http://127.0.0.1:8000/</p>
-    </div>
-    <p class="panel-note">É esse ciclo — rota, view, model e template — que organiza o projeto do curso e também sistemas grandes como o SUAP.</p>
-  </div>
+  <ul class="hero-points">
+    <li>Para concursados e quem está chegando ao Django</li>
+    <li>SQLite por padrão, sem servidor de banco</li>
+    <li>Código por etapa e projeto final no GitHub</li>
+  </ul>
+  <ol class="flow" aria-label="Como uma página do Django funciona">
+    <li><strong>rota</strong><span>o endereço</span></li>
+    <li><strong>view</strong><span>recebe e decide</span></li>
+    <li><strong>model</strong><span>dados e banco</span></li>
+    <li><strong>template</strong><span>a tela</span></li>
+  </ol>
+  <p class="flow-note">É esse ciclo que organiza o projeto do curso e também sistemas grandes como o SUAP.</p>
 </section>
 
 <section class="path-section" aria-labelledby="caminho">
   <div class="section-head">
-    <div><p class="eyebrow">Caminho recomendado</p><h2 id="caminho">Um capítulo de cada vez, junto da aula</h2></div>
-    <p>Deixe o vídeo de um lado e o capítulo do outro. Quando a aula fizer algo no PyCharm ou no Ubuntu, faça aqui do jeito Windows e VS Code.</p>
+    <h2 id="caminho">Caminho recomendado</h2>
+    <p>Um capítulo de cada vez, junto da aula. Deixe o vídeo de um lado e o capítulo do outro; quando a aula fizer algo no PyCharm ou no Ubuntu, faça aqui do jeito Windows e VS Code.</p>
   </div>
-  <div class="cards">{''.join(cards)}</div>
+  <div class="chapter-list">{''.join(rows)}</div>
 </section>
 
-<section class="home-grid">
-  <article class="info-card">
-    <p class="eyebrow">Código para conferir</p>
-    <h2>Não precisa copiar tudo sem ler</h2>
-    <p>A ideia é digitar junto com a aula. Use o código das etapas para conferir o resultado de cada fase e o projeto final para ver o sistema completo, comentado e testado.</p>
-    <div class="link-list">
-      <a href="{REPO}/tree/main/etapas" target="_blank" rel="noopener noreferrer">Código por etapa {ICONS['external']}</a>
-      <a href="{REPO}/tree/main/projeto-final" target="_blank" rel="noopener noreferrer">Projeto final {ICONS['external']}</a>
-      <a href="{REPO}" target="_blank" rel="noopener noreferrer">Repositório completo {ICONS['external']}</a>
-    </div>
+<section class="home-notes">
+  <article>
+    <h2>Código para conferir</h2>
+    <p>A ideia é digitar junto com a aula. Use o código das etapas para conferir cada fase e o projeto final para ver o sistema completo, comentado e testado.</p>
+    <p class="note-links">
+      <a href="{REPO}/tree/main/etapas" target="_blank" rel="noopener noreferrer">Código por etapa</a>
+      <a href="{REPO}/tree/main/projeto-final" target="_blank" rel="noopener noreferrer">Projeto final</a>
+      <a href="{REPO}" target="_blank" rel="noopener noreferrer">Repositório completo</a>
+    </p>
   </article>
-  <article class="info-card info-card-dark">
-    <p class="eyebrow">Travou em algum erro?</p>
-    <h2>Procure pelo sintoma, não pelo capítulo</h2>
-    <p>Use a busca no topo — experimente <button type="button" class="inline-search" data-search-term="NoReverseMatch">NoReverseMatch</button>, <button type="button" class="inline-search" data-search-term="ExecutionPolicy">ExecutionPolicy</button> ou <button type="button" class="inline-search" data-search-term="TemplateDoesNotExist">TemplateDoesNotExist</button> — ou abra a tabela de erros rápidos.</p>
-    <a class="btn btn-light" href="capitulos/adaptacoes-e-erros.html#10-apêndice-de-erros-rápidos">Abrir erros rápidos {ICONS['arrow']}</a>
+  <article>
+    <h2>Travou em algum erro?</h2>
+    <p>Procure pelo sintoma, não pelo capítulo. Use a busca no topo — experimente <button type="button" class="inline-search" data-search-term="NoReverseMatch">NoReverseMatch</button>, <button type="button" class="inline-search" data-search-term="ExecutionPolicy">ExecutionPolicy</button> ou <button type="button" class="inline-search" data-search-term="TemplateDoesNotExist">TemplateDoesNotExist</button> — ou abra a tabela de erros rápidos.</p>
+    <p class="note-links"><a href="capitulos/adaptacoes-e-erros.html#10-apêndice-de-erros-rápidos">Abrir erros rápidos</a></p>
   </article>
 </section>
 
 <section class="intro-section" aria-labelledby="sobre-guia">
-  <div class="section-head"><div><p class="eyebrow">Sobre este guia</p><h2 id="sobre-guia">O que ele faz — e o que ele não faz</h2></div></div>
+  <h2 id="sobre-guia">Sobre este guia</h2>
   <div class="prose intro-prose">{intro_html}</div>
 </section>"""
     return shell(title="Guia Django do IF Goiano no VS Code",
                  description="Mini site de estudo para acompanhar o curso de Django do IF Goiano no Windows 11 com VS Code e Django 5.2 LTS.",
                  prefix="", current=None, main=main, body_class="home-page")
-
 
 def main() -> None:
     texts = {ch["slug"]: (FONTE / ch["file"]).read_text(encoding="utf-8") for ch in CHAPTERS}
