@@ -4,7 +4,7 @@
 (IF Goiano, 40 horas).
 
 **Aqui, você faz no seu computador de hoje:** Windows 11, Visual
-Studio Code, Python atual e **Django 5.2 LTS**.
+Studio Code, Python 3.12 e **Django 5.2 LTS** (versão de suporte longo).
 
 **A ordem é a mesma** dos vídeos e do material — com os trechos que
 não funcionam mais nas versões atuais corrigidos no caminho.

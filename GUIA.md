@@ -4,7 +4,7 @@
 (IF Goiano, 40 horas).
 
 **Aqui, você faz no seu computador de hoje:** Windows 11, Visual
-Studio Code, Python atual e **Django 5.2 LTS**.
+Studio Code, Python 3.12 e **Django 5.2 LTS** (versão de suporte longo).
 
 **A ordem é a mesma** dos vídeos e do material — com os trechos que
 não funcionam mais nas versões atuais corrigidos no caminho.
@@ -284,14 +284,22 @@ acontecer.
 
 | Ferramenta | Versão recomendada | Para quê |
 |---|---|---|
-| Python | 3.12 ou 3.13 (64 bits) | Linguagem do curso |
+| Python | **3.12 (64 bits)** — é a versão dos comandos deste guia; 3.13 também funciona | Linguagem do curso |
 | VS Code | Última | Editor (substitui o PyCharm Edu do curso) |
 | Git | Última | Versionamento (opcional, recomendado) |
 | PostgreSQL | 16 ou 17, com pgAdmin 4 | **Opcional.** Só para a subseção 4.11; o padrão deste guia é SQLite (seção 4.10) |
 
-**Ação:** instale o Python pelo site oficial e marque
-**"Add python.exe to PATH"** logo na primeira tela do instalador. Se
-preferir, dá para instalar pelo terminal do Windows (PowerShell):
+**Caminho recomendado (um só, para não misturar):** baixe o Python
+3.12 no site oficial (python.org). Na **primeira tela** do
+instalador, antes de clicar em qualquer botão, marque a caixinha
+**"Add python.exe to PATH"** no rodapé da janela — PATH é a lista
+de pastas onde o Windows procura programas pelo nome; sem essa
+caixinha, o comando `python` não é encontrado depois. Só então
+clique em **Install Now**. Instale também o VS Code e o Git pelos
+sites oficiais.
+
+**Alternativa, só se você já usa terminal:** instalar os três de
+uma vez pelo PowerShell. Escolha um caminho ou outro, não os dois:
 
 ```powershell
 winget install Python.Python.3.12
@@ -317,11 +325,17 @@ junto com a extensão Python) e **Django** (Baptiste Darthenay).
 
 ### 4.3 Criar a pasta de trabalho e abrir no VS Code
 
-**Ação:** crie uma pasta para o trabalho do curso, por exemplo
-`Documentos\curso-django`. Se você for usar o repositório de
-referência, essa pasta é a raiz dele, clonado ou descompactado. No
-VS Code, vá em **Arquivo > Abrir Pasta** e selecione a pasta. Se ele
-perguntar se você confia nos autores, confirme.
+**Decida a pasta agora (uma das duas):**
+
+- **Acompanhando o curso (recomendado):** crie a pasta
+  `Documentos\curso-django`. É nela que você digita tudo.
+- **Só conferindo o código pronto:** abra a raiz do repositório de
+  referência, clonado ou descompactado. Não misture os dois: o
+  projeto que você digita não vai dentro do repositório de
+  referência.
+
+No VS Code, vá em **Arquivo > Abrir Pasta** e selecione a pasta
+escolhida. Se ele perguntar se você confia nos autores, confirme.
 
 **Resultado esperado:** o nome da pasta aparece no topo do Explorer,
 à esquerda.
@@ -372,29 +386,39 @@ Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 .venv\Scripts\Activate.ps1
 ```
 
-Você não precisa trocar para o Command Prompt. Liberar a política
-uma vez resolve de vez.
+**O que esse comando faz, sem susto:** o Windows bloqueia scripts
+por segurança. `RemoteSigned`, só para o seu usuário
+(`-Scope CurrentUser`), permite rodar scripts criados no seu
+computador — como o de ativar o `.venv` — e continua exigindo
+assinatura de scripts baixados da internet. Não desliga antivírus
+nem abre o computador inteiro. Você não precisa trocar para o
+Command Prompt; liberar uma vez resolve de vez.
 
 ### 4.6 Instalar as dependências
 
 **Ação:** com `(.venv)` visível no terminal:
 
+**Decida pelo seu caso (um caminho só):** pasta própria do curso,
+use o comando direto abaixo. Clonou o repositório de referência,
+use o `requirements.txt` dele, mais abaixo. Não rode os dois.
+
 ```powershell
 python -m pip install --upgrade pip
-pip install "Django==5.2.*" "psycopg[binary]" pillow
+pip install "Django==5.2.*" pillow
 ```
 
 - **Django 5.2 LTS** é a versão atual de suporte longo. Não instale
   o Django 3.2.7 do material, que nem roda no Python 3.12, nem o 5.1
   de alguns manuais, que já saiu de suporte.
-- **psycopg** é o driver atual de PostgreSQL para Python, no lugar
-  do `psycopg2` do material. Mesmo com o SQLite como padrão, deixar
-  o driver instalado prepara o ambiente para a seção 4.11.
+- **psycopg** é o driver de PostgreSQL para Python (substitui o
+  `psycopg2` do material). Ele é **opcional** e só entra na seção
+  4.11, se você for usar PostgreSQL. Para estudar com SQLite, não
+  instale agora.
 - **Pillow** é exigido pelo campo de imagem (`ImageField`) da foto do
   aluno (parte 4.5).
 
-**Resultado esperado:** linhas `Successfully installed Django-5.2.x`,
-`psycopg-3.x` e `pillow-...`. Confira com
+**Resultado esperado:** linhas `Successfully installed Django-5.2.x`
+e `pillow-...`. Confira com
 `python -m django --version`, que responde `5.2.x`.
 
 Se a sua pasta já tem um `requirements.txt`, como no repositório de
@@ -679,8 +703,13 @@ faltar, volte à subseção indicada:
 - [ ] A pasta `.venv` existe e o terminal mostra `(.venv)` (4.4 e 4.5).
 - [ ] `python -m django --version` responde `5.2.x` (4.6).
 - [ ] O canto do VS Code mostra o interpretador com `.venv` (4.7).
-- [ ] `python manage.py runserver` sobe e o navegador abre
-  `http://127.0.0.1:8000/` (4.7).
+- [ ] Você sabe em qual pasta está trabalhando: o prompt do
+  terminal mostra `Documentos\curso-django` (ou a raiz do
+  repositório de referência) (4.3).
+
+O `runserver` ainda **não** entra aqui: o projeto Django só é
+criado no módulo 1. Lá, o sinal de que deu certo é o servidor subir
+e o navegador abrir `http://127.0.0.1:8000/`.
 
 Com os cinco sinais, o ambiente está pronto. PostgreSQL continua
 opcional: ele é a ponte para o ambiente do curso original e do
@@ -2747,7 +2776,7 @@ Para o passo completo, volte à etapa indicada.
 | `password authentication failed` | Servidor respondeu, mas usuário e senha não batem | Conferir usuário e senha criados no passo 2; não é a senha do `postgres` (4.11) |
 | `relation "..." does not exist` ou `no such table` | Banco novo ou trocado, tabelas ainda não criadas nele | `python manage.py migrate` com as variáveis `DB_*` definidas neste terminal (4.11) |
 | `No module named 'psycopg'` | Driver fora do `.venv` ativo | Ativar o `.venv` e instalar as dependências de novo (4.6) |
-| `git push` recusado ou "nothing to commit" | Commit não feito, branch errada ou repositório à frente | Conferir `git status`, fazer `git add` e `git commit` antes do `git push`; se recusar, `git pull` primeiro (4.8) |
+| `git push` recusado ou "nothing to commit" | Commit não feito, branch errada ou repositório à frente | Conferir `git status` (branch e arquivos) e fazer `git add` + `git commit` antes do `git push`; se recusar com "rejected / non-fast-forward", o repositório remoto tem commit que você não tem: rode `git pull --rebase`, resolva conflito se houver e envie de novo — nunca `git push --force` (4.8) |
 
 ---
 

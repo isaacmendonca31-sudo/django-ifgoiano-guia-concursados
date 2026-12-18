@@ -59,8 +59,9 @@
 <span id="4-ambiente-no-windows-11-com-vs-code" class="anchor-target"></span>
 <p>No curso, o PyCharm cria o ambiente virtual, escolhe o interpretador e abre o terminal sozinho. O VS Code não faz nada disso por conta própria, então você faz os passos abaixo uma única vez. Cada passo mostra o que fazer, o comando e o que deve acontecer.</p>
 <h3 id="41-instalar-as-ferramentas"><a class="anchor" href="#41-instalar-as-ferramentas" aria-label="Link direto para esta seção">#</a>4.1 Instalar as ferramentas</h3>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Tabela rolável"><table><thead><tr><th scope="col" style="text-align:left">Ferramenta</th><th scope="col" style="text-align:left">Versão recomendada</th><th scope="col" style="text-align:left">Para quê</th></tr></thead><tbody><tr><td style="text-align:left">Python</td><td style="text-align:left">3.12 ou 3.13 (64 bits)</td><td style="text-align:left">Linguagem do curso</td></tr><tr><td style="text-align:left">VS Code</td><td style="text-align:left">Última</td><td style="text-align:left">Editor (substitui o PyCharm Edu do curso)</td></tr><tr><td style="text-align:left">Git</td><td style="text-align:left">Última</td><td style="text-align:left">Versionamento (opcional, recomendado)</td></tr><tr><td style="text-align:left">PostgreSQL</td><td style="text-align:left">16 ou 17, com pgAdmin 4</td><td style="text-align:left"><strong>Opcional.</strong> Só para a subseção 4.11; o padrão deste guia é SQLite (seção 4.10)</td></tr></tbody></table></div>
-<p class="lead-label"><strong>Ação:</strong> instale o Python pelo site oficial e marque <strong>&quot;Add python.exe to PATH&quot;</strong> logo na primeira tela do instalador. Se preferir, dá para instalar pelo terminal do Windows (PowerShell):</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Tabela rolável"><table><thead><tr><th scope="col" style="text-align:left">Ferramenta</th><th scope="col" style="text-align:left">Versão recomendada</th><th scope="col" style="text-align:left">Para quê</th></tr></thead><tbody><tr><td style="text-align:left">Python</td><td style="text-align:left"><strong>3.12 (64 bits)</strong> — é a versão dos comandos deste guia; 3.13 também funciona</td><td style="text-align:left">Linguagem do curso</td></tr><tr><td style="text-align:left">VS Code</td><td style="text-align:left">Última</td><td style="text-align:left">Editor (substitui o PyCharm Edu do curso)</td></tr><tr><td style="text-align:left">Git</td><td style="text-align:left">Última</td><td style="text-align:left">Versionamento (opcional, recomendado)</td></tr><tr><td style="text-align:left">PostgreSQL</td><td style="text-align:left">16 ou 17, com pgAdmin 4</td><td style="text-align:left"><strong>Opcional.</strong> Só para a subseção 4.11; o padrão deste guia é SQLite (seção 4.10)</td></tr></tbody></table></div>
+<p><strong>Caminho recomendado (um só, para não misturar):</strong> baixe o Python 3.12 no site oficial (python.org). Na <strong>primeira tela</strong> do instalador, antes de clicar em qualquer botão, marque a caixinha <strong>&quot;Add python.exe to PATH&quot;</strong> no rodapé da janela — PATH é a lista de pastas onde o Windows procura programas pelo nome; sem essa caixinha, o comando <code>python</code> não é encontrado depois. Só então clique em <strong>Install Now</strong>. Instale também o VS Code e o Git pelos sites oficiais.</p>
+<p><strong>Alternativa, só se você já usa terminal:</strong> instalar os três de uma vez pelo PowerShell. Escolha um caminho ou outro, não os dois:</p>
 <figure class="codeblock"><figcaption><span>powershell</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-powershell">winget install Python.Python.3.12
 winget install Microsoft.VisualStudioCode
 winget install Git.Git</code></pre></figure>
@@ -70,7 +71,12 @@ winget install Git.Git</code></pre></figure>
 <p class="lead-label"><strong>Ação:</strong> no VS Code, clique no ícone de blocos (Extensões) na barra esquerda, busque e instale: <strong>Python</strong> (Microsoft), <strong>Pylance</strong> (vem junto com a extensão Python) e <strong>Django</strong> (Baptiste Darthenay).</p>
 <aside class="callout callout-success"><p class="callout-label">Resultado esperado</p><p><strong>Resultado esperado:</strong> as três extensões aparecem como instaladas.</p></aside>
 <h3 id="43-criar-a-pasta-de-trabalho-e-abrir-no-vs-code"><a class="anchor" href="#43-criar-a-pasta-de-trabalho-e-abrir-no-vs-code" aria-label="Link direto para esta seção">#</a>4.3 Criar a pasta de trabalho e abrir no VS Code</h3>
-<p class="lead-label"><strong>Ação:</strong> crie uma pasta para o trabalho do curso, por exemplo <code>Documentos\curso-django</code>. Se você for usar o repositório de referência, essa pasta é a raiz dele, clonado ou descompactado. No VS Code, vá em <strong>Arquivo &gt; Abrir Pasta</strong> e selecione a pasta. Se ele perguntar se você confia nos autores, confirme.</p>
+<p><strong>Decida a pasta agora (uma das duas):</strong></p>
+<ul>
+<li><strong>Acompanhando o curso (recomendado):</strong> crie a pasta <code>Documentos\curso-django</code>. É nela que você digita tudo.</li>
+<li><strong>Só conferindo o código pronto:</strong> abra a raiz do repositório de referência, clonado ou descompactado. Não misture os dois: o projeto que você digita não vai dentro do repositório de referência.</li>
+</ul>
+<p>No VS Code, vá em <strong>Arquivo &gt; Abrir Pasta</strong> e selecione a pasta escolhida. Se ele perguntar se você confia nos autores, confirme.</p>
 <aside class="callout callout-success"><p class="callout-label">Resultado esperado</p><p><strong>Resultado esperado:</strong> o nome da pasta aparece no topo do Explorer, à esquerda.</p></aside>
 <h3 id="44-criar-o-ambiente-virtual-venv"><a class="anchor" href="#44-criar-o-ambiente-virtual-venv" aria-label="Link direto para esta seção">#</a>4.4 Criar o ambiente virtual (.venv)</h3>
 <p>Um <strong>ambiente virtual</strong> é uma pasta com uma cópia isolada do Python e das bibliotecas de um projeto. Na prática, é ali que o Django deste curso vai morar, sem mexer com outros projetos nem com o Python do sistema. A pasta se chama <code>.venv</code>, com ponto no início.</p>
@@ -85,17 +91,18 @@ winget install Git.Git</code></pre></figure>
 <aside class="callout callout-danger"><p class="callout-label">Se der errado</p><p><strong>Se der errado:</strong> erro de <strong>ExecutionPolicy</strong> (&quot;a execução de scripts foi desabilitada neste sistema&quot;). O PowerShell barrou o script de ativação, mas o seu <code>.venv</code> está certo. Libere a política uma única vez para o seu usuário e ative de novo:</p></aside>
 <figure class="codeblock"><figcaption><span>powershell</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-powershell">Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 .venv\Scripts\Activate.ps1</code></pre></figure>
-<p>Você não precisa trocar para o Command Prompt. Liberar a política uma vez resolve de vez.</p>
+<p><strong>O que esse comando faz, sem susto:</strong> o Windows bloqueia scripts por segurança. <code>RemoteSigned</code>, só para o seu usuário (<code>-Scope CurrentUser</code>), permite rodar scripts criados no seu computador — como o de ativar o <code>.venv</code> — e continua exigindo assinatura de scripts baixados da internet. Não desliga antivírus nem abre o computador inteiro. Você não precisa trocar para o Command Prompt; liberar uma vez resolve de vez.</p>
 <h3 id="46-instalar-as-dependências"><a class="anchor" href="#46-instalar-as-dependências" aria-label="Link direto para esta seção">#</a>4.6 Instalar as dependências</h3>
 <p class="lead-label"><strong>Ação:</strong> com <code>(.venv)</code> visível no terminal:</p>
+<p><strong>Decida pelo seu caso (um caminho só):</strong> pasta própria do curso, use o comando direto abaixo. Clonou o repositório de referência, use o <code>requirements.txt</code> dele, mais abaixo. Não rode os dois.</p>
 <figure class="codeblock"><figcaption><span>powershell</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-powershell">python -m pip install --upgrade pip
-pip install &quot;Django==5.2.*&quot; &quot;psycopg[binary]&quot; pillow</code></pre></figure>
+pip install &quot;Django==5.2.*&quot; pillow</code></pre></figure>
 <ul>
 <li><strong>Django 5.2 LTS</strong> é a versão atual de suporte longo. Não instale o Django 3.2.7 do material, que nem roda no Python 3.12, nem o 5.1 de alguns manuais, que já saiu de suporte.</li>
-<li><strong>psycopg</strong> é o driver atual de PostgreSQL para Python, no lugar do <code>psycopg2</code> do material. Mesmo com o SQLite como padrão, deixar o driver instalado prepara o ambiente para a seção 4.11.</li>
+<li><strong>psycopg</strong> é o driver de PostgreSQL para Python (substitui o <code>psycopg2</code> do material). Ele é <strong>opcional</strong> e só entra na seção 4.11, se você for usar PostgreSQL. Para estudar com SQLite, não instale agora.</li>
 <li><strong>Pillow</strong> é exigido pelo campo de imagem (<code>ImageField</code>) da foto do aluno (parte 4.5).</li>
 </ul>
-<aside class="callout callout-success"><p class="callout-label">Resultado esperado</p><p><strong>Resultado esperado:</strong> linhas <code>Successfully installed Django-5.2.x</code>, <code>psycopg-3.x</code> e <code>pillow-...</code>. Confira com <code>python -m django --version</code>, que responde <code>5.2.x</code>.</p></aside>
+<aside class="callout callout-success"><p class="callout-label">Resultado esperado</p><p><strong>Resultado esperado:</strong> linhas <code>Successfully installed Django-5.2.x</code> e <code>pillow-...</code>. Confira com <code>python -m django --version</code>, que responde <code>5.2.x</code>.</p></aside>
 <p>Se a sua pasta já tem um <code>requirements.txt</code>, como no repositório de referência, o caminho equivalente é:</p>
 <figure class="codeblock"><figcaption><span>powershell</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-powershell">pip install -r requirements.txt</code></pre></figure>
 <p>E, depois de instalar qualquer biblioteca nova, registre a lista:</p>
@@ -190,8 +197,9 @@ python manage.py runserver</code></pre></figure>
 <li>[ ] A pasta <code>.venv</code> existe e o terminal mostra <code>(.venv)</code> (4.4 e 4.5).</li>
 <li>[ ] <code>python -m django --version</code> responde <code>5.2.x</code> (4.6).</li>
 <li>[ ] O canto do VS Code mostra o interpretador com <code>.venv</code> (4.7).</li>
-<li>[ ] <code>python manage.py runserver</code> sobe e o navegador abre <code>http://127.0.0.1:8000/</code> (4.7).</li>
+<li>[ ] Você sabe em qual pasta está trabalhando: o prompt do terminal mostra <code>Documentos\curso-django</code> (ou a raiz do repositório de referência) (4.3).</li>
 </ul>
+<p>O <code>runserver</code> ainda <strong>não</strong> entra aqui: o projeto Django só é criado no módulo 1. Lá, o sinal de que deu certo é o servidor subir e o navegador abrir <code>http://127.0.0.1:8000/</code>.</p>
 <p>Com os cinco sinais, o ambiente está pronto. PostgreSQL continua opcional: ele é a ponte para o ambiente do curso original e do SUAP, não um requisito para estudar.</p>
       <section class="done-card" aria-label="Concluir capítulo">
         <div><h2>Terminou este capítulo?</h2><p>Marque para acompanhar seu caminho na barra lateral. Você pode desmarcar quando quiser revisar.</p></div>

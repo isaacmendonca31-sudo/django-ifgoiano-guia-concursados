@@ -1,7 +1,7 @@
 """Matricular e desmatricular (ações POST, só para quem está logado)."""
 
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import get_object_or_404, redirect
+from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
 from .models import Curso, Matricula
@@ -24,3 +24,13 @@ def desmatricular(request, curso_id):
         aluno=request.user.aluno, curso_id=curso_id
     ).delete()
     return redirect("dashboard")
+
+
+def home(request):
+    cursos = Curso.objects.filter(ativo=True).order_by("nome")
+    return render(request, "edu/home.html", {"cursos": cursos})
+
+
+def curso_detalhe(request, curso_id):
+    curso = get_object_or_404(Curso, pk=curso_id, ativo=True)
+    return render(request, "edu/curso_detalhe.html", {"curso": curso})
