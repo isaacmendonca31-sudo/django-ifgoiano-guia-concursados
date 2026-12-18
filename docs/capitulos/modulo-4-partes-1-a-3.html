@@ -65,6 +65,7 @@
   <header class="chapter-head">
     <h1>Templates e Admin</h1>
     <p class="objetivo"><strong>Objetivo:</strong> Guardar dados de verdade no banco. <span class="objetivo-meta">Capítulo 04 de 8 · cerca de 2 h</span></p>
+    <p class="cola-falada"><strong>Cola falada — repete em voz alta:</strong> O que se repete fica no base.html; link interno usa o nome da rota.</p>
     <details class="detalhes-capitulo"><summary>Detalhes do capítulo</summary>
     <dl class="carimbo">
       <div><dt>Antes dele</dt><dd>capítulo 03 — Primeira página</dd></div>
@@ -212,6 +213,8 @@ class AdminMatriculas(admin.ModelAdmin):
 <aside class="callout callout-success"><p class="callout-label">✓ Resultado esperado — confira antes de avançar</p><p>Listagem do Admin com colunas nomeadas, busca funcionando e filtro por curso.</p></aside>
 <details class="callout callout-danger"><summary class="callout-label">Se der errado — abrir a correção</summary><p><code>search_fields = (&#x27;nome_aluno&#x27;)</code>, sem vírgula, não é tupla: é só o texto entre parênteses, e a busca quebra ou se comporta mal. Tupla de um item só precisa da vírgula: <code>(&#x27;nome_aluno&#x27;,)</code>. E o nome de campo em qualquer dessas listas precisa ser exatamente o nome do campo no model, senão o Django levanta <code>FieldError</code> ao subir.</p></details>
       <aside class="advance-check">
+        <p class="cola-falada"><strong>Cola falada, de novo:</strong> O que se repete fica no base.html; link interno usa o nome da rota.</p>
+        <p><strong>Exercício mínimo:</strong> feche o guia e refaça o último passo sozinho, explicando em voz alta o que cada parte faz. Travou? Volte um passo — é assim que fixa pra trabalhar na Câmara sem depender de ninguém.</p>
         <h2>Só avance se…</h2>
         <ul>
           <li>rodei o passo e vi o <strong>resultado esperado</strong> na tela;</li>
