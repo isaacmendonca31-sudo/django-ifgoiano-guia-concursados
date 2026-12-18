@@ -1,0 +1,8 @@
+{# Cabeçalho comum. Links pelo NOME da rota, nunca pelo caminho fixo. #}
+<header class="topo">
+    <a class="logo" href="{% url 'home' %}">Sistema de Matrículas</a>
+    <nav>
+        <a href="{% url 'home' %}">Início</a>
+        <a href="{% url 'cadastro' %}">Cadastro</a>
+    </nav>
+</header>
