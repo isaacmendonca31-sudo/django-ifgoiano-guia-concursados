@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Acadêmico{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/estilo.css' %}">
+</head>
+<body>
+  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+  {% include 'partials/_header.html' %}
+  <main id="conteudo" class="container">
+    {% include 'partials/_alertas.html' %}
+    {% block conteudo %}{% endblock %}
+  </main>
+  <footer class="rodape">
+    <div class="container">
+      <p>Acadêmico — projeto de estudo em Django.</p>
+    </div>
+  </footer>
+</body>
+</html>
