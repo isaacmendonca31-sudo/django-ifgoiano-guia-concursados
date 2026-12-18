@@ -8,7 +8,7 @@ você faz na mão, e cada passo mostra o comando e o resultado.
 
 | Ferramenta | Versão recomendada | Para quê |
 |---|---|---|
-| Python | **3.12 (64 bits)** — é a versão dos comandos deste guia; 3.13 e 3.14 também funcionam; **não use 3.15** com o Django 5.2 deste guia | Linguagem do curso |
+| Python | **3.12 (64 bits)** — é o padrão deste guia e dos vídeos; use esta versão | Linguagem do curso |
 | VS Code | Última | Editor (substitui o PyCharm Edu do curso) |
 | Git | Última | Versionamento (opcional, recomendado) |
 | PostgreSQL | 16 ou 17, com pgAdmin 4 | **Opcional.** Só para a subseção 4.11; o padrão deste guia é SQLite (seção 4.10) |
@@ -32,7 +32,7 @@ winget install Git.Git
 ```
 
 **Resultado esperado:** em um terminal novo, `python --version`
-responde `Python 3.12.x` (ou 3.13.x).
+responde `Python 3.12.x`.
 
 **Se der errado:** você digita `python` e abre a Microsoft Store, ou
 aparece "python não é reconhecido". Em geral, o Python ficou fora do
@@ -352,7 +352,7 @@ usar o PostgreSQL. **Nunca** escreva a senha em arquivo versionado
 guardar os valores, ele já está no `.gitignore` (seção 4.8).
 
 **Passo 4 — Driver e criação das tabelas.** O driver é o **psycopg**
-(já instalado na seção 4.6; ele substitui o `psycopg2` do material).
+(ele substitui o `psycopg2` do material). Se você seguiu o guia com SQLite, ele ainda não está instalado: instale agora com `pip install "psycopg[binary]"` dentro do `.venv` ativo.
 Com as variáveis definidas e o `(.venv)` ativo, na pasta do
 `manage.py`:
 
@@ -423,7 +423,7 @@ copiam para um servidor real sem essa troca de ambiente.
 Antes de ir para o módulo 1, confira estes cinco sinais. Se algum
 faltar, volte à subseção indicada:
 
-- [ ] `python --version` responde 3.12.x ou 3.13.x (4.1).
+- [ ] `python --version` responde 3.12.x.
 - [ ] A pasta `.venv` existe e o terminal mostra `(.venv)` (4.4 e 4.5).
 - [ ] `python -m django --version` responde `5.2.x` (4.6).
 - [ ] O canto do VS Code mostra o interpretador com `.venv` (4.7).

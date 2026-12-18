@@ -377,9 +377,9 @@
     ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W2, H2);
     ctx.fillStyle = "#1e7a34"; ctx.fillRect(0, 0, 560, H2);
     ctx.fillStyle = "#ffffff"; ctx.textAlign = "left"; ctx.font = "700 40px 'Segoe UI', sans-serif";
-    ctx.fillText("PERCURSO", 70, 150); ctx.fillText("CONCLUÍDO", 70, 205);
+    ctx.fillText("PERCURSO", 70, 150); ctx.fillText(complete ? "CONCLUÍDO" : "EM ANDAMENTO", 70, 205);
     ctx.fillRect(70, 240, 100, 10);
-    const percurso = ["Antes de começar","Preparar o computador","Módulos 1 a 3","Módulo 4 · 4.1 a 4.3","Módulo 4 · 4.4 a 4.7","Módulo 4 · 4.8 a 4.11","Avaliação e SUAP","Erros rápidos"];
+    const percurso = ["Antes de começar","Preparar o computador","Primeira página","Templates e Admin","Modelos, cadastro e login","Formulários e listas","Avaliação e SUAP","Erros rápidos"];
     ctx.textAlign = "center";
     for (let i = 0; i < 8; i++) {
       const y = 320 + i * 168;
@@ -435,12 +435,14 @@
     ctx.fillText("DATA", 760, 1410);
     ctx.fillText("CAPÍTULOS", 1750, 1410);
     ctx.fillStyle = "#1f2421"; ctx.font = "400 40px 'Segoe UI', sans-serif";
-    ctx.fillText(`Goiânia, ${data}`, 760, 1475);
-    ctx.fillText("8 de 8 concluídos", 1750, 1475);
+    ctx.fillText(complete ? `Goiânia, ${data}` : "—", 760, 1475);
+    ctx.fillText(complete ? "8 de 8 concluídos" : `${done.size} de 8 concluídos`, 1750, 1475);
     ctx.fillStyle = "#5a665e"; ctx.font = "700 34px 'Segoe UI', sans-serif";
-    ctx.fillText("Conclusão autodeclarada em guia de estudo independente. Não é certificado oficial do IF Goiano.", 760, 1590);
+    ctx.fillText("Conclusão autodeclarada em guia de estudo independente.", 760, 1570);
+    ctx.fillText("Não é certificado oficial do IF Goiano.", 760, 1620);
     const dl = $("[data-cert-download]"), sh = $("[data-cert-share]");
     if (complete) { dl.disabled = false; sh.disabled = false; }
+    else { dl.disabled = true; sh.disabled = true; canvas.style.filter = "blur(6px)"; canvas.style.opacity = ".55"; }
     dl?.addEventListener("click", () => {
       const a = document.createElement("a");
       a.href = certCanvas.toDataURL("image/png");
