@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block titulo %}{{ curso.descricao }} — Acadêmico{% endblock %}
+
+{% block conteudo %}
+  <p><a href="{% url 'home' %}">← Voltar para os cursos</a></p>
+  <p class="cartao-codigo">{{ curso.codigo }}</p>
+  <h1>{{ curso.descricao }}</h1>
+
+  <dl class="detalhes">
+    {% if curso.ch_total %}
+      <div><dt>Carga horária total</dt><dd>{{ curso.ch_total }} horas</dd></div>
+    {% endif %}
+    {% if curso.tipo_hora_aula %}
+      <div><dt>Hora-aula</dt><dd>{{ curso.get_tipo_hora_aula_display }}</dd></div>
+    {% endif %}
+    {% if curso.periodicidade %}
+      <div><dt>Periodicidade</dt><dd>{{ curso.get_periodicidade_display }}</dd></div>
+    {% endif %}
+    {% if curso.media_aprovacao is not None %}
+      <div><dt>Média para aprovação</dt><dd>{{ curso.media_aprovacao }}</dd></div>
+    {% endif %}
+    {% if curso.ppc %}
+      <div><dt>PPC</dt><dd><a href="{{ curso.ppc.url }}">Baixar documento</a></dd></div>
+    {% endif %}
+  </dl>
+
+  {% if curso.conteudo %}
+    <h2>Conteúdo</h2>
+    {{ curso.conteudo|linebreaks }}
+  {% endif %}
+
+  <section class="situacao" aria-label="Sua situação neste curso">
+    {% if situacao == 'nao_logado' %}
+      <p>Faça login para se matricular neste curso.</p>
+      <p>
+        <a class="botao" href="{% url 'login' %}?next={% url 'curso_detalhe' curso.id %}">Entrar</a>
+        <a class="botao botao-secundario" href="{% url 'cadastro' %}">Criar conta</a>
+      </p>
+    {% elif situacao == 'logado_nao_aluno' %}
+      <p>Sua conta não tem perfil de aluno, então não dá para se matricular.</p>
+    {% elif ja_matriculado %}
+      <p>
+        Você já está matriculado neste curso
+        (matrícula {{ matricula.matricula }},
+        desde {{ matricula.data_matricula|date:'d/m/Y' }}).
+      </p>
+      {# Cancelar muda o banco: formulário POST, nunca link GET. #}
+      <form action="{% url 'desmatricular' curso.id %}" method="post">
+        {% csrf_token %}
+        <button type="submit" class="botao botao-perigo">Cancelar matrícula</button>
+      </form>
+    {% elif pode_matricular %}
+      <p><a class="botao" href="{% url 'matricular' curso.id %}">Matricular-se</a></p>
+    {% endif %}
+  </section>
+{% endblock %}

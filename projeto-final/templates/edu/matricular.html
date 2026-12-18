@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Matricular-se — Acadêmico{% endblock %}
+
+{% block conteudo %}
+  <h1>Confirmar matrícula</h1>
+  <p>
+    Curso <strong>{{ curso.codigo }} — {{ curso.descricao }}</strong>
+    {% if curso.ch_total %}({{ curso.ch_total }}h){% endif %}.
+  </p>
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+      <div class="alert alert-danger" role="alert">{{ form.non_field_errors }}</div>
+    {% endif %}
+    {% for field in form %}
+      <div class="campo">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.help_text %}<p class="ajuda">{{ field.help_text }}</p>{% endif %}
+        {% for error in field.errors %}
+          <p class="erro" role="alert">{{ error }}</p>
+        {% endfor %}
+      </div>
+    {% endfor %}
+    <p>
+      <button type="submit" class="botao">Confirmar matrícula</button>
+      <a class="botao botao-secundario" href="{% url 'curso_detalhe' curso.id %}">Voltar</a>
+    </p>
+  </form>
+{% endblock %}

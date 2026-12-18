@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Busca — Acadêmico{% endblock %}
+
+{% block conteudo %}
+  <h1>Resultados da busca</h1>
+  {% if termo_busca %}
+    <p>Buscando por “{{ termo_busca }}”.</p>
+  {% endif %}
+
+  {% if cursos %}
+    <ul class="grade-cursos">
+      {% for curso in cursos %}
+        <li class="cartao">
+          <p class="cartao-codigo">{{ curso.codigo }}</p>
+          <h2><a href="{% url 'curso_detalhe' curso.id %}">{{ curso.descricao }}</a></h2>
+          <p class="cartao-meta">
+            {% if curso.ch_total %}{{ curso.ch_total }}h{% endif %}
+            {% if curso.periodicidade %} · {{ curso.get_periodicidade_display }}{% endif %}
+          </p>
+          <a class="botao" href="{% url 'curso_detalhe' curso.id %}">Ver curso</a>
+        </li>
+      {% endfor %}
+    </ul>
+
+    {% if cursos.has_other_pages %}
+      <nav class="paginacao" aria-label="Páginas de resultados">
+        {% if cursos.has_previous %}
+          <a href="?busca={{ termo_busca|urlencode }}&amp;page={{ cursos.previous_page_number }}">Anterior</a>
+        {% endif %}
+        {% for numero in cursos.paginator.page_range %}
+          {% if numero == cursos.number %}
+            <span aria-current="page">{{ numero }}</span>
+          {% else %}
+            <a href="?busca={{ termo_busca|urlencode }}&amp;page={{ numero }}">{{ numero }}</a>
+          {% endif %}
+        {% endfor %}
+        {% if cursos.has_next %}
+          <a href="?busca={{ termo_busca|urlencode }}&amp;page={{ cursos.next_page_number }}">Próxima</a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  {% else %}
+    <p>Nenhum curso encontrado{% if termo_busca %} para “{{ termo_busca }}”{% endif %}.</p>
+    <p><a href="{% url 'home' %}">Ver todos os cursos</a></p>
+  {% endif %}
+{% endblock %}
