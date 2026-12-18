@@ -517,7 +517,9 @@
         if (!xpCheck.has(doneBtn.dataset.doneToggle)) {
           xpCheck.add(doneBtn.dataset.doneToggle);
           store.set("guia-django-checkpoints", [...xpCheck]);
-          toast("+5 XP — checkpoint certo!"); document.querySelector(".xp-pill")?.classList.add("pop");
+          toast("+5 XP — checkpoint certo!"); const pill = document.querySelector(".xp-pill");
+          pill?.classList.add("pop");
+          pill?.addEventListener("animationend", () => pill.classList.remove("pop"), { once: true });
         }
         fb.textContent = `✓ Isso! ${explica}`;
       } else {
