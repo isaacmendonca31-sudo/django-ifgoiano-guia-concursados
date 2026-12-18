@@ -1,0 +1,218 @@
+(() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const store = {
+    get(key, fallback) {
+      try { const v = localStorage.getItem(key); return v === null ? fallback : JSON.parse(v); }
+      catch (_) { return fallback; }
+    },
+    set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) {} }
+  };
+  const normalize = (s) => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const escapeHtml = (s) => s.replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const prefix = document.body.dataset.current === "inicio" ? "" : "../";
+
+  /* Tema */
+  const themeBtn = $("[data-theme-toggle]");
+  const syncThemeLabel = () => {
+    const dark = document.documentElement.dataset.theme === "dark";
+    themeBtn?.setAttribute("aria-label", dark ? "Usar tema claro" : "Usar tema escuro");
+    themeBtn?.setAttribute("title", dark ? "Tema claro" : "Tema escuro");
+  };
+  syncThemeLabel();
+  themeBtn?.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("guia-django-tema", next); } catch (_) {}
+    syncThemeLabel();
+  });
+
+  /* Menu mobile */
+  const openBtn = $("[data-open-menu]");
+  const scrim = $("[data-close-menu]");
+  const setMenu = (open) => {
+    document.body.classList.toggle("menu-open", open);
+    openBtn?.setAttribute("aria-expanded", String(open));
+    if (scrim) scrim.hidden = !open;
+    document.body.style.overflow = open ? "hidden" : "";
+    if (open) $(".sidebar .nav-link.is-current, .sidebar .nav-link")?.focus();
+  };
+  openBtn?.addEventListener("click", () => setMenu(true));
+  scrim?.addEventListener("click", () => setMenu(false));
+  $$(".sidebar a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+
+  /* Progresso de capítulos */
+  const DONE_KEY = "guia-django-concluidos";
+  const chapterIds = ["comecando","ambiente","modulos-1-a-3","modulo-4-partes-1-a-3","modulo-4-partes-4-a-7","modulo-4-partes-8-a-11","avaliacao-e-suap","adaptacoes-e-erros"];
+  let done = new Set(store.get(DONE_KEY, []));
+  const renderProgress = () => {
+    const count = chapterIds.filter((id) => done.has(id)).length;
+    $$("[data-check-for]").forEach((el) => el.classList.toggle("is-done", done.has(el.dataset.checkFor)));
+    $$("[data-progress-label]").forEach((el) => { el.textContent = `${count} de ${chapterIds.length} capítulos`; });
+    $$("[data-progress-bar]").forEach((bar) => {
+      bar.setAttribute("aria-valuenow", String(count));
+      const fill = bar.querySelector("span");
+      if (fill) fill.style.width = `${(count / chapterIds.length) * 100}%`;
+    });
+    $$("[data-done-toggle]").forEach((btn) => {
+      const isDone = done.has(btn.dataset.doneToggle);
+      btn.setAttribute("aria-pressed", String(isDone));
+      const label = btn.querySelector("span");
+      if (label) label.textContent = isDone ? "Capítulo concluído" : "Marcar como concluído";
+    });
+  };
+  $$("[data-done-toggle]").forEach((btn) => btn.addEventListener("click", () => {
+    const id = btn.dataset.doneToggle;
+    done.has(id) ? done.delete(id) : done.add(id);
+    store.set(DONE_KEY, [...done]);
+    renderProgress();
+  }));
+  renderProgress();
+
+  /* Copiar código */
+  $$("[data-copy]").forEach((btn) => btn.addEventListener("click", async () => {
+    const code = btn.closest(".codeblock")?.querySelector("code")?.innerText || "";
+    const original = btn.textContent;
+    try {
+      if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(code);
+      else {
+        const ta = document.createElement("textarea");
+        ta.value = code; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+      }
+      btn.textContent = "Copiado ✓";
+    } catch (_) { btn.textContent = "Não consegui copiar"; }
+    btn.classList.add("is-copied");
+    setTimeout(() => { btn.textContent = original; btn.classList.remove("is-copied"); }, 1800);
+  }));
+
+  /* Busca instantânea */
+  const input = $("#busca");
+  const resultsBox = $("#resultados-busca");
+  const index = Array.isArray(window.GUIA_SEARCH_INDEX) ? window.GUIA_SEARCH_INDEX : [];
+  let activeIndex = -1;
+  let currentResults = [];
+
+  const highlight = (text, terms) => {
+    let out = escapeHtml(text);
+    terms.forEach((term) => {
+      if (!term) return;
+      const pattern = new RegExp(`(${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "ig");
+      out = out.replace(pattern, "<mark>$1</mark>");
+    });
+    return out;
+  };
+  const snippetFor = (entry, terms) => {
+    const text = entry.text || "";
+    const normalized = normalize(text);
+    let pos = -1;
+    for (const term of terms) { pos = normalized.indexOf(normalize(term)); if (pos >= 0) break; }
+    if (pos < 0) return text.slice(0, 190);
+    const start = Math.max(0, pos - 75);
+    const end = Math.min(text.length, pos + 155);
+    return `${start ? "…" : ""}${text.slice(start, end)}${end < text.length ? "…" : ""}`;
+  };
+  const closeSearch = () => {
+    if (!resultsBox || !input) return;
+    resultsBox.hidden = true;
+    input.setAttribute("aria-expanded", "false");
+    activeIndex = -1;
+  };
+  const renderSearch = () => {
+    if (!input || !resultsBox) return;
+    const query = input.value.trim();
+    if (query.length < 2) { closeSearch(); return; }
+    const terms = query.split(/\s+/).filter(Boolean);
+    const normalizedTerms = terms.map(normalize);
+    currentResults = index.map((entry) => {
+      const title = normalize(entry.title);
+      const chapter = normalize(entry.chapter);
+      const text = normalize(entry.text);
+      let score = 0;
+      for (const term of normalizedTerms) {
+        if (title.includes(term)) score += 12;
+        if (chapter.includes(term)) score += 5;
+        if (text.includes(term)) score += 2;
+        else score -= 8;
+      }
+      if (title.includes(normalize(query))) score += 14;
+      return { entry, score };
+    }).filter((r) => r.score > 0).sort((a, b) => b.score - a.score).slice(0, 9).map((r) => r.entry);
+
+    activeIndex = currentResults.length ? 0 : -1;
+    resultsBox.innerHTML = currentResults.length
+      ? currentResults.map((entry, i) => `
+        <a class="search-result${i === activeIndex ? " is-active" : ""}" role="option" aria-selected="${i === activeIndex}" href="${prefix}${escapeHtml(entry.url)}">
+          <small>${escapeHtml(entry.chapter)}</small>
+          <strong>${highlight(entry.title, terms)}</strong>
+          <span>${highlight(snippetFor(entry, terms), terms)}</span>
+        </a>`).join("")
+      : `<div class="search-empty">Nada por aqui com “${escapeHtml(query)}”. Tente o nome do erro ou do conceito.</div>`;
+    resultsBox.hidden = false;
+    input.setAttribute("aria-expanded", "true");
+  };
+  input?.addEventListener("input", renderSearch);
+  input?.addEventListener("focus", () => { if (input.value.trim().length >= 2) renderSearch(); });
+  input?.addEventListener("keydown", (event) => {
+    const links = $$(".search-result", resultsBox || document);
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      if (!links.length) return;
+      activeIndex = (activeIndex + (event.key === "ArrowDown" ? 1 : -1) + links.length) % links.length;
+      links.forEach((link, i) => {
+        link.classList.toggle("is-active", i === activeIndex);
+        link.setAttribute("aria-selected", String(i === activeIndex));
+      });
+      links[activeIndex].scrollIntoView({ block: "nearest" });
+    } else if (event.key === "Enter" && activeIndex >= 0 && links[activeIndex]) {
+      event.preventDefault();
+      window.location.href = links[activeIndex].href;
+    } else if (event.key === "Escape") {
+      closeSearch(); input.blur();
+    }
+  });
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest(".search")) closeSearch();
+  });
+  $$("[data-search-term]").forEach((btn) => btn.addEventListener("click", () => {
+    if (!input) return;
+    input.value = btn.dataset.searchTerm;
+    input.focus();
+    renderSearch();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }));
+
+  /* Atalhos */
+  document.addEventListener("keydown", (event) => {
+    const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || "") || document.activeElement?.isContentEditable;
+    if (event.key === "/" && !typing) { event.preventDefault(); input?.focus(); input?.select(); }
+    if (event.key === "Escape" && document.body.classList.contains("menu-open")) setMenu(false);
+  });
+
+  /* Progresso de leitura e voltar ao topo */
+  const progress = $("[data-reading-progress]");
+  const toTop = $("[data-to-top]");
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0;
+    if (progress) progress.style.width = `${pct}%`;
+    toTop?.classList.toggle("is-visible", window.scrollY > 700);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  toTop?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+  /* Destacar seção atual no sumário */
+  const tocLinks = new Map($$("[data-toc-link]").map((a) => [a.dataset.tocLink, a]));
+  if (tocLinks.size && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        tocLinks.forEach((link) => link.classList.remove("is-active"));
+        tocLinks.get(entry.target.id)?.classList.add("is-active");
+      });
+    }, { rootMargin: "-18% 0px -72% 0px" });
+    tocLinks.forEach((_, id) => { const el = document.getElementById(id); if (el) observer.observe(el); });
+  }
+})();
