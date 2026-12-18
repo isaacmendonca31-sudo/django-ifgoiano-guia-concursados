@@ -14,6 +14,14 @@ o SUAP.
 > código e o CSS são próprios, simples e comentados, sem depender de CDN.
 > A ideia é você ler e comparar com o código que escrever seguindo as aulas.
 
+## Ler no mini site
+
+Se preferir ler por capítulos, com busca e progresso, abra o mini site:
+
+**<https://isaacmendonca31-sudo.github.io/django-ifgoiano-guia-concursados/>**
+
+O conteúdo é o mesmo do [GUIA.md](GUIA.md), dividido em partes menores.
+
 ## Como usar
 
 1. Leia o [GUIA.md](GUIA.md) junto das aulas. Ele traz o passo a passo no
@@ -36,6 +44,8 @@ o SUAP.
 ├── GUIA.md           # passo a passo completo, avaliação e adaptações
 ├── LICENSE           # MIT para o material original deste repositório
 ├── docker-compose.yml # PostgreSQL opcional (Docker não é requisito)
+├── site/             # fonte e gerador do mini site
+├── docs/             # mini site gerado, publicado no GitHub Pages
 ├── etapas/           # retrato didático do código em cada módulo/parte
 │   ├── modulo-01/ ... modulo-03/
 │   └── modulo-04-01/ ... modulo-04-11/

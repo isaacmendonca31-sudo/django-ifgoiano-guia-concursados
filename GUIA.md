@@ -33,6 +33,10 @@ mudam as versões e o lugar dos cliques.
 > nem CDN, para funcionar sozinho, sem depender de arquivos de
 > terceiros.
 
+> **Prefere ler por capítulos?** Este mesmo guia também está em mini
+> site, com busca e progresso:
+> <https://isaacmendonca31-sudo.github.io/django-ifgoiano-guia-concursados/>
+
 ## Sumário
 
 - [1. Público, objetivo e pré-requisitos](#1-público-objetivo-e-pré-requisitos)
