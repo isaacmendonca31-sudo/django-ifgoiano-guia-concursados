@@ -1,0 +1,8 @@
+# Faixas (e não versões exatas) para receber correções de segurança
+# sem pular de versão maior sem querer. Django 5.2 é a LTS usada no guia.
+Django>=5.2,<5.3
+# Pillow é exigido pelo ImageField (foto do aluno).
+Pillow>=10.4,<13
+# Driver do PostgreSQL. Não é usado com o SQLite padrão, mas já fica
+# declarado para a troca de banco descrita no settings.py.
+psycopg[binary]>=3.2,<4
