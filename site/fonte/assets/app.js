@@ -65,7 +65,7 @@
     $$("[data-progress-bar]").forEach((bar) => {
       bar.setAttribute("aria-valuenow", String(count));
       const fill = bar.querySelector("span");
-      if (fill) fill.style.width = `${(count / chapterIds.length) * 100}%`;
+      if (fill) fill.style.transform = `scaleX(${count / chapterIds.length})`;
     });
     $$("[data-done-toggle]").forEach((btn) => {
       const isDone = done.has(btn.dataset.doneToggle);
@@ -201,7 +201,7 @@
     input.value = btn.dataset.searchTerm;
     input.focus();
     renderSearch();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }));
 
   /* Atalhos */
@@ -217,12 +217,12 @@
   const onScroll = () => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const pct = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0;
-    if (progress) progress.style.width = `${pct}%`;
+    if (progress) progress.style.transform = `scaleX(${pct / 100})`;
     toTop?.classList.toggle("is-visible", window.scrollY > 700);
   };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
-  toTop?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  toTop?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
 
   /* Destacar seção atual no sumário */
   const tocLinks = new Map($$("[data-toc-link]").map((a) => [a.dataset.tocLink, a]));
