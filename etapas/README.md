@@ -1,10 +1,12 @@
 # Etapas do curso
 
-Cada pasta abaixo mostra como o código fica numa fase do curso. Dentro de
-cada uma, você encontra um `README.md` com o objetivo da etapa, os arquivos
-envolvidos, um passo a passo resumido, o resultado esperado e o erro mais
-comum. Também há uma pasta `codigo/`, com os arquivos daquela fase em código
-próprio, simples e comentado.
+Cada pasta abaixo mostra **como o código fica numa fase do curso**.
+Dentro de cada uma, você encontra:
+
+- um `README.md` com o objetivo da etapa, os arquivos envolvidos, um
+  passo a passo resumido, o resultado esperado e o erro mais comum;
+- uma pasta `codigo/`, com os arquivos daquela fase em código próprio,
+  simples e comentado.
 
 > **Importante:** os arquivos de `codigo/` são versões simplificadas, para
 > você ler e comparar com o seu código. Eles **não foram feitos para rodar
@@ -23,7 +25,7 @@ próprio, simples e comentado.
 
 - [4.1 — Herança, partials, contexto e URLs nomeadas](modulo-04-01/)
 - [4.2 — Admin, exibindo dados e página de detalhe](modulo-04-02/)
-- [4.3 — Melhorando o Admin](modulo-04-03/)
+- [4.3 — Admin: colunas, busca, filtros e paginação](modulo-04-03/)
 - [4.4 — App comum, Aluno e relacionamentos](modulo-04-04/)
 - [4.5 — Modelo Curso, filtros e mídia](modulo-04-05/)
 - [4.6 — Rotas de cadastro, login e dashboard](modulo-04-06/)

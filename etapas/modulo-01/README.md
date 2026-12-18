@@ -22,8 +22,8 @@ primeira vez.
 4. Suba o servidor de desenvolvimento: `python manage.py runserver`.
 5. Abra <http://127.0.0.1:8000/> no navegador (http, sem o "s").
 
-Se quiser ver cada passo com calma, com o que deve aparecer na tela e as
-caixas "Quebrou?", abra a parte correspondente do [GUIA.md](../../GUIA.md).
+Se quiser ver cada passo com calma, com o que deve aparecer na tela e os
+blocos **Se der errado**, abra a parte correspondente do [GUIA.md](../../GUIA.md).
 
 ## Resultado esperado
 

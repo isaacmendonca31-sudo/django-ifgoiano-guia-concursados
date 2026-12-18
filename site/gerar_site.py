@@ -23,59 +23,59 @@ CURSO = "https://mooc.ifgoiano.edu.br/enrol/index.php?id=394"
 CHAPTERS = [
     {
         "file": "01-comecando.md", "slug": "comecando", "number": "01",
-        "title": "Começando pelo começo", "short": "Começando",
-        "kicker": "Antes da primeira aula",
+        "title": "Antes de começar: para quem é e como usar", "short": "Antes de começar",
+        "kicker": "Leia antes da primeira aula",
         "summary": "Para quem é o guia, o que você vai construir, como estudar junto dos vídeos e os conceitos que voltam o curso inteiro.",
-        "scope": "Público · método · conceitos", "offset": 0,
+        "scope": "Público, método e conceitos", "offset": 0,
     },
     {
         "file": "02-ambiente.md", "slug": "ambiente", "number": "02",
-        "title": "Ambiente no Windows 11 com VS Code", "short": "Ambiente",
-        "kicker": "Prepare uma vez, use sempre",
-        "summary": "Python, VS Code, .venv, dependências, Git, SQLite e o caminho opcional com PostgreSQL — sem instalar as versões antigas do material.",
-        "scope": "Instalação · .venv · banco", "offset": 0,
+        "title": "Preparar o computador: Windows, VS Code e .venv", "short": "Preparar o computador",
+        "kicker": "Faça uma vez, use em todas as aulas",
+        "summary": "Instalar Python e VS Code, criar e ativar o .venv, instalar o Django 5.2 LTS e deixar o banco pronto — sem as versões antigas do material do curso.",
+        "scope": "Instalação, .venv e banco", "offset": 0,
     },
     {
         "file": "03-modulos-1-a-3.md", "slug": "modulos-1-a-3", "number": "03",
-        "title": "Módulos 1 a 3: a base do sistema", "short": "Módulos 1–3",
-        "kicker": "Projeto, rotas, views e templates",
+        "title": "Módulos 1 a 3: projeto, rotas e templates", "short": "Módulos 1 a 3",
+        "kicker": "A base do sistema",
         "summary": "O mapa do projeto final e os primeiros passos: subir o servidor, criar o app edu e trocar a tela padrão por páginas suas com estilo.",
-        "scope": "Arquitetura · MVT · estáticos", "offset": 0,
+        "scope": "Projeto, rotas, views e templates", "offset": 0,
     },
     {
         "file": "04-modulo-4-partes-1-a-3.md", "slug": "modulo-4-partes-1-a-3", "number": "04",
-        "title": "Módulo 4, partes 4.1 a 4.3", "short": "Módulo 4 · 4.1–4.3",
-        "kicker": "Templates melhores e Admin",
+        "title": "Módulo 4, partes 4.1 a 4.3: templates e Admin", "short": "Módulo 4 · 4.1 a 4.3",
+        "kicker": "Menos repetição, dados na tela",
         "summary": "Herança e partials sem repetir cabeçalho, dados aparecendo na tela, página de detalhe e um Admin configurado para trabalhar de verdade.",
-        "scope": "Partials · dados · Admin", "offset": -1,
+        "scope": "Herança, partials, dados e Admin", "offset": -1,
     },
     {
         "file": "05-modulo-4-partes-4-a-7.md", "slug": "modulo-4-partes-4-a-7", "number": "05",
-        "title": "Módulo 4, partes 4.4 a 4.7", "short": "Módulo 4 · 4.4–4.7",
-        "kicker": "Modelos, cursos e formulários",
+        "title": "Módulo 4, partes 4.4 a 4.7: modelos, cadastro e login", "short": "Módulo 4 · 4.4 a 4.7",
+        "kicker": "Aluno, cursos e formulários",
         "summary": "Aluno ligado ao usuário, modelo Curso com upload, telas de cadastro e login e a diferença prática entre GET, POST e CSRF.",
-        "scope": "Relacionamentos · mídia · CSRF", "offset": -1,
+        "scope": "Relacionamentos, mídia, GET, POST e CSRF", "offset": -1,
     },
     {
         "file": "06-modulo-4-partes-8-a-11.md", "slug": "modulo-4-partes-8-a-11", "number": "06",
-        "title": "Módulo 4, partes 4.8 a 4.11", "short": "Módulo 4 · 4.8–4.11",
-        "kicker": "O sistema fecha o ciclo",
+        "title": "Módulo 4, partes 4.8 a 4.11: matrícula, busca e validação", "short": "Módulo 4 · 4.8 a 4.11",
+        "kicker": "O sistema funcionando inteiro",
         "summary": "Autenticação, dashboard, matrícula, busca, mensagens, paginação e o cadastro completo com Forms e ModelForms validados.",
-        "scope": "Login · matrícula · validação", "offset": -1,
+        "scope": "Login, matrícula, busca e Forms", "offset": -1,
     },
     {
         "file": "07-avaliacao-e-suap.md", "slug": "avaliacao-e-suap", "number": "07",
-        "title": "Avaliação do curso e relação com o SUAP", "short": "Avaliação e SUAP",
-        "kicker": "Vale a pena? Para quem?",
+        "title": "O curso vale a pena? E o que ele tem a ver com o SUAP", "short": "Avaliação e SUAP",
+        "kicker": "Notas, limites e próximos estudos",
         "summary": "Notas por módulo com o porquê de cada uma, pontos fortes, limitações, veredito e o que o curso realmente ajuda a entender do SUAP.",
-        "scope": "Notas · veredito · próximos estudos", "offset": 0,
+        "scope": "Notas por módulo, veredito e SUAP", "offset": 0,
     },
     {
         "file": "08-adaptacoes-e-erros.md", "slug": "adaptacoes-e-erros", "number": "08",
-        "title": "Adaptações e erros rápidos", "short": "Adaptações e erros",
-        "kicker": "Consulta rápida",
-        "summary": "Tudo que foi corrigido em relação ao material original e uma tabela de sintomas para destravar sem reler o guia inteiro.",
-        "scope": "Correções · sintomas · soluções", "offset": 0,
+        "title": "Erros rápidos e o que mudou do curso original", "short": "Erros rápidos",
+        "kicker": "Consulta rápida quando algo quebra",
+        "summary": "Procure pelo sintoma e ache a causa provável e a correção. Também traz a lista do que foi corrigido em relação ao material do curso.",
+        "scope": "Sintomas, correções e adaptações", "offset": 0,
     },
 ]
 
@@ -264,9 +264,11 @@ def render_blocks(lines: list[str], offset: int = 0, in_list: bool = False) -> s
                 else:
                     break
             inner = render_blocks(buf, offset)
+            # o rótulo da caixa já diz "Aviso": não repetir no texto
+            inner = re.sub(r"<p><strong>Aviso:</strong>\s*", "<p>", inner, count=1)
             text_plain = plain(" ".join(buf)).lower()
             kind = "warning" if text_plain.startswith("aviso") else "note"
-            label = "Aviso" if kind == "warning" else "Para situar"
+            label = "Aviso" if kind == "warning" else "Informação"
             out.append(f'<aside class="callout callout-{kind}"><p class="callout-label">{label}</p>{inner}</aside>')
             continue
         if "|" in line and i + 1 < len(lines) and is_table_sep(lines[i + 1]):
@@ -363,7 +365,9 @@ def search_entries(chapter: dict, text: str) -> list[dict]:
             entries.append({
                 "chapter": chapter["short"], "title": current_title,
                 "url": f"capitulos/{chapter['slug']}.html" + (f"#{current_anchor}" if current_anchor else ""),
-                "text": body[:1400],
+                # Limite alto de propósito: a tabela de erros é longa e o sintoma
+                # procurado costuma estar no fim dela. Cortar cedo quebra a busca.
+                "text": body[:9000],
             })
 
     in_code = False
@@ -393,6 +397,7 @@ ICONS = {
     "arrow": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>',
     "external": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg>',
     "top": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>',
+    "home": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11 8-7 8 7v9h-6v-6h-4v6H4Z"/></svg>',
 }
 
 
@@ -401,7 +406,7 @@ def sidebar(prefix: str, current: str | None) -> str:
     home_current = ' aria-current="page"' if current is None else ""
     items.append(
         f'<li><a class="nav-link{" is-current" if current is None else ""}" href="{prefix}index.html"{home_current}>'
-        f'<span class="nav-num">⌂</span><span>Início</span><span class="nav-check" data-check-for="inicio" aria-hidden="true">{ICONS["check"]}</span></a></li>'
+        f'<span class="nav-num nav-home">{ICONS["home"]}</span><span>Início</span><span class="nav-check" data-check-for="inicio" aria-hidden="true">{ICONS["check"]}</span></a></li>'
     )
     for ch in CHAPTERS:
         cur = ' aria-current="page"' if current == ch["slug"] else ""
@@ -412,11 +417,11 @@ def sidebar(prefix: str, current: str | None) -> str:
         )
     return f"""
 <aside class="sidebar" id="sidebar" aria-label="Capítulos do guia">
-  <a class="brand" href="{prefix}index.html">{LOGO}<span><strong>Guia Django</strong><small>IF Goiano · VS Code</small></span></a>
+  <a class="brand" href="{prefix}index.html">{LOGO}<span><strong>Guia Django</strong><small>Para concursados · VS Code</small></span></a>
   <div class="progress-card">
-    <div class="progress-head"><span>Seu caminho</span><strong data-progress-label>0 de {len(CHAPTERS)} capítulos</strong></div>
+    <div class="progress-head"><span>Progresso</span><strong data-progress-label>0 de {len(CHAPTERS)} capítulos</strong></div>
     <div class="progress-track" role="progressbar" aria-label="Progresso nos capítulos" aria-valuemin="0" aria-valuemax="{len(CHAPTERS)}" aria-valuenow="0" data-progress-bar><span></span></div>
-    <p>Marque cada capítulo ao terminar. Fica salvo neste navegador.</p>
+    <p>Marque ao terminar cada capítulo. Fica salvo neste navegador.</p>
   </div>
   <nav><ol class="nav-list">{''.join(items)}</ol></nav>
   <div class="sidebar-links">
@@ -437,7 +442,7 @@ def shell(*, title: str, description: str, prefix: str, current: str | None, mai
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(description, quote=True)}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='11' fill='%23092e20'/%3E%3Cpath d='M14 11v22M14 11h8a11 11 0 0 1 0 22h-8' fill='none' stroke='%237ee2a8' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='11' fill='%230f4c9c'/%3E%3Cpath d='M14 11v22M14 11h8a11 11 0 0 1 0 22h-8' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3C/svg%3E">
 <script>try{{var t=localStorage.getItem('guia-django-tema');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}}catch(e){{}}</script>
 <link rel="stylesheet" href="{prefix}assets/style.css">
 </head>
@@ -452,7 +457,7 @@ def shell(*, title: str, description: str, prefix: str, current: str | None, mai
     <div class="search" role="search">
       <label class="sr-only" for="busca">Buscar no guia</label>
       {ICONS['search']}
-      <input id="busca" type="search" placeholder="Buscar: venv, CSRF, NoReverseMatch…" autocomplete="off" aria-expanded="false" aria-controls="resultados-busca">
+      <input id="busca" type="search" placeholder="Buscar no guia: erro, comando ou conceito" autocomplete="off" aria-expanded="false" aria-controls="resultados-busca">
       <kbd>/</kbd>
       <div class="search-results" id="resultados-busca" role="listbox" aria-label="Resultados da busca" hidden></div>
     </div>
@@ -499,7 +504,7 @@ def chapter_page(ch: dict, text: str, index: int) -> str:
     <p class="eyebrow">{html.escape(ch['kicker'])}</p>
     <h1>{html.escape(ch['title'])}</h1>
     <p class="chapter-summary">{html.escape(ch['summary'])}</p>
-    <div class="chapter-meta"><span>{html.escape(ch['scope'])}</span><span>Windows 11 · VS Code · Django 5.2 LTS</span></div>
+    <div class="chapter-meta"><span><strong>Nesta página:</strong> {html.escape(ch['scope'])}</span><span>Windows 11 · VS Code · Django 5.2 LTS</span></div>
   </header>
   <div class="chapter-layout">
     <div class="prose">
@@ -523,76 +528,68 @@ def chapter_page(ch: dict, text: str, index: int) -> str:
 def home_page(intro_text: str) -> str:
     global CURRENT_CHAPTER
     CURRENT_CHAPTER = ""
-    # tira o H1 e os blockquotes finais do intro: viram hero e aviso próprios
     lines = intro_text.splitlines()
-    # O hero já apresenta o guia; aqui ficam os avisos de origem e independência.
+    # O topo da página já apresenta o guia; aqui ficam os avisos de origem.
     start = next((i for i, l in enumerate(lines) if l.startswith(">")), 0)
     intro_html = render_blocks(lines[start:], 0)
-    cards = []
+    rows = []
     for ch in CHAPTERS:
-        cards.append(f"""
-<a class="chapter-card" href="capitulos/{ch['slug']}.html">
-  <span class="card-top"><span class="card-number">{ch['number']}</span><span class="card-check" data-check-for="{ch['slug']}" aria-hidden="true">{ICONS['check']}</span></span>
-  <strong>{html.escape(ch['title'])}</strong>
-  <span class="card-summary">{html.escape(ch['summary'])}</span>
-  <span class="card-foot"><span>{html.escape(ch['scope'])}</span><span class="card-arrow">{ICONS['arrow']}</span></span>
-</a>""")
+        rows.append(f"""
+<li><a class="chapter-row" href="capitulos/{ch['slug']}.html">
+  <span class="row-number" aria-hidden="true">{ch['number']}</span>
+  <span class="row-text"><strong>{html.escape(ch['title'])}</strong>
+  <span>{html.escape(ch['summary'])}</span></span>
+  <span class="row-check" data-check-for="{ch['slug']}" aria-hidden="true">{ICONS['check']}</span>
+  <span class="row-arrow" aria-hidden="true">{ICONS['arrow']}</span>
+</a></li>""")
     main = f"""
 <section class="hero">
-  <div class="hero-copy">
-    <p class="eyebrow">Curso do IF Goiano · Windows 11 · VS Code · Django 5.2 LTS</p>
-    <h1>Aprenda Django sem brigar com o ambiente.</h1>
-    <p class="hero-lead">Um guia leve para acompanhar os vídeos e o material do curso no seu computador de hoje: passo a passo no VS Code, código corrigido para as versões atuais, resultado esperado em cada etapa e ajuda rápida quando algo quebra.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="capitulos/ambiente.html">Começar pelo ambiente {ICONS['arrow']}</a>
-      <a class="btn btn-ghost" href="capitulos/comecando.html">Entender o caminho</a>
-    </div>
-    <ul class="hero-points">
-      <li>{ICONS['check']} Feito para concursados e para quem está chegando ao Django</li>
-      <li>{ICONS['check']} SQLite por padrão, sem servidor de banco para instalar</li>
-      <li>{ICONS['check']} Código de cada etapa e projeto final comentado no GitHub</li>
-    </ul>
+  <p class="eyebrow">Curso de Django do IF Goiano · Windows 11 · VS Code · Django 5.2 LTS</p>
+  <h1>Guia Django para concursados</h1>
+  <p class="hero-lead">Acompanhe as aulas do curso no seu computador de hoje, sem instalar as versões antigas do material. Cada passo mostra o que fazer no VS Code, o que deve aparecer na tela e o que corrigir quando algo quebra.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="capitulos/ambiente.html">Preparar o computador {ICONS['arrow']}</a>
+    <a class="btn btn-ghost" href="capitulos/comecando.html">Antes de começar: como usar</a>
   </div>
-  <div class="hero-panel" aria-label="Como uma página do Django funciona">
-    <p class="panel-label">O caminho de cada página</p>
-    <ol class="flow">
-      <li><span>rota</span><small>o endereço</small></li>
-      <li><span>view</span><small>recebe e decide</small></li>
-      <li><span>model</span><small>dados e banco</small></li>
-      <li><span>template</span><small>a tela</small></li>
+  <ol class="howto" aria-label="Como usar este guia">
+    <li><strong>1. Abra a aula</strong><span>Vídeo ou texto do curso, na ordem.</span></li>
+    <li><strong>2. Siga o capítulo</strong><span>Mesma ordem, do jeito Windows e VS Code.</span></li>
+    <li><strong>3. Confira o resultado</strong><span>Se não apareceu, pare e use o bloco “Se der errado”.</span></li>
+  </ol>
+  <div class="method" aria-label="Método deste guia">
+    <p><strong>Como este guia corrige o material:</strong></p>
+    <ol>
+      <li><span>O curso mostra</span><small>PyCharm, Ubuntu e versões antigas</small></li>
+      <li><span>Por que quebra hoje</span><small>versão fora de suporte ou clique que não existe no VS Code</small></li>
+      <li><span>A correção</span><small>o comando e o código certos para Windows, VS Code e Django 5.2 LTS</small></li>
     </ol>
-    <div class="terminal" aria-hidden="true">
-      <p><span class="prompt">(.venv) PS&gt;</span> python manage.py runserver</p>
-      <p class="terminal-ok">Starting development server at http://127.0.0.1:8000/</p>
-    </div>
-    <p class="panel-note">É esse ciclo — rota, view, model e template — que organiza o projeto do curso e também sistemas grandes como o SUAP.</p>
   </div>
 </section>
 
 <section class="path-section" aria-labelledby="caminho">
   <div class="section-head">
-    <div><p class="eyebrow">Caminho recomendado</p><h2 id="caminho">Um capítulo de cada vez, junto da aula</h2></div>
+    <div><p class="eyebrow">Capítulos, na ordem de estudo</p><h2 id="caminho">Siga um capítulo de cada vez, junto da aula</h2></div>
     <p>Deixe o vídeo de um lado e o capítulo do outro. Quando a aula fizer algo no PyCharm ou no Ubuntu, faça aqui do jeito Windows e VS Code.</p>
   </div>
-  <div class="cards">{''.join(cards)}</div>
+  <ol class="chapter-list">{''.join(rows)}</ol>
 </section>
 
 <section class="home-grid">
   <article class="info-card">
     <p class="eyebrow">Código para conferir</p>
-    <h2>Não precisa copiar tudo sem ler</h2>
-    <p>A ideia é digitar junto com a aula. Use o código das etapas para conferir o resultado de cada fase e o projeto final para ver o sistema completo, comentado e testado.</p>
+    <h2>Digite junto; confira no código pronto</h2>
+    <p>Use o código das etapas para conferir o resultado de cada fase e o projeto final para ver o sistema completo, comentado e testado. Não copie tudo sem ler: o aprendizado está em digitar e entender.</p>
     <div class="link-list">
       <a href="{REPO}/tree/main/etapas" target="_blank" rel="noopener noreferrer">Código por etapa {ICONS['external']}</a>
       <a href="{REPO}/tree/main/projeto-final" target="_blank" rel="noopener noreferrer">Projeto final {ICONS['external']}</a>
       <a href="{REPO}" target="_blank" rel="noopener noreferrer">Repositório completo {ICONS['external']}</a>
     </div>
   </article>
-  <article class="info-card info-card-dark">
+  <article class="info-card info-card-rescue">
     <p class="eyebrow">Travou em algum erro?</p>
     <h2>Procure pelo sintoma, não pelo capítulo</h2>
-    <p>Use a busca no topo — experimente <button type="button" class="inline-search" data-search-term="NoReverseMatch">NoReverseMatch</button>, <button type="button" class="inline-search" data-search-term="ExecutionPolicy">ExecutionPolicy</button> ou <button type="button" class="inline-search" data-search-term="TemplateDoesNotExist">TemplateDoesNotExist</button> — ou abra a tabela de erros rápidos.</p>
-    <a class="btn btn-light" href="capitulos/adaptacoes-e-erros.html#10-apêndice-de-erros-rápidos">Abrir erros rápidos {ICONS['arrow']}</a>
+    <p>Use a busca no topo da página. Experimente <button type="button" class="inline-search" data-search-term="NoReverseMatch">NoReverseMatch</button>, <button type="button" class="inline-search" data-search-term="ExecutionPolicy">ExecutionPolicy</button> ou <button type="button" class="inline-search" data-search-term="password authentication failed">password authentication failed</button>. Ou abra a tabela de erros rápidos.</p>
+    <a class="btn btn-primary" href="capitulos/adaptacoes-e-erros.html#10-apêndice-de-erros-rápidos">Abrir erros rápidos {ICONS['arrow']}</a>
   </article>
 </section>
 
@@ -600,8 +597,8 @@ def home_page(intro_text: str) -> str:
   <div class="section-head"><div><p class="eyebrow">Sobre este guia</p><h2 id="sobre-guia">O que ele faz — e o que ele não faz</h2></div></div>
   <div class="prose intro-prose">{intro_html}</div>
 </section>"""
-    return shell(title="Guia Django do IF Goiano no VS Code",
-                 description="Mini site de estudo para acompanhar o curso de Django do IF Goiano no Windows 11 com VS Code e Django 5.2 LTS.",
+    return shell(title="Guia Django para concursados · IF Goiano no VS Code",
+                 description="Guia de estudo para acompanhar o curso de Django do IF Goiano no Windows 11 com VS Code e Django 5.2 LTS: passo a passo, resultado esperado e erros rápidos.",
                  prefix="", current=None, main=main, body_class="home-page")
 
 

@@ -24,8 +24,8 @@ a listagem em páginas.
 5. Pagine a home com `Paginator(cursos, 6)` e leia a página de `request.GET.get('pagina')`.
 6. No template, monte os links Anterior/Próxima preservando os parâmetros da URL.
 
-Se quiser ver cada passo com calma, com o que deve aparecer na tela e as
-caixas "Quebrou?", abra a parte correspondente do [GUIA.md](../../GUIA.md).
+Se quiser ver cada passo com calma, com o que deve aparecer na tela e os
+blocos **Se der errado**, abra a parte correspondente do [GUIA.md](../../GUIA.md).
 
 ## Resultado esperado
 

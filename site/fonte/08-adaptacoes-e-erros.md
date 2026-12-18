@@ -1,4 +1,4 @@
-## 9. Adaptações e correções em relação ao material
+## 9. O que muda em relação ao material do curso
 
 Aqui está, tema por tema, tudo que este guia e o repositório de
 referência fazem de diferente em relação ao material do curso. Na
@@ -99,7 +99,7 @@ mensagem de senhas diferentes com texto de campo vazio; nomes de app
 e de campo trocados no meio do texto; e endereço local escrito com
 `https`, que não abre.
 
-## 10. Apêndice de erros rápidos
+## 10. Erros rápidos: sintoma, causa e correção
 
 Aqui você encontra o sintoma, a causa mais provável e a correção.
 Para o passo completo, volte à etapa indicada.
@@ -134,6 +134,11 @@ Para o passo completo, volte à etapa indicada.
 | Formulário válido mas nada salvo | Falta salvar antes de redirecionar | Salvar dentro do `if form.is_valid():` (4.11) |
 | Milhares de arquivos para commitar | `.venv` entrou no Git | `.gitignore` com ponto na raiz e `git reset` (4.8) |
 | Erro de conexão com PostgreSQL | Serviço parado, variáveis ausentes ou credenciais diferentes | Conferir serviço, variáveis `DB_*` neste terminal e banco/usuário criados (4.11) |
+| `could not connect` na porta 5432 | Serviço do PostgreSQL parado ou contêiner desligado | Ligar o serviço (ou `docker compose up -d`) e tentar de novo (4.11) |
+| `password authentication failed` | Servidor respondeu, mas usuário e senha não batem | Conferir usuário e senha criados no passo 2; não é a senha do `postgres` (4.11) |
+| `relation "..." does not exist` ou `no such table` | Banco novo ou trocado, tabelas ainda não criadas nele | `python manage.py migrate` com as variáveis `DB_*` definidas neste terminal (4.11) |
+| `No module named 'psycopg'` | Driver fora do `.venv` ativo | Ativar o `.venv` e instalar as dependências de novo (4.6) |
+| `git push` recusado ou "nothing to commit" | Commit não feito, branch errada ou repositório à frente | Conferir `git status`, fazer `git add` e `git commit` antes do `git push`; se recusar, `git pull` primeiro (4.8) |
 
 ---
 

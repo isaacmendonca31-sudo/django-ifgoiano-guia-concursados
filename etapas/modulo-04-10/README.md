@@ -21,8 +21,8 @@ valida com regras próprias, usando `clean_<campo>` e `clean`.
 5. Valide a combinação com `clean()`: senha e confirmação precisam ser iguais.
 6. Se válido, por enquanto só confirme com mensagem — salvar no banco é a parte 4.11.
 
-Se quiser ver cada passo com calma, com o que deve aparecer na tela e as
-caixas "Quebrou?", abra a parte correspondente do [GUIA.md](../../GUIA.md).
+Se quiser ver cada passo com calma, com o que deve aparecer na tela e os
+blocos **Se der errado**, abra a parte correspondente do [GUIA.md](../../GUIA.md).
 
 ## Resultado esperado
 

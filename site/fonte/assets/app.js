@@ -106,8 +106,8 @@
   const snippetFor = (entry, terms) => {
     const text = entry.text || "";
     const normalized = normalize(text);
-    let pos = -1;
-    for (const term of terms) { pos = normalized.indexOf(normalize(term)); if (pos >= 0) break; }
+    let pos = normalized.indexOf(normalize(terms.join(" ")));
+    if (pos < 0) for (const term of terms) { pos = normalized.indexOf(normalize(term)); if (pos >= 0) break; }
     if (pos < 0) return text.slice(0, 190);
     const start = Math.max(0, pos - 75);
     const end = Math.min(text.length, pos + 155);
@@ -148,7 +148,7 @@
           <strong>${highlight(entry.title, terms)}</strong>
           <span>${highlight(snippetFor(entry, terms), terms)}</span>
         </a>`).join("")
-      : `<div class="search-empty">Nada por aqui com “${escapeHtml(query)}”. Tente o nome do erro ou do conceito.</div>`;
+      : `<div class="search-empty">Nada encontrado para “${escapeHtml(query)}”.<br>Tente o nome exato do erro (por exemplo, <strong>NoReverseMatch</strong>) ou uma palavra do comando.</div>`;
     resultsBox.hidden = false;
     input.setAttribute("aria-expanded", "true");
   };

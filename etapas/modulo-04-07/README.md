@@ -19,8 +19,8 @@ precisa do token CSRF, que prova que o envio veio do seu próprio site.
 4. Teste enviar o formulário e confira os valores chegando (um `print` temporário no terminal ajuda).
 5. Apague o `{% csrf_token %}` uma vez, envie e veja o erro 403 — depois coloque de volta.
 
-Se quiser ver cada passo com calma, com o que deve aparecer na tela e as
-caixas "Quebrou?", abra a parte correspondente do [GUIA.md](../../GUIA.md).
+Se quiser ver cada passo com calma, com o que deve aparecer na tela e os
+blocos **Se der errado**, abra a parte correspondente do [GUIA.md](../../GUIA.md).
 
 ## Resultado esperado
 

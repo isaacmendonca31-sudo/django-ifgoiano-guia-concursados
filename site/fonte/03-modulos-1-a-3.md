@@ -1,4 +1,4 @@
-## 5. Arquitetura do projeto final
+## 5. Projeto final: apps, pastas e rotas
 
 Esta é a estrutura em que o passo a passo termina. Ela é um pouco
 diferente da que aparece nas aulas — templates e estáticos na raiz,

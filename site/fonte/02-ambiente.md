@@ -76,7 +76,7 @@ Python. Essa pasta não é código do projeto e nunca vai para o Git
 ### 4.5 Ativar o ambiente virtual
 
 Criar não basta. Cada terminal novo começa **sem** o ambiente
-ativo, então ativar faz parte do ritual de cada sessão (seção 4.7).
+ativo, então ativar faz parte do início de cada sessão (seção 4.7).
 
 **Ação:**
 
@@ -146,7 +146,7 @@ instalação. Se der errado assim, geralmente é porque o `.venv` não
 estava ativo na hora de instalar. Confira o `(.venv)`, ative e
 instale de novo.
 
-### 4.7 Selecionar o interpretador e o ritual de cada sessão
+### 4.7 Interpretador do VS Code e início de cada sessão
 
 **Ação:** pressione **Ctrl+Shift+P**, digite
 `Python: Select Interpreter` e escolha a opção com `.venv` no caminho
@@ -347,12 +347,27 @@ páginas em `http://127.0.0.1:8000/`, como sempre. Repare na divisão
 de papéis: quem guarda os dados agora é o PostgreSQL; quem entrega
 as páginas continua sendo o runserver.
 
-**Se der errado:** erro de conexão (`could not connect`, `password
-authentication failed`) geralmente é, nesta ordem: serviço do
-PostgreSQL parado, variáveis não definidas neste terminal, ou nome
-de banco, usuário e senha diferentes dos que você criou no passo 2.
-Já `No module named 'psycopg'` quer dizer que o driver não está
-instalado no `.venv` ativo.
+**Se der errado:** confira nesta ordem, sem chutar:
+
+1. **Serviço ligado?** `could not connect` na porta 5432 quase
+   sempre é o serviço do PostgreSQL parado (ou o contêiner do Docker
+   desligado). Ligue o serviço e tente de novo.
+2. **Variáveis neste terminal?** As variáveis `DB_*` valem só para o
+   terminal em que foram definidas. Terminal novo, variáveis novas.
+3. **Banco, usuário e senha batem?** `password authentication
+   failed` quer dizer que o servidor respondeu, mas recusou a
+   combinação usuário e senha. Confira o que foi criado no passo 2 —
+   a senha é a do usuário do projeto, não a do `postgres`.
+4. **Driver instalado?** `No module named 'psycopg'` quer dizer que
+   o driver não está no `.venv` ativo. Ative o `.venv` e instale as
+   dependências de novo (seção 4.6).
+5. **Tabelas criadas neste banco?** Trocar de banco não leva as
+   tabelas junto: o PostgreSQL novo começa vazio, mesmo com as
+   migrations antigas no projeto. Rode `python manage.py migrate`
+   com as variáveis definidas. Se aparecer `relation "..." does not
+   exist`, é exatamente isso: falta migrar neste banco. Os dados do
+   SQLite também não migram sozinhos — crie o superusuário e os
+   dados de exemplo de novo neste banco.
 
 ### 4.12 Desenvolvimento e produção são ambientes diferentes
 
@@ -380,3 +395,19 @@ Em **produção**, como no SUAP:
 O curso não cobre publicação em produção. O ponto aqui é você
 reconhecer essa fronteira: comando e configuração de estudo não se
 copiam para um servidor real sem essa troca de ambiente.
+
+### 4.13 Confira: o ambiente está pronto?
+
+Antes de ir para o módulo 1, confira estes cinco sinais. Se algum
+faltar, volte à subseção indicada:
+
+- [ ] `python --version` responde 3.12.x ou 3.13.x (4.1).
+- [ ] A pasta `.venv` existe e o terminal mostra `(.venv)` (4.4 e 4.5).
+- [ ] `python -m django --version` responde `5.2.x` (4.6).
+- [ ] O canto do VS Code mostra o interpretador com `.venv` (4.7).
+- [ ] `python manage.py runserver` sobe e o navegador abre
+  `http://127.0.0.1:8000/` (4.7).
+
+Com os cinco sinais, o ambiente está pronto. PostgreSQL continua
+opcional: ele é a ponte para o ambiente do curso original e do
+SUAP, não um requisito para estudar.

@@ -25,7 +25,7 @@ O conteúdo é o mesmo do [GUIA.md](GUIA.md), dividido em partes menores.
 ## Como usar
 
 1. Leia o [GUIA.md](GUIA.md) junto das aulas. Ele traz o passo a passo no
-   VS Code, mostra o que deve aparecer em cada passo e tem caixas "Quebrou?"
+   VS Code, mostra o que deve aparecer em cada passo e tem blocos **Se der errado**
    com os erros mais comuns.
 2. Ao fim de cada módulo (e de cada parte do módulo 4), abra a etapa
    correspondente em [etapas/](etapas/README.md). Lá você revê, em arquivos
@@ -121,7 +121,7 @@ o `.env` e o ambiente virtual ficam fora do Git, pelo `.gitignore`.
 - [Módulo 3 — Templates e arquivos estáticos](etapas/modulo-03/)
 - [Módulo 4.1 — Herança, partials, contexto e URLs nomeadas](etapas/modulo-04-01/)
 - [Módulo 4.2 — Admin, exibindo dados e página de detalhe](etapas/modulo-04-02/)
-- [Módulo 4.3 — Melhorando o Admin](etapas/modulo-04-03/)
+- [Módulo 4.3 — Admin: colunas, busca, filtros e paginação](etapas/modulo-04-03/)
 - [Módulo 4.4 — App comum, Aluno e relacionamentos](etapas/modulo-04-04/)
 - [Módulo 4.5 — Modelo Curso, filtros e mídia](etapas/modulo-04-05/)
 - [Módulo 4.6 — Rotas de cadastro, login e dashboard](etapas/modulo-04-06/)
