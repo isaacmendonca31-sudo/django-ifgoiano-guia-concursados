@@ -61,7 +61,20 @@
   const renderProgress = () => {
     const count = chapterIds.filter((id) => done.has(id)).length;
     $$("[data-check-for]").forEach((el) => el.classList.toggle("is-done", done.has(el.dataset.checkFor)));
-    $$("[data-progress-label]").forEach((el) => { el.textContent = `${count} de ${chapterIds.length} capítulos`; });
+    $$("[data-progress-label]").forEach((el) => {
+      const de = Number(el.dataset.n || 0);
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches || document.body.classList.contains("sem-movimento")) { el.textContent = `${count} de ${chapterIds.length} capítulos`; }
+      else {
+        const t0 = performance.now();
+        const passo = (agora) => {
+          const k = Math.min(1, (agora - t0) / 400);
+          el.textContent = `${Math.round(de + (count - de) * k)} de ${chapterIds.length} capítulos`;
+          if (k < 1) requestAnimationFrame(passo);
+        };
+        requestAnimationFrame(passo);
+      }
+      el.dataset.n = count;
+    });
     $$("[data-progress-bar]").forEach((bar) => {
       bar.setAttribute("aria-valuenow", String(count));
       const fill = bar.querySelector("span");
@@ -82,6 +95,10 @@
     if (done.has(id)) {
       toast(`Capítulo concluído — ${done.size} de ${chapterIds.length}`);
       btn.classList.add("just-done");
+      $$(`[data-check-for="${id}"]`).forEach((c) => {
+        c.classList.add("just-done");
+        c.addEventListener("animationend", () => c.classList.remove("just-done"), { once: true });
+      });
       btn.addEventListener("animationend", () => btn.classList.remove("just-done"), { once: true });
     }
   }));
@@ -108,7 +125,7 @@
         ta.value = code; ta.style.position = "fixed"; ta.style.opacity = "0";
         document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
       }
-      btn.textContent = "Copiado ✓";
+      btn.textContent = "Copiado ✓"; window.__toast?.("Código copiado");
     } catch (_) { btn.textContent = "Não consegui copiar"; }
     btn.classList.add("is-copied");
     setTimeout(() => { btn.textContent = original; btn.classList.remove("is-copied"); }, 1800);
@@ -498,7 +515,7 @@
         if (!xpCheck.has(doneBtn.dataset.doneToggle)) {
           xpCheck.add(doneBtn.dataset.doneToggle);
           store.set("guia-django-checkpoints", [...xpCheck]);
-          toast("+5 XP — checkpoint certo!");
+          toast("+5 XP — checkpoint certo!"); document.querySelector(".xp-pill")?.classList.add("pop");
         }
         fb.textContent = `✓ Isso! ${explica}`;
       } else {
@@ -520,3 +537,6 @@
     dlg.querySelector("[data-fecha]").addEventListener("click", () => dlg.close());
     dlg.showModal();
   }));
+
+  if (sessionStorage.getItem("guia-stagger")) document.body.classList.add("sem-stagger");
+  else sessionStorage.setItem("guia-stagger", "1");
