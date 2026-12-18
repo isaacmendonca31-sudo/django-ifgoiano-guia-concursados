@@ -824,3 +824,18 @@ details>summary{list-style:none}
   ::view-transition-old(root),::view-transition-new(root){animation:none}
 }
 body.sem-movimento .sidebar,body.sem-movimento .page{transition:none}
+
+/* Animador ≋ — 5 defeitos corrigidos */
+::view-transition-group(sidebar),::view-transition-group(topbar),
+::view-transition-old(sidebar),::view-transition-new(sidebar),
+::view-transition-old(topbar),::view-transition-new(topbar){animation:none}
+@keyframes check-pop{0%{transform:scale(.6)}55%{transform:scale(1.25)}100%{transform:scale(1)}}
+.done-btn.just-done svg{animation:check-pop 220ms var(--curva)}
+details>summary{cursor:pointer}
+details>summary::after{content:"›";display:inline-block;margin-left:8px;
+  transition:transform 180ms var(--curva);font-weight:700}
+details[open]>summary::after{transform:rotate(90deg)}
+@keyframes fade-in{from{opacity:0}}
+.search-results:not([hidden]){animation:fade-in 140ms var(--curva)}
+.login-dialog[open]{animation:none}
+@media(min-width:901px){.nav-label,.brand span{transition:none}}
