@@ -741,3 +741,20 @@ body.sem-movimento *{transition:none!important;animation:none!important}
 [data-theme-toggle]::after{display:none}
 [data-theme-toggle] svg{opacity:1}
 .theme-segmented{display:none}
+
+/* tooltip do trilho, busca 320 em linha própria */
+@media(min-width:901px){
+  body.sidebar-collapsed .nav-link:hover::after,
+  body.sidebar-collapsed .nav-link:focus-visible::after{
+    content:attr(data-tooltip);position:absolute;left:72px;top:50%;transform:translateY(-50%);
+    background:#1f2421;color:#fff;padding:7px 12px;border-radius:8px;white-space:nowrap;
+    font-size:.9rem;font-weight:700;z-index:60;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+  body.sidebar-collapsed .sidebar{overflow:visible}
+}
+@media(max-width:480px){
+  .topbar{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:8px}
+  .search{order:5;flex:1 1 100%}
+  .search input{display:block}
+}
+.login-error{background:#fdecec;color:#8f1216;border:1px solid #f3b8ba;border-radius:10px;padding:10px 12px;font-weight:700}
+@media(max-width:480px){.search-results{top:calc(100% + 6px)}}
