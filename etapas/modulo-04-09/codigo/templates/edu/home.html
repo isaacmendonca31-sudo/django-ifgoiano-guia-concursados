@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Cursos — Sistema de Matrículas{% endblock %}
+
+{% block conteudo %}
+    <h1>Cursos disponíveis</h1>
+    <ul>
+        {% for curso in pagina %}
+            <li>
+                <a href="{% url 'curso_detalhe' curso.id %}">{{ curso.nome }}</a>
+                ({{ curso.carga_horaria }}h)
+            </li>
+        {% empty %}
+            <li>Nenhum curso ativo no momento.</li>
+        {% endfor %}
+    </ul>
+    <nav class="paginacao">
+        {% if pagina.has_previous %}
+            <a href="?pagina={{ pagina.previous_page_number }}">Anterior</a>
+        {% endif %}
+        <span>Página {{ pagina.number }} de {{ pagina.paginator.num_pages }}</span>
+        {% if pagina.has_next %}
+            <a href="?pagina={{ pagina.next_page_number }}">Próxima</a>
+        {% endif %}
+    </nav>
+{% endblock %}
