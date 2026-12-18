@@ -1,0 +1,8 @@
+{# Mensagens de confirmação/aviso: aparecem uma vez só. #}
+{% if messages %}
+    <div class="mensagens">
+        {% for mensagem in messages %}
+            <p class="mensagem {{ mensagem.tags }}">{{ mensagem }}</p>
+        {% endfor %}
+    </div>
+{% endif %}

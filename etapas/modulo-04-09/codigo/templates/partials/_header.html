@@ -1,0 +1,18 @@
+{# Busca por GET: o termo vai na URL (?q=python) e pode ser compartilhado. #}
+<header class="topo">
+    <a class="logo" href="{% url 'home' %}">Sistema de Matrículas</a>
+    <form method="get" action="{% url 'buscar' %}" class="busca">
+        <input type="search" name="q" placeholder="Buscar curso"
+               value="{{ request.GET.q }}">
+        <button type="submit">Buscar</button>
+    </form>
+    <nav>
+        <a href="{% url 'home' %}">Início</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'dashboard' %}">Minha área</a>
+        {% else %}
+            <a href="{% url 'cadastro' %}">Cadastro</a>
+            <a href="{% url 'login' %}">Entrar</a>
+        {% endif %}
+    </nav>
+</header>
