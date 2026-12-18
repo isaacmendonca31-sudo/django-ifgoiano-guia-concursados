@@ -14,7 +14,7 @@
 <div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>
 
 <aside class="sidebar" id="sidebar" aria-label="Capítulos do guia">
-  <a class="brand" href="../index.html"><svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="10"/><path class="logo-bar" d="M2 12h40"/><circle class="logo-dot" cx="8" cy="7" r="1.8"/><path d="M13 18v16M13 18h6.5a8 8 0 0 1 0 16H13" fill="none"/><rect class="logo-cursor" x="29" y="27" width="3.4" height="9" rx="1"/></svg><span><strong>Guia Django</strong><small>Para concursados · VS Code</small></span></a>
+  <a class="brand" href="../index.html"><svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true"><path class="logo-sheet" d="M8 3h20l8 8v30H8z"/><path class="logo-fold" d="M28 3v8h8"/><path class="logo-d" d="M15 13v15M15 13h5.5a7.5 7.5 0 0 1 0 15H15"/><path class="logo-cota" d="M8 39.5h28M8 37.5v4M36 37.5v4"/></svg><span><strong>Guia Django</strong><small>Para concursados · VS Code</small></span></a>
   <div class="progress-card">
     <div class="progress-head"><span>Progresso</span><strong data-progress-label>0 de 8 capítulos</strong></div>
     <div class="progress-track" role="progressbar" aria-label="Progresso nos capítulos" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" data-progress-bar><span></span></div>
@@ -32,7 +32,7 @@
 <div class="page">
   <header class="topbar">
     <button type="button" class="icon-btn menu-btn" data-open-menu aria-label="Abrir capítulos" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <a class="top-brand" href="../index.html"><svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="10"/><path class="logo-bar" d="M2 12h40"/><circle class="logo-dot" cx="8" cy="7" r="1.8"/><path d="M13 18v16M13 18h6.5a8 8 0 0 1 0 16H13" fill="none"/><rect class="logo-cursor" x="29" y="27" width="3.4" height="9" rx="1"/></svg><span>Guia Django</span></a>
+    <a class="top-brand" href="../index.html"><svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true"><path class="logo-sheet" d="M8 3h20l8 8v30H8z"/><path class="logo-fold" d="M28 3v8h8"/><path class="logo-d" d="M15 13v15M15 13h5.5a7.5 7.5 0 0 1 0 15H15"/><path class="logo-cota" d="M8 39.5h28M8 37.5v4M36 37.5v4"/></svg><span>Guia Django</span></a>
     <div class="search" role="search">
       <label class="sr-only" for="busca">Buscar no guia</label>
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
@@ -47,12 +47,14 @@
 <article class="chapter">
   <nav class="breadcrumb" aria-label="Você está aqui"><a href="../index.html">Início</a><span aria-hidden="true">/</span><span>Capítulo 03</span></nav>
   <header class="chapter-head">
-    <p class="eyebrow">A base do sistema</p>
     <h1>Módulos 1 a 3: projeto, rotas e templates</h1>
-    <p class="chapter-summary">O mapa do projeto final e os primeiros passos: subir o servidor, criar o app edu e trocar a tela padrão por páginas suas com estilo.</p>
-    <div class="chapter-meta"><span><strong>Nesta página:</strong> Projeto, rotas, views e templates</span><span>Tempo estimado: 2 a 3 h</span><span>Capítulo 03 do guia · seções 5 e 6 do material</span></div>
-    <p class="chapter-key"><strong>Guarde isto:</strong> Rota chama a view, a view busca no model e entrega o template.</p>
-    <p class="read-legend"><span class="legend-action">Faça agora</span><span aria-hidden="true">→</span><span class="legend-ok">✓ Resultado esperado</span><span aria-hidden="true">→</span><span class="legend-err">Se der errado</span><small>Um passo por vez: só avance quando o resultado aparecer.</small></p>
+    <dl class="carimbo">
+      <div><dt>Capítulo</dt><dd>03 de 8 · seções 5 e 6 do material · 2 a 3 h</dd></div>
+      <div><dt>Objetivo</dt><dd>O mapa do projeto final e os primeiros passos: subir o servidor, criar o app edu e trocar a tela padrão por páginas suas com estilo.</dd></div>
+      <div><dt>Antes dele</dt><dd>capítulo 02 — Preparar o computador: Windows, VS Code e .venv</dd></div>
+      <div><dt>Ao final você terá</dt><dd><mark>Rota chama a view, a view busca no model e entrega o template.</mark></dd></div>
+      <div><dt>Código da etapa</dt><dd><a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/etapas/modulo-03" target="_blank" rel="noopener noreferrer" aria-label="Código da etapa no GitHub (abre em nova aba)">etapas/modulo-03 no GitHub</a></dd></div>
+    </dl>
     <button type="button" class="done-btn done-btn-top" data-done-toggle="modulos-1-a-3" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Marcar como concluído</span></button>
   </header>
   <div class="chapter-layout">
@@ -128,12 +130,12 @@ python manage.py runserver</code></pre></figure></li>
 <li>Abra <code>http://127.0.0.1:8000/</code> no navegador. É <code>http</code>, sem &quot;s&quot;; o endereço com <code>https://localhost:8000</code> que aparece no material não abre.</li>
 </ol>
 <aside class="callout callout-success"><p class="callout-label">✓ Resultado esperado — confira antes de avançar</p><p>No terminal, a linha <code>Starting development server at http://127.0.0.1:8000/</code>. No navegador, a página inicial padrão do Django, a tela do foguete. E, no Explorer, o <code>manage.py</code> na raiz e a pasta <code>academico/</code> com <code>settings.py</code>, <code>urls.py</code>, <code>wsgi.py</code> e <code>asgi.py</code>.</p></aside>
-<aside class="callout callout-danger"><p class="callout-label">Se der errado</p><ul>
+<details class="callout callout-danger"><summary class="callout-label">Se der errado — abrir a correção</summary><ul>
 <li>Aviso de migrações não aplicadas (&quot;unapplied migration(s)&quot;): rode <code>python manage.py migrate</code> antes do <code>runserver</code>.</li>
 <li>&quot;That port is already in use&quot;: já tem um servidor rodando em outro terminal. Encerre lá com Ctrl+C ou use outra porta: <code>python manage.py runserver 8001</code>.</li>
 <li>Conexão recusada no navegador: o servidor está desligado. Suba de novo e deixe o terminal aberto enquanto você usa a página.</li>
 <li><code>SyntaxError</code> ao subir: se der errado assim, geralmente é texto solto colado no <code>settings.py</code> junto do código.</li>
-</ul></aside>
+</ul></details>
 <h3 id="módulo-2-apps-rotas-e-views"><a class="anchor" href="#módulo-2-apps-rotas-e-views" aria-label="Link direto para esta seção">#</a>Módulo 2 Apps, rotas e views</h3>
 <p class="goal"><strong>Neste passo você vai:</strong> Criar o app <code>edu</code>, registrar uma rota e responder com uma view sua, no lugar da página padrão do Django.</p>
 <p class="files-line"><strong>Arquivos desta parte:</strong> <code>edu/views.py</code>, <code>edu/urls.py</code> (novo), <code>academico/urls.py</code>, <code>academico/settings.py</code>. Conferência: <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/blob/main/etapas/modulo-02/README.md"> 4 </a> e <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/etapas/modulo-02/codigo"> 5 </a>.</p>
@@ -175,11 +177,11 @@ urlpatterns = [
 <li>Com o servidor rodando, atualize <code>http://127.0.0.1:8000/</code>.</li>
 </ol>
 <aside class="callout callout-success"><p class="callout-label">✓ Resultado esperado — confira antes de avançar</p><p>O título &quot;Matrículas&quot; no lugar da tela do foguete. Pronto: o ciclo rota → view → resposta está funcionando.</p></aside>
-<aside class="callout callout-danger"><p class="callout-label">Se der errado</p><ul>
+<details class="callout callout-danger"><summary class="callout-label">Se der errado — abrir a correção</summary><ul>
 <li>O PowerShell diz que <code>manage.py</code> não é reconhecido: faltou o <code>python</code> na frente — e estar na pasta do <code>manage.py</code>. Quem executa é o Python; o <code>manage.py</code> é o arquivo que ele roda.</li>
 <li>404 na raiz, e a tela de erro lista <code>admin/</code> e <code>edu/</code>: a rota foi registrada com prefixo (<code>path(&#x27;edu/&#x27;, ...)</code>), então a página mora em <code>/edu/</code>. Para abrir na raiz, use <code>path(&#x27;&#x27;, include(&#x27;edu.urls&#x27;))</code>. A própria tela de erro, com <code>DEBUG = True</code>, lista as rotas que o Django conhece. Leia essa lista antes de mexer no código.</li>
 <li>Código da view colado no terminal gera erro de PowerShell, porque terminal roda comando, não código do projeto. <code>def</code> e <code>return</code> vão em arquivo <code>.py</code>, aberto pelo Explorer. Confira a pasta, e não só o nome do arquivo.</li>
-</ul></aside>
+</ul></details>
 <h3 id="módulo-3-templates-e-arquivos-estáticos"><a class="anchor" href="#módulo-3-templates-e-arquivos-estáticos" aria-label="Link direto para esta seção">#</a>Módulo 3 Templates e arquivos estáticos</h3>
 <p class="goal"><strong>Neste passo você vai:</strong> Sair do HTML montado na mão, passar para template de verdade e dar estilo à página com arquivos estáticos (CSS, JavaScript, imagens).</p>
 <p class="files-line"><strong>Arquivos desta parte:</strong> <code>templates/edu/home.html</code> (novo), <code>static/</code> (novo), <code>edu/views.py</code>, <code>academico/settings.py</code>. Conferência: <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/blob/main/etapas/modulo-03/README.md"> 4 </a> e <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/etapas/modulo-03/codigo"> 5 </a>; versão final em <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/blob/main/projeto-final/templates/edu/home.html"> 6 </a>.</p>
@@ -248,11 +250,11 @@ def home(request):
 <p>O material chama <code>{% %}</code> de &quot;instrução Python no HTML&quot;. Não é Python, não: é a linguagem de template do Django.</p></li>
 </ol>
 <aside class="callout callout-success"><p class="callout-label">✓ Resultado esperado — confira antes de avançar</p><p>A página inicial com o template e o estilo aplicados, e o favicon na aba do navegador. No terminal do <code>runserver</code>, linhas como <code>GET /static/css/... 200</code> confirmam cada arquivo carregado. Se aparecer um <code>404</code> nessa linha, ele mostra exatamente o caminho que não foi encontrado.</p></aside>
-<aside class="callout callout-danger"><p class="callout-label">Se der errado</p><ul>
+<details class="callout callout-danger"><summary class="callout-label">Se der errado — abrir a correção</summary><ul>
 <li><code>TemplateDoesNotExist</code>: o template está fora do caminho procurado ou foi salvo como <code>.htm</code>, sem o &quot;l&quot;. Confira <code>templates/edu/home.html</code> e o nome usado no <code>render</code>.</li>
 <li>O CSS não pinta ou o favicon não carrega: falta <code>{% load static %}</code> no topo, o caminho dentro de <code>{% static %}</code> não bate com a pasta real, ou nasceu a pasta duplicada <code>static/static/</code>. O log do runserver mostra o caminho procurado.</li>
 <li><code>UnicodeDecodeError</code> em template com acento: o arquivo foi salvo sem UTF-8. Salve pelo VS Code conferindo a codificação no canto inferior direito, que deve ser UTF-8.</li>
-</ul></aside>
+</ul></details>
       <aside class="advance-check">
         <h2>Só avance se…</h2>
         <ul>

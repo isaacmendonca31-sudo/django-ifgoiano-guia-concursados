@@ -14,7 +14,7 @@
 <div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>
 
 <aside class="sidebar" id="sidebar" aria-label="Capítulos do guia">
-  <a class="brand" href="../index.html"><svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="10"/><path class="logo-bar" d="M2 12h40"/><circle class="logo-dot" cx="8" cy="7" r="1.8"/><path d="M13 18v16M13 18h6.5a8 8 0 0 1 0 16H13" fill="none"/><rect class="logo-cursor" x="29" y="27" width="3.4" height="9" rx="1"/></svg><span><strong>Guia Django</strong><small>Para concursados · VS Code</small></span></a>
+  <a class="brand" href="../index.html"><svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true"><path class="logo-sheet" d="M8 3h20l8 8v30H8z"/><path class="logo-fold" d="M28 3v8h8"/><path class="logo-d" d="M15 13v15M15 13h5.5a7.5 7.5 0 0 1 0 15H15"/><path class="logo-cota" d="M8 39.5h28M8 37.5v4M36 37.5v4"/></svg><span><strong>Guia Django</strong><small>Para concursados · VS Code</small></span></a>
   <div class="progress-card">
     <div class="progress-head"><span>Progresso</span><strong data-progress-label>0 de 8 capítulos</strong></div>
     <div class="progress-track" role="progressbar" aria-label="Progresso nos capítulos" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" data-progress-bar><span></span></div>
@@ -32,7 +32,7 @@
 <div class="page">
   <header class="topbar">
     <button type="button" class="icon-btn menu-btn" data-open-menu aria-label="Abrir capítulos" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <a class="top-brand" href="../index.html"><svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="10"/><path class="logo-bar" d="M2 12h40"/><circle class="logo-dot" cx="8" cy="7" r="1.8"/><path d="M13 18v16M13 18h6.5a8 8 0 0 1 0 16H13" fill="none"/><rect class="logo-cursor" x="29" y="27" width="3.4" height="9" rx="1"/></svg><span>Guia Django</span></a>
+    <a class="top-brand" href="../index.html"><svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true"><path class="logo-sheet" d="M8 3h20l8 8v30H8z"/><path class="logo-fold" d="M28 3v8h8"/><path class="logo-d" d="M15 13v15M15 13h5.5a7.5 7.5 0 0 1 0 15H15"/><path class="logo-cota" d="M8 39.5h28M8 37.5v4M36 37.5v4"/></svg><span>Guia Django</span></a>
     <div class="search" role="search">
       <label class="sr-only" for="busca">Buscar no guia</label>
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
@@ -47,12 +47,14 @@
 <article class="chapter">
   <nav class="breadcrumb" aria-label="Você está aqui"><a href="../index.html">Início</a><span aria-hidden="true">/</span><span>Capítulo 04</span></nav>
   <header class="chapter-head">
-    <p class="eyebrow">Menos repetição, dados na tela</p>
     <h1>Módulo 4, partes 4.1 a 4.3: templates e Admin</h1>
-    <p class="chapter-summary">Herança e partials sem repetir cabeçalho, dados aparecendo na tela, página de detalhe e um Admin configurado para trabalhar de verdade.</p>
-    <div class="chapter-meta"><span><strong>Nesta página:</strong> Herança, partials, dados e Admin</span><span>Tempo estimado: cerca de 2 h</span><span>Capítulo 04 do guia · partes 4.1 a 4.3 do material</span></div>
-    <p class="chapter-key"><strong>Guarde isto:</strong> O que se repete fica no base.html; link interno usa o nome da rota.</p>
-    <p class="read-legend"><span class="legend-action">Faça agora</span><span aria-hidden="true">→</span><span class="legend-ok">✓ Resultado esperado</span><span aria-hidden="true">→</span><span class="legend-err">Se der errado</span><small>Um passo por vez: só avance quando o resultado aparecer.</small></p>
+    <dl class="carimbo">
+      <div><dt>Capítulo</dt><dd>04 de 8 · partes 4.1 a 4.3 do material · cerca de 2 h</dd></div>
+      <div><dt>Objetivo</dt><dd>Herança e partials sem repetir cabeçalho, dados aparecendo na tela, página de detalhe e um Admin configurado para trabalhar de verdade.</dd></div>
+      <div><dt>Antes dele</dt><dd>capítulo 03 — Módulos 1 a 3: projeto, rotas e templates</dd></div>
+      <div><dt>Ao final você terá</dt><dd><mark>O que se repete fica no base.html; link interno usa o nome da rota.</mark></dd></div>
+      <div><dt>Código da etapa</dt><dd><a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/etapas/modulo-04-03" target="_blank" rel="noopener noreferrer" aria-label="Código da etapa no GitHub (abre em nova aba)">etapas/modulo-04-03 no GitHub</a></dd></div>
+    </dl>
     <button type="button" class="done-btn done-btn-top" data-done-toggle="modulo-4-partes-1-a-3" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Marcar como concluído</span></button>
   </header>
   <div class="chapter-layout">
@@ -103,7 +105,7 @@
 <p>No template, <code>{{ escola }} - {{ estado }}</code> imprime os valores. Para vários itens, mande uma lista ou um dicionário e percorra com <code>{% for %}</code>. Em dicionário, <code>dados_dos_institutos.items</code> entrega cada par de chave e valor.</p></li>
 </ol>
 <aside class="callout callout-success"><p class="callout-label">✓ Resultado esperado — confira antes de avançar</p><p>A página inicial com cabeçalho, menu e rodapé vindos do base, o link do menu funcionando e os dados do contexto impressos na página. Com isso, fecha o ciclo rota → view → template com dados.</p></aside>
-<aside class="callout callout-danger"><p class="callout-label">Se der errado</p><p><code>NoReverseMatch</code> ao abrir a página geralmente é <code>{% url %}</code> com um nome que não existe nas rotas, ou com aspas curvas coladas do material. Confira o nome cadastrado em <code>edu/urls.py</code> e troque as aspas por aspas retas.</p></aside>
+<details class="callout callout-danger"><summary class="callout-label">Se der errado — abrir a correção</summary><p><code>NoReverseMatch</code> ao abrir a página geralmente é <code>{% url %}</code> com um nome que não existe nas rotas, ou com aspas curvas coladas do material. Confira o nome cadastrado em <code>edu/urls.py</code> e troque as aspas por aspas retas.</p></details>
 <h2 id="parte-42-admin-dados-e-página-de-detalhe"><a class="anchor" href="#parte-42-admin-dados-e-página-de-detalhe" aria-label="Link direto para esta seção">#</a>Parte 4.2 Admin, dados e página de detalhe</h2>
 <p class="goal"><strong>Neste passo você vai:</strong> Criar o primeiro model, cadastrar registros pelo Admin, listar os dados na página inicial e abrir uma página de detalhe para cada registro.</p>
 <p class="files-line"><strong>Arquivos desta parte:</strong> <code>edu/models.py</code>, <code>edu/admin.py</code>, <code>edu/views.py</code>, <code>edu/urls.py</code>, <code>templates/edu/home.html</code>. Conferência: <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/blob/main/etapas/modulo-04-02/README.md"> 5 </a> e <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/etapas/modulo-04-02/codigo"> 6 </a>.</p>
@@ -165,11 +167,11 @@ def matricula_detalhe(request, matricula_id):
 <p>Esta rota de detalhe da matrícula é o exercício desta parte. No projeto final, o detalhe passa a ser o do curso (<code>curso_detalhe</code>, parte 4.8), e esta rota sai.</p></li>
 </ol>
 <aside class="callout callout-success"><p class="callout-label">✓ Resultado esperado — confira antes de avançar</p><p>O Admin com os blocos de autenticação e de matrículas, o CRUD funcionando, a página inicial listando as matrículas cadastradas e cada item abrindo a sua página de detalhe.</p></aside>
-<aside class="callout callout-danger"><p class="callout-label">Se der errado</p><ul>
+<details class="callout callout-danger"><summary class="callout-label">Se der errado — abrir a correção</summary><ul>
 <li>O item salvo aparece como <code>Matricula object (1)</code>: falta o <code>__str__</code> do passo 1.</li>
 <li><code>NoReverseMatch</code> em qualquer página: algum <code>{% url %}</code> ficou sem o identificador que a rota exige. Ou você passa o identificador, ou tira o link.</li>
 <li>O <code>makemigrations</code> responde &quot;No changes detected&quot;: o model não foi salvo, o app está fora do <code>INSTALLED_APPS</code> ou o comando rodou fora da pasta do <code>manage.py</code>.</li>
-</ul></aside>
+</ul></details>
 <h2 id="parte-43-admin-colunas-busca-filtros-e-paginação"><a class="anchor" href="#parte-43-admin-colunas-busca-filtros-e-paginação" aria-label="Link direto para esta seção">#</a>Parte 4.3 Admin: colunas, busca, filtros e paginação</h2>
 <p class="goal"><strong>Neste passo você vai:</strong> Configurar a listagem do Admin com colunas, busca, filtro e paginação.</p>
 <p class="files-line"><strong>Arquivos desta parte:</strong> <code>edu/admin.py</code>. Conferência: <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/blob/main/etapas/modulo-04-03/README.md"> 1 </a> e <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/etapas/modulo-04-03/codigo"> 2 </a>; versão final em <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/blob/main/projeto-final/edu/admin.py"> 3 </a>.</p>
@@ -192,7 +194,7 @@ class AdminMatriculas(admin.ModelAdmin):
 <li>Recarregue <code>http://127.0.0.1:8000/admin/</code> e confira a lista legível, a busca no topo e o filtro à direita. A paginação só aparece quando há mais itens do que o <code>list_per_page</code>. O material usa 2 por página para testar, mas no uso real isso é pouco; por isso, 25 acima.</li>
 </ol>
 <aside class="callout callout-success"><p class="callout-label">✓ Resultado esperado — confira antes de avançar</p><p>Listagem do Admin com colunas nomeadas, busca funcionando e filtro por curso.</p></aside>
-<aside class="callout callout-danger"><p class="callout-label">Se der errado</p><p><code>search_fields = (&#x27;nome_aluno&#x27;)</code>, sem vírgula, não é tupla: é só o texto entre parênteses, e a busca quebra ou se comporta mal. Tupla de um item só precisa da vírgula: <code>(&#x27;nome_aluno&#x27;,)</code>. E o nome de campo em qualquer dessas listas precisa ser exatamente o nome do campo no model, senão o Django levanta <code>FieldError</code> ao subir.</p></aside>
+<details class="callout callout-danger"><summary class="callout-label">Se der errado — abrir a correção</summary><p><code>search_fields = (&#x27;nome_aluno&#x27;)</code>, sem vírgula, não é tupla: é só o texto entre parênteses, e a busca quebra ou se comporta mal. Tupla de um item só precisa da vírgula: <code>(&#x27;nome_aluno&#x27;,)</code>. E o nome de campo em qualquer dessas listas precisa ser exatamente o nome do campo no model, senão o Django levanta <code>FieldError</code> ao subir.</p></details>
       <aside class="advance-check">
         <h2>Só avance se…</h2>
         <ul>

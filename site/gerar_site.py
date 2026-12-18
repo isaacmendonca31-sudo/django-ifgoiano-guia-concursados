@@ -28,7 +28,8 @@ CHAPTERS = [
         "summary": "Para quem é o guia, o que você vai construir, como estudar junto dos vídeos e os conceitos que voltam o curso inteiro.",
         "scope": "Público, método e conceitos",
         "time": "cerca de 20 min", "sections": "seções 1 a 3",
-        "key": "Aula de um lado, guia do outro. Não avance com o resultado errado.", "offset": 0,
+        "key": "Aula de um lado, guia do outro. Não avance com o resultado errado.",
+        "mission": "Preparação", "offset": 0,
     },
     {
         "file": "02-ambiente.md", "slug": "ambiente", "number": "02",
@@ -37,7 +38,8 @@ CHAPTERS = [
         "summary": "Instalar Python e VS Code, criar e ativar o .venv, instalar o Django 5.2 LTS e deixar o banco pronto — sem as versões antigas do material do curso.",
         "scope": "Instalação, .venv e banco",
         "time": "40 a 60 min", "sections": "seção 4",
-        "key": "Comando do Django é python manage.py …, na pasta do manage.py, com (.venv) ativo.", "offset": 0,
+        "key": "Comando do Django é python manage.py …, na pasta do manage.py, com (.venv) ativo.",
+        "mission": "Preparação", "offset": 0,
     },
     {
         "file": "03-modulos-1-a-3.md", "slug": "modulos-1-a-3", "number": "03",
@@ -46,7 +48,8 @@ CHAPTERS = [
         "summary": "O mapa do projeto final e os primeiros passos: subir o servidor, criar o app edu e trocar a tela padrão por páginas suas com estilo.",
         "scope": "Projeto, rotas, views e templates",
         "time": "2 a 3 h", "sections": "seções 5 e 6",
-        "key": "Rota chama a view, a view busca no model e entrega o template.", "offset": 0,
+        "key": "Rota chama a view, a view busca no model e entrega o template.",
+        "mission": "Missão A — a primeira página", "offset": 0,
     },
     {
         "file": "04-modulo-4-partes-1-a-3.md", "slug": "modulo-4-partes-1-a-3", "number": "04",
@@ -55,7 +58,8 @@ CHAPTERS = [
         "summary": "Herança e partials sem repetir cabeçalho, dados aparecendo na tela, página de detalhe e um Admin configurado para trabalhar de verdade.",
         "scope": "Herança, partials, dados e Admin",
         "time": "cerca de 2 h", "sections": "partes 4.1 a 4.3",
-        "key": "O que se repete fica no base.html; link interno usa o nome da rota.", "offset": -1,
+        "key": "O que se repete fica no base.html; link interno usa o nome da rota.",
+        "mission": "Missão B — dados de verdade", "offset": -1,
     },
     {
         "file": "05-modulo-4-partes-4-a-7.md", "slug": "modulo-4-partes-4-a-7", "number": "05",
@@ -64,7 +68,8 @@ CHAPTERS = [
         "summary": "Aluno ligado ao usuário, modelo Curso com upload, telas de cadastro e login e a diferença prática entre GET, POST e CSRF.",
         "scope": "Relacionamentos, mídia, GET, POST e CSRF",
         "time": "2 a 3 h", "sections": "partes 4.4 a 4.7",
-        "key": "Formulário que muda dados usa POST com o token CSRF.", "offset": -1,
+        "key": "Formulário que muda dados usa POST com o token CSRF.",
+        "mission": "Missão B/C — dados e usuário", "offset": -1,
     },
     {
         "file": "06-modulo-4-partes-8-a-11.md", "slug": "modulo-4-partes-8-a-11", "number": "06",
@@ -73,7 +78,8 @@ CHAPTERS = [
         "summary": "Autenticação, dashboard, matrícula, busca, mensagens, paginação e o cadastro completo com Forms e ModelForms validados.",
         "scope": "Login, matrícula, busca e Forms",
         "time": "cerca de 3 h", "sections": "partes 4.8 a 4.11",
-        "key": "Valide no servidor, mostre a mensagem e redirecione depois de salvar.", "offset": -1,
+        "key": "Valide no servidor, mostre a mensagem e redirecione depois de salvar.",
+        "mission": "Missão C/D — usuário e sistema utilizável", "offset": -1,
     },
     {
         "file": "07-avaliacao-e-suap.md", "slug": "avaliacao-e-suap", "number": "07",
@@ -82,7 +88,8 @@ CHAPTERS = [
         "summary": "Notas por módulo com o porquê de cada uma, pontos fortes, limitações, veredito e o que o curso realmente ajuda a entender do SUAP.",
         "scope": "Notas por módulo, veredito e SUAP",
         "time": "cerca de 30 min", "sections": "seções 7 e 8",
-        "key": "O curso ensina a base do Django; manter o SUAP exige estudar o SUAP em si.", "offset": 0,
+        "key": "O curso ensina a base do Django; manter o SUAP exige estudar o SUAP em si.",
+        "mission": "Missão E — trabalho real", "offset": 0,
     },
     {
         "file": "08-adaptacoes-e-erros.md", "slug": "adaptacoes-e-erros", "number": "08",
@@ -91,7 +98,8 @@ CHAPTERS = [
         "summary": "Procure pelo sintoma e ache a causa provável e a correção. Também traz a lista do que foi corrigido em relação ao material do curso.",
         "scope": "Sintomas, correções e adaptações",
         "time": "consulta rápida", "sections": "seções 9 e 10",
-        "key": "Copie o nome exato do erro e procure pelo sintoma.", "offset": 0,
+        "key": "Copie o nome exato do erro e procure pelo sintoma.",
+        "mission": "Consulta — erros rápidos", "offset": 0,
     },
 ]
 
@@ -341,9 +349,9 @@ def render_blocks(lines: list[str], offset: int = 0, in_list: bool = False) -> s
         if text.startswith("**Resultado esperado:**"):
             out.append(f'<aside class="callout callout-success"><p class="callout-label">✓ Resultado esperado — confira antes de avançar</p><p>{sem_rotulo("Resultado esperado")}</p></aside>')
         elif text.startswith("**Se der errado:**") and text.rstrip().endswith(":**"):
-            out.append('<div class="callout callout-danger"><p class="callout-label">Se der errado</p><!--danger-list--></div>')
+            out.append('<details class="callout callout-danger"><summary class="callout-label">Se der errado — abrir a correção</summary><!--danger-list--></details>')
         elif text.startswith("**Se der errado:**"):
-            out.append(f'<aside class="callout callout-danger"><p class="callout-label">Se der errado</p><p>{sem_rotulo("Se der errado")}</p></aside>')
+            out.append(f'<details class="callout callout-danger"><summary class="callout-label">Se der errado — abrir a correção</summary><p>{sem_rotulo("Se der errado")}</p></details>')
         elif text.startswith("**Ação:**"):
             out.append(f'<aside class="callout callout-action"><p class="callout-label">Faça agora</p><p>{sem_rotulo("Ação")}</p></aside>')
         elif text.startswith("**Objetivo:**"):
@@ -359,8 +367,8 @@ def render_blocks(lines: list[str], offset: int = 0, in_list: bool = False) -> s
     result = "\n".join(out)
     # agrupa a lista que vem logo depois de um título "Se der errado"
     result = re.sub(
-        r'<div class="callout callout-danger"><p class="callout-label">Se der errado</p><!--danger-list--></div>\s*(<ul>.*?</ul>)',
-        r'<aside class="callout callout-danger"><p class="callout-label">Se der errado</p>\1</aside>',
+        r'<details class="callout callout-danger"><summary class="callout-label">Se der errado — abrir a correção</summary><!--danger-list--></details>\s*(<ul>.*?</ul>)',
+        r'<details class="callout callout-danger"><summary class="callout-label">Se der errado — abrir a correção</summary>\1</details>',
         result, flags=re.S)
     result = result.replace("<!--danger-list-->", "")
     return result
@@ -417,8 +425,8 @@ def search_entries(chapter: dict, text: str) -> list[dict]:
     return entries
 
 
-# Bancada Azul: D-janela com cursor âmbar (identidade do Designer)
-LOGO = """<svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="10"/><path class="logo-bar" d="M2 12h40"/><circle class="logo-dot" cx="8" cy="7" r="1.8"/><path d="M13 18v16M13 18h6.5a8 8 0 0 1 0 16H13" fill="none"/><rect class="logo-cursor" x="29" y="27" width="3.4" height="9" rx="1"/></svg>"""
+# Folha de Projeto (Designer): D em traço de caneta azul, folha com dobra, linha de cota
+LOGO = """<svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true"><path class="logo-sheet" d="M8 3h20l8 8v30H8z"/><path class="logo-fold" d="M28 3v8h8"/><path class="logo-d" d="M15 13v15M15 13h5.5a7.5 7.5 0 0 1 0 15H15"/><path class="logo-cota" d="M8 39.5h28M8 37.5v4M36 37.5v4"/></svg>"""
 
 ICONS = {
     "menu": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
@@ -528,16 +536,24 @@ def chapter_page(ch: dict, text: str, index: int) -> str:
                  if prev_ch else '<a class="pager-card" href="../index.html"><span>← Voltar</span><strong>Página inicial</strong></a>')
     next_link = (f'<a class="pager-card pager-next" href="{next_ch["slug"]}.html"><span>Próximo →</span><strong>{html.escape(next_ch["title"])}</strong></a>'
                  if next_ch else f'<a class="pager-card pager-next" href="{REPO}" target="_blank" rel="noopener noreferrer"><span>Continuar no código →</span><strong>Repositório de referência</strong></a>')
+    antes = (f"capítulo {prev_ch['number']} — {html.escape(prev_ch['title'])}" if prev_ch
+             else "nada: é o começo")
+    etapa = {"comecando": "etapas", "ambiente": "etapas", "modulos-1-a-3": "etapas/modulo-03",
+             "modulo-4-partes-1-a-3": "etapas/modulo-04-03", "modulo-4-partes-4-a-7": "etapas/modulo-04-07",
+             "modulo-4-partes-8-a-11": "etapas/modulo-04-11", "avaliacao-e-suap": "projeto-final",
+             "adaptacoes-e-erros": "etapas"}[ch["slug"]]
     main = f"""
 <article class="chapter">
   <nav class="breadcrumb" aria-label="Você está aqui"><a href="../index.html">Início</a><span aria-hidden="true">/</span><span>Capítulo {ch['number']}</span></nav>
   <header class="chapter-head">
-    <p class="eyebrow">{html.escape(ch['kicker'])}</p>
     <h1>{html.escape(ch['title'])}</h1>
-    <p class="chapter-summary">{html.escape(ch['summary'])}</p>
-    <div class="chapter-meta"><span><strong>Nesta página:</strong> {html.escape(ch['scope'])}</span><span>Tempo estimado: {html.escape(ch['time'])}</span><span>Capítulo {ch['number']} do guia · {html.escape(ch['sections'])} do material</span></div>
-    <p class="chapter-key"><strong>Guarde isto:</strong> {html.escape(ch['key'])}</p>
-    <p class="read-legend"><span class="legend-action">Faça agora</span><span aria-hidden="true">→</span><span class="legend-ok">✓ Resultado esperado</span><span aria-hidden="true">→</span><span class="legend-err">Se der errado</span><small>Um passo por vez: só avance quando o resultado aparecer.</small></p>
+    <dl class="carimbo">
+      <div><dt>Capítulo</dt><dd>{ch['number']} de 8 · {html.escape(ch['sections'])} do material · {html.escape(ch['time'])}</dd></div>
+      <div><dt>Objetivo</dt><dd>{html.escape(ch['summary'])}</dd></div>
+      <div><dt>Antes dele</dt><dd>{antes}</dd></div>
+      <div><dt>Ao final você terá</dt><dd><mark>{html.escape(ch['key'])}</mark></dd></div>
+      <div><dt>Código da etapa</dt><dd><a href="{REPO}/tree/main/{etapa}" target="_blank" rel="noopener noreferrer" aria-label="Código da etapa no GitHub (abre em nova aba)">{etapa} no GitHub</a></dd></div>
+    </dl>
     <button type="button" class="done-btn done-btn-top" data-done-toggle="{ch['slug']}" aria-pressed="false">{ICONS['check']}<span>Marcar como concluído</span></button>
   </header>
   <div class="chapter-layout">
@@ -578,7 +594,7 @@ def home_page(intro_text: str) -> str:
   <span class="row-number" aria-hidden="true">{ch['number']}</span>
   <span class="row-text"><strong>{html.escape(ch['title'])}</strong>
   <span>{html.escape(ch['summary'])}</span>
-  <span class="row-meta">{html.escape(ch['time'])} · {html.escape(ch['sections'])}</span></span>
+  <span class="row-meta">{html.escape(ch['mission'])} · {html.escape(ch['time'])} · {html.escape(ch['sections'])}</span></span>
   <span class="row-check" data-check-for="{ch['slug']}" aria-hidden="true">{ICONS['check']}</span>
   <span class="row-arrow" aria-hidden="true">{ICONS['arrow']}</span>
 </a></li>""")

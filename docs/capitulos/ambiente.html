@@ -14,7 +14,7 @@
 <div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>
 
 <aside class="sidebar" id="sidebar" aria-label="Capítulos do guia">
-  <a class="brand" href="../index.html"><svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="10"/><path class="logo-bar" d="M2 12h40"/><circle class="logo-dot" cx="8" cy="7" r="1.8"/><path d="M13 18v16M13 18h6.5a8 8 0 0 1 0 16H13" fill="none"/><rect class="logo-cursor" x="29" y="27" width="3.4" height="9" rx="1"/></svg><span><strong>Guia Django</strong><small>Para concursados · VS Code</small></span></a>
+  <a class="brand" href="../index.html"><svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true"><path class="logo-sheet" d="M8 3h20l8 8v30H8z"/><path class="logo-fold" d="M28 3v8h8"/><path class="logo-d" d="M15 13v15M15 13h5.5a7.5 7.5 0 0 1 0 15H15"/><path class="logo-cota" d="M8 39.5h28M8 37.5v4M36 37.5v4"/></svg><span><strong>Guia Django</strong><small>Para concursados · VS Code</small></span></a>
   <div class="progress-card">
     <div class="progress-head"><span>Progresso</span><strong data-progress-label>0 de 8 capítulos</strong></div>
     <div class="progress-track" role="progressbar" aria-label="Progresso nos capítulos" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" data-progress-bar><span></span></div>
@@ -32,7 +32,7 @@
 <div class="page">
   <header class="topbar">
     <button type="button" class="icon-btn menu-btn" data-open-menu aria-label="Abrir capítulos" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <a class="top-brand" href="../index.html"><svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="10"/><path class="logo-bar" d="M2 12h40"/><circle class="logo-dot" cx="8" cy="7" r="1.8"/><path d="M13 18v16M13 18h6.5a8 8 0 0 1 0 16H13" fill="none"/><rect class="logo-cursor" x="29" y="27" width="3.4" height="9" rx="1"/></svg><span>Guia Django</span></a>
+    <a class="top-brand" href="../index.html"><svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true"><path class="logo-sheet" d="M8 3h20l8 8v30H8z"/><path class="logo-fold" d="M28 3v8h8"/><path class="logo-d" d="M15 13v15M15 13h5.5a7.5 7.5 0 0 1 0 15H15"/><path class="logo-cota" d="M8 39.5h28M8 37.5v4M36 37.5v4"/></svg><span>Guia Django</span></a>
     <div class="search" role="search">
       <label class="sr-only" for="busca">Buscar no guia</label>
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
@@ -47,12 +47,14 @@
 <article class="chapter">
   <nav class="breadcrumb" aria-label="Você está aqui"><a href="../index.html">Início</a><span aria-hidden="true">/</span><span>Capítulo 02</span></nav>
   <header class="chapter-head">
-    <p class="eyebrow">Faça uma vez, use em todas as aulas</p>
     <h1>Preparar o computador: Windows, VS Code e .venv</h1>
-    <p class="chapter-summary">Instalar Python e VS Code, criar e ativar o .venv, instalar o Django 5.2 LTS e deixar o banco pronto — sem as versões antigas do material do curso.</p>
-    <div class="chapter-meta"><span><strong>Nesta página:</strong> Instalação, .venv e banco</span><span>Tempo estimado: 40 a 60 min</span><span>Capítulo 02 do guia · seção 4 do material</span></div>
-    <p class="chapter-key"><strong>Guarde isto:</strong> Comando do Django é python manage.py …, na pasta do manage.py, com (.venv) ativo.</p>
-    <p class="read-legend"><span class="legend-action">Faça agora</span><span aria-hidden="true">→</span><span class="legend-ok">✓ Resultado esperado</span><span aria-hidden="true">→</span><span class="legend-err">Se der errado</span><small>Um passo por vez: só avance quando o resultado aparecer.</small></p>
+    <dl class="carimbo">
+      <div><dt>Capítulo</dt><dd>02 de 8 · seção 4 do material · 40 a 60 min</dd></div>
+      <div><dt>Objetivo</dt><dd>Instalar Python e VS Code, criar e ativar o .venv, instalar o Django 5.2 LTS e deixar o banco pronto — sem as versões antigas do material do curso.</dd></div>
+      <div><dt>Antes dele</dt><dd>capítulo 01 — Antes de começar: para quem é e como usar</dd></div>
+      <div><dt>Ao final você terá</dt><dd><mark>Comando do Django é python manage.py …, na pasta do manage.py, com (.venv) ativo.</mark></dd></div>
+      <div><dt>Código da etapa</dt><dd><a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/etapas" target="_blank" rel="noopener noreferrer" aria-label="Código da etapa no GitHub (abre em nova aba)">etapas no GitHub</a></dd></div>
+    </dl>
     <button type="button" class="done-btn done-btn-top" data-done-toggle="ambiente" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Marcar como concluído</span></button>
   </header>
   <div class="chapter-layout">
@@ -67,7 +69,7 @@
 winget install Microsoft.VisualStudioCode
 winget install Git.Git</code></pre></figure>
 <aside class="callout callout-success"><p class="callout-label">✓ Resultado esperado — confira antes de avançar</p><p>Em um terminal novo, <code>python --version</code> responde <code>Python 3.12.x</code> (ou 3.13.x).</p></aside>
-<aside class="callout callout-danger"><p class="callout-label">Se der errado</p><p>Você digita <code>python</code> e abre a Microsoft Store, ou aparece &quot;python não é reconhecido&quot;. Em geral, o Python ficou fora do PATH ou nem foi instalado. Reinstale marcando &quot;Add python.exe to PATH&quot;, feche e reabra o VS Code e teste de novo.</p></aside>
+<details class="callout callout-danger"><summary class="callout-label">Se der errado — abrir a correção</summary><p>Você digita <code>python</code> e abre a Microsoft Store, ou aparece &quot;python não é reconhecido&quot;. Em geral, o Python ficou fora do PATH ou nem foi instalado. Reinstale marcando &quot;Add python.exe to PATH&quot;, feche e reabra o VS Code e teste de novo.</p></details>
 <h3 id="42-extensões-do-vs-code"><a class="anchor" href="#42-extensões-do-vs-code" aria-label="Link direto para esta seção">#</a>4.2 Extensões do VS Code</h3>
 <aside class="callout callout-action"><p class="callout-label">Faça agora</p><p>No VS Code, clique no ícone de blocos (Extensões) na barra esquerda, busque e instale: <strong>Python</strong> (Microsoft), <strong>Pylance</strong> (vem junto com a extensão Python) e <strong>Django</strong> (Baptiste Darthenay).</p></aside>
 <aside class="callout callout-success"><p class="callout-label">✓ Resultado esperado — confira antes de avançar</p><p>As três extensões aparecem como instaladas.</p></aside>
@@ -89,7 +91,7 @@ winget install Git.Git</code></pre></figure>
 <aside class="callout callout-action"><p class="callout-label">Faça agora</p><p></p></aside>
 <figure class="codeblock"><figcaption><span>Digite no terminal (PowerShell)</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-powershell">.venv\Scripts\Activate.ps1</code></pre></figure>
 <aside class="callout callout-success"><p class="callout-label">✓ Resultado esperado — confira antes de avançar</p><p><code>(.venv)</code> aparece no começo da linha do terminal. Sem esse sinal, nenhum comando de instalação vale para o projeto: o <code>pip</code> instala fora do ambiente isolado.</p></aside>
-<aside class="callout callout-danger"><p class="callout-label">Se der errado</p><p>Erro de <strong>ExecutionPolicy</strong> (&quot;a execução de scripts foi desabilitada neste sistema&quot;). O PowerShell barrou o script de ativação, mas o seu <code>.venv</code> está certo. Libere a política uma única vez para o seu usuário e ative de novo:</p></aside>
+<details class="callout callout-danger"><summary class="callout-label">Se der errado — abrir a correção</summary><p>Erro de <strong>ExecutionPolicy</strong> (&quot;a execução de scripts foi desabilitada neste sistema&quot;). O PowerShell barrou o script de ativação, mas o seu <code>.venv</code> está certo. Libere a política uma única vez para o seu usuário e ative de novo:</p></details>
 <figure class="codeblock"><figcaption><span>Digite no terminal (PowerShell)</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-powershell">Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 .venv\Scripts\Activate.ps1</code></pre></figure>
 <p><strong>O que esse comando faz, sem susto:</strong> o Windows bloqueia scripts por segurança. <code>RemoteSigned</code>, só para o seu usuário (<code>-Scope CurrentUser</code>), permite rodar scripts criados no seu computador — como o de ativar o <code>.venv</code> — e continua exigindo assinatura de scripts baixados da internet. Não desliga antivírus nem abre o computador inteiro. Você não precisa trocar para o Command Prompt; liberar uma vez resolve de vez.</p>
@@ -109,7 +111,7 @@ pip install &quot;Django==5.2.*&quot; pillow</code></pre></figure>
 <p>E, depois de instalar qualquer biblioteca nova, registre a lista:</p>
 <figure class="codeblock"><figcaption><span>Digite no terminal (PowerShell)</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-powershell">pip freeze &gt; requirements.txt</code></pre></figure>
 <p>É o <code>requirements.txt</code> que permite a outra pessoa recriar o seu ambiente: ela cria o próprio <code>.venv</code> e roda <code>pip install -r requirements.txt</code>. Por isso o <code>.venv</code> em si nunca é compartilhado nem versionado.</p>
-<aside class="callout callout-danger"><p class="callout-label">Se der errado</p><p><code>django-admin</code> não é reconhecido depois da instalação. Se der errado assim, geralmente é porque o <code>.venv</code> não estava ativo na hora de instalar. Confira o <code>(.venv)</code>, ative e instale de novo.</p></aside>
+<details class="callout callout-danger"><summary class="callout-label">Se der errado — abrir a correção</summary><p><code>django-admin</code> não é reconhecido depois da instalação. Se der errado assim, geralmente é porque o <code>.venv</code> não estava ativo na hora de instalar. Confira o <code>(.venv)</code>, ative e instale de novo.</p></details>
 <h3 id="47-interpretador-do-vs-code-e-início-de-cada-sessão"><a class="anchor" href="#47-interpretador-do-vs-code-e-início-de-cada-sessão" aria-label="Link direto para esta seção">#</a>4.7 Interpretador do VS Code e início de cada sessão</h3>
 <aside class="callout callout-action"><p class="callout-label">Faça agora</p><p>Pressione <strong>Ctrl+Shift+P</strong>, digite <code>Python: Select Interpreter</code> e escolha a opção com <code>.venv</code> no caminho (algo como <code>.\.venv\Scripts\python.exe</code>).</p></aside>
 <aside class="callout callout-success"><p class="callout-label">✓ Resultado esperado — confira antes de avançar</p><p>O canto inferior direito do VS Code mostra a versão do Python com <code>(&#x27;.venv&#x27;: venv)</code>. É isso que faz o editor enxergar o Django instalado. Sem isso, os imports aparecem sublinhados mesmo com tudo certo no terminal.</p></aside>
@@ -134,7 +136,7 @@ media/
 staticfiles/</code></pre></figure>
 <p>Cada linha tem um motivo. O <code>.venv/</code> é o ambiente isolado, que dá para recriar pelo <code>requirements.txt</code>. <code>__pycache__/</code> e <code>*.pyc</code> são arquivos que o Python gera sozinho. <code>db.sqlite3</code> é o banco local de estudo. O <code>.env</code> guarda segredos. <code>media/</code> guarda os uploads dos usuários. E <code>staticfiles/</code> é a pasta que o <code>collectstatic</code> gera em produção (seção 4.12): é cópia, não código.</p>
 <aside class="callout callout-success"><p class="callout-label">✓ Resultado esperado — confira antes de avançar</p><p>O painel de Controle do Código-Fonte lista apenas os arquivos do projeto, em número pequeno.</p></aside>
-<aside class="callout callout-danger"><p class="callout-label">Se der errado</p><p>O painel mostra <strong>milhares de arquivos</strong> para commitar. Isso quer dizer que o <code>.venv</code> inteiro entrou, porque o <code>.gitignore</code> não existia ou foi criado sem o ponto — <code>gitignore</code>, sem ponto, o Git simplesmente ignora. Não confirme esse commit. Crie ou corrija o <code>.gitignore</code>, rode <code>git reset</code> no terminal para desfazer a preparação e confira: a lista tem que cair para só os arquivos do projeto.</p></aside>
+<details class="callout callout-danger"><summary class="callout-label">Se der errado — abrir a correção</summary><p>O painel mostra <strong>milhares de arquivos</strong> para commitar. Isso quer dizer que o <code>.venv</code> inteiro entrou, porque o <code>.gitignore</code> não existia ou foi criado sem o ponto — <code>gitignore</code>, sem ponto, o Git simplesmente ignora. Não confirme esse commit. Crie ou corrija o <code>.gitignore</code>, rode <code>git reset</code> no terminal para desfazer a preparação e confira: a lista tem que cair para só os arquivos do projeto.</p></details>
 <h3 id="49-dois-servidores-diferentes-aplicação-e-banco-de-dados"><a class="anchor" href="#49-dois-servidores-diferentes-aplicação-e-banco-de-dados" aria-label="Link direto para esta seção">#</a>4.9 Dois servidores diferentes: aplicação e banco de dados</h3>
 <p>A palavra &quot;servidor&quot; aparece no curso com dois sentidos diferentes, e confundir os dois é uma dúvida bem comum. São dois programas diferentes, com papéis diferentes:</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Tabela rolável"><table><thead><tr><th scope="col" style="text-align:left"></th><th scope="col" style="text-align:left">Servidor de desenvolvimento (Django)</th><th scope="col" style="text-align:left">Servidor de banco de dados</th></tr></thead><tbody><tr><td style="text-align:left">O que é</td><td style="text-align:left">O comando <code>python manage.py runserver</code></td><td style="text-align:left">Um programa separado, como o PostgreSQL, que guarda os dados e responde consultas</td></tr><tr><td style="text-align:left">Papel</td><td style="text-align:left">Receber os acessos do navegador, executar as views e entregar as páginas</td><td style="text-align:left">Guardar as tabelas e executar os comandos SQL que o Django envia</td></tr><tr><td style="text-align:left">Endereço neste guia</td><td style="text-align:left"><code>http://127.0.0.1:8000/</code> (o próprio computador, porta 8000)</td><td style="text-align:left">No PostgreSQL local, em geral <code>127.0.0.1</code>, porta 5432</td></tr><tr><td style="text-align:left">Precisa instalar algo a mais?</td><td style="text-align:left">Não: vem com o Django</td><td style="text-align:left">Depende do banco escolhido (seções 4.10 e 4.11)</td></tr></tbody></table></div>
@@ -172,7 +174,7 @@ $env:DB_PORT = &#x27;5432&#x27;</code></pre></figure>
 python manage.py createsuperuser
 python manage.py runserver</code></pre></figure>
 <aside class="callout callout-success"><p class="callout-label">✓ Resultado esperado — confira antes de avançar</p><p>O <code>migrate</code> cria as tabelas no banco <code>db_academico</code> (dá para ver no pgAdmin), o <code>createsuperuser</code> cadastra o administrador nesse banco e o <code>runserver</code> entrega as páginas em <code>http://127.0.0.1:8000/</code>, como sempre. Repare na divisão de papéis: quem guarda os dados agora é o PostgreSQL; quem entrega as páginas continua sendo o runserver.</p></aside>
-<aside class="callout callout-danger"><p class="callout-label">Se der errado</p><p>Confira nesta ordem, sem chutar:</p></aside>
+<details class="callout callout-danger"><summary class="callout-label">Se der errado — abrir a correção</summary><p>Confira nesta ordem, sem chutar:</p></details>
 <ol>
 <li><strong>Serviço ligado?</strong> <code>could not connect</code> na porta 5432 quase sempre é o serviço do PostgreSQL parado (ou o contêiner do Docker desligado). Ligue o serviço e tente de novo.</li>
 <li><strong>Variáveis neste terminal?</strong> As variáveis <code>DB_*</code> valem só para o terminal em que foram definidas. Terminal novo, variáveis novas.</li>

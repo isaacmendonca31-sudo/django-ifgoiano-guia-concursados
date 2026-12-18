@@ -14,7 +14,7 @@
 <div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>
 
 <aside class="sidebar" id="sidebar" aria-label="Capítulos do guia">
-  <a class="brand" href="../index.html"><svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="10"/><path class="logo-bar" d="M2 12h40"/><circle class="logo-dot" cx="8" cy="7" r="1.8"/><path d="M13 18v16M13 18h6.5a8 8 0 0 1 0 16H13" fill="none"/><rect class="logo-cursor" x="29" y="27" width="3.4" height="9" rx="1"/></svg><span><strong>Guia Django</strong><small>Para concursados · VS Code</small></span></a>
+  <a class="brand" href="../index.html"><svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true"><path class="logo-sheet" d="M8 3h20l8 8v30H8z"/><path class="logo-fold" d="M28 3v8h8"/><path class="logo-d" d="M15 13v15M15 13h5.5a7.5 7.5 0 0 1 0 15H15"/><path class="logo-cota" d="M8 39.5h28M8 37.5v4M36 37.5v4"/></svg><span><strong>Guia Django</strong><small>Para concursados · VS Code</small></span></a>
   <div class="progress-card">
     <div class="progress-head"><span>Progresso</span><strong data-progress-label>0 de 8 capítulos</strong></div>
     <div class="progress-track" role="progressbar" aria-label="Progresso nos capítulos" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" data-progress-bar><span></span></div>
@@ -32,7 +32,7 @@
 <div class="page">
   <header class="topbar">
     <button type="button" class="icon-btn menu-btn" data-open-menu aria-label="Abrir capítulos" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <a class="top-brand" href="../index.html"><svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="10"/><path class="logo-bar" d="M2 12h40"/><circle class="logo-dot" cx="8" cy="7" r="1.8"/><path d="M13 18v16M13 18h6.5a8 8 0 0 1 0 16H13" fill="none"/><rect class="logo-cursor" x="29" y="27" width="3.4" height="9" rx="1"/></svg><span>Guia Django</span></a>
+    <a class="top-brand" href="../index.html"><svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true"><path class="logo-sheet" d="M8 3h20l8 8v30H8z"/><path class="logo-fold" d="M28 3v8h8"/><path class="logo-d" d="M15 13v15M15 13h5.5a7.5 7.5 0 0 1 0 15H15"/><path class="logo-cota" d="M8 39.5h28M8 37.5v4M36 37.5v4"/></svg><span>Guia Django</span></a>
     <div class="search" role="search">
       <label class="sr-only" for="busca">Buscar no guia</label>
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
@@ -47,12 +47,14 @@
 <article class="chapter">
   <nav class="breadcrumb" aria-label="Você está aqui"><a href="../index.html">Início</a><span aria-hidden="true">/</span><span>Capítulo 05</span></nav>
   <header class="chapter-head">
-    <p class="eyebrow">Aluno, cursos e formulários</p>
     <h1>Módulo 4, partes 4.4 a 4.7: modelos, cadastro e login</h1>
-    <p class="chapter-summary">Aluno ligado ao usuário, modelo Curso com upload, telas de cadastro e login e a diferença prática entre GET, POST e CSRF.</p>
-    <div class="chapter-meta"><span><strong>Nesta página:</strong> Relacionamentos, mídia, GET, POST e CSRF</span><span>Tempo estimado: 2 a 3 h</span><span>Capítulo 05 do guia · partes 4.4 a 4.7 do material</span></div>
-    <p class="chapter-key"><strong>Guarde isto:</strong> Formulário que muda dados usa POST com o token CSRF.</p>
-    <p class="read-legend"><span class="legend-action">Faça agora</span><span aria-hidden="true">→</span><span class="legend-ok">✓ Resultado esperado</span><span aria-hidden="true">→</span><span class="legend-err">Se der errado</span><small>Um passo por vez: só avance quando o resultado aparecer.</small></p>
+    <dl class="carimbo">
+      <div><dt>Capítulo</dt><dd>05 de 8 · partes 4.4 a 4.7 do material · 2 a 3 h</dd></div>
+      <div><dt>Objetivo</dt><dd>Aluno ligado ao usuário, modelo Curso com upload, telas de cadastro e login e a diferença prática entre GET, POST e CSRF.</dd></div>
+      <div><dt>Antes dele</dt><dd>capítulo 04 — Módulo 4, partes 4.1 a 4.3: templates e Admin</dd></div>
+      <div><dt>Ao final você terá</dt><dd><mark>Formulário que muda dados usa POST com o token CSRF.</mark></dd></div>
+      <div><dt>Código da etapa</dt><dd><a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/etapas/modulo-04-07" target="_blank" rel="noopener noreferrer" aria-label="Código da etapa no GitHub (abre em nova aba)">etapas/modulo-04-07 no GitHub</a></dd></div>
+    </dl>
     <button type="button" class="done-btn done-btn-top" data-done-toggle="modulo-4-partes-4-a-7" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Marcar como concluído</span></button>
   </header>
   <div class="chapter-layout">
@@ -106,7 +108,7 @@ class Aluno(models.Model):
 python manage.py migrate</code></pre></figure></li>
 </ol>
 <aside class="callout callout-success"><p class="callout-label">✓ Resultado esperado — confira antes de avançar</p><p>As tabelas <code>comum_aluno</code> e <code>edu_matricula</code> relacionadas, com <code>user_id</code> apontando para <code>auth_user</code> e <code>aluno_id</code> apontando para <code>comum_aluno</code>. E o Admin de alunos funcionando, com busca por nome.</p></aside>
-<aside class="callout callout-danger"><p class="callout-label">Se der errado</p><p>Ao rodar <code>makemigrations</code>, o Django pergunta qual valor padrão usar nas linhas que já existem. O material manda informar texto vazio para um campo de chave estrangeira, o que não faz sentido: <code>aluno_id</code> espera o identificador de um aluno que existe. Em estudo, o caminho limpo é o do passo 5: apague os registros de teste antes de migrar, e a pergunta nem aparece. Sobre as opções de <code>on_delete</code>: <code>CASCADE</code> apaga junto, <code>PROTECT</code> impede apagar quem tem relação, <code>SET_NULL</code> anula a referência (e exige <code>null=True</code>), <code>SET_DEFAULT</code> usa um padrão e <code>DO_NOTHING</code> não faz nada, o que pode gerar erro de integridade.</p></aside>
+<details class="callout callout-danger"><summary class="callout-label">Se der errado — abrir a correção</summary><p>Ao rodar <code>makemigrations</code>, o Django pergunta qual valor padrão usar nas linhas que já existem. O material manda informar texto vazio para um campo de chave estrangeira, o que não faz sentido: <code>aluno_id</code> espera o identificador de um aluno que existe. Em estudo, o caminho limpo é o do passo 5: apague os registros de teste antes de migrar, e a pergunta nem aparece. Sobre as opções de <code>on_delete</code>: <code>CASCADE</code> apaga junto, <code>PROTECT</code> impede apagar quem tem relação, <code>SET_NULL</code> anula a referência (e exige <code>null=True</code>), <code>SET_DEFAULT</code> usa um padrão e <code>DO_NOTHING</code> não faz nada, o que pode gerar erro de integridade.</p></details>
 <h2 id="parte-45-model-curso-filtros-e-mídia-upload"><a class="anchor" href="#parte-45-model-curso-filtros-e-mídia-upload" aria-label="Link direto para esta seção">#</a>Parte 4.5 Model Curso, filtros e mídia (upload)</h2>
 <p class="goal"><strong>Neste passo você vai:</strong> Transformar o curso em tabela própria (<code>Curso</code>), filtrar e ordenar a listagem e trabalhar com upload de arquivo e de foto, que é a mídia.</p>
 <p class="files-line"><strong>Arquivos desta parte:</strong> <code>edu/models.py</code>, <code>edu/admin.py</code>, <code>edu/views.py</code>, <code>comum/models.py</code>, <code>academico/settings.py</code>, <code>academico/urls.py</code>. Conferência: <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/blob/main/etapas/modulo-04-05/README.md"> 6 </a> e <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/etapas/modulo-04-05/codigo"> 7 </a>; versão final em <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/blob/main/projeto-final/edu/models.py"> 8 </a>.</p>
@@ -182,7 +184,7 @@ urlpatterns = [
 <p>O comando está comentado em <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/blob/main/projeto-final/edu/management/commands/criar_cursos_exemplo.py"> 0 </a>. Para usar no projeto que você está construindo etapa a etapa, copie a pasta <code>management/</code> da etapa ou do projeto final para dentro do app <code>edu</code>.</p></li>
 </ol>
 <aside class="callout callout-success"><p class="callout-label">✓ Resultado esperado — confira antes de avançar</p><p>Cursos cadastrados pelo Admin, a página inicial listando só os ativos, em ordem de código, o curso podendo ser ligado e desligado na listagem do Admin e a foto do aluno aparecendo a partir da pasta de mídia.</p></aside>
-<aside class="callout callout-danger"><p class="callout-label">Se der errado</p><p>A foto foi enviada, mas não aparece na página. Se der errado assim, geralmente é <code>MEDIA_URL</code>/<code>MEDIA_ROOT</code> não configurados, a linha <code>static()</code> faltando em <code>urls.py</code>, ou o template imprimindo o campo sem <code>.url</code> (<code>{{ aluno.foto_aluno.url }}</code>). Em produção, quem serve <code>media/</code> é o servidor web; o <code>static()</code> acima só funciona com <code>DEBUG = True</code>.</p></aside>
+<details class="callout callout-danger"><summary class="callout-label">Se der errado — abrir a correção</summary><p>A foto foi enviada, mas não aparece na página. Se der errado assim, geralmente é <code>MEDIA_URL</code>/<code>MEDIA_ROOT</code> não configurados, a linha <code>static()</code> faltando em <code>urls.py</code>, ou o template imprimindo o campo sem <code>.url</code> (<code>{{ aluno.foto_aluno.url }}</code>). Em produção, quem serve <code>media/</code> é o servidor web; o <code>static()</code> acima só funciona com <code>DEBUG = True</code>.</p></details>
 <h2 id="parte-46-rotas-e-telas-de-cadastro-login-e-dashboard"><a class="anchor" href="#parte-46-rotas-e-telas-de-cadastro-login-e-dashboard" aria-label="Link direto para esta seção">#</a>Parte 4.6 Rotas e telas de cadastro, login e dashboard</h2>
 <p class="goal"><strong>Neste passo você vai:</strong> Criar as rotas e as telas de cadastro, login, logout e dashboard fora do Admin. A autenticação de verdade vem nas próximas partes; aqui, você só prepara o terreno.</p>
 <p class="files-line"><strong>Arquivos desta parte:</strong> <code>comum/urls.py</code> (novo), <code>comum/views.py</code>, <code>academico/urls.py</code>, <code>templates/comum/login.html</code>, <code>templates/comum/cadastro.html</code>, <code>templates/comum/dashboard.html</code>, <code>templates/partials/_header.html</code>. Conferência: <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/blob/main/etapas/modulo-04-06/README.md"> 7 </a> e <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/etapas/modulo-04-06/codigo"> 8 </a>.</p>
@@ -216,7 +218,7 @@ urlpatterns = [
 <p>Correções em relação ao HTML do material: sem <code>method=&quot;post&quot;</code>, o formulário envia por GET e a senha vai parar na URL, no histórico e no log do servidor. Sem <code>{% csrf_token %}</code>, o POST volta 403. E o botão &quot;Ainda não tem conta?&quot; não precisa de JavaScript: um link comum faz o mesmo.</p></li>
 </ol>
 <aside class="callout callout-success"><p class="callout-label">✓ Resultado esperado — confira antes de avançar</p><p>O menu com Início, Cadastro e Login, e as três páginas abrindo em <code>/comum/cadastro/</code>, <code>/comum/login/</code> e <code>/comum/dashboard/</code>, ainda sem autenticar ninguém.</p></aside>
-<aside class="callout callout-danger"><p class="callout-label">Se der errado</p><p>404 em <code>/comum/login/</code> geralmente é a inclusão <code>path(&#x27;comum/&#x27;, include(&#x27;comum.urls&#x27;))</code> faltando em <code>academico/urls.py</code>, ou a rota cadastrada sem a barra final sendo acessada com barra.</p></aside>
+<details class="callout callout-danger"><summary class="callout-label">Se der errado — abrir a correção</summary><p>404 em <code>/comum/login/</code> geralmente é a inclusão <code>path(&#x27;comum/&#x27;, include(&#x27;comum.urls&#x27;))</code> faltando em <code>academico/urls.py</code>, ou a rota cadastrada sem a barra final sendo acessada com barra.</p></details>
 <h2 id="parte-47-requisições-get-post-e-token-csrf"><a class="anchor" href="#parte-47-requisições-get-post-e-token-csrf" aria-label="Link direto para esta seção">#</a>Parte 4.7 Requisições GET, POST e token CSRF</h2>
 <p class="goal"><strong>Neste passo você vai:</strong> Entender a diferença entre GET e POST e para que serve o token CSRF, recebendo o formulário de login na view.</p>
 <p class="files-line"><strong>Arquivos desta parte:</strong> <code>templates/comum/login.html</code>, <code>comum/views.py</code>. Conferência: <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/blob/main/etapas/modulo-04-07/README.md"> 2 </a> e <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/etapas/modulo-04-07/codigo"> 3 </a>.</p>
@@ -238,7 +240,7 @@ def entrar(request):
 <li>Repare no padrão: depois do POST, vem um <code>redirect</code> para outra página. É o padrão Post/Redirect/Get. Ele evita que atualizar a página reenvie o formulário.</li>
 </ol>
 <aside class="callout callout-success"><p class="callout-label">✓ Resultado esperado — confira antes de avançar</p><p>Ao enviar o formulário de login, você é redirecionado para a página inicial, sem erro 403 e sem a senha aparecer na URL ou no terminal.</p></aside>
-<aside class="callout callout-danger"><p class="callout-label">Se der errado</p><p>Erro 403 ao enviar geralmente é o <code>{% csrf_token %}</code> faltando ou fora do <code>&lt;form&gt;</code>. E senha visível na barra de endereços quer dizer formulário sem <code>method=&quot;post&quot;</code>.</p></aside>
+<details class="callout callout-danger"><summary class="callout-label">Se der errado — abrir a correção</summary><p>Erro 403 ao enviar geralmente é o <code>{% csrf_token %}</code> faltando ou fora do <code>&lt;form&gt;</code>. E senha visível na barra de endereços quer dizer formulário sem <code>method=&quot;post&quot;</code>.</p></details>
       <aside class="advance-check">
         <h2>Só avance se…</h2>
         <ul>

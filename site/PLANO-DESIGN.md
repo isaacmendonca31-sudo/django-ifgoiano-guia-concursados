@@ -93,3 +93,14 @@ botão cortado e sem título estourando. Prints reais antes de entregar.
   noturna, azul-noite com texto quente.
 - Repertório do Luis na estrutura, sem anime, neon ou fundo escuro
   dominante para o iniciante.
+
+## Folha de Projeto — identidade vigente (Designer ✎, substitui Bancada Azul)
+
+Papel `#FDFDFB`, grafite `#232A31`, caneta azul `#1D4E9E`, vermelho de
+correção `#B3372C` (só erro), marca-texto `#FFE9A8` (só importante),
+verde conferido `#1E7A4C` (só resultado), pauta `#E3E8EE`. Símbolo:
+D em traço de caneta em folha com dobra + linha de cota. Capítulo é
+prancha com carimbo (Capítulo/Objetivo/Antes/Ao final/Código da
+etapa), sem eyebrow nem pílula. Escuro: folha à noite sob luminária,
+`#141A21`, marca-texto vira sublinhado âmbar. Raio único 8px; caixa
+só para código, resultado e erro.
