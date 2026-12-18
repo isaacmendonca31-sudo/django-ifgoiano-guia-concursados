@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Detalhe da matrícula{% endblock %}
+
+{% block conteudo %}
+    <h1>{{ matricula.curso_nome }}</h1>
+    <p>Aluno: {{ matricula.aluno_nome }}</p>
+    <p>Matrícula criada em {{ matricula.criada_em|date:"d/m/Y H:i" }}.</p>
+    <p><a href="{% url 'home' %}">Voltar para a lista</a></p>
+{% endblock %}
