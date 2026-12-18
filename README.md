@@ -163,3 +163,18 @@ O código e os textos originais deste repositório estão sob a
 [licença MIT](LICENSE). Essa licença não cobre o curso do IF Goiano, os
 vídeos e materiais do curso nem as marcas de terceiros citadas como
 referência — tudo isso pertence aos seus respectivos titulares.
+
+## Login e progresso salvo
+
+A barra lateral pode ser minimizada (o estado fica lembrado) e o botão
+**Entrar** cria um perfil local com nome e e-mail do IFG
+(`@ifgoiano.edu.br`): capítulos concluídos ficam salvos por perfil neste
+navegador, com exportação/importação do progresso em JSON. Sem senha —
+o site é estático (GitHub Pages) e nada sai do navegador.
+
+Login oficial do IFG (Google institucional ou SUAP) não dá para ligar
+direto num site estático: exige um cliente OAuth registrado pela
+instituição (Google Workspace do IFG ou SUAP) e um servidor pequeno
+para validar o retorno e guardar o progresso por usuário. Com esse
+registro e um backend (o próprio Django do guia serve), o botão Entrar
+passa a autenticar de verdade e o progresso sincroniza entre aparelhos.

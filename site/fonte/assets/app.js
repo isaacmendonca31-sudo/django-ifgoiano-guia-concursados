@@ -54,7 +54,8 @@
   syncSidebar();
 
   /* Progresso de capítulos */
-  const DONE_KEY = "guia-django-concluidos";
+  const profile = store.get("guia-django-perfil", null);
+  const DONE_KEY = profile?.email ? `guia-django-concluidos:${profile.email}` : "guia-django-concluidos";
   const chapterIds = ["comecando","ambiente","modulos-1-a-3","modulo-4-partes-1-a-3","modulo-4-partes-4-a-7","modulo-4-partes-8-a-11","avaliacao-e-suap","adaptacoes-e-erros"];
   let done = new Set(store.get(DONE_KEY, []));
   const renderProgress = () => {
@@ -235,4 +236,64 @@
     }, { rootMargin: "-18% 0px -72% 0px" });
     tocLinks.forEach((_, id) => { const el = document.getElementById(id); if (el) observer.observe(el); });
   }
+  /* Sidebar minimizável (lembra o estado) */
+  const collapseBtn = $("[data-collapse-sidebar]");
+  const syncCollapse = () => {
+    const collapsed = store.get("guia-django-sidebar", false) === true;
+    document.body.classList.toggle("sidebar-collapsed", collapsed);
+    collapseBtn?.setAttribute("aria-pressed", String(collapsed));
+    collapseBtn?.setAttribute("aria-label", collapsed ? "Mostrar barra lateral" : "Minimizar barra lateral");
+    if (collapseBtn) collapseBtn.textContent = collapsed ? "⇥" : "⇤";
+  };
+  collapseBtn?.addEventListener("click", () => {
+    store.set("guia-django-sidebar", !(store.get("guia-django-sidebar", false) === true));
+    syncCollapse();
+  });
+  syncCollapse();
+
+  /* Login local: perfil + progresso salvo por e-mail, sem senha */
+  const loginBtn = $("[data-open-login]");
+  const loginDialog = $("[data-login-dialog]");
+  const loginForm = $("[data-login-form]");
+  const loginExtra = $("[data-login-extra]");
+  const syncLogin = () => {
+    const p = store.get("guia-django-perfil", null);
+    if (loginBtn) loginBtn.textContent = p?.nome ? `Olá, ${p.nome.split(" ")[0]}` : "Entrar";
+    if (loginExtra) loginExtra.hidden = !p;
+    if (p && loginForm) { loginForm.nome.value = p.nome || ""; loginForm.email.value = p.email || ""; }
+  };
+  loginBtn?.addEventListener("click", () => { syncLogin(); loginDialog?.showModal(); });
+  $("[data-close-login]")?.addEventListener("click", () => loginDialog?.close());
+  loginForm?.addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const nome = loginForm.nome.value.trim();
+    const email = loginForm.email.value.trim().toLowerCase();
+    if (!nome || !email) return;
+    const key = `guia-django-concluidos:${email}`;
+    const saved = new Set(store.get(key, []));
+    done.forEach((id) => saved.add(id));
+    store.set(key, [...saved]);
+    store.set("guia-django-perfil", { nome, email });
+    location.reload();
+  });
+  $("[data-logout]")?.addEventListener("click", () => {
+    try { localStorage.removeItem("guia-django-perfil"); } catch (_) {}
+    location.reload();
+  });
+  $("[data-export-progress]")?.addEventListener("click", () => {
+    const p = store.get("guia-django-perfil", null);
+    const blob = new Blob([JSON.stringify({ perfil: p, concluidos: [...done] }, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "progresso-guia-django.json"; a.click();
+    URL.revokeObjectURL(a.href);
+  });
+  $("[data-import-progress]")?.addEventListener("change", async (ev) => {
+    const file = ev.target.files?.[0]; if (!file) return;
+    try {
+      const data = JSON.parse(await file.text());
+      (data.concluidos || []).forEach((id) => done.add(id));
+      store.set(DONE_KEY, [...done]); renderProgress(); loginDialog?.close();
+    } catch (_) { alert("Arquivo de progresso inválido."); }
+  });
+  syncLogin();
 })();
