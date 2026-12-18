@@ -928,3 +928,20 @@ body.sem-movimento .toast{transition:none}
 .home-page .chapter-row .row-text{flex:1}
 .xp-pill{order:5}
 @media(max-width:640px){.xp-pill{position:absolute;right:12px;top:64px;z-index:60}}
+
+/* Animador: defeitos Duolingo corrigidos */
+.celebra{transition:opacity 200ms var(--curva),transform 200ms var(--curva)}
+@starting-style{.celebra[open]{opacity:0;transform:scale(.98)}}
+.checkpoint button{transition:transform 90ms var(--curva),box-shadow 90ms var(--curva),background-color 140ms var(--curva),border-color 140ms var(--curva)}
+.checkpoint button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--linha)}
+@keyframes xp-pop{0%{transform:scale(1)}45%{transform:scale(1.14)}100%{transform:scale(1)}}
+.xp-pill.pop{animation:xp-pop 240ms var(--curva)}
+@keyframes anel-atual{0%,100%{box-shadow:0 0 0 0 rgba(47,158,65,.35)}50%{box-shadow:0 0 0 8px rgba(47,158,65,0)}}
+.home-page .chapter-row.is-current::before{animation:anel-atual 2.4s var(--curva) infinite}
+body.sem-stagger .home-page .chapter-row{animation:none}
+[data-toc-link]{transition:background-color 140ms var(--curva)}
+@media (prefers-reduced-motion: reduce){
+  .celebra,.xp-pill.pop,.home-page .chapter-row.is-current::before{animation:none;transition:none}
+}
+body.sem-movimento .celebra,body.sem-movimento .xp-pill.pop,
+body.sem-movimento .home-page .chapter-row.is-current::before{animation:none;transition:none}
