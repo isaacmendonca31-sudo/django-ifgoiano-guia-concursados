@@ -1,0 +1,17 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titulo %}Sistema de Matrículas{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/estilo.css' %}">
+</head>
+<body>
+    {% include 'partials/_header.html' %}
+    <main class="conteudo">
+        {% block conteudo %}{% endblock %}
+    </main>
+    {% include 'partials/_footer.html' %}
+</body>
+</html>
