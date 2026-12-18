@@ -1,10 +1,10 @@
 # Django (IF Goiano) — guia para concursados
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Django-5.2_LTS-0F4C9C?style=for-the-badge&logo=django&logoColor=white" alt="Django 5.2 LTS">
-  <img src="https://img.shields.io/badge/Python-3.12-0F4C9C?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.12">
-  <img src="https://img.shields.io/badge/Windows_11-VS_Code-0F4C9C?style=for-the-badge&logo=visualstudiocode&logoColor=white" alt="Windows 11 e VS Code">
-  <img src="https://img.shields.io/badge/Licen%C3%A7a-MIT-0F4C9C?style=for-the-badge" alt="Licença MIT">
+  <img src="https://img.shields.io/badge/Django-5.2_LTS-2F9E41?style=for-the-badge&logo=django&logoColor=white" alt="Django 5.2 LTS">
+  <img src="https://img.shields.io/badge/Python-3.12-2F9E41?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.12">
+  <img src="https://img.shields.io/badge/Windows_11-VS_Code-2F9E41?style=for-the-badge&logo=visualstudiocode&logoColor=white" alt="Windows 11 e VS Code">
+  <img src="https://img.shields.io/badge/Licen%C3%A7a-MIT-2F9E41?style=for-the-badge" alt="Licença MIT">
 </p>
 
 Guia de estudo para acompanhar o curso **Desenvolvimento Web com Python e
@@ -16,7 +16,7 @@ quando algo não sai como esperado. No fim, o guia liga o que você aprende ao
 trabalho real com Python/Django, inclusive em sistemas como o SUAP.
 
 **[Ler o guia no mini site](https://luisrenaato.github.io/django-ifgoiano-guia-concursados/)**
-— capítulos com busca, progresso salvo no navegador e leitura confortável no
+— capítulos com busca, progresso salvo no navegador, preferências pessoais, certificado de conclusão autodeclarada ao fechar os 8 capítulos e leitura confortável no
 celular. O mesmo conteúdo está inteiro no [GUIA.md](GUIA.md).
 
 > **Aviso:** guia de estudo **independente**. Não é material oficial do
