@@ -839,3 +839,16 @@ details[open]>summary::after{transform:rotate(90deg)}
 .search-results:not([hidden]){animation:fade-in 140ms var(--curva)}
 .login-dialog[open]{animation:none}
 @media(min-width:901px){.nav-label,.brand span{transition:none}}
+
+/* menu Meu progresso: hierarquia única */
+.login-extra{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px;
+  border-top:1px solid var(--linha);padding-top:16px}
+.login-extra .btn,.login-extra label.btn{width:100%;justify-content:center;text-align:center;
+  display:flex;align-items:center;min-height:48px;box-sizing:border-box}
+.login-extra [data-logout],.login-extra [data-wipe]{
+  background:transparent;color:#b3261e;border:1px solid #e5b4b0}
+.login-extra [data-wipe]{font-weight:700}
+.login-extra .btn{background:var(--azul-claro);color:var(--texto);border:1px solid var(--linha-forte);
+  border-radius:10px;font-weight:700;text-decoration:none;cursor:pointer}
+html[data-theme="dark"] .login-extra .btn{background:#223028}
+.login-extra [data-logout],.login-extra [data-wipe]{background:transparent;color:#b3261e}
