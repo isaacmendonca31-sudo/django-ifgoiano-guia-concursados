@@ -638,7 +638,7 @@ def home_page(intro_text: str) -> str:
 <li><a class="chapter-row" href="capitulos/{ch['slug']}.html">
   <span class="row-number" aria-hidden="true">{ch['number']}</span>
   <span class="row-text"><strong>{html.escape(ch['title'])}</strong>
-  <span class="row-meta">{html.escape(ch['mission'])} · {html.escape(ch['time'])} · {html.escape(ch['sections'])}</span></span>
+  <span class="row-meta">{html.escape(ch['time'])}</span></span>
   <span class="row-check" data-check-for="{ch['slug']}" aria-hidden="true">{ICONS['check']}</span>
   <span class="row-arrow" aria-hidden="true">{ICONS['arrow']}</span>
 </a></li>""")
@@ -648,7 +648,7 @@ def home_page(intro_text: str) -> str:
   <h1>Guia Django para concursados</h1>
   <p class="hero-lead">Curso do IF Goiano no VS Code, <strong>um passo por vez</strong>.</p>
   <div class="hero-actions">
-    <a class="btn btn-primary" href="capitulos/comecando.html">Começar pelo capítulo 1 {ICONS['arrow']}</a>
+    <a class="btn btn-primary" href="capitulos/comecando.html">Começar agora {ICONS['arrow']}</a>
     <a class="hero-erros" href="capitulos/adaptacoes-e-erros.html#10-apêndice-de-erros-rápidos">Travou num erro? Ir direto à correção</a>
   </div>
 </section>

@@ -852,3 +852,10 @@ details[open]>summary::after{transform:rotate(90deg)}
   border-radius:10px;font-weight:700;text-decoration:none;cursor:pointer}
 html[data-theme="dark"] .login-extra .btn{background:#223028}
 .login-extra [data-logout],.login-extra [data-wipe]{background:transparent;color:#b3261e}
+
+/* Luis: simples, sem tanto número de módulo */
+.chapter-row .row-num{display:none}
+.sidebar:not(.is-collapsed) .nav-num{display:none}
+body:not(.sidebar-collapsed) .nav-num{display:none}
+.chapter-row .row-number{display:none}
+body:not(.sidebar-collapsed) .nav-link .nav-num{display:none}

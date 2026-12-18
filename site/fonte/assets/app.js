@@ -347,19 +347,29 @@
     // Certificado — especificação acabada do Designer, aplicada fielmente
     const W2 = 2480, H2 = 1754;
     ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W2, H2);
-    ctx.fillStyle = "#1e7a34"; ctx.fillRect(0, 0, 260, H2);
+    ctx.fillStyle = "#1e7a34"; ctx.fillRect(0, 0, 560, H2);
+    ctx.fillStyle = "#ffffff"; ctx.textAlign = "left"; ctx.font = "700 40px 'Segoe UI', sans-serif";
+    ctx.fillText("PERCURSO", 70, 150); ctx.fillText("CONCLUÍDO", 70, 205);
+    ctx.fillRect(70, 240, 100, 10);
+    const percurso = ["Antes de começar","Preparar o computador","Módulos 1 a 3","Módulo 4 · 4.1 a 4.3","Módulo 4 · 4.4 a 4.7","Módulo 4 · 4.8 a 4.11","Avaliação e SUAP","Erros rápidos"];
     ctx.textAlign = "center";
     for (let i = 0; i < 8; i++) {
-      const y = 250 + i * 168;
+      const y = 320 + i * 168;
       ctx.fillStyle = "#ffffff";
-      ctx.beginPath(); ctx.roundRect(85, y, 90, 90, 20); ctx.fill();
+      ctx.beginPath(); ctx.roundRect(70, y, 90, 90, 20); ctx.fill();
       ctx.fillStyle = "#1e7a34"; ctx.font = "700 34px 'Segoe UI', sans-serif";
-      ctx.fillText(String(i + 1).padStart(2, "0"), 130, y + 58);
+      ctx.fillText(String(i + 1).padStart(2, "0"), 115, y + 58);
+      ctx.fillStyle = "#ffffff"; ctx.font = "700 36px 'Segoe UI', sans-serif"; ctx.textAlign = "left";
+      const palavras = percurso[i].split(" "); let linha = "", linhas = [];
+      palavras.forEach((w) => { if (ctx.measureText(linha + " " + w).width > 335 && linha) { linhas.push(linha); linha = w; } else linha = linha ? linha + " " + w : w; });
+      linhas.push(linha);
+      linhas.slice(0, 2).forEach((l, k) => ctx.fillText(l, 195, y + (linhas.length > 1 ? 40 + k * 42 : 58)));
+      ctx.textAlign = "center";
     }
     ctx.strokeStyle = "#c4d8c8"; ctx.lineWidth = 3;
-    ctx.strokeRect(392, 92, 2340 - 392, 1662 - 92);
+    ctx.strokeRect(652, 92, 2340 - 652, 1662 - 92);
     // lockup: D modular aprovado 128x128
-    const mx = 500, my = 190, m = 30, g = 8;
+    const mx = 760, my = 190, m = 30, g = 8;
     ctx.fillStyle = "#2f9e41";
     ctx.beginPath(); ctx.roundRect(mx, my, 128, 128, 28); ctx.fill();
     ctx.fillStyle = "#ffffff";
@@ -370,37 +380,37 @@
     ctx.beginPath(); ctx.arc(mx + 14 + 2 * (m + g) + m / 2, my + 14 + m / 2, 17, 0, Math.PI * 2); ctx.fill();
     ctx.textAlign = "left";
     ctx.fillStyle = "#1e7a34"; ctx.font = "700 40px 'Segoe UI', sans-serif";
-    ctx.fillText("GUIA DJANGO PARA CONCURSADOS", 668, 248);
+    ctx.fillText("GUIA DJANGO PARA CONCURSADOS", 928, 248);
     ctx.fillStyle = "#5a665e"; ctx.font = "400 36px 'Segoe UI', sans-serif";
-    ctx.fillText("Guia de estudo independente", 668, 300);
-    ctx.fillStyle = "#1f2421"; ctx.font = "700 104px 'Segoe UI', sans-serif";
-    ctx.fillText("Certificado de conclusão", 500, 540);
-    ctx.fillStyle = "#2f9e41"; ctx.fillRect(500, 620, 180, 12);
+    ctx.fillText("Guia de estudo independente", 928, 300);
+    ctx.fillStyle = "#1f2421"; ctx.font = "700 92px 'Segoe UI', sans-serif";
+    ctx.fillText("Certificado de conclusão", 760, 540);
+    ctx.fillStyle = "#2f9e41"; ctx.fillRect(760, 620, 180, 12);
     ctx.fillStyle = "#5a665e"; ctx.font = "400 46px 'Segoe UI', sans-serif";
-    ctx.fillText("Este registro declara que", 500, 740);
-    let nomeSize = 96;
+    ctx.fillText("Este registro declara que", 760, 740);
+    let nomeSize = 92;
     ctx.font = `700 ${nomeSize}px 'Segoe UI', sans-serif`;
     const nomeTexto = complete ? nome : "— conclua o guia —";
-    while (ctx.measureText(nomeTexto).width > 1740 && nomeSize > 64) {
+    while (ctx.measureText(nomeTexto).width > 1480 && nomeSize > 64) {
       nomeSize -= 4; ctx.font = `700 ${nomeSize}px 'Segoe UI', sans-serif`;
     }
     ctx.fillStyle = complete ? "#1f2421" : "#9aa79d";
-    ctx.fillText(nomeTexto, 500, 870);
+    ctx.fillText(nomeTexto, 760, 870);
     ctx.fillStyle = "#1f2421"; ctx.font = "400 46px 'Segoe UI', sans-serif";
-    ctx.fillText("concluiu os 8 capítulos do guia de estudo do curso", 500, 1000);
-    ctx.fillText("Desenvolvimento Web com Python e Framework Django (IF Goiano),", 500, 1066);
-    ctx.fillText("no Windows, com VS Code e Django 5.2 LTS.", 500, 1132);
+    ctx.fillText("concluiu os 8 capítulos do guia de estudo do curso", 760, 1000);
+    ctx.fillText("Desenvolvimento Web com Python e Framework Django (IF Goiano),", 760, 1066);
+    ctx.fillText("no Windows, com VS Code e Django 5.2 LTS.", 760, 1132);
     ctx.strokeStyle = "#c4d8c8"; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.moveTo(500, 1330); ctx.lineTo(2240, 1330); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(760, 1330); ctx.lineTo(2240, 1330); ctx.stroke();
     const data = new Date().toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
     ctx.fillStyle = "#1e7a34"; ctx.font = "700 30px 'Segoe UI', sans-serif";
-    ctx.fillText("DATA", 500, 1410);
-    ctx.fillText("CAPÍTULOS", 1600, 1410);
+    ctx.fillText("DATA", 760, 1410);
+    ctx.fillText("CAPÍTULOS", 1750, 1410);
     ctx.fillStyle = "#1f2421"; ctx.font = "400 40px 'Segoe UI', sans-serif";
-    ctx.fillText(`Goiânia, ${data}`, 500, 1475);
-    ctx.fillText("8 de 8 concluídos", 1600, 1475);
+    ctx.fillText(`Goiânia, ${data}`, 760, 1475);
+    ctx.fillText("8 de 8 concluídos", 1750, 1475);
     ctx.fillStyle = "#5a665e"; ctx.font = "700 34px 'Segoe UI', sans-serif";
-    ctx.fillText("Conclusão autodeclarada em guia de estudo independente. Não é certificado oficial do IF Goiano.", 500, 1590);
+    ctx.fillText("Conclusão autodeclarada em guia de estudo independente. Não é certificado oficial do IF Goiano.", 760, 1590);
     const dl = $("[data-cert-download]"), sh = $("[data-cert-share]");
     if (complete) { dl.disabled = false; sh.disabled = false; }
     dl?.addEventListener("click", () => {
