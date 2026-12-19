@@ -278,27 +278,22 @@ git log --oneline -1</code></pre></figure>
 <li>Tag: após commit conferido, <code>git tag estudo-1</code> e <code>git tag --list</code>. Esperado: tag listada.</li>
 </ol>
 <p>Prova final sem exposição: branch, commit pequeno, PR ou simulação, conflito simples resolvido, desfazer seguro explicado e tag — prints sem senha/token/caminho pessoal.</p>
-<h2 id="checklist-de-produção-conteúdo-executável"><a class="anchor" href="#checklist-de-produção-conteúdo-executável" aria-label="Link direto para esta seção">#</a>Checklist de produção — conteúdo executável</h2>
-<p>Fronteira: Isto não autoriza publicar. Cola: segredo fora do código, DEBUG desligado, host nomeado, check sem aviso, publicar só com TI.</p>
+<h2 id="checklist-de-produção-isto-não-autoriza-publicar"><a class="anchor" href="#checklist-de-produção-isto-não-autoriza-publicar" aria-label="Link direto para esta seção">#</a>Checklist de produção — Isto não autoriza publicar</h2>
+<p>Cola: segredo fora do código, DEBUG desligado, host nomeado, check sem aviso, publicar só com TI.</p>
 <h2 id="estudo"><a class="anchor" href="#estudo" aria-label="Link direto para esta seção">#</a>ESTUDO</h2>
-<ul>
-<li><code>python manage.py check --deploy</code> — onde: terminal com <code>(.venv)</code>, projeto de estudo. Resultado literal esperado: <code>System check identified no issues (0 silenced).</code> Se vier aviso, ler o nome do aviso e parar; desfazer: nada foi alterado.</li>
-<li>runserver fora de produção — onde: não se edita em <code>settings.py</code>; runserver é servidor de estudo local. Resultado: você continua estudando local; publicação só com TI/GSOF. Desfazer: Ctrl+C encerra o runserver.</li>
-<li>TIME_ZONE America/Sao_Paulo — onde: <code>settings.py</code>, linha <code>TIME_ZONE</code>. Resultado: datas/horas no fuso de Goiânia. Desfazer: voltar a linha anterior no estudo e rodar <code>check</code>.</li>
-</ul>
+<p><strong>check --deploy, a conferência antes de publicar</strong> Onde: terminal do VS Code, pasta do projeto, <code>(.venv)</code> ativo. Comando copiável:</p>
+<figure class="codeblock"><figcaption><span>Digite no terminal (PowerShell)</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-powershell">python manage.py check --deploy</code></pre></figure>
+<p>Resultado literal esperado: <code>System check identified no issues (0 silenced).</code> Se aparecer aviso: <code>security.W009</code> chave fraca, <code>W018</code> DEBUG ligado, <code>W020</code> ALLOWED_HOSTS vazio. HTTPS/cookies só depois de domínio real, com TI. Desfazer: nada muda, é só conferência. Check limpo não autoriza publicar.</p>
+<p><strong>runserver fora de produção</strong> Onde: não se edita em <code>settings.py</code>; runserver é servidor de estudo local. Resultado: estudo local continua; publicação só com TI/GSOF. Desfazer: Ctrl+C encerra.</p>
+<p><strong>TIME_ZONE e USE_TZ</strong> Onde: <code>settings.py</code>. Linhas exatas:</p>
+<figure class="codeblock"><figcaption><span>Código Python — digite no arquivo indicado</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-python">TIME_ZONE = &quot;America/Sao_Paulo&quot;
+USE_TZ = True</code></pre></figure>
+<p>Resultado: datas/horas no fuso de Goiânia, guardadas com fuso. Desfazer no estudo: voltar linha anterior e rodar <code>python manage.py check</code>.</p>
 <h2 id="antes-de-publicar"><a class="anchor" href="#antes-de-publicar" aria-label="Link direto para esta seção">#</a>ANTES DE PUBLICAR</h2>
-<ul>
-<li>SECRET_KEY por ambiente, fora do Git — onde: variável <code>DJANGO_SECRET_KEY</code> na sessão/cofre, <code>settings.py</code> só lê do ambiente. Resultado: nenhum valor no código/Git. Desfazer/vazou: gerar outra pelo passo do capítulo PG/Git e trocar no cofre.</li>
-<li>DEBUG desligado — onde: ambiente de publicação com TI, nunca no estudo local sem entender. Resultado: erro não mostra bastidor para visitante. Desfazer: só TI volta em ambiente controlado.</li>
-<li>ALLOWED_HOSTS sem wildcard — onde: <code>settings.py</code>/ambiente com TI. Resultado: só host nomeado entra; <code>*</code> qualquer endereço é proibido. Desfazer: corrigir o nome com TI.</li>
-<li>STATIC_ROOT e collectstatic — onde: terminal, com TI antes de publicar. Resultado: CSS/imagens reunidos na pasta gerada. Desfazer: apagar pasta gerada no estudo.</li>
-</ul>
+<p><strong>SECRET_KEY por ambiente</strong> Onde definir: variável <code>DJANGO_SECRET_KEY</code> na sessão/cofre; <code>settings.py</code> só lê <code>os.environ[&quot;DJANGO_SECRET_KEY&quot;]</code>. Conferir sem imprimir: rodar <code>python manage.py check</code> e ver sem erro; nunca mostrar o valor. Desfazer/vazou: gerar outra, trocar no cofre; sessões antigas podem cair. <strong>DEBUG desligado</strong> Onde: ambiente de publicação com TI. Conferir sem expor: <code>check --deploy</code> sem <code>W018</code>. Desfazer limitado ao estudo local; fora dele, ligar DEBUG expõe bastidor. <strong>ALLOWED_HOSTS sem wildcard</strong> Onde: <code>settings.py</code>/ambiente com TI. Resultado: só host nomeado; <code>*</code> qualquer endereço proibido. Desfazer: corrigir nome com TI. <strong>STATIC_ROOT e collectstatic</strong> Onde: terminal com TI. Resultado: CSS/imagens reunidos. Desfazer no estudo: apagar pasta gerada.</p>
 <h2 id="só-tigsof"><a class="anchor" href="#só-tigsof" aria-label="Link direto para esta seção">#</a>SÓ TI/GSOF</h2>
-<ul>
-<li>Senha do banco como segredo — onde: cofre da Câmara, nunca código/print/chat. Resultado: concursado não vê nem copia. Desfazer: TI troca a senha.</li>
-<li>Backup antes de publicar — onde: rotina da TI/GSOF. Resultado: cópia restaurável confirmada pela TI. Desfazer: TI restaura; concursado não apaga backup.</li>
-</ul>
-<p>Detalhe Batedor: avisos possíveis <code>security.W009</code> chave fraca, <code>W018</code> DEBUG, <code>W020</code> ALLOWED_HOSTS vazio; HTTPS/cookies depois de domínio real. Saída limpa não autoriza publicar. Backup PostgreSQL é <code>pg_dump</code> datado fora do código, com TI; <code>dumpdata</code> não substitui backup.</p>
+<p><strong>Senha do banco como segredo</strong> Onde: cofre da Câmara. Resultado: concursado não vê, não copia, não fotografa. Desfazer: TI troca. <strong>Backup antes de publicar</strong> Onde: rotina TI/GSOF, <code>pg_dump</code> datado fora do código. Resultado: cópia restaurável confirmada. <code>dumpdata</code> não substitui backup. Desfazer/restaurar: TI.</p>
+<p>Parada sem admin: pediu senha de administrador ou publicação real, para, segue estudo local e chama TI/GSOF com a página aberta.</p>
 <h2 id="web-writing-fecho-postgresqlgit-pronto-pra-aplicar"><a class="anchor" href="#web-writing-fecho-postgresqlgit-pronto-pra-aplicar" aria-label="Link direto para esta seção">#</a>Web writing — fecho PostgreSQL/Git (pronto pra aplicar)</h2>
 <h2 id="abertura-do-capítulo"><a class="anchor" href="#abertura-do-capítulo" aria-label="Link direto para esta seção">#</a>Abertura do capítulo</h2>
 <aside class="callout callout-note"><p class="callout-label">Informação</p><p><strong>Cola falada, repete em voz alta:</strong> banco guarda, Git lembra — senha nunca no código.</p></aside>
@@ -329,66 +324,8 @@ git log --oneline -1</code></pre></figure>
 <p>[Botão visível: Ver resposta]</p>
 <h2 id="checklist-itens-secos-em-web-writing-frases-curtas-pra-320"><a class="anchor" href="#checklist-itens-secos-em-web-writing-frases-curtas-pra-320" aria-label="Link direto para esta seção">#</a>Checklist — itens secos em web writing (frases curtas pra 320)</h2>
 <p>Isto não autoriza publicar.</p>
-<h2 id="check---deploy-a-conferência-antes-de-publicar"><a class="anchor" href="#check---deploy-a-conferência-antes-de-publicar" aria-label="Link direto para esta seção">#</a>check --deploy — a conferência antes de publicar</h2>
-<p><strong>[Antes de publicar — você]</strong></p>
-<ul>
-<li><strong>O que é:</strong> o Django conferindo as configurações.</li>
-<li><strong>Onde:</strong> terminal, na pasta do projeto.</li>
-<li><strong>Primeiro ele aponta:</strong> chave fraca, DEBUG ligado, host vazio.</li>
-<li><strong>Depois:</strong> HTTPS e cookies, só com domínio real.</li>
-<li><aside class="callout callout-success"><p class="callout-label">✓ Resultado esperado — confira antes de avançar</p><p><code>System check identified no issues (0 silenced).</code></p></aside></li>
-<li><strong>Check sem aviso é um item do checklist. Não autoriza publicar.</strong></li>
-<li><strong>Desfazer:</strong> nada muda; é só conferência.</li>
-</ul>
-<h2 id="time-zone-o-fuso-horário-do-sistema"><a class="anchor" href="#time-zone-o-fuso-horário-do-sistema" aria-label="Link direto para esta seção">#</a>TIME_ZONE — o fuso horário do sistema</h2>
-<p><strong>[Estudo — você]</strong></p>
-<ul>
-<li><strong>O que é:</strong> o relógio que o sistema usa.</li>
-<li><strong>Onde:</strong> <code>settings.py</code>, o arquivo de configurações.</li>
-<li><aside class="callout callout-success"><p class="callout-label">✓ Resultado esperado — confira antes de avançar</p><p><code>America/Sao_Paulo</code>.</p></aside></li>
-<li><strong>Desfazer:</strong> volta a linha anterior e salva.</li>
-</ul>
-<h2 id="secret-key-a-chave-secreta-do-sistema"><a class="anchor" href="#secret-key-a-chave-secreta-do-sistema" aria-label="Link direto para esta seção">#</a>SECRET_KEY — a chave secreta do sistema</h2>
-<p><strong>[Antes de publicar — você]</strong></p>
-<ul>
-<li><strong>O que é:</strong> a chave que protege sessões e senhas.</li>
-<li><strong>Onde:</strong> variável de ambiente, fora do código.</li>
-<li><aside class="callout callout-success"><p class="callout-label">✓ Resultado esperado — confira antes de avançar</p><p>Nenhuma chave escrita no projeto.</p></aside></li>
-<li><strong>Desfazer:</strong> gera outra; a antiga não volta.</li>
-</ul>
-<h2 id="debug-o-modo-de-mostrar-erros"><a class="anchor" href="#debug-o-modo-de-mostrar-erros" aria-label="Link direto para esta seção">#</a>DEBUG — o modo de mostrar erros</h2>
-<p><strong>[Antes de publicar — você]</strong></p>
-<ul>
-<li><strong>O que é:</strong> ligado, mostra o erro pra qualquer um.</li>
-<li><strong>Onde:</strong> variável de ambiente, fora do código.</li>
-<li><aside class="callout callout-success"><p class="callout-label">✓ Resultado esperado — confira antes de avançar</p><p>Desligado fora do estudo.</p></aside></li>
-<li><strong>Desfazer:</strong> liga de novo só no seu computador.</li>
-</ul>
-<h2 id="senha-do-banco-o-segredo-do-postgresql"><a class="anchor" href="#senha-do-banco-o-segredo-do-postgresql" aria-label="Link direto para esta seção">#</a>Senha do banco — o segredo do PostgreSQL</h2>
-<p><strong>[Antes de publicar — você]</strong></p>
-<ul>
-<li><strong>O que é:</strong> a senha que abre o banco de dados.</li>
-<li><strong>Onde:</strong> variável de ambiente e cofre.</li>
-<li><aside class="callout callout-success"><p class="callout-label">✓ Resultado esperado — confira antes de avançar</p><p>Nunca no código nem no Git.</p></aside></li>
-<li><strong>Desfazer:</strong> troca a senha com o TI/GSOF.</li>
-</ul>
-<h2 id="backup-a-cópia-de-segurança-dos-dados"><a class="anchor" href="#backup-a-cópia-de-segurança-dos-dados" aria-label="Link direto para esta seção">#</a>Backup — a cópia de segurança dos dados</h2>
-<p><strong>[Só TI/GSOF]</strong></p>
-<ul>
-<li><strong>O que é:</strong> cópia pra recuperar se algo quebrar.</li>
-<li><strong>Onde:</strong> lugar definido pelo TI/GSOF.</li>
-<li><aside class="callout callout-success"><p class="callout-label">✓ Resultado esperado — confira antes de avançar</p><p>Cópia feita, restauração testada.</p></aside></li>
-<li><strong>Backup sem restauração testada é promessa.</strong></li>
-<li><strong>Desfazer:</strong> restaurar é com o TI/GSOF.</li>
-</ul>
 <h2 id="fecho"><a class="anchor" href="#fecho" aria-label="Link direto para esta seção">#</a>Fecho</h2>
 <aside class="callout callout-note"><p class="callout-label">Informação</p><p><strong>Cola falada, de novo em voz alta:</strong> banco guarda, Git lembra — senha nunca no código.</p></aside>
-<h2 id="só-pro-construtor-respostas-escondidas-nunca-visíveis"><a class="anchor" href="#só-pro-construtor-respostas-escondidas-nunca-visíveis" aria-label="Link direto para esta seção">#</a>Só pro Construtor — respostas escondidas, nunca visíveis</h2>
-<ul>
-<li>Antes de fechar: pela prova do banco ativo do capítulo: sem variáveis DB_* na sessão, é SQLite; com elas, PostgreSQL.</li>
-<li>Lembre amanhã: na variável de ambiente da sessão e no cofre; nunca no código, no Git, em print ou em arquivo do projeto.</li>
-<li>Regra: resposta só aparece depois do clique. Nada em título, tooltip ou texto visível.</li>
-</ul>
       <aside class="advance-check">
         <p class="cola-falada"><strong>Cola falada, de novo:</strong> O curso ensina a base do Django; manter o SUAP exige estudar o SUAP em si.</p>
         <p><strong>Exercício mínimo:</strong> feche o guia e refaça o último passo sozinho, explicando em voz alta o que cada parte faz. Travou? Volte um passo — é assim que fixa pra trabalhar na Câmara sem depender de ninguém.</p>
@@ -412,7 +349,7 @@ git log --oneline -1</code></pre></figure>
     </div>
     <aside class="toc" aria-label="Neste capítulo">
       <p>Neste capítulo</p>
-      <ol><li class="toc-level-2"><a href="#7-avaliação-do-curso" data-toc-link="7-avaliação-do-curso">7. Avaliação do curso</a></li><li class="toc-level-3"><a href="#71-critérios-de-avaliação-nota-de-1-a-5" data-toc-link="71-critérios-de-avaliação-nota-de-1-a-5">7.1 Critérios de avaliação: nota de 1 a 5</a></li><li class="toc-level-3"><a href="#72-notas-por-módulo-e-parte" data-toc-link="72-notas-por-módulo-e-parte">7.2 Notas por módulo e parte</a></li><li class="toc-level-3"><a href="#73-pontos-fortes" data-toc-link="73-pontos-fortes">7.3 Pontos fortes</a></li><li class="toc-level-3"><a href="#74-limitações" data-toc-link="74-limitações">7.4 Limitações</a></li><li class="toc-level-3"><a href="#75-quem-deve-fazer-o-curso-e-quem-não-deve" data-toc-link="75-quem-deve-fazer-o-curso-e-quem-não-deve">7.5 Quem deve fazer o curso — e quem não deve</a></li><li class="toc-level-3"><a href="#76-veredito" data-toc-link="76-veredito">7.6 Veredito</a></li><li class="toc-level-2"><a href="#8-relação-com-o-suap-e-estudos-seguintes" data-toc-link="8-relação-com-o-suap-e-estudos-seguintes">8. Relação com o SUAP e estudos seguintes</a></li><li class="toc-level-3"><a href="#o-que-estudar-depois" data-toc-link="o-que-estudar-depois">O que estudar depois</a></li><li class="toc-level-2"><a href="#postgresql-ponte-suap-git-complementar-trilha-única-executável" data-toc-link="postgresql-ponte-suap-git-complementar-trilha-única-executável">PostgreSQL ponte SUAP + Git complementar — trilha única executável</a></li><li class="toc-level-2"><a href="#regra-de-parada" data-toc-link="regra-de-parada">Regra de parada</a></li><li class="toc-level-2"><a href="#termos-traduzidos" data-toc-link="termos-traduzidos">Termos traduzidos</a></li><li class="toc-level-2"><a href="#postgresql-com-adminti" data-toc-link="postgresql-com-adminti">PostgreSQL com admin/TI</a></li><li class="toc-level-2"><a href="#erros-sintoma-causa-correção" data-toc-link="erros-sintoma-causa-correção">Erros sintoma → causa → correção</a></li><li class="toc-level-2"><a href="#git-complementar-executável" data-toc-link="git-complementar-executável">Git complementar executável</a></li><li class="toc-level-2"><a href="#checklist-de-produção-conteúdo-executável" data-toc-link="checklist-de-produção-conteúdo-executável">Checklist de produção — conteúdo executável</a></li><li class="toc-level-2"><a href="#estudo" data-toc-link="estudo">ESTUDO</a></li><li class="toc-level-2"><a href="#antes-de-publicar" data-toc-link="antes-de-publicar">ANTES DE PUBLICAR</a></li><li class="toc-level-2"><a href="#só-tigsof" data-toc-link="só-tigsof">SÓ TI/GSOF</a></li><li class="toc-level-2"><a href="#web-writing-fecho-postgresqlgit-pronto-pra-aplicar" data-toc-link="web-writing-fecho-postgresqlgit-pronto-pra-aplicar">Web writing — fecho PostgreSQL/Git (pronto pra aplicar)</a></li><li class="toc-level-2"><a href="#abertura-do-capítulo" data-toc-link="abertura-do-capítulo">Abertura do capítulo</a></li><li class="toc-level-2"><a href="#antes-de-fechar" data-toc-link="antes-de-fechar">Antes de fechar</a></li><li class="toc-level-2"><a href="#quiz-rápido-1-pergunta" data-toc-link="quiz-rápido-1-pergunta">Quiz rápido — 1 pergunta</a></li><li class="toc-level-2"><a href="#faça-sozinho-câmara-concreto-e-verificável" data-toc-link="faça-sozinho-câmara-concreto-e-verificável">Faça sozinho — Câmara, concreto e verificável</a></li><li class="toc-level-2"><a href="#lembre-amanhã" data-toc-link="lembre-amanhã">Lembre amanhã</a></li><li class="toc-level-2"><a href="#checklist-itens-secos-em-web-writing-frases-curtas-pra-320" data-toc-link="checklist-itens-secos-em-web-writing-frases-curtas-pra-320">Checklist — itens secos em web writing (frases curtas pra 320)</a></li><li class="toc-level-2"><a href="#check---deploy-a-conferência-antes-de-publicar" data-toc-link="check---deploy-a-conferência-antes-de-publicar">check --deploy — a conferência antes de publicar</a></li><li class="toc-level-2"><a href="#time-zone-o-fuso-horário-do-sistema" data-toc-link="time-zone-o-fuso-horário-do-sistema">TIME ZONE — o fuso horário do sistema</a></li><li class="toc-level-2"><a href="#secret-key-a-chave-secreta-do-sistema" data-toc-link="secret-key-a-chave-secreta-do-sistema">SECRET KEY — a chave secreta do sistema</a></li><li class="toc-level-2"><a href="#debug-o-modo-de-mostrar-erros" data-toc-link="debug-o-modo-de-mostrar-erros">DEBUG — o modo de mostrar erros</a></li><li class="toc-level-2"><a href="#senha-do-banco-o-segredo-do-postgresql" data-toc-link="senha-do-banco-o-segredo-do-postgresql">Senha do banco — o segredo do PostgreSQL</a></li><li class="toc-level-2"><a href="#backup-a-cópia-de-segurança-dos-dados" data-toc-link="backup-a-cópia-de-segurança-dos-dados">Backup — a cópia de segurança dos dados</a></li><li class="toc-level-2"><a href="#fecho" data-toc-link="fecho">Fecho</a></li><li class="toc-level-2"><a href="#só-pro-construtor-respostas-escondidas-nunca-visíveis" data-toc-link="só-pro-construtor-respostas-escondidas-nunca-visíveis">Só pro Construtor — respostas escondidas, nunca visíveis</a></li></ol>
+      <ol><li class="toc-level-2"><a href="#7-avaliação-do-curso" data-toc-link="7-avaliação-do-curso">7. Avaliação do curso</a></li><li class="toc-level-3"><a href="#71-critérios-de-avaliação-nota-de-1-a-5" data-toc-link="71-critérios-de-avaliação-nota-de-1-a-5">7.1 Critérios de avaliação: nota de 1 a 5</a></li><li class="toc-level-3"><a href="#72-notas-por-módulo-e-parte" data-toc-link="72-notas-por-módulo-e-parte">7.2 Notas por módulo e parte</a></li><li class="toc-level-3"><a href="#73-pontos-fortes" data-toc-link="73-pontos-fortes">7.3 Pontos fortes</a></li><li class="toc-level-3"><a href="#74-limitações" data-toc-link="74-limitações">7.4 Limitações</a></li><li class="toc-level-3"><a href="#75-quem-deve-fazer-o-curso-e-quem-não-deve" data-toc-link="75-quem-deve-fazer-o-curso-e-quem-não-deve">7.5 Quem deve fazer o curso — e quem não deve</a></li><li class="toc-level-3"><a href="#76-veredito" data-toc-link="76-veredito">7.6 Veredito</a></li><li class="toc-level-2"><a href="#8-relação-com-o-suap-e-estudos-seguintes" data-toc-link="8-relação-com-o-suap-e-estudos-seguintes">8. Relação com o SUAP e estudos seguintes</a></li><li class="toc-level-3"><a href="#o-que-estudar-depois" data-toc-link="o-que-estudar-depois">O que estudar depois</a></li><li class="toc-level-2"><a href="#postgresql-ponte-suap-git-complementar-trilha-única-executável" data-toc-link="postgresql-ponte-suap-git-complementar-trilha-única-executável">PostgreSQL ponte SUAP + Git complementar — trilha única executável</a></li><li class="toc-level-2"><a href="#regra-de-parada" data-toc-link="regra-de-parada">Regra de parada</a></li><li class="toc-level-2"><a href="#termos-traduzidos" data-toc-link="termos-traduzidos">Termos traduzidos</a></li><li class="toc-level-2"><a href="#postgresql-com-adminti" data-toc-link="postgresql-com-adminti">PostgreSQL com admin/TI</a></li><li class="toc-level-2"><a href="#erros-sintoma-causa-correção" data-toc-link="erros-sintoma-causa-correção">Erros sintoma → causa → correção</a></li><li class="toc-level-2"><a href="#git-complementar-executável" data-toc-link="git-complementar-executável">Git complementar executável</a></li><li class="toc-level-2"><a href="#checklist-de-produção-isto-não-autoriza-publicar" data-toc-link="checklist-de-produção-isto-não-autoriza-publicar">Checklist de produção — Isto não autoriza publicar</a></li><li class="toc-level-2"><a href="#estudo" data-toc-link="estudo">ESTUDO</a></li><li class="toc-level-2"><a href="#antes-de-publicar" data-toc-link="antes-de-publicar">ANTES DE PUBLICAR</a></li><li class="toc-level-2"><a href="#só-tigsof" data-toc-link="só-tigsof">SÓ TI/GSOF</a></li><li class="toc-level-2"><a href="#web-writing-fecho-postgresqlgit-pronto-pra-aplicar" data-toc-link="web-writing-fecho-postgresqlgit-pronto-pra-aplicar">Web writing — fecho PostgreSQL/Git (pronto pra aplicar)</a></li><li class="toc-level-2"><a href="#abertura-do-capítulo" data-toc-link="abertura-do-capítulo">Abertura do capítulo</a></li><li class="toc-level-2"><a href="#antes-de-fechar" data-toc-link="antes-de-fechar">Antes de fechar</a></li><li class="toc-level-2"><a href="#quiz-rápido-1-pergunta" data-toc-link="quiz-rápido-1-pergunta">Quiz rápido — 1 pergunta</a></li><li class="toc-level-2"><a href="#faça-sozinho-câmara-concreto-e-verificável" data-toc-link="faça-sozinho-câmara-concreto-e-verificável">Faça sozinho — Câmara, concreto e verificável</a></li><li class="toc-level-2"><a href="#lembre-amanhã" data-toc-link="lembre-amanhã">Lembre amanhã</a></li><li class="toc-level-2"><a href="#checklist-itens-secos-em-web-writing-frases-curtas-pra-320" data-toc-link="checklist-itens-secos-em-web-writing-frases-curtas-pra-320">Checklist — itens secos em web writing (frases curtas pra 320)</a></li><li class="toc-level-2"><a href="#fecho" data-toc-link="fecho">Fecho</a></li></ol>
     </aside>
   </div>
 </article>
