@@ -1167,3 +1167,25 @@ html,body{overflow-x:hidden}
 .search{flex:1;min-width:44px}
 .search input{height:44px;border-radius:12px}
 }
+/* mobile simples limpo — caminho, sem cartão */
+@media(max-width:640px){
+.main{padding:20px 18px 56px}
+.hero{text-align:left;padding:4px 0 8px}
+.hero-logo svg,.hero-logo .logo-mark{width:64px!important;height:64px!important}
+.hero h1{font-size:28px!important;margin:14px 0 6px}
+.hero-lead{font-size:17px}
+.hero-linha{display:none}
+.hero-actions{margin:18px 0 22px;display:grid;gap:12px}
+.btn-primary{min-height:60px;border-radius:16px;font-size:17px}
+.minigame{background-image:none!important;border-radius:20px;padding:20px}
+.sinal-rolagem{margin:18px 0 0}
+.path-section{padding-top:24px}
+.chapter-list{border:0!important;background:transparent;display:grid;gap:24px;overflow:visible}
+.chapter-list li{border:0!important}
+.chapter-row{background:transparent!important;border:0!important;box-shadow:none!important;padding:0;gap:16px;min-height:64px}
+.chapter-list li:nth-child(even) .chapter-row{flex-direction:row-reverse;text-align:right}
+.row-number{width:64px!important;height:64px!important;flex-basis:64px!important;border-radius:20px!important;font-size:20px}
+.row-meta{display:none}
+.row-text strong{font-size:18px}
+.row-arrow{display:none}
+}
