@@ -321,3 +321,107 @@ Depois de concluir o curso, esta é uma ordem que faz sentido:
 9. **O SUAP em si:** a documentação interna dele, a estrutura de
    módulos e o acompanhamento de quem já o mantém. É essa etapa que
    transforma a base do curso em capacidade de trabalho.
+
+# PostgreSQL ponte SUAP + Git complementar — trilha única executável
+
+Cola: “banco guarda, Git lembra — senha nunca no código; sem admin, não baixo”.
+
+## Regra de parada
+Sem senha de administrador: para antes de baixar PostgreSQL, segue em SQLite e chama TI/GSOF com a página aberta. Não existe PostgreSQL portable de iniciante. Com admin/TI ou máquina própria, segue.
+
+## Termos traduzidos
+Backup lógico = cópia dos dados em arquivo. Serviço = programa que roda sozinho no Windows. Porta 5432 = número onde o PostgreSQL escuta. Privilégio mínimo = permissão só do necessário. Driver = tradutor Django↔banco. Variável de ambiente = valor na sessão do terminal, fora do código. Commit = salvar uma versão no histórico.
+
+## PostgreSQL com admin/TI
+1. Antes: projeto em SQLite rodando, `(.venv)` no prompt, cópia da pasta. Resultado: servidor sobe e página abre.
+2. Instalador oficial EDB com TI/admin, telas: Welcome → Installation Directory → Select Components → Data Directory → Password/Retype Password → Port 5432 → Advanced Options/Locale → Pre Installation Summary → Finish. Senha vale para superusuário e conta de serviço `postgres`; guardar no cofre da Câmara. Instalador não mexe no PATH. Provas: serviço em execução e pgAdmin conecta. Como o instalador não mexe no PATH, `psql` pode não responder no terminal: isso não prova falha; conferir por pgAdmin/serviço ou, com TI, pelo caminho completo do `psql.exe`.
+3. pgAdmin clique a clique: abrir pgAdmin → conectar servidor local → Login/Group Roles → Create → Login/Group Role → Name `academico_estudo` → Definition: Password com TI/cofre → Privileges: Can login Yes; Superuser No; Create DB No; Create roles No → Save. Databases → Create → Database → Database `academico_estudo`, Owner `academico_estudo`, Encoding UTF8 → Save. Resultado: banco/usuário na árvore, conexão de estudo funciona, privilégio mínimo conferido.
+4. Driver, terminal com `(.venv)`:
+```powershell
+python -m pip install "psycopg[binary]"
+```
+Registrar manualmente em `requirements.txt` só a linha curada `psycopg[binary]>=3.2,<4`. Nunca `pip freeze > requirements.txt`.
+5. Variáveis só na sessão, senha mascarada:
+```powershell
+$env:DB_ENGINE="postgresql"
+$env:DB_NAME="academico_estudo"
+$env:DB_USER="academico_estudo"
+$env:DB_HOST="localhost"
+$env:DB_PORT="5432"
+$segura = Read-Host "Senha do banco de estudo" -AsSecureString
+$env:DB_PASSWORD = (New-Object System.Net.NetworkCredential("", $segura)).Password
+$bytes = New-Object byte[] 50; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes); $env:DJANGO_SECRET_KEY = [Convert]::ToBase64String($bytes); Remove-Variable bytes
+```
+Resultado: digitar senha não mostra caracteres; SECRET_KEY de estudo é gerada nova na sessão, sem imprimir e sem reutilizar a do projeto; fechar terminal apaga variáveis. Se SECRET_KEY vazar: gerar outra, trocar no ambiente/cofre, invalidar sessões e nunca registrar o valor.
+6. `settings.py`: no topo conferir `import os` e `BASE_DIR`; substituir o bloco `DATABASES` e a linha `SECRET_KEY` por leitura do ambiente, sem cair calado no SQLite quando PostgreSQL foi pedido:
+```python
+SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
+if os.environ.get("DB_ENGINE") == "postgresql":
+    DATABASES = {"default": {"ENGINE": "django.db.backends.postgresql", "NAME": os.environ["DB_NAME"], "USER": os.environ["DB_USER"], "PASSWORD": os.environ["DB_PASSWORD"], "HOST": os.environ.get("DB_HOST", "localhost"), "PORT": os.environ.get("DB_PORT", "5432")}}
+else:
+    DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "db.sqlite3"}}
+```
+7. Prova segura do banco ativo, sem senha:
+```powershell
+python manage.py shell -c "from django.db import connection; print(connection.vendor, connection.settings_dict['NAME'], connection.settings_dict.get('HOST'))"
+```
+PostgreSQL esperado: `postgresql academico_estudo localhost`. Nunca imprimir `settings_dict` inteiro, porque contém PASSWORD.
+8. Conferências e saídas literais:
+```powershell
+python manage.py check
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py test
+python manage.py runserver
+```
+`check` → `System check identified no issues (0 silenced).` `migrate` → linhas `Applying ... OK`. `createsuperuser` → Username, Email address, Password, Password (again), `Superuser created successfully.` `test` → `OK` ao final. Admin abre, login funciona, registro criado continua após reiniciar.
+9. Retorno ao SQLite:
+```powershell
+Remove-Item Env:DB_ENGINE,Env:DB_NAME,Env:DB_USER,Env:DB_PASSWORD,Env:DB_HOST,Env:DB_PORT -ErrorAction SilentlyContinue
+python manage.py shell -c "from django.db import connection; print(connection.vendor, connection.settings_dict['NAME'], connection.settings_dict.get('HOST'))"
+python manage.py check
+```
+Esperado: `sqlite ...db.sqlite3 None` e check sem erro. Dados não migram sozinhos entre bancos.
+Quiz: instalador pede admin e você não tem: A baixa zip; B para, segue SQLite e chama TI; C usa senha de outro. Gabarito B. Feedback: permissão não se contorna.
+Faça sozinho: provar troca SQLite→PostgreSQL→SQLite sem mostrar senha/caminho pessoal e explicar por que senha não vai no código.
+
+## Erros sintoma → causa → correção
+- `password authentication failed` → senha/usuário errados → conferir pgAdmin e redigitar com `Read-Host -AsSecureString`, nunca comum.
+- `could not connect` → serviço parado/porta errada → Serviços e `DB_PORT=5432`; sem admin, TI.
+- `database does not exist` → banco/nome errado → pgAdmin ou `DB_NAME`.
+- Variável some ao reabrir → era só da sessão → repetir bloco; esperado.
+- Superusuário do SQLite não entra → bancos separados → criar no PostgreSQL.
+- `KeyError: DJANGO_SECRET_KEY` → variável ausente → gerar outra na sessão pelo passo 5.
+
+## Git complementar executável
+Ordem VS Code → Python → Git. Sem admin: Portable ensinado ou TI. Nove páginas oficiais sem cortar: Instalando o Git; Enviando alterações; Ignorando arquivos; Repositórios remotos; GitHub; Branches; Merge e rebase; Desfazendo ações; Tags. Cada etapa: cola, comando copiável, resultado esperado, ponto de parada seguro e erro→correção.
+1. Identidade:
+```powershell
+git --version
+git config --global user.name "Troque Isto Pelo Seu Nome"
+git config --global user.email "troque.isto@exemplo.invalid"
+git config --global --list
+```
+Troque os dois placeholders pelos seus dados reais; exemplo preenchido sem dado pessoal: `git config --global user.name "Maria Exemplo"` e `git config --global user.email "maria.exemplo@exemplo.invalid"`. Esperado: versão, nome e e-mail reais no `--list`. Erro “not recognized” → PATH/terminal novo ou TI/Portable.
+2. Iniciar e ignorar:
+```powershell
+git init
+git status
+```
+`.gitignore` com `.venv/`, `__pycache__/`, `db.sqlite3`, `.env`. Esperado: status não lista `.venv` nem segredo.
+3. Commit:
+```powershell
+git add troque_isto_pelo_arquivo.py
+git status
+git commit -m "mensagem clara"
+git log --oneline -1
+```
+Troque `troque_isto_pelo_arquivo.py` pelo arquivo real mostrado no `git status`, por exemplo `git add edu/views.py`. Esperado: commit criado. Erro “nothing to commit” → conferir status/arquivo.
+4. Remoto/GitHub e autenticação clique a clique: criar repositório no GitHub → copiar URL HTTPS → `git remote add origin troque-isto-pela-url-https-do-repositorio` (exemplo sem dado pessoal: `https://github.com/exemplo/projeto-estudo.git`) → `git branch -M main` → `git push -u origin main` → navegador/credential manager abre → entrar na conta → autorizar → voltar ao terminal. Nunca token colado no chat. Esperado: push termina e GitHub mostra commit. Erro autenticação → repetir login no navegador, não colar senha no terminal.
+5. Branch/merge/rebase: `git switch -c troque-isto-pela-tarefa` (exemplo: `git switch -c ajuste-login`); trabalhar; `git status` limpo antes de merge; `git switch main`; `git merge troque-isto-pela-tarefa` (mesmo nome criado antes). Conflito → abrir arquivo, escolher trecho certo, `git add`, `git commit`. Rebase só com árvore limpa e explicação de reescrever histórico.
+6. Desfazer com parada: dizer o que será perdido antes; `git restore troque-isto-pelo-arquivo` (exemplo: `git restore edu/views.py`) descarta alteração não commitada; `git revert HEAD` desfaz commit com novo commit seguro. Nunca `reset --hard` como primeira opção.
+7. Tag: após commit conferido, `git tag estudo-1` e `git tag --list`. Esperado: tag listada.
+Prova final sem exposição: branch, commit pequeno, PR ou simulação, conflito simples resolvido, desfazer seguro explicado e tag — prints sem senha/token/caminho pessoal.
+
+## Julgamento
+Bom o suficiente só com concursado novo executando sem travar e provando sem expor segredo. Sem teste real com admin/TI, “ponte planejada”, não promessa de preparo para PostgreSQL/SUAP.
