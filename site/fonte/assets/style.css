@@ -990,3 +990,5 @@ html[data-theme="dark"] .aviso-ti{background:#2a1d1d;color:#f5e8e8}
 body.sem-movimento .ver-resposta::after{transition:none}
 .done-btn.travado{opacity:.55;box-shadow:none;cursor:not-allowed}
 .done-btn{transition:opacity 200ms cubic-bezier(.22,1,.36,1)}
+.aviso-ti{background:#fff3b8;border-left:none;padding:20px}
+html[data-theme="dark"] .aviso-ti{background:#2a2a18;color:#f5eeda}

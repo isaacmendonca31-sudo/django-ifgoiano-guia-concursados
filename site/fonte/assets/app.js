@@ -369,7 +369,7 @@
     const status = $("[data-cert-status]");
     if (status) status.textContent = complete
       ? `Parabéns, ${nome.split(" ")[0]}! Você concluiu os 8 capítulos.`
-      : `Faltam ${chapterIds.filter((id) => !done.has(id)).length} capítulo(s). Conclua todos para liberar o certificado com seu nome.`;
+      : `Certificado ainda bloqueado — ${done.size} de 8. Faltam ${chapterIds.filter((id) => !done.has(id)).length} capítulo(s).`;
     const ctx = certCanvas.getContext("2d");
     const W = 1600, H = 1131;
     // Certificado — especificação acabada do Designer, aplicada fielmente

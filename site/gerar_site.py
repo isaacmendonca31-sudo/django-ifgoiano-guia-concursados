@@ -505,12 +505,12 @@ def shell(*, title: str, description: str, prefix: str, current: str | None, mai
 {sidebar(prefix, current)}
 <div class="page">
   <header class="topbar">
-    <button type="button" class="icon-btn menu-btn" data-open-menu aria-label="Abrir capítulos" aria-controls="sidebar" aria-expanded="false">{ICONS['menu']}</button>
+    <button type="button" class="icon-btn menu-btn" data-open-menu aria-label="Capítulos" aria-controls="sidebar" aria-expanded="false">{ICONS['menu']}</button>
     <a class="top-brand" href="{prefix}index.html">{LOGO}<span>Guia Django</span></a>
     <div class="search" role="search">
       <label class="sr-only" for="busca">Buscar no guia</label>
       {ICONS['search']}
-      <input id="busca" type="search" placeholder="Buscar: erro, senha, instalar, login" autocomplete="off" aria-expanded="false" aria-controls="resultados-busca">
+      <input id="busca" type="search" placeholder="Buscar no guia" autocomplete="off" aria-expanded="false" aria-controls="resultados-busca">
       <kbd>/</kbd>
       <div class="search-results" id="resultados-busca" role="listbox" aria-label="Resultados da busca" hidden></div>
     </div>
@@ -591,10 +591,10 @@ def chapter_page(ch: dict, text: str, index: int) -> str:
     revisao_anterior = (f'<details class="revisao-anterior"><summary><strong>Revisão rápida:</strong> sem olhar, qual era a cola do capítulo anterior? <span class="ver-resposta">Ver resposta</span></summary><p tabindex="-1">{html.escape(CHAPTERS[idx-1]["key"])}</p></details>' if idx else "")
     main = f"""
 <article class="chapter">
-  <nav class="breadcrumb" aria-label="Você está aqui"><a href="../index.html">Início</a><span aria-hidden="true">/</span><span>Capítulo {ch['number']}</span></nav>
+  <nav class="breadcrumb" aria-label="Você está aqui"><a href="../index.html">Início</a><span aria-hidden="true">/</span><span>{html.escape(ch['short'])}</span></nav>
   <header class="chapter-head">
     <h1>{html.escape(ch['title'])}</h1>
-    <p class="objetivo"><strong>Objetivo:</strong> {objetivo_curto} <span class="objetivo-meta">Capítulo {ch['number']} de 8 · {html.escape(ch['time'])}</span></p>
+    <p class="objetivo"><strong>Objetivo:</strong> {objetivo_curto} <span class="objetivo-meta">{html.escape(ch['time'])}</span></p>
     {revisao_anterior}
     <p class="cola-falada"><strong>Cola falada — repete em voz alta:</strong> {html.escape(ch['key'])}</p>
     <details class="detalhes-capitulo"><summary>Detalhes do capítulo</summary>
@@ -686,7 +686,7 @@ def certificate_page() -> str:
     <button type="button" class="btn" data-cert-share disabled>Compartilhar</button>
     <a class="btn" href="index.html">Voltar aos capítulos</a>
   </div>
-  <p><a class="btn btn-primary" href="capitulos/comecando.html">Começar capítulo 1</a></p>
+  <p><a class="btn btn-primary" href="capitulos/comecando.html">Começar: Antes de começar</a></p>
   <p class="login-note">Certificado do guia de estudo independente, gerado no seu navegador com o nome da sua identificação local. Não é certificado oficial do IF Goiano.</p>
 </section>"""
     return shell(title="Certificado · Guia Django", description="Certificado de conclusão do Guia Django para concursados.",
