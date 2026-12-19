@@ -595,7 +595,7 @@ def chapter_page(ch: dict, text: str, index: int) -> str:
   <header class="chapter-head">
     <h1>{html.escape(ch['title'])}</h1>
     <p class="objetivo"><strong>Objetivo:</strong> {objetivo_curto} <span class="objetivo-meta">{html.escape(ch['time'])}</span></p>
-    {('<label class="buscar-erro"><span>Buscar erro</span><input type="search" data-buscar-erro placeholder="Buscar erro pelo texto exato"></label>' if ch['slug']=='adaptacoes-e-erros' else '')}
+    {('<label class="buscar-erro"><span>Buscar erro</span><input type="search" data-buscar-erro placeholder="Buscar erro"></label>' if ch['slug']=='adaptacoes-e-erros' else '')}
     {('<p class="antes-instalar"><strong>Antes de instalar:</strong> pediu senha de administrador ou bloqueou? Para, não contorna, e chama o TI/GSOF com esta tela aberta.</p>' if ch['slug']=='ambiente' else '')}
     {revisao_anterior}
     <details class="cola-recolhida"><summary>Cola falada</summary><p class="cola-falada"><strong>Repete em voz alta:</strong> {html.escape(ch['key'])}</p></details>
@@ -658,7 +658,7 @@ def home_page(intro_text: str) -> str:
 <section class="hero hero-clean">
   <div class="hero-logo">{LOGO}</div>
   <h1>Guia Django para concursados</h1>
-  <p class="hero-lead">Curso do IF Goiano no VS Code, <strong>um passo por vez</strong>.</p><p class="hero-linha">Pra concursado novo · noções de Python e HTML · Windows</p><p class="aviso-ti-compacto">Computador da Câmara? Pediu senha de administrador: para e chama o TI.</p>
+  <p class="hero-lead">Curso do IF Goiano no VS Code, <strong>um passo por vez</strong>.</p><p class="hero-linha">Pra concursado novo · noções de Python e HTML · Windows</p><p class="aviso-ti-compacto">No computador da Câmara: pediu senha de administrador ou bloqueou? <strong>Para, não contorna, e chama o TI/GSOF</strong> com esta tela aberta. Não tente adivinhar a senha.</p>
   <div class="hero-actions">
     <a class="btn btn-primary" href="capitulos/comecando.html">Começar: Antes de começar {ICONS['arrow']}</a>
     <a class="hero-erros" href="capitulos/adaptacoes-e-erros.html#10-apêndice-de-erros-rápidos">Travou num erro? Ir direto à correção</a>
