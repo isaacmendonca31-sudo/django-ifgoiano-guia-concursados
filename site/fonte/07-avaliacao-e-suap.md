@@ -423,19 +423,26 @@ Troque `troque_isto_pelo_arquivo.py` pelo arquivo real mostrado no `git status`,
 7. Tag: após commit conferido, `git tag estudo-1` e `git tag --list`. Esperado: tag listada.
 Prova final sem exposição: branch, commit pequeno, PR ou simulação, conflito simples resolvido, desfazer seguro explicado e tag — prints sem senha/token/caminho pessoal.
 
-## Checklist de produção — Isto não autoriza publicar
+# Checklist de produção — conteúdo executável
 
-**Cola:** segredo fora do código, DEBUG desligado, host nomeado, check sem aviso, publicar só com TI.
+Fronteira: Isto não autoriza publicar. Cola: segredo fora do código, DEBUG desligado, host nomeado, check sem aviso, publicar só com TI.
 
-- **ESTUDO** — `python manage.py check --deploy` sem aviso
-- **ESTUDO** — runserver (servidor de estudo) fora de produção — não se edita em settings.py; resultado: publicação só com TI; desfazer: seguir estudando local
-- **ESTUDO** — TIME_ZONE America/Sao_Paulo
-- **ANTES DE PUBLICAR** — SECRET_KEY por ambiente, fora do Git
-- **ANTES DE PUBLICAR** — DEBUG desligado
-- **ANTES DE PUBLICAR** — ALLOWED_HOSTS sem wildcard (* = qualquer endereço) — onde editar: settings.py; resultado: só host nomeado; desfazer: corrigir o nome
-- **ANTES DE PUBLICAR** — STATIC_ROOT e collectstatic (junta CSS/imagens) — onde rodar: terminal; resultado: arquivos reunidos; desfazer: apagar a pasta gerada
-- **SÓ TI/GSOF** — senha do banco como segredo
-- **SÓ TI/GSOF** — backup antes de publicar
+## ESTUDO
+- `python manage.py check --deploy` — onde: terminal com `(.venv)`, projeto de estudo. Resultado literal esperado: `System check identified no issues (0 silenced).` Se vier aviso, ler o nome do aviso e parar; desfazer: nada foi alterado.
+- runserver fora de produção — onde: não se edita em `settings.py`; runserver é servidor de estudo local. Resultado: você continua estudando local; publicação só com TI/GSOF. Desfazer: Ctrl+C encerra o runserver.
+- TIME_ZONE America/Sao_Paulo — onde: `settings.py`, linha `TIME_ZONE`. Resultado: datas/horas no fuso de Goiânia. Desfazer: voltar a linha anterior no estudo e rodar `check`.
+
+## ANTES DE PUBLICAR
+- SECRET_KEY por ambiente, fora do Git — onde: variável `DJANGO_SECRET_KEY` na sessão/cofre, `settings.py` só lê do ambiente. Resultado: nenhum valor no código/Git. Desfazer/vazou: gerar outra pelo passo do capítulo PG/Git e trocar no cofre.
+- DEBUG desligado — onde: ambiente de publicação com TI, nunca no estudo local sem entender. Resultado: erro não mostra bastidor para visitante. Desfazer: só TI volta em ambiente controlado.
+- ALLOWED_HOSTS sem wildcard — onde: `settings.py`/ambiente com TI. Resultado: só host nomeado entra; `*` qualquer endereço é proibido. Desfazer: corrigir o nome com TI.
+- STATIC_ROOT e collectstatic — onde: terminal, com TI antes de publicar. Resultado: CSS/imagens reunidos na pasta gerada. Desfazer: apagar pasta gerada no estudo.
+
+## SÓ TI/GSOF
+- Senha do banco como segredo — onde: cofre da Câmara, nunca código/print/chat. Resultado: concursado não vê nem copia. Desfazer: TI troca a senha.
+- Backup antes de publicar — onde: rotina da TI/GSOF. Resultado: cópia restaurável confirmada pela TI. Desfazer: TI restaura; concursado não apaga backup.
+
+Detalhe Batedor: avisos possíveis `security.W009` chave fraca, `W018` DEBUG, `W020` ALLOWED_HOSTS vazio; HTTPS/cookies depois de domínio real. Saída limpa não autoriza publicar. Backup PostgreSQL é `pg_dump` datado fora do código, com TI; `dumpdata` não substitui backup.
 
 ## Fecho PostgreSQL e Git
 
