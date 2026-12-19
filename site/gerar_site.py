@@ -615,6 +615,10 @@ def chapter_page(ch: dict, text: str, index: int) -> str:
           <li>mudei alguma coisa sozinho (um texto, um nome, um valor) e continuou funcionando.</li>
         </ul>
         <p>Não deu algum dos três? Volte um passo, sem pressa. É assim que fixa.</p>
+        <h3>Faça comigo</h3><p>Refaça o passo principal deste capítulo seguindo o guia, conferindo o resultado esperado.</p>
+        <h3>Faça sozinho</h3><p>Sem copiar: mude um nome, um texto ou um valor do que você construiu e confira que continua funcionando.</p>
+        <h3>Lembre amanhã</h3>
+        <ol><li>Qual é a cola falada deste capítulo, sem olhar?</li><li>O que você construiu aqui e pra que serve no trabalho?</li><li>Se der o erro mais comum daqui, qual é a correção?</li></ol>
       </aside>
       <section class="done-card" aria-label="Concluir capítulo">
         <div><h2>Terminou este capítulo?</h2><p>Marque para acompanhar seu caminho na barra lateral. Você pode desmarcar quando quiser revisar.</p></div>
@@ -651,6 +655,7 @@ def home_page(intro_text: str) -> str:
   <h1>Guia Django para concursados</h1>
   <p class="hero-lead">Curso do IF Goiano no VS Code, <strong>um passo por vez</strong>.</p>
   <div class="hero-actions">
+    <p class="hero-pra-quem"><strong>Pra quem é:</strong> concursado novo da Câmara de Goiânia que vai trabalhar com sistemas web. <strong>Pré-requisito:</strong> noções de Python e HTML, computador com Windows. <strong>Tempo:</strong> 8 capítulos curtos, no seu ritmo. <strong>Você constrói:</strong> um sistema acadêmico completo em Django, do zero ao cadastro com login.</p>
     <a class="btn btn-primary" href="capitulos/comecando.html">Começar agora {ICONS['arrow']}</a>
     <a class="hero-erros" href="capitulos/adaptacoes-e-erros.html#10-apêndice-de-erros-rápidos">Travou num erro? Ir direto à correção</a>
   </div>
