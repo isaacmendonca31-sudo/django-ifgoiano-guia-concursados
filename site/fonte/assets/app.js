@@ -279,7 +279,10 @@
     const collapsed = store.get("guia-django-sidebar", false) === true;
     document.body.classList.toggle("sidebar-collapsed", collapsed);
     collapseBtn?.setAttribute("aria-pressed", String(collapsed));
-    collapseBtn?.setAttribute("aria-label", collapsed ? "Mostrar barra lateral" : "Minimizar barra lateral");
+    collapseBtn?.setAttribute("aria-label", collapsed ? "Expandir capítulos" : "Recolher capítulos");
+    collapseBtn?.setAttribute("aria-expanded", String(!collapsed));
+    collapseBtn?.setAttribute("title", collapsed ? "Expandir capítulos" : "Recolher capítulos");
+    const lbl = collapseBtn?.querySelector("[data-collapse-label]"); if (lbl) lbl.textContent = collapsed ? "Expandir" : "Recolher";
     collapseBtn?.classList.toggle("girado", collapsed);
   };
   collapseBtn?.addEventListener("click", () => {
@@ -471,6 +474,27 @@
       apply();
     });
   });
+  /* Minigame: feedback sem vazar gabarito, +5 XP uma vez por capítulo */
+  $$("[data-minigame]").forEach((box) => {
+    const slug = box.dataset.minigame;
+    box.querySelectorAll("[data-minigame-option]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const certo = btn.dataset.correct === "1";
+        const fb = box.querySelector("[data-minigame-feedback]");
+        box.querySelectorAll("[data-minigame-option]").forEach((b) => b.classList.remove("erro"));
+        if (certo) {
+          btn.classList.add("acerto"); btn.textContent = btn.textContent.replace(/ ✓$/,"") + " ✓";
+          if (fb) { fb.hidden = false; fb.textContent = box.querySelector("[data-feedback-certo]")?.textContent || ""; }
+          const chave = "guia-minigame-xp:" + slug;
+          if (!store.get(chave, false)) { store.set(chave, true); const xp = box.querySelector("[data-xp-pop]"); if (xp) { xp.hidden = false; xp.classList.add("pop"); } }
+        } else {
+          btn.classList.add("erro");
+          if (fb) { fb.hidden = false; fb.textContent = box.querySelector("[data-feedback-errado]")?.textContent || "Tenta de novo."; }
+        }
+      });
+    });
+  });
+
 })();
 
   /* Trilha + XP + celebração + checkpoint (Designer) */
