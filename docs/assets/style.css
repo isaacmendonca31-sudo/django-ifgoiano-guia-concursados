@@ -1024,3 +1024,6 @@ html[data-theme="dark"] .antes-instalar{background:#2a2a18;color:#f5eeda}
 .row-meta{font-family:inherit!important;color:#5a665e!important;font-size:17px!important;font-weight:400!important}
 html[data-theme="dark"] .row-meta{color:#b9c4ba!important}
 .breadcrumb{margin-bottom:8px}
+.aviso-ti-compacto{background:#fff3b8;padding:10px 14px;border-radius:8px;max-width:640px;margin:10px auto}
+html[data-theme="dark"] .aviso-ti-compacto{background:#2a2a18;color:#f5eeda}
+.chapter-row{min-height:72px}.chapter-row strong{font-size:20px}
