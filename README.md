@@ -72,6 +72,17 @@ ponte opcional com parada sem administrador.
 conteúdo vale; as versões, não. Nosso guia traduz para Windows 11, VS
 Code, Python 3.12 e Django 5.2 LTS.
 
+### Estrutura completa do curso no Moodle
+
+- **Bem-vindo:** boas-vindas, informações do curso e fórum de avisos.
+- **Módulo I:** introdução ao Django, primeira aplicação, ambiente, projeto e servidor. Vídeo Introdução. Arquivo `2.zip`.
+- **Módulo II:** app `edu`, rotas e views. Vídeo Rotas e Views. Arquivo `3.zip`.
+- **Módulo III:** templates, views, modelos e arquivos estáticos, `index.html`. Vídeo Templates/Views/Modelos. Arquivo `static.zip`.
+- **Módulo IV:** herança, partials, contexto, URLs nomeadas, Admin com colunas/busca/filtros/paginação, app comum, model Aluno, model Curso, mídia/upload, telas de cadastro/login/dashboard, GET/POST/CSRF, autenticação, matrícula/desmatrícula, busca/mensagens/paginação, Forms e ModelForms. Vídeos Admin e Formulários. ZIPs 4.1, 4.2, 5 e academico.
+- **Material complementar Git:** instalação e configuração, commit, `.gitignore`, repositório remoto, GitHub, branches, merge/rebase, desfazer ações e tags.
+- **Pesquisa de satisfação e certificado oficial:** condições da plataforma do curso, sem executar pelo aluno.
+- **Versões antigas e inconsistências** do material original ficam declaradas, sem apagar a origem: o conteúdo vale, as versões não.
+
 ---
 
 # Nosso guia
@@ -310,3 +321,14 @@ Faça agora → comando → Resultado esperado → Se der errado. Quiz com gabar
 
 ### Certificado
 Complete os 8 capítulos para gerar seu certificado do guia. Não substitui o certificado oficial do IFG. Baixar PNG, PDF A4 ou compartilhar, com nome da identificação local e data, sem código de verificação e sem carga horária inventada.
+
+### Adaptações declaradas do nosso guia
+
+VS Code no lugar do editor do material, Python 3.12, Django 5.2 LTS,
+SQLite primeiro e PostgreSQL como ponte opcional com parada sem
+administrador e chamada ao TI/GSOF, templates na raiz do projeto,
+`SECRET_KEY` lida do ambiente e nunca escrita no código, perfil e
+confirmação de cadastro reorganizados. Cada capítulo tem objetivo, cola
+falada, comandos copiáveis, resultado esperado, bloco Se der errado,
+pergunta com gabarito só depois de responder, Faça sozinho concreto e
+certificado do guia não oficial ao completar 8/8.
