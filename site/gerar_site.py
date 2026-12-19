@@ -26,7 +26,7 @@ CHAPTERS = [
         "title": "Antes de começar", "short": "Antes de começar",
         "kicker": "Leia antes da primeira aula",
         "summary": "Curso de um lado, guia do outro. O conteúdo vale. Use as versões deste guia.",
-        "scope": "Público, método e conceitos",
+        "scope": "Entenda o guia em 5 min",
         "time": "cerca de 20 min", "sections": "seções 1 a 3",
         "key": "Aula de um lado, guia do outro. Não avance com o resultado errado.",
         "mission": "Preparação", "offset": 0,
@@ -36,7 +36,7 @@ CHAPTERS = [
         "title": "Preparar o computador", "short": "Preparar o computador",
         "kicker": "Faça uma vez, use em todas as aulas",
         "summary": "Instale VS Code, Python 3.12 e Git. Sem (.venv) no terminal, não rode comando nenhum.",
-        "scope": "Instalação, .venv e banco",
+        "scope": "Instale e confira versões",
         "time": "40 a 60 min", "sections": "seção 4",
         "key": "Instala, confere a versão, só então avança; sem (.venv), não rodo comando do projeto.",
         "mission": "Preparação", "offset": 0,
@@ -46,7 +46,7 @@ CHAPTERS = [
         "title": "Primeira página", "short": "Primeira página",
         "kicker": "A base do sistema",
         "summary": "Rota chama, view responde, página aparece.",
-        "scope": "Projeto, rotas, views e templates",
+        "scope": "Crie sua primeira página",
         "time": "2 a 3 h", "sections": "seções 5 e 6",
         "key": "Rota chama a view, a view busca no model e entrega o template.",
         "mission": "Missão A — a primeira página", "offset": 0,
@@ -56,7 +56,7 @@ CHAPTERS = [
         "title": "Templates e Admin", "short": "Templates e Admin",
         "kicker": "Menos repetição, dados na tela",
         "summary": "Template desenha, contexto entrega, Admin cadastra.",
-        "scope": "Herança, partials, dados e Admin",
+        "scope": "Reaproveite cabeçalho e cadastre no Admin",
         "time": "cerca de 2 h", "sections": "partes 4.1 a 4.3",
         "key": "O que se repete fica no base.html; link interno usa o nome da rota.",
         "mission": "Missão B — dados de verdade", "offset": -1,
@@ -66,7 +66,7 @@ CHAPTERS = [
         "title": "Modelos, cadastro e login", "short": "Modelos, cadastro e login",
         "kicker": "Aluno, cursos e formulários",
         "summary": "Model guarda, tela mostra, login entra no próximo capítulo.",
-        "scope": "Relacionamentos, mídia, GET, POST e CSRF",
+        "scope": "Guarde dados e monte cadastro",
         "time": "2 a 3 h", "sections": "partes 4.4 a 4.7",
         "key": "Formulário que muda dados usa POST com o token CSRF.",
         "mission": "Missão B/C — dados e usuário", "offset": -1,
@@ -76,7 +76,7 @@ CHAPTERS = [
         "title": "Formulários e listas", "short": "Formulários e listas",
         "kicker": "O sistema funcionando inteiro",
         "summary": "Formulário confere, lista encontra, matrícula confirma.",
-        "scope": "Login, matrícula, busca e Forms",
+        "scope": "Valide formulário e encontre na lista",
         "time": "cerca de 3 h", "sections": "partes 4.8 a 4.11",
         "key": "Valide no servidor, mostre a mensagem e redirecione depois de salvar.",
         "mission": "Missão C/D — usuário e sistema utilizável", "offset": -1,
@@ -86,7 +86,7 @@ CHAPTERS = [
         "title": "Avaliação e SUAP", "short": "Avaliação e SUAP",
         "kicker": "Notas, limites e próximos estudos",
         "summary": "Curso ensina, guia traduz, SUAP é o próximo passo.",
-        "scope": "Notas por módulo, veredito e SUAP",
+        "scope": "Confira o curso e o próximo passo SUAP",
         "time": "cerca de 30 min", "sections": "seções 7 e 8",
         "key": "O curso ensina a base do Django; manter o SUAP exige estudar o SUAP em si.",
         "mission": "Missão E — trabalho real", "offset": 0,
@@ -96,7 +96,7 @@ CHAPTERS = [
         "title": "Erros rápidos", "short": "Erros rápidos",
         "kicker": "Consulta rápida quando algo quebra",
         "summary": "Leia o erro, ache a linha, corrija uma coisa.",
-        "scope": "Sintomas, correções e adaptações",
+        "scope": "Ache o erro e corrija uma coisa",
         "time": "consulta rápida", "sections": "seções 9 e 10",
         "key": "Copie o nome exato do erro e procure pelo sintoma.",
         "mission": "Consulta — erros rápidos", "offset": 0,
@@ -668,7 +668,7 @@ def home_page(intro_text: str) -> str:
 <li><a class="chapter-row" href="capitulos/{ch['slug']}.html">
   <span class="row-number" aria-hidden="true">{ch['number']}</span>
   <span class="row-text"><strong>{html.escape(ch['title'])}</strong>
-  <span class="row-meta">{html.escape(ch['summary'])}</span></span>
+  <span class="row-meta">{html.escape(ch['scope'])}</span></span>
   <span class="row-check" data-check-for="{ch['slug']}" aria-hidden="true">{ICONS['check']}</span>
   <span class="row-arrow" aria-hidden="true">{ICONS['arrow']}</span>
 </a></li>""")
