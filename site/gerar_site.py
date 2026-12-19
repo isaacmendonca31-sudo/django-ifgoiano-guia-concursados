@@ -599,13 +599,13 @@ def chapter_page(ch: dict, text: str, index: int) -> str:
     {('<p class="antes-instalar"><strong>Antes de instalar:</strong> pediu senha de administrador ou bloqueou? Para, não contorna, e chama o TI/GSOF com esta tela aberta.</p>' if ch['slug']=='ambiente' else '')}
     {'' if ch['slug']=='adaptacoes-e-erros' else revisao_anterior}
     {'' if ch['slug']=='adaptacoes-e-erros' else f'<details class="cola-recolhida"><summary>Cola falada</summary><p class="cola-falada"><strong>Repete em voz alta:</strong> {html.escape(ch["key"])}</p></details>'}
-    {'' if ch['slug']=='adaptacoes-e-erros' else '<details class="detalhes-capitulo"><summary>Detalhes do capítulo</summary>'}
-    {'' if ch['slug']=='adaptacoes-e-erros' else '<dl class="carimbo">'}
+    <details class="detalhes-capitulo"><summary>Detalhes do capítulo</summary>
+    <dl class="carimbo">
       <div><dt>Antes dele</dt><dd>{antes}</dd></div>
       <div><dt>Objetivo completo</dt><dd>{html.escape(ch['summary'])}</dd></div>
       <div><dt>Ao final você terá</dt><dd>{html.escape(ch['key'])}</dd></div>
       <div><dt>Código da etapa</dt><dd><a href="{REPO}/tree/main/{etapa}" target="_blank" rel="noopener noreferrer" aria-label="Código da etapa no GitHub (abre em nova aba)">{etapa} no GitHub</a></dd></div>
-    {'' if ch['slug']=='adaptacoes-e-erros' else '</dl></details>'}
+    </dl></details>
   </header>
   <div class="chapter-layout">
     <div class="prose">
