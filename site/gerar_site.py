@@ -658,7 +658,7 @@ def home_page(intro_text: str) -> str:
 <section class="hero hero-clean">
   <div class="hero-logo">{LOGO}</div>
   <h1>Guia Django para concursados</h1>
-  <p class="hero-lead">Curso do IF Goiano no VS Code, <strong>um passo por vez</strong>.</p><p class="hero-linha">Pra concursado novo · noções de Python e HTML · Windows</p><p class="aviso-ti-compacto">No computador da Câmara: pediu senha de administrador ou bloqueou? <strong>Para, não contorna, e chama o TI/GSOF</strong> com esta tela aberta. Não tente adivinhar a senha.</p>
+  <p class="hero-lead">Curso do IF Goiano no VS Code, <strong>um passo por vez</strong>.</p><p class="hero-linha">Pra concursado novo · noções de Python e HTML · Windows</p>
   <div class="hero-actions">
     <a class="btn btn-primary" href="capitulos/comecando.html">Começar: Antes de começar {ICONS['arrow']}</a>
     <a class="hero-erros" href="capitulos/adaptacoes-e-erros.html#10-apêndice-de-erros-rápidos">Travou num erro? Ir direto à correção</a>
