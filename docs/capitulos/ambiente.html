@@ -47,7 +47,7 @@
   <header class="topbar">
     <button type="button" class="icon-btn menu-btn" data-open-menu aria-label="Capítulos" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <a class="top-brand" href="../index.html"><svg class="logo-mark" viewBox="0 0 45 45" aria-hidden="true"><rect class="logo-bg" x="1" y="1" width="43" height="43" rx="9"/><rect class="logo-mod" x="7" y="7" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="18" y="7" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="7" y="18" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="29" y="18" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="7" y="29" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="18" y="29" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="29" y="29" width="9.5" height="9.5" rx="2"/><circle class="logo-ponto" cx="33.8" cy="11.8" r="4.8"/></svg><span>Guia Django</span></a>
-    <button type="button" class="icon-btn collapse-btn" data-collapse-sidebar aria-label="Recolher capítulos" aria-expanded="true" title="Recolher capítulos"><span aria-hidden="true">⇤</span><span data-collapse-label>Recolher</span></button>
+    <button type="button" class="icon-btn collapse-btn" data-collapse-sidebar aria-label="Recolher capítulos" aria-expanded="true" title="Recolher capítulos"><span aria-hidden="true">⇤</span><span data-collapse-label>Recolher capítulos</span></button>
     <div class="search" role="search">
       <label class="sr-only" for="busca">Buscar no guia</label>
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
@@ -227,10 +227,10 @@ python manage.py runserver</code></pre></figure>
 <p>Com os cinco sinais, o ambiente está pronto. PostgreSQL continua opcional: ele é a ponte para o ambiente do curso original e do SUAP, não um requisito para estudar.</p>
 <aside class="callout callout-note"><p class="callout-label">Informação</p><p>SQLite primeiro para você destravar. PostgreSQL é a ponte depois, com admin/TI ou máquina própria. Sem senha de administrador, para antes de baixar, segue em SQLite e chama o TI/GSOF. Não existe PostgreSQL portable de iniciante.</p></aside>
 <aside class="callout callout-note"><p class="callout-label">Informação</p><p>SECRET_KEY mora no ambiente/cofre, nunca no código nem no Git. Se vazar, gera outra e troca no cofre; sessões antigas podem cair.</p></aside>
-      <section class="minigame" data-minigame="ambiente"><h2>Grava jogando <span class="xp-pop" data-xp-pop hidden>+5 XP</span></h2><p>Complete: .venv\Scripts\____.ps1</p><div class="minigame-opcoes"><button type="button" data-minigame-option data-correct="1">Activate</button><button type="button" data-minigame-option data-correct="0">Run</button><button type="button" data-minigame-option data-correct="0">Start</button></div><p class="minigame-feedback" data-minigame-feedback hidden></p><p data-feedback-errado hidden>No Windows o script mora em Scripts, não em bin. Tenta de novo.</p><p data-feedback-certo hidden>Activate liga o (.venv); sem ele, não rodo comando do projeto.</p><details><summary>Ver explicação e cola</summary><p><strong>Cola:</strong> Instala, confere a versão, só então avança; sem (.venv), não rodo comando do projeto.</p></details></section><aside class="advance-check">
+      <section class="minigame" data-minigame="ambiente"><h2>Grava jogando <span class="xp-pop" data-xp-pop hidden>+5 XP</span></h2><p>Complete: .venv\Scripts\____.ps1</p><div class="minigame-opcoes"><button type="button" data-minigame-option data-correct="1">Activate</button><button type="button" data-minigame-option data-correct="0">Run</button><button type="button" data-minigame-option data-correct="0">Start</button></div><p class="minigame-feedback" data-minigame-feedback hidden></p><p data-feedback-errado hidden>No Windows o script mora em Scripts, não em bin. Tenta de novo.</p><p data-feedback-certo hidden>Activate liga o (.venv); sem ele, não rodo comando do projeto.</p><details><summary>Ver resposta</summary><p><strong>Cola:</strong> Instala, confere a versão, só então avança; sem (.venv), não rodo comando do projeto.</p></details></section><aside class="advance-check">
         <p class="cola-falada"><strong>Cola falada, de novo:</strong> Instala, confere a versão, só então avança; sem (.venv), não rodo comando do projeto.</p>
         <p><strong>Exercício mínimo:</strong> feche o guia e refaça o último passo sozinho, explicando em voz alta o que cada parte faz. Travou? Volte um passo — é assim que fixa pra trabalhar na Câmara sem depender de ninguém.</p>
-        <h2>Só avance se…</h2>
+        <h2>Confira antes de concluir</h2>
         <ul>
           <li>rodei o passo e vi o <strong>resultado esperado</strong> na tela;</li>
           <li>sei explicar com minhas palavras o que esse passo faz;</li>
@@ -267,7 +267,7 @@ python manage.py runserver</code></pre></figure>
     <p class="login-note"><strong>Não é login do IFG</strong> e não há verificação: é só para deixar seu progresso salvo neste navegador. Em computador compartilhado, saia e apague seus dados ao terminar.</p>
     <label>Nome<input name="nome" autocomplete="name" placeholder="Seu nome" required></label>
     <label>E-mail do IFG<input name="email" type="email" autocomplete="email" placeholder="seu.nome@ifgoiano.edu.br" required></label>
-    <p class="cert-aviso"><strong>Não é certificado oficial do IF Goiano.</strong></p><div class="login-actions">
+    <p class="cert-aviso"><strong>Este certificado é do guia. Não substitui o certificado oficial do IFG.</strong></p><div class="login-actions">
       <p class="login-error" data-login-error role="alert" hidden></p>
       <button type="submit" class="btn btn-primary login-submit">Salvar meu progresso</button>
       <button type="button" class="btn" data-close-login>Cancelar</button>

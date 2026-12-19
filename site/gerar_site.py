@@ -507,7 +507,7 @@ def shell(*, title: str, description: str, prefix: str, current: str | None, mai
   <header class="topbar">
     <button type="button" class="icon-btn menu-btn" data-open-menu aria-label="Capítulos" aria-controls="sidebar" aria-expanded="false">{ICONS['menu']}</button>
     <a class="top-brand" href="{prefix}index.html">{LOGO}<span>Guia Django</span></a>
-    <button type="button" class="icon-btn collapse-btn" data-collapse-sidebar aria-label="Recolher capítulos" aria-expanded="true" title="Recolher capítulos"><span aria-hidden="true">⇤</span><span data-collapse-label>Recolher</span></button>
+    <button type="button" class="icon-btn collapse-btn" data-collapse-sidebar aria-label="Recolher capítulos" aria-expanded="true" title="Recolher capítulos"><span aria-hidden="true">⇤</span><span data-collapse-label>Recolher capítulos</span></button>
     <div class="search" role="search">
       <label class="sr-only" for="busca">Buscar no guia</label>
       {ICONS['search']}
@@ -533,7 +533,7 @@ def shell(*, title: str, description: str, prefix: str, current: str | None, mai
     <p class="login-note"><strong>Não é login do IFG</strong> e não há verificação: é só para deixar seu progresso salvo neste navegador. Em computador compartilhado, saia e apague seus dados ao terminar.</p>
     <label>Nome<input name="nome" autocomplete="name" placeholder="Seu nome" required></label>
     <label>E-mail do IFG<input name="email" type="email" autocomplete="email" placeholder="seu.nome@ifgoiano.edu.br" required></label>
-    <p class="cert-aviso"><strong>Não é certificado oficial do IF Goiano.</strong></p><div class="login-actions">
+    <p class="cert-aviso"><strong>Este certificado é do guia. Não substitui o certificado oficial do IFG.</strong></p><div class="login-actions">
       <p class="login-error" data-login-error role="alert" hidden></p>
       <button type="submit" class="btn btn-primary login-submit">Salvar meu progresso</button>
       <button type="button" class="btn" data-close-login>Cancelar</button>
@@ -568,7 +568,7 @@ MINIGAMES = {
 def minigame_html(ch):
     q, opts, wrong, right, faca = MINIGAMES[ch["slug"]]
     buttons = "".join(f'<button type="button" data-minigame-option data-correct="{c}">{html.escape(o)}</button>' for o,c in opts)
-    return f'''<section class="minigame" data-minigame="{ch["slug"]}"><h2>Grava jogando <span class="xp-pop" data-xp-pop hidden>+5 XP</span></h2><p>{html.escape(q)}</p><div class="minigame-opcoes">{buttons}</div><p class="minigame-feedback" data-minigame-feedback hidden></p><p data-feedback-errado hidden>{html.escape(wrong)}</p><p data-feedback-certo hidden>{html.escape(right)}</p><details><summary>Ver explicação e cola</summary><p><strong>Cola:</strong> {html.escape(ch["key"])}</p></details></section>'''
+    return f'''<section class="minigame" data-minigame="{ch["slug"]}"><h2>Grava jogando <span class="xp-pop" data-xp-pop hidden>+5 XP</span></h2><p>{html.escape(q)}</p><div class="minigame-opcoes">{buttons}</div><p class="minigame-feedback" data-minigame-feedback hidden></p><p data-feedback-errado hidden>{html.escape(wrong)}</p><p data-feedback-certo hidden>{html.escape(right)}</p><details><summary>Ver resposta</summary><p><strong>Cola:</strong> {html.escape(ch["key"])}</p></details></section>'''
 def faca_sozinho(ch):
     return MINIGAMES[ch["slug"]][4]
 
@@ -631,7 +631,7 @@ def chapter_page(ch: dict, text: str, index: int) -> str:
       {minigame_html(ch)}<aside class="advance-check">
         <p class="cola-falada"><strong>Cola falada, de novo:</strong> {html.escape(ch['key'])}</p>
         <p><strong>Exercício mínimo:</strong> feche o guia e refaça o último passo sozinho, explicando em voz alta o que cada parte faz. Travou? Volte um passo — é assim que fixa pra trabalhar na Câmara sem depender de ninguém.</p>
-        <h2>Só avance se…</h2>
+        <h2>Confira antes de concluir</h2>
         <ul>
           <li>rodei o passo e vi o <strong>resultado esperado</strong> na tela;</li>
           <li>sei explicar com minhas palavras o que esse passo faz;</li>
@@ -707,13 +707,13 @@ def certificate_page() -> str:
   <h1 data-cert-title>Certificado ainda bloqueado — 0 de 8</h1>
   <p class="cert-previa-selo">PRÉVIA</p><p class="cert-status" data-cert-status>Conclua os 8 capítulos para liberar seu certificado.</p>
   <div class="cert-wrap"><canvas id="certificado" width="2480" height="1754" aria-label="Certificado de conclusão do Guia Django"></canvas></div>
-  <p class="cert-aviso"><strong>Não é certificado oficial do IF Goiano.</strong></p><p data-cert-comecar><a class="btn btn-primary" href="capitulos/comecando.html">Começar: Antes de começar</a></p>
+  <p class="cert-aviso"><strong>Este certificado é do guia. Não substitui o certificado oficial do IFG.</strong></p><p data-cert-comecar><a class="btn btn-primary" href="capitulos/comecando.html">Começar: Antes de começar</a></p>
   <div class="login-actions">
     <button type="button" class="btn btn-primary" data-cert-download disabled>Baixar certificado (PNG)</button>
     <button type="button" class="btn" data-cert-pdf disabled>Baixar em PDF (A4)</button>
     <button type="button" class="btn" data-cert-share disabled>Compartilhar</button>
   </div>
-  <p class="login-note">Certificado do guia de estudo independente, gerado no seu navegador com o nome da sua identificação local. Não é certificado oficial do IF Goiano.</p>
+  <p class="login-note">Complete os 8 capítulos para gerar seu certificado do guia.</p>
 </section>"""
     return shell(title="Certificado · Guia Django", description="Certificado de conclusão do Guia Django para concursados.",
                  prefix="", current=None, main=main, body_class="cert-body")

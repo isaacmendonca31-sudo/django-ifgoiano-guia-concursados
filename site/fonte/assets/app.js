@@ -279,10 +279,10 @@
     const collapsed = store.get("guia-django-sidebar", false) === true;
     document.body.classList.toggle("sidebar-collapsed", collapsed);
     collapseBtn?.setAttribute("aria-pressed", String(collapsed));
-    collapseBtn?.setAttribute("aria-label", collapsed ? "Expandir capítulos" : "Recolher capítulos");
+    collapseBtn?.setAttribute("aria-label", collapsed ? "Abrir capítulos" : "Recolher capítulos");
     collapseBtn?.setAttribute("aria-expanded", String(!collapsed));
-    collapseBtn?.setAttribute("title", collapsed ? "Expandir capítulos" : "Recolher capítulos");
-    const lbl = collapseBtn?.querySelector("[data-collapse-label]"); if (lbl) lbl.textContent = collapsed ? "Expandir" : "Recolher";
+    collapseBtn?.setAttribute("title", collapsed ? "Abrir capítulos" : "Recolher capítulos");
+    const lbl = collapseBtn?.querySelector("[data-collapse-label]"); if (lbl) lbl.textContent = collapsed ? "Abrir capítulos" : "Recolher capítulos";
     collapseBtn?.classList.toggle("girado", collapsed);
   };
   collapseBtn?.addEventListener("click", () => {
