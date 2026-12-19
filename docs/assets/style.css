@@ -1061,3 +1061,5 @@ details[open]>summary{margin-bottom:8px}
 .minigame{border:2px solid #cfe3d2;border-radius:16px;padding:20px;margin:16px 0}.minigame button{min-height:52px;border-radius:12px;padding:10px 16px;margin:6px}
 ::-webkit-scrollbar{width:10px}::-webkit-scrollbar-thumb{background:#2F9E41;border-radius:8px}::-webkit-scrollbar-track{background:transparent}
 @media(min-width:1024px){.sidebar{width:240px}.sidebar.collapsed{width:64px}}
+::-webkit-scrollbar-thumb{border-radius:999px}::-webkit-scrollbar-thumb:hover{background:#1E7A34}[data-tema="escuro"] ::-webkit-scrollbar-thumb{background:#4CC263}
+@media(min-width:1024px){.sidebar{width:280px;transition:width 240ms cubic-bezier(.22,1,.36,1)}.sidebar.collapsed{width:72px}}
