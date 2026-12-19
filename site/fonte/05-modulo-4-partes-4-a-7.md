@@ -393,3 +393,6 @@ aparecer na URL ou no terminal.
 **Se der errado:** erro 403 ao enviar geralmente é o
 `{% csrf_token %}` faltando ou fora do `<form>`. E senha visível na
 barra de endereços quer dizer formulário sem `method="post"`.
+
+
+> O curso tem telas chamadas `perfil` e `confirma_cadastro`. Neste guia, esse caminho foi reorganizado para cadastro, login e dashboard com nomes claros. Não procure a tela antiga pelo nome; siga a rota nomeada deste capítulo e confira o resultado esperado.
