@@ -1106,3 +1106,5 @@ html[data-theme="dark"] .collapse-btn{background:#1A221C;color:#7BD88F}
 @media(min-width:901px){.chapter-head{margin-bottom:16px;padding-bottom:12px}.chapter-head details{display:inline-block;margin:4px 14px 4px 0;vertical-align:top}.antes-instalar{padding:10px 14px;margin:8px 0}}
 @media(max-width:260px){.topbar{flex-wrap:wrap}.topbar .search{order:5;flex:1 1 100%}}
 @media(max-width:400px){.collapse-btn{padding:0 8px!important;font-size:13px}.topbar .search>svg{left:8px;width:16px}.topbar .search input{padding-left:28px;font-size:14px}}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:36px;pointer-events:none;background:linear-gradient(transparent,var(--fundo,#fff));z-index:60}
+html[data-theme="dark"] body::after{background:linear-gradient(transparent,#111711)}
