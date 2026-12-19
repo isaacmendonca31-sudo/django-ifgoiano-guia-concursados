@@ -282,11 +282,11 @@
     collapseBtn?.setAttribute("aria-label", collapsed ? "Abrir capítulos" : "Recolher capítulos");
     collapseBtn?.setAttribute("aria-expanded", String(!collapsed));
     collapseBtn?.setAttribute("title", collapsed ? "Abrir capítulos" : "Recolher capítulos");
-    
+    const lbl = collapseBtn?.querySelector("[data-collapse-label]"); if (lbl) lbl.textContent = collapsed ? "Abrir capítulos" : "Recolher capítulos";
     collapseBtn?.classList.toggle("girado", collapsed);
   };
   collapseBtn?.addEventListener("click", () => {
-    if (innerWidth <= 900) document.body.classList.toggle("menu-open");
+    if (innerWidth <= 900) { setMenu(!document.body.classList.contains("menu-open")); collapseBtn.setAttribute("aria-expanded", String(document.body.classList.contains("menu-open"))); return; }
     store.set("guia-django-sidebar", !(store.get("guia-django-sidebar", false) === true));
     syncCollapse();
   });

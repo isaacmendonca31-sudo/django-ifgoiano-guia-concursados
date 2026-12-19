@@ -1201,3 +1201,6 @@ body.home-page .collapse-btn{display:none!important}
 .row-text strong{font-size:17px;font-weight:800}
 .row-meta{display:block!important;font-size:14px;color:var(--apoio);line-height:1.35;margin-top:2px}
 @media(max-width:640px){.chapter-list{gap:0}.chapter-row{padding:14px 2px}}
+
+body.home-page .collapse-btn{display:inline-flex!important}
+.collapse-btn{position:relative;z-index:120}
