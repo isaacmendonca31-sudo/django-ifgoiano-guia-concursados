@@ -588,7 +588,7 @@ def chapter_page(ch: dict, text: str, index: int) -> str:
              "avaliacao-e-suap": "Fechar a avaliação e enxergar o trabalho real.",
              "adaptacoes-e-erros": "Achar a correção pelo sintoma exato."}[ch["slug"]]
     idx = CHAPTERS.index(ch)
-    revisao_anterior = (f'<details class="revisao-anterior"><summary>Revisão rápida</summary><p>Sem olhar, qual era a cola do capítulo anterior?</p><p tabindex="-1">{html.escape(CHAPTERS[idx-1]["key"])}</p></details>' if idx else "")
+    revisao_anterior = (f'<details class="revisao-anterior"><summary>Revisão rápida</summary><p>Sem olhar, qual era a cola do capítulo anterior?</p><button type="button" onclick="this.nextElementSibling.hidden=false">Conferir</button><p hidden tabindex="-1">{html.escape(CHAPTERS[idx-1]["key"])}</p></details>' if idx else "")
     main = f"""
 <article class="chapter">
   <nav class="breadcrumb"><a href="../index.html">‹ Capítulos</a></nav>
@@ -596,7 +596,7 @@ def chapter_page(ch: dict, text: str, index: int) -> str:
     <h1>{html.escape(ch['title'])}</h1>
     <p class="objetivo"><strong>Objetivo:</strong> {objetivo_curto} <span class="objetivo-meta">{html.escape(ch['time'])}</span></p>
     {('<label class="buscar-erro"><span>Buscar erro</span><input type="search" data-buscar-erro placeholder="Buscar erro"></label>' if ch['slug']=='adaptacoes-e-erros' else '')}
-    {('<p class="antes-instalar"><strong>Antes de instalar:</strong> pediu senha de administrador ou bloqueou? Para, não contorna, e chama o TI/GSOF com esta tela aberta.</p>' if ch['slug']=='ambiente' else '')}
+    {('<p class="antes-instalar"><strong>Antes de instalar:</strong> pediu senha de administrador ou bloqueou? Para, não contorna, e chama o TI/GSOF com esta tela aberta.</p><p class="comando-primeiro"><strong>Primeiro comando</strong> (terminal do VS Code): <code>python --version</code> — tem que mostrar a versão do Python.</p>' if ch['slug']=='ambiente' else '')}
     {'' if ch['slug']=='adaptacoes-e-erros' else revisao_anterior}
     {'' if ch['slug']=='adaptacoes-e-erros' else f'<details class="cola-recolhida"><summary>Cola falada</summary><p class="cola-falada"><strong>Repete em voz alta:</strong> {html.escape(ch["key"])}</p></details>'}
     <details class="detalhes-capitulo"><summary>Detalhes do capítulo</summary>
