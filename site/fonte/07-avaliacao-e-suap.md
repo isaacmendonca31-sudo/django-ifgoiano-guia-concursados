@@ -423,18 +423,16 @@ Troque `troque_isto_pelo_arquivo.py` pelo arquivo real mostrado no `git status`,
 7. Tag: após commit conferido, `git tag estudo-1` e `git tag --list`. Esperado: tag listada.
 Prova final sem exposição: branch, commit pequeno, PR ou simulação, conflito simples resolvido, desfazer seguro explicado e tag — prints sem senha/token/caminho pessoal.
 
-## Julgamento
-
 ## Checklist de produção — Isto não autoriza publicar
 
 **Cola:** segredo fora do código, DEBUG desligado, host nomeado, check sem aviso, publicar só com TI.
 
 - **ESTUDO** — `python manage.py check --deploy` sem aviso
 - **ESTUDO** — runserver fora de produção
+- **ESTUDO** — TIME_ZONE America/Sao_Paulo
 - **ANTES DE PUBLICAR** — SECRET_KEY por ambiente, fora do Git
 - **ANTES DE PUBLICAR** — DEBUG desligado
 - **ANTES DE PUBLICAR** — ALLOWED_HOSTS sem wildcard
-- **ESTUDO** — TIME_ZONE America/Sao_Paulo
 - **ANTES DE PUBLICAR** — STATIC_ROOT e collectstatic
 - **SÓ TI/GSOF** — senha do banco como segredo
 - **SÓ TI/GSOF** — backup antes de publicar
@@ -445,8 +443,14 @@ Prova final sem exposição: branch, commit pequeno, PR ou simulação, conflito
 
 **Revisão:** como você prova qual banco está ativo, sem mostrar a senha?
 
-**Quiz:** sem administrador, o que você faz? Para, segue em SQLite e chama o TI/GSOF.
+<details><summary>Ver resposta</summary>connection.vendor, NAME e HOST — nunca a senha.</details>
+
+**Quiz:** sem administrador, o que você faz?
+
+<details><summary>Ver resposta</summary>Para, segue em SQLite e chama o TI/GSOF.</details>
 
 **Faça sozinho:** 1) `git --version` 2) `git status` 3) prove o banco ativo sem expor senha.
 
-**Lembre amanhã:** banco guarda, Git lembra.
+**Lembre amanhã:** o que o banco faz e o que o Git faz?
+
+<details><summary>Ver resposta</summary>Banco guarda, Git lembra.</details>
