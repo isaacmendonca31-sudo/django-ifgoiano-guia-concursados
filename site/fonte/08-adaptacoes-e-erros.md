@@ -170,3 +170,20 @@ e de campo trocados no meio do texto; e endereço local escrito com
 **Cola falada:** fora do PATH, Modify resolve — Optional Features, Next, Advanced Options.
 
 [Voltar pra etapa: Preparar o computador](https://luisrenaato.github.io/django-ifgoiano-guia-concursados/capitulos/ambiente.html)
+
+## PostgreSQL sem administrador: para aqui
+
+**Sintoma:** o instalador do PostgreSQL — o banco de dados do curso e do SUAP — pede senha de administrador e você não tem.
+
+**Causa:** PostgreSQL local precisa de instalação com permissão de administrador. Não existe PostgreSQL portable de iniciante.
+
+**O que fazer:**
+
+1. Para antes de baixar qualquer pacote.
+2. Continua estudando em **SQLite** — o banco em arquivo local que já funciona sem instalar nada.
+3. Chama o **TI/GSOF** mostrando esta página.
+4. Não baixa zip/portable de outro site nem tenta contornar a permissão.
+
+**Resultado esperado:** estudo segue em SQLite, sem travar, até o TI instalar o PostgreSQL com você.
+
+> **Cola falada:** sem admin, SQLite segue — PostgreSQL espera o TI.
