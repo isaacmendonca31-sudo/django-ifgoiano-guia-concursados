@@ -45,3 +45,8 @@ rápidos do último capítulo.
 > referência usa CSS próprio e leve, sem bibliotecas visuais de fora
 > nem CDN, para funcionar sozinho, sem depender de arquivos de
 > terceiros.
+
+
+## Grava jogando
+
+Flashcard: qual comando roda o Django? Toque em **manage.py** no capítulo e confira a cola.
