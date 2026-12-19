@@ -280,7 +280,7 @@
     document.body.classList.toggle("sidebar-collapsed", collapsed);
     collapseBtn?.setAttribute("aria-pressed", String(collapsed));
     collapseBtn?.setAttribute("aria-label", collapsed ? "Mostrar barra lateral" : "Minimizar barra lateral");
-    if (collapseBtn) collapseBtn.textContent = collapsed ? "⇥" : "⇤";
+    collapseBtn?.classList.toggle("girado", collapsed);
   };
   collapseBtn?.addEventListener("click", () => {
     store.set("guia-django-sidebar", !(store.get("guia-django-sidebar", false) === true));

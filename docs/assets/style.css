@@ -961,3 +961,10 @@ html[data-theme="dark"] .cola-falada{background:#2a2a18;color:#f5eeda}
 @media (prefers-reduced-motion:reduce){.shake-once,.celebra-estrela{animation:none}.pager a{transition:none;transform:none}}
 body.sem-movimento .shake-once,body.sem-movimento .celebra-estrela{animation:none}
 body.sem-movimento .pager a{transition:none;transform:none}
+.collapse-btn{transition:transform 200ms cubic-bezier(.22,1,.36,1)}
+.collapse-btn.girado{transform:rotate(180deg)}
+.menu-btn svg{transition:transform 200ms cubic-bezier(.22,1,.36,1)}
+.menu-btn[aria-expanded="true"] svg{transform:rotate(90deg)}
+.pager-prev:hover,.pager-prev:focus-visible{transform:translateX(-3px)}
+@media (prefers-reduced-motion:reduce){.collapse-btn,.menu-btn svg{transition:none}}
+body.sem-movimento .collapse-btn,body.sem-movimento .menu-btn svg{transition:none}
