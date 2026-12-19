@@ -1058,3 +1058,4 @@ details[open]>summary{margin-bottom:8px}
 .buscar-erro{background:var(--fundo,var(--bg,#fff))}
 .buscar-erro input{background:var(--fundo,#fff);color:var(--texto,#111)}
 [data-tema="escuro"] .buscar-erro,[data-tema="escuro"] .buscar-erro input{background:#1A221C;color:#E8F0E9}
+.minigame{border:2px solid #cfe3d2;border-radius:16px;padding:20px;margin:16px 0}.minigame button{min-height:52px;border-radius:12px;padding:10px 16px;margin:6px}
