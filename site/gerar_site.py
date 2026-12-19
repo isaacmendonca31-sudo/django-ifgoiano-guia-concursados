@@ -595,7 +595,7 @@ def chapter_page(ch: dict, text: str, index: int) -> str:
   <header class="chapter-head">
     <h1>{html.escape(ch['title'])}</h1>
     <p class="objetivo"><strong>Objetivo:</strong> {objetivo_curto} <span class="objetivo-meta">{html.escape(ch['time'])}</span></p>
-    {('<label class="buscar-erro"><span>Buscar erro</span><input type="search" data-buscar-erro placeholder="Buscar erro pelo texto exato"></label>' if ch['slug']=='adaptacoes-e-erros' else '')}
+    {('<label class="buscar-erro"><span>Buscar erro</span><input type="search" data-buscar-erro placeholder="Buscar erro"></label>' if ch['slug']=='adaptacoes-e-erros' else '')}
     {('<p class="antes-instalar"><strong>Antes de instalar:</strong> pediu senha de administrador ou bloqueou? Para, não contorna, e chama o TI/GSOF com esta tela aberta.</p>' if ch['slug']=='ambiente' else '')}
     {revisao_anterior}
     <details class="cola-recolhida"><summary>Cola falada</summary><p class="cola-falada"><strong>Repete em voz alta:</strong> {html.escape(ch['key'])}</p></details>
