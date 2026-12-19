@@ -673,7 +673,6 @@ def home_page(intro_text: str) -> str:
       <div><dt>Tempo</dt><dd>8 capítulos curtos, no seu ritmo</dd></div>
       <div><dt>Você constrói</dt><dd>um sistema acadêmico completo em Django, do zero ao cadastro com login</dd></div>
     </dl>
-    <p class="aviso-ti"><strong>No computador da Câmara:</strong> se pedir senha de administrador, chame o TI e mostre esta página — não tente adivinhar a senha.</p>
 </details>
   <p class="home-note">Guia independente, sem vínculo oficial com o IF Goiano. Curso oficial na <a href="{CURSO}" target="_blank" rel="noopener noreferrer">plataforma do IF Goiano</a>.</p>
 </section>"""
