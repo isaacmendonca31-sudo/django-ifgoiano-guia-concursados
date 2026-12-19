@@ -1070,3 +1070,4 @@ details[open]>summary{margin-bottom:8px}
 @media(min-width:901px){.collapse-btn{position:sticky;top:96px;min-height:44px;border-radius:999px;background:#fff;border:2px solid #cfe3d2;color:#1E7A34;font-weight:700;padding:0 14px}}
 html,body,*{scrollbar-width:none!important}html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
 .collapse-btn{position:static!important;margin:8px}
+.collapse-btn{width:40px;height:40px;min-width:40px;padding:0}
