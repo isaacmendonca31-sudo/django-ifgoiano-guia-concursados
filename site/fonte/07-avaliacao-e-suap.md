@@ -496,6 +496,56 @@ Amanhã, sem olhar: onde a senha do banco pode morar, e onde ela nunca pode apar
 
 [Botão visível: Ver resposta]
 
+# Checklist — itens secos em web writing (frases curtas pra 320)
+
+Isto não autoriza publicar.
+
+## check --deploy — a conferência antes de publicar
+**[Antes de publicar — você]**
+- **O que é:** o Django conferindo as configurações.
+- **Onde:** terminal, na pasta do projeto.
+- **Primeiro ele aponta:** chave fraca, DEBUG ligado, host vazio.
+- **Depois:** HTTPS e cookies, só com domínio real.
+- **Resultado esperado:** `System check identified no issues (0 silenced).`
+- **Check sem aviso é um item do checklist. Não autoriza publicar.**
+- **Desfazer:** nada muda; é só conferência.
+
+## TIME_ZONE — o fuso horário do sistema
+**[Estudo — você]**
+- **O que é:** o relógio que o sistema usa.
+- **Onde:** `settings.py`, o arquivo de configurações.
+- **Resultado esperado:** `America/Sao_Paulo`.
+- **Desfazer:** volta a linha anterior e salva.
+
+## SECRET_KEY — a chave secreta do sistema
+**[Antes de publicar — você]**
+- **O que é:** a chave que protege sessões e senhas.
+- **Onde:** variável de ambiente, fora do código.
+- **Resultado esperado:** nenhuma chave escrita no projeto.
+- **Desfazer:** gera outra; a antiga não volta.
+
+## DEBUG — o modo de mostrar erros
+**[Antes de publicar — você]**
+- **O que é:** ligado, mostra o erro pra qualquer um.
+- **Onde:** variável de ambiente, fora do código.
+- **Resultado esperado:** desligado fora do estudo.
+- **Desfazer:** liga de novo só no seu computador.
+
+## Senha do banco — o segredo do PostgreSQL
+**[Antes de publicar — você]**
+- **O que é:** a senha que abre o banco de dados.
+- **Onde:** variável de ambiente e cofre.
+- **Resultado esperado:** nunca no código nem no Git.
+- **Desfazer:** troca a senha com o TI/GSOF.
+
+## Backup — a cópia de segurança dos dados
+**[Só TI/GSOF]**
+- **O que é:** cópia pra recuperar se algo quebrar.
+- **Onde:** lugar definido pelo TI/GSOF.
+- **Resultado esperado:** cópia feita, restauração testada.
+- **Backup sem restauração testada é promessa.**
+- **Desfazer:** restaurar é com o TI/GSOF.
+
 ## Fecho
 
 > **Cola falada, de novo em voz alta:** banco guarda, Git lembra — senha nunca no código.
