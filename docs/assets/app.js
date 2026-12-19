@@ -23,7 +23,7 @@
   syncThemeLabel();
   themeBtn?.addEventListener("click", () => {
     const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
+    document.documentElement.dataset.theme = next; document.querySelectorAll("[data-tema-rotulo]").forEach((e)=>{e.textContent = "Tema: " + next;});
     try { localStorage.setItem("guia-django-tema", next); } catch (_) {}
     syncThemeLabel();
   });
@@ -280,7 +280,7 @@
     document.body.classList.toggle("sidebar-collapsed", collapsed);
     collapseBtn?.setAttribute("aria-pressed", String(collapsed));
     collapseBtn?.setAttribute("aria-label", collapsed ? "Mostrar barra lateral" : "Minimizar barra lateral");
-    if (collapseBtn) collapseBtn.textContent = collapsed ? "⇥" : "⇤";
+    collapseBtn?.classList.toggle("girado", collapsed);
   };
   collapseBtn?.addEventListener("click", () => {
     store.set("guia-django-sidebar", !(store.get("guia-django-sidebar", false) === true));
@@ -369,7 +369,7 @@
     const status = $("[data-cert-status]");
     if (status) status.textContent = complete
       ? `Parabéns, ${nome.split(" ")[0]}! Você concluiu os 8 capítulos.`
-      : `Faltam ${chapterIds.filter((id) => !done.has(id)).length} capítulo(s). Conclua todos para liberar o certificado com seu nome.`;
+      : `Certificado ainda bloqueado — ${done.size} de 8. Faltam ${chapterIds.filter((id) => !done.has(id)).length} capítulo(s).`;
     const ctx = certCanvas.getContext("2d");
     const W = 1600, H = 1131;
     // Certificado — especificação acabada do Designer, aplicada fielmente
@@ -440,15 +440,15 @@
     ctx.fillStyle = "#5a665e"; ctx.font = "700 34px 'Segoe UI', sans-serif";
     ctx.fillText("Conclusão autodeclarada em guia de estudo independente.", 760, 1570);
     ctx.fillText("Não é certificado oficial do IF Goiano.", 760, 1620);
-    const dl = $("[data-cert-download]"), sh = $("[data-cert-share]");
-    if (complete) { dl.disabled = false; sh.disabled = false; }
-    else { dl.disabled = true; sh.disabled = true; canvas.style.filter = "blur(6px)"; canvas.style.opacity = ".55"; }
-    dl?.addEventListener("click", () => {
+    const dl = $("[data-cert-download]"), sh = $("[data-cert-share]"), pdf = $("[data-cert-pdf]");
+    [dl, sh, pdf].forEach((b) => { if (b) b.disabled = !complete; });
+    if (!complete) { certCanvas.style.filter = "blur(6px)"; certCanvas.style.opacity = ".55"; }
+    dl?.addEventListener("click", () => { if (!complete) return;
       const a = document.createElement("a");
       a.href = certCanvas.toDataURL("image/png");
       a.download = "certificado-guia-django.png"; a.click();
     });
-    sh?.addEventListener("click", async () => {
+    sh?.addEventListener("click", async () => { if (!complete) return;
       const blob = await new Promise((r) => certCanvas.toBlob(r, "image/png"));
       const file = new File([blob], "certificado-guia-django.png", { type: "image/png" });
       if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], title: "Certificado Guia Django" });
@@ -510,10 +510,10 @@
       `<p data-feedback role="status"></p>`;
     doneBtn.closest(".done-card")?.before(box);
     box.addEventListener("click", (ev) => {
-      const b = ev.target.closest("[data-op]"); if (!b) return;
+      const b = ev.target.closest("[data-op]"); if (!b) return; window.__quizTentado = true; document.dispatchEvent(new Event("fecho-mudou"));
       const fb = box.querySelector("[data-feedback]");
       if (Number(b.dataset.op) === certa) {
-        b.classList.add("certa","check-draw");
+        b.classList.add("certa","check-draw"); box.querySelectorAll("[data-op]").forEach((o)=>{o.disabled=true; if(o!==b)o.style.opacity=".55";});
         if (!xpCheck.has(doneBtn.dataset.doneToggle)) {
           xpCheck.add(doneBtn.dataset.doneToggle);
           store.set("guia-django-checkpoints", [...xpCheck]);
@@ -549,3 +549,30 @@
   else sessionStorage.setItem("guia-stagger", "1");
 
 document.querySelector("[data-cert-pdf]")?.addEventListener("click", () => window.print());
+
+/* Fecho entrando uma vez (Animador) */
+const fecho = document.querySelector(".advance-check");
+if (fecho && !matchMedia("(prefers-reduced-motion: reduce)").matches && !document.body.classList.contains("sem-movimento")) {
+  fecho.classList.add("fecho-espera");
+  new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { fecho.classList.add("fecho-entra"); ob.disconnect(); } }).observe(fecho);
+}
+
+/* Concluir só após quiz tentado + Faça sozinho marcado */
+const doneBtnGate = document.querySelector("[data-done-toggle]");
+const facaCheck = document.querySelector("[data-faca-sozinho]");
+if (doneBtnGate && facaCheck && !done.has(doneBtnGate.dataset.doneToggle)) {
+  const syncGate = () => {
+    const ok = window.__quizTentado && facaCheck.checked;
+    doneBtnGate.setAttribute("aria-disabled", String(!ok));
+    doneBtnGate.classList.toggle("travado", !ok);
+  };
+  doneBtnGate.addEventListener("click", (ev) => {
+    if (doneBtnGate.getAttribute("aria-disabled") === "true") {
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      toast(!window.__quizTentado ? "Falta tentar o quiz rápido" : "Falta marcar o Faça sozinho");
+    }
+  }, true);
+  facaCheck.addEventListener("change", syncGate);
+  document.addEventListener("fecho-mudou", syncGate);
+  syncGate();
+}

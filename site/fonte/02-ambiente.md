@@ -1,5 +1,7 @@
 ## 4. Ambiente no Windows 11 com VS Code
 
+> **Antes de instalar:** pediu senha de administrador ou bloqueou? Para, não contorna, e chama o TI/GSOF com esta tela aberta.
+
 **Faça agora:** instale Python 3.12 e VS Code pelos passos abaixo,
 uma única vez. No curso o PyCharm fazia isso sozinho; no VS Code
 você faz na mão, e cada passo mostra o comando e o resultado.

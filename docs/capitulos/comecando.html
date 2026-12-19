@@ -45,26 +45,26 @@
 <div class="scrim" data-close-menu hidden></div>
 <div class="page">
   <header class="topbar">
-    <button type="button" class="icon-btn menu-btn" data-open-menu aria-label="Abrir capítulos" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button type="button" class="icon-btn menu-btn" data-open-menu aria-label="Capítulos" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <a class="top-brand" href="../index.html"><svg class="logo-mark" viewBox="0 0 45 45" aria-hidden="true"><rect class="logo-bg" x="1" y="1" width="43" height="43" rx="9"/><rect class="logo-mod" x="7" y="7" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="18" y="7" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="7" y="18" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="29" y="18" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="7" y="29" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="18" y="29" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="29" y="29" width="9.5" height="9.5" rx="2"/><circle class="logo-ponto" cx="33.8" cy="11.8" r="4.8"/></svg><span>Guia Django</span></a>
     <div class="search" role="search">
       <label class="sr-only" for="busca">Buscar no guia</label>
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-      <input id="busca" type="search" placeholder="Buscar: erro, senha, instalar, login" autocomplete="off" aria-expanded="false" aria-controls="resultados-busca">
+      <input id="busca" type="search" placeholder="Buscar no guia" autocomplete="off" aria-expanded="false" aria-controls="resultados-busca">
       <kbd>/</kbd>
       <div class="search-results" id="resultados-busca" role="listbox" aria-label="Resultados da busca" hidden></div>
     </div>
     <button type="button" class="icon-btn collapse-btn" data-collapse-sidebar aria-label="Minimizar barra lateral" aria-pressed="false" title="Minimizar barra lateral">⇤</button>
     <button type="button" class="login-btn" data-open-login aria-label="Meu progresso e identificação local">Meu progresso</button>
-    <button type="button" class="icon-btn" data-theme-toggle aria-label="Alternar tema claro e escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></button>
+    <button type="button" class="icon-btn" data-theme-toggle aria-label="Alternar tema claro e escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg><span data-tema-rotulo>Tema: claro</span></button>
   </header>
   <main id="conteudo" class="main">
 
 <article class="chapter">
-  <nav class="breadcrumb" aria-label="Você está aqui"><a href="../index.html">Início</a><span aria-hidden="true">/</span><span>Capítulo 01</span></nav>
+  <nav class="breadcrumb" aria-label="Você está aqui"><a href="../index.html">Início</a><span aria-hidden="true">/</span><span>Antes de começar</span></nav>
   <header class="chapter-head">
     <h1>Antes de começar</h1>
-    <p class="objetivo"><strong>Objetivo:</strong> Entender o caminho antes de instalar qualquer coisa. <span class="objetivo-meta">Capítulo 01 de 8 · cerca de 20 min</span></p>
+    <p class="objetivo"><strong>Objetivo:</strong> Entender o caminho antes de instalar qualquer coisa. <span class="objetivo-meta">cerca de 20 min</span></p>
     
     <p class="cola-falada"><strong>Cola falada — repete em voz alta:</strong> Aula de um lado, guia do outro. Não avance com o resultado errado.</p>
     <details class="detalhes-capitulo"><summary>Detalhes do capítulo</summary>
@@ -192,7 +192,7 @@ python manage.py criar_cursos_exemplo</code></pre></figure></li>
         </ul>
         <p>Não deu algum dos três? Volte um passo, sem pressa. É assim que fixa.</p>
         <h3>Faça comigo</h3><p>Refaça o passo principal deste capítulo seguindo o guia, conferindo o resultado esperado.</p>
-        <h3>Faça sozinho</h3><p>Sem copiar: mude um nome, um texto ou um valor do que você construiu e confira que continua funcionando.</p>
+        <h3>Faça sozinho</h3><label class="faca-check"><input type="checkbox" data-faca-sozinho> Fiz sozinho, sem copiar, e conferi que funciona</label><p>Sem copiar: mude um nome, um texto ou um valor do que você construiu e confira que continua funcionando.</p>
         <h3>Lembre amanhã</h3>
         <ol><li>Qual é a cola falada deste capítulo, sem olhar?</li><li>O que você construiu aqui e pra que serve no trabalho?</li><li>Se der o erro mais comum daqui, qual é a correção?</li></ol>
       </aside>
@@ -221,7 +221,7 @@ python manage.py criar_cursos_exemplo</code></pre></figure></li>
     <p class="login-note"><strong>Não é login do IFG</strong> e não há verificação: é só para deixar seu progresso salvo neste navegador. Em computador compartilhado, saia e apague seus dados ao terminar.</p>
     <label>Nome<input name="nome" autocomplete="name" placeholder="Seu nome" required></label>
     <label>E-mail do IFG<input name="email" type="email" autocomplete="email" placeholder="seu.nome@ifgoiano.edu.br" required></label>
-    <div class="login-actions">
+    <p class="cert-aviso"><strong>Não é certificado oficial do IF Goiano.</strong></p><div class="login-actions">
       <p class="login-error" data-login-error role="alert" hidden></p>
       <button type="submit" class="btn btn-primary login-submit">Salvar meu progresso</button>
       <button type="button" class="btn" data-close-login>Cancelar</button>
