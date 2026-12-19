@@ -576,3 +576,5 @@ if (doneBtnGate && facaCheck && !done.has(doneBtnGate.dataset.doneToggle)) {
   document.addEventListener("fecho-mudou", syncGate);
   syncGate();
 }
+
+document.querySelector('[data-buscar-erro]')?.addEventListener('input',e=>{const q=e.target.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');document.querySelectorAll('.prose h2,.prose h3').forEach(h=>{const show=!q||h.textContent.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q);h.style.display=show?'':'none';});});

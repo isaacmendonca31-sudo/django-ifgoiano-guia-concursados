@@ -1004,3 +1004,12 @@ html[data-theme="dark"] .aviso-ti{background:#2a2a18;color:#f5eeda}
 .cert-actions .btn[disabled],.cert-actions button:disabled{background:#dfe8e0!important;color:#44524a!important}
 .cert-page .btn:disabled{background:#dfe8e0!important;color:#44524a!important;box-shadow:none!important;opacity:1}
 .cert-aviso{font-size:18px;font-weight:700}
+
+.hero-orientacao{max-width:640px;margin:14px auto;text-align:left;display:grid;gap:8px}
+.hero-orientacao div{display:grid;grid-template-columns:140px 1fr;gap:10px}
+.hero-orientacao dt{font-weight:700}.hero-orientacao dd{margin:0}
+@media(max-width:480px){.hero-orientacao div{grid-template-columns:1fr;gap:2px}}
+.antes-instalar{padding:16px;background:#fff3b8;border-radius:10px}
+html[data-theme="dark"] .antes-instalar{background:#2a2a18;color:#f5eeda}
+.buscar-erro{position:sticky;top:64px;z-index:5;display:grid;gap:6px;padding:10px;background:var(--bg,#fff)}
+.buscar-erro input{min-height:56px;border:2px solid #2f9e41;border-radius:10px;padding:10px 14px;font-size:17px;width:100%}
