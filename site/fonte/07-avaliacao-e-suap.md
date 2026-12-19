@@ -324,7 +324,6 @@ Depois de concluir o curso, esta é uma ordem que faz sentido:
 
 # PostgreSQL ponte SUAP + Git complementar — trilha única executável
 
-Cola: “banco guarda, Git lembra — senha nunca no código; sem admin, não baixo”.
 
 ## Regra de parada
 Sem senha de administrador: para antes de baixar PostgreSQL, segue em SQLite e chama TI/GSOF com a página aberta. Não existe PostgreSQL portable de iniciante. Com admin/TI ou máquina própria, segue.
