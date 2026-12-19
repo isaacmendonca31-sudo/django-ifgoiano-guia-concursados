@@ -5,7 +5,7 @@ Para o passo completo, volte à etapa indicada.
 
 | Sintoma | Causa provável | Correção |
 |---|---|---|
-| `python` abre a Microsoft Store ou "não é reconhecido" | Python fora do PATH | Reinstalar marcando "Add python.exe to PATH" e reabrir o VS Code (4.1) |
+| `python` abre a Microsoft Store ou "não é reconhecido" | Python fora do PATH | Modify → Optional Features → Next → Advanced Options → Add Python to environment variables, reabrir o VS Code |
 | Erro de ExecutionPolicy ao ativar o `.venv` | PowerShell bloqueou o script | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` uma vez (4.5) |
 | Sem `(.venv)` no terminal | Ambiente não ativado neste terminal | `.venv\Scripts\Activate.ps1` antes de qualquer comando (4.7) |
 | `ModuleNotFoundError: No module named 'distutils'` ao instalar o Django do material | Django 3.2 não roda no Python atual | Instalar `Django==5.2.*` (4.6) |
