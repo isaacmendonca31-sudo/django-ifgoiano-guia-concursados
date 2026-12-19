@@ -23,7 +23,7 @@
   syncThemeLabel();
   themeBtn?.addEventListener("click", () => {
     const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
+    document.documentElement.dataset.theme = next; document.querySelectorAll("[data-tema-rotulo]").forEach((e)=>{e.textContent = "Tema: " + next;});
     try { localStorage.setItem("guia-django-tema", next); } catch (_) {}
     syncThemeLabel();
   });

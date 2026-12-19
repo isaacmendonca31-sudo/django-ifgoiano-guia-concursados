@@ -56,7 +56,7 @@
     </div>
     <button type="button" class="icon-btn collapse-btn" data-collapse-sidebar aria-label="Minimizar barra lateral" aria-pressed="false" title="Minimizar barra lateral">⇤</button>
     <button type="button" class="login-btn" data-open-login aria-label="Meu progresso e identificação local">Meu progresso</button>
-    <button type="button" class="icon-btn" data-theme-toggle aria-label="Alternar tema claro e escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></button>
+    <button type="button" class="icon-btn" data-theme-toggle aria-label="Alternar tema claro e escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg><span data-tema-rotulo>Tema: claro</span></button>
   </header>
   <main id="conteudo" class="main">
 
@@ -66,12 +66,12 @@
     <h1>Preparar o computador</h1>
     <p class="objetivo"><strong>Objetivo:</strong> Deixar Windows, VS Code e Django prontos. <span class="objetivo-meta">40 a 60 min</span></p>
     <details class="revisao-anterior"><summary><strong>Revisão rápida:</strong> sem olhar, qual era a cola do capítulo anterior? <span class="ver-resposta">Ver resposta</span></summary><p tabindex="-1">Aula de um lado, guia do outro. Não avance com o resultado errado.</p></details>
-    <p class="cola-falada"><strong>Cola falada — repete em voz alta:</strong> Comando do Django é python manage.py …, na pasta do manage.py, com (.venv) ativo.</p>
+    <p class="cola-falada"><strong>Cola falada — repete em voz alta:</strong> Instala, confere a versão, só então avança; sem (.venv), não rodo comando do projeto.</p>
     <details class="detalhes-capitulo"><summary>Detalhes do capítulo</summary>
     <dl class="carimbo">
       <div><dt>Antes dele</dt><dd>capítulo 01 — Antes de começar</dd></div>
       <div><dt>Objetivo completo</dt><dd>Instalar Python e VS Code, criar e ativar o .venv, instalar o Django 5.2 LTS e deixar o banco pronto — sem as versões antigas do material do curso.</dd></div>
-      <div><dt>Ao final você terá</dt><dd>Comando do Django é python manage.py …, na pasta do manage.py, com (.venv) ativo.</dd></div>
+      <div><dt>Ao final você terá</dt><dd>Instala, confere a versão, só então avança; sem (.venv), não rodo comando do projeto.</dd></div>
       <div><dt>Código da etapa</dt><dd><a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/etapas" target="_blank" rel="noopener noreferrer" aria-label="Código da etapa no GitHub (abre em nova aba)">etapas no GitHub</a></dd></div>
     </dl></details>
   </header>
@@ -223,7 +223,7 @@ python manage.py runserver</code></pre></figure>
 <p>O <code>runserver</code> ainda <strong>não</strong> entra aqui: o projeto Django só é criado no módulo 1. Lá, o sinal de que deu certo é o servidor subir e o navegador abrir <code>http://127.0.0.1:8000/</code>.</p>
 <p>Com os cinco sinais, o ambiente está pronto. PostgreSQL continua opcional: ele é a ponte para o ambiente do curso original e do SUAP, não um requisito para estudar.</p>
       <aside class="advance-check">
-        <p class="cola-falada"><strong>Cola falada, de novo:</strong> Comando do Django é python manage.py …, na pasta do manage.py, com (.venv) ativo.</p>
+        <p class="cola-falada"><strong>Cola falada, de novo:</strong> Instala, confere a versão, só então avança; sem (.venv), não rodo comando do projeto.</p>
         <p><strong>Exercício mínimo:</strong> feche o guia e refaça o último passo sozinho, explicando em voz alta o que cada parte faz. Travou? Volte um passo — é assim que fixa pra trabalhar na Câmara sem depender de ninguém.</p>
         <h2>Só avance se…</h2>
         <ul>

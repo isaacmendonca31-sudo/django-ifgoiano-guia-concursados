@@ -992,3 +992,5 @@ body.sem-movimento .ver-resposta::after{transition:none}
 .done-btn{transition:opacity 200ms cubic-bezier(.22,1,.36,1)}
 .aviso-ti{background:#fff3b8;border-left:none;padding:20px}
 html[data-theme="dark"] .aviso-ti{background:#2a2a18;color:#f5eeda}
+[data-theme-toggle] [data-tema-rotulo]{font-size:.85rem;margin-left:.35rem}
+@media(max-width:640px){[data-theme-toggle] [data-tema-rotulo]{display:inline}}

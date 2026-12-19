@@ -38,7 +38,7 @@ CHAPTERS = [
         "summary": "Instalar Python e VS Code, criar e ativar o .venv, instalar o Django 5.2 LTS e deixar o banco pronto — sem as versões antigas do material do curso.",
         "scope": "Instalação, .venv e banco",
         "time": "40 a 60 min", "sections": "seção 4",
-        "key": "Comando do Django é python manage.py …, na pasta do manage.py, com (.venv) ativo.",
+        "key": "Instala, confere a versão, só então avança; sem (.venv), não rodo comando do projeto.",
         "mission": "Preparação", "offset": 0,
     },
     {
@@ -516,7 +516,7 @@ def shell(*, title: str, description: str, prefix: str, current: str | None, mai
     </div>
     <button type="button" class="icon-btn collapse-btn" data-collapse-sidebar aria-label="Minimizar barra lateral" aria-pressed="false" title="Minimizar barra lateral">⇤</button>
     <button type="button" class="login-btn" data-open-login aria-label="Meu progresso e identificação local">Meu progresso</button>
-    <button type="button" class="icon-btn" data-theme-toggle aria-label="Alternar tema claro e escuro">{ICONS['theme']}</button>
+    <button type="button" class="icon-btn" data-theme-toggle aria-label="Alternar tema claro e escuro">{ICONS['theme']}<span data-tema-rotulo>Tema: claro</span></button>
   </header>
   <main id="conteudo" class="main">
 {main}
