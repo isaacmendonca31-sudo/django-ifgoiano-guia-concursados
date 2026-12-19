@@ -275,6 +275,7 @@ def home(request):
 <li>O CSS não pinta ou o favicon não carrega: falta <code>{% load static %}</code> no topo, o caminho dentro de <code>{% static %}</code> não bate com a pasta real, ou nasceu a pasta duplicada <code>static/static/</code>. O log do runserver mostra o caminho procurado.</li>
 <li><code>UnicodeDecodeError</code> em template com acento: o arquivo foi salvo sem UTF-8. Salve pelo VS Code conferindo a codificação no canto inferior direito, que deve ser UTF-8.</li>
 </ul></details>
+<aside class="callout callout-note"><p class="callout-label">Informação</p><p>No curso, templates podem aparecer dentro do app. Neste guia, templates ficam na raiz em <code>templates/</code>, para você achar tudo num lugar só. Se a tela do curso mostrar outro caminho, segue o caminho deste capítulo e confere o resultado esperado.</p></aside>
       <aside class="advance-check">
         <p class="cola-falada"><strong>Cola falada, de novo:</strong> Rota chama a view, a view busca no model e entrega o template.</p>
         <p><strong>Exercício mínimo:</strong> feche o guia e refaça o último passo sozinho, explicando em voz alta o que cada parte faz. Travou? Volte um passo — é assim que fixa pra trabalhar na Câmara sem depender de ninguém.</p>
