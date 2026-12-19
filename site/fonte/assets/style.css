@@ -1207,3 +1207,5 @@ body.home-page .collapse-btn{display:inline-flex!important}
 @media(max-width:900px){.topbar{position:sticky;z-index:130}.sidebar{z-index:110}.scrim{z-index:100}}
 
 body.home-page .top-brand span{display:none!important}
+
+body.home-page .collapse-btn{display:none!important}
