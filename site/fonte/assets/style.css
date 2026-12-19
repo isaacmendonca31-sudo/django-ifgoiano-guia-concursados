@@ -1118,5 +1118,21 @@ html[data-theme="dark"] body::after{background:linear-gradient(transparent,#1117
  .topbar:has(.search:focus-within) .top-brand span{display:none!important}
  .topbar:has(.search:focus-within) .search{flex:1}
 }
-
-.collapse-btn{width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;border-radius:50%!important;padding:0!important;font-size:18px;transform:none!important}
+/* polimento Designer: tipografia única, escala, raio, respiro */
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:17px}
+code,pre,kbd{font-family:Consolas,"Cascadia Mono",ui-monospace,monospace}
+h1{font-size:32px}h2{font-size:24px}
+.minigame,.chapter-row,.cert-wrap,details{border-radius:16px}
+.btn,.minigame button{transition:transform 180ms cubic-bezier(.22,1,.36,1),background-color 180ms cubic-bezier(.22,1,.36,1)}
+.btn:active{transform:translateY(2px)}
+@media(max-width:640px){.hero-clean h1{font-size:30px}.chapter-head h1{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* Manual identidade Designer */
+:root{--verde:#2F9E41;--verde-fechado:#1E7A34;--vermelho:#CD191E;--papel:#fff;--grafite:#1F2421;--marca:#FFF3B8;--pauta:#E4EAE5;--suave:#EEF6EF}
+html[data-theme="dark"]{--fundo:#111713}
+body{color:var(--grafite);line-height:1.65}
+html[data-theme="dark"] body{color:#E8F0E9}
+.btn{border-radius:14px}.btn-primary{background:var(--verde);box-shadow:0 4px 0 var(--verde-fechado)}
+.btn-primary:active{transform:translateY(2px);box-shadow:0 2px 0 var(--verde-fechado)}
+a{color:var(--verde-fechado)}html[data-theme="dark"] a{color:#4CC263}
+.minigame{background:var(--suave)}html[data-theme="dark"] .minigame{background:#1A221C}
