@@ -1209,3 +1209,8 @@ body.home-page .collapse-btn{display:inline-flex!important}
 body.home-page .top-brand span{display:none!important}
 
 body.home-page .collapse-btn{display:none!important}
+/* Linha de leitura profissional (Luis 19/12): sólida, suave, sem tracejado */
+.reading-progress{height:3px;background:transparent;pointer-events:none}
+.reading-progress span{background:linear-gradient(90deg,#1E7A34,#2F9E41);border-radius:0 999px 999px 0;box-shadow:0 1px 4px rgba(47,158,65,.35);will-change:transform;transition:transform 90ms linear}
+@media(prefers-reduced-motion:reduce){.reading-progress span{transition:none}}
+body.sem-movimento .reading-progress span{transition:none}
