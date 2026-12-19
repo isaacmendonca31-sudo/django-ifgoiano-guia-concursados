@@ -1054,3 +1054,4 @@ details[open]>summary{margin-bottom:8px}
 @media(max-width:480px){.main{padding-top:12px}h1{font-size:28px;line-height:1.15;margin:8px 0}.objetivo{margin:6px 0}details{margin:8px 0}.antes-instalar{padding:12px 14px;margin:10px 0}}
 @media(max-width:480px){details summary{min-height:44px;padding:10px 12px}.cert-wrap{max-height:160px}}
 @media(max-width:480px){details{margin:4px 0}details summary{padding:8px 12px}.antes-instalar{font-size:15px}}
+@media(max-width:480px){.chapter-head h1{font-size:24px}.objetivo{font-size:15px}.antes-instalar{font-size:14px;padding:8px 10px}.prose h2{font-size:20px;margin:10px 0 6px}.prose h3{font-size:18px;margin:8px 0 4px}.prose p{margin:6px 0}.cert-preview{max-height:160px}}
