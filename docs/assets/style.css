@@ -1118,12 +1118,5 @@ html[data-theme="dark"] body::after{background:linear-gradient(transparent,#1117
  .topbar:has(.search:focus-within) .top-brand span{display:none!important}
  .topbar:has(.search:focus-within) .search{flex:1}
 }
-/* polimento Designer: tipografia única, escala, raio, respiro */
-body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:17px}
-code,pre,kbd{font-family:Consolas,"Cascadia Mono",ui-monospace,monospace}
-h1{font-size:32px}h2{font-size:24px}
-.minigame,.chapter-row,.cert-wrap,details{border-radius:16px}
-.btn,.minigame button{transition:transform 180ms cubic-bezier(.22,1,.36,1),background-color 180ms cubic-bezier(.22,1,.36,1)}
-.btn:active{transform:translateY(2px)}
-@media(max-width:640px){.hero-clean h1{font-size:30px}.chapter-head h1{font-size:26px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.collapse-btn{width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;border-radius:50%!important;padding:0!important;font-size:18px;transform:none!important}

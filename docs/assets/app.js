@@ -282,7 +282,7 @@
     collapseBtn?.setAttribute("aria-label", collapsed ? "Abrir capítulos" : "Recolher capítulos");
     collapseBtn?.setAttribute("aria-expanded", String(!collapsed));
     collapseBtn?.setAttribute("title", collapsed ? "Abrir capítulos" : "Recolher capítulos");
-    const lbl = collapseBtn?.querySelector("[data-collapse-label]"); if (lbl) lbl.textContent = collapsed ? "Abrir capítulos" : "Recolher capítulos";
+    
     collapseBtn?.classList.toggle("girado", collapsed);
   };
   collapseBtn?.addEventListener("click", () => {
