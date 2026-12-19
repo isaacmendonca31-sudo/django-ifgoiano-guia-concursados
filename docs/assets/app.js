@@ -563,9 +563,15 @@ const facaCheck = document.querySelector("[data-faca-sozinho]");
 if (doneBtnGate && facaCheck && !done.has(doneBtnGate.dataset.doneToggle)) {
   const syncGate = () => {
     const ok = window.__quizTentado && facaCheck.checked;
-    doneBtnGate.disabled = !ok;
-    doneBtnGate.title = ok ? "" : "Tente o quiz e marque o Faça sozinho para concluir";
+    doneBtnGate.setAttribute("aria-disabled", String(!ok));
+    doneBtnGate.classList.toggle("travado", !ok);
   };
+  doneBtnGate.addEventListener("click", (ev) => {
+    if (doneBtnGate.getAttribute("aria-disabled") === "true") {
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      toast(!window.__quizTentado ? "Falta tentar o quiz rápido" : "Falta marcar o Faça sozinho");
+    }
+  }, true);
   facaCheck.addEventListener("change", syncGate);
   document.addEventListener("fecho-mudou", syncGate);
   syncGate();

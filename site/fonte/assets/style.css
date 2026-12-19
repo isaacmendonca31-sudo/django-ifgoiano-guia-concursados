@@ -988,3 +988,5 @@ html[data-theme="dark"] .aviso-ti{background:#2a1d1d;color:#f5e8e8}
 .revisao-anterior[open] .ver-resposta::after{transform:rotate(90deg)}
 @media (prefers-reduced-motion:reduce){.ver-resposta::after{transition:none}}
 body.sem-movimento .ver-resposta::after{transition:none}
+.done-btn.travado{opacity:.55;box-shadow:none;cursor:not-allowed}
+.done-btn{transition:opacity 200ms cubic-bezier(.22,1,.36,1)}
