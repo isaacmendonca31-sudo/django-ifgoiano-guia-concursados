@@ -439,3 +439,9 @@ e o navegador abrir `http://127.0.0.1:8000/`.
 Com os cinco sinais, o ambiente está pronto. PostgreSQL continua
 opcional: ele é a ponte para o ambiente do curso original e do
 SUAP, não um requisito para estudar.
+
+
+> SQLite primeiro para você destravar. PostgreSQL é a ponte depois, com admin/TI ou máquina própria. Sem senha de administrador, para antes de baixar, segue em SQLite e chama o TI/GSOF. Não existe PostgreSQL portable de iniciante.
+
+
+> SECRET_KEY mora no ambiente/cofre, nunca no código nem no Git. Se vazar, gera outra e troca no cofre; sessões antigas podem cair.

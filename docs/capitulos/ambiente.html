@@ -224,6 +224,8 @@ python manage.py runserver</code></pre></figure>
 </ul>
 <p>O <code>runserver</code> ainda <strong>não</strong> entra aqui: o projeto Django só é criado no módulo 1. Lá, o sinal de que deu certo é o servidor subir e o navegador abrir <code>http://127.0.0.1:8000/</code>.</p>
 <p>Com os cinco sinais, o ambiente está pronto. PostgreSQL continua opcional: ele é a ponte para o ambiente do curso original e do SUAP, não um requisito para estudar.</p>
+<aside class="callout callout-note"><p class="callout-label">Informação</p><p>SQLite primeiro para você destravar. PostgreSQL é a ponte depois, com admin/TI ou máquina própria. Sem senha de administrador, para antes de baixar, segue em SQLite e chama o TI/GSOF. Não existe PostgreSQL portable de iniciante.</p></aside>
+<aside class="callout callout-note"><p class="callout-label">Informação</p><p>SECRET_KEY mora no ambiente/cofre, nunca no código nem no Git. Se vazar, gera outra e troca no cofre; sessões antigas podem cair.</p></aside>
       <aside class="advance-check">
         <p class="cola-falada"><strong>Cola falada, de novo:</strong> Instala, confere a versão, só então avança; sem (.venv), não rodo comando do projeto.</p>
         <p><strong>Exercício mínimo:</strong> feche o guia e refaça o último passo sozinho, explicando em voz alta o que cada parte faz. Travou? Volte um passo — é assim que fixa pra trabalhar na Câmara sem depender de ninguém.</p>
