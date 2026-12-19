@@ -1,11 +1,17 @@
 ## 4. Ambiente no Windows 11 com VS Code
 
 
-**Faça agora:** instale VS Code, Python 3.12 e Git, nesta ordem pelos passos abaixo,
-uma única vez. No curso o PyCharm fazia isso sozinho; no VS Code
-você faz na mão, e cada passo mostra o comando e o resultado.
+**Faça agora:** instale VS Code, Python 3.12 e Git, nesta ordem. Um caminho só: os instaladores oficiais ou o comando abaixo.
 
 ### Instalar as ferramentas
+
+No PowerShell, um comando por vez, nesta ordem:
+
+```powershell
+winget install Microsoft.VisualStudioCode
+winget install Python.Python.3.12
+winget install Git.Git
+```
 
 | Ferramenta | Versão recomendada | Para quê |
 |---|---|---|
@@ -23,14 +29,7 @@ caixinha, o comando `python` não é encontrado depois. Só então
 clique em **Install Now**. Instale também o VS Code e o Git pelos
 sites oficiais.
 
-**Alternativa, só se você já usa terminal:** instalar os três de
-uma vez pelo PowerShell. Escolha um caminho ou outro, não os dois:
-
-```powershell
-winget install Microsoft.VisualStudioCode
-winget install Python.Python.3.12
-winget install Git.Git
-```
+**Alternativa, só se você já usa terminal:** o comando `winget` acima instala os três. Escolha um caminho ou outro, não os dois.
 
 **Resultado esperado:** em um terminal novo, `python --version`
 responde `Python 3.12.x`.

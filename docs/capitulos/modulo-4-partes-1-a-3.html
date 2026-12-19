@@ -47,6 +47,7 @@
   <header class="topbar">
     <button type="button" class="icon-btn menu-btn" data-open-menu aria-label="Capítulos" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <a class="top-brand" href="../index.html"><svg class="logo-mark" viewBox="0 0 45 45" aria-hidden="true"><rect class="logo-bg" x="1" y="1" width="43" height="43" rx="9"/><rect class="logo-mod" x="7" y="7" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="18" y="7" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="7" y="18" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="29" y="18" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="7" y="29" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="18" y="29" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="29" y="29" width="9.5" height="9.5" rx="2"/><circle class="logo-ponto" cx="33.8" cy="11.8" r="4.8"/></svg><span>Guia Django</span></a>
+    <button type="button" class="icon-btn collapse-btn" data-collapse-sidebar aria-label="Recolher capítulos" aria-expanded="true" title="Recolher capítulos"><span aria-hidden="true">⇤</span><span data-collapse-label>Recolher</span></button>
     <div class="search" role="search">
       <label class="sr-only" for="busca">Buscar no guia</label>
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
@@ -54,7 +55,6 @@
       <kbd>/</kbd>
       <div class="search-results" id="resultados-busca" role="listbox" aria-label="Resultados da busca" hidden></div>
     </div>
-    <button type="button" class="icon-btn collapse-btn" data-collapse-sidebar aria-label="Recolher capítulos" aria-expanded="true" title="Recolher capítulos">⇤</button>
     <button type="button" class="login-btn" data-open-login aria-label="Meu progresso e identificação local">Meu progresso</button>
     <button type="button" class="icon-btn" data-theme-toggle aria-label="Alternar tema claro e escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg><span data-tema-rotulo>Tema: claro</span></button>
   </header>
@@ -215,7 +215,7 @@ class AdminMatriculas(admin.ModelAdmin):
 </ol>
 <aside class="callout callout-success"><p class="callout-label">✓ Resultado esperado — confira antes de avançar</p><p>Listagem do Admin com colunas nomeadas, busca funcionando e filtro por curso.</p></aside>
 <details class="callout callout-danger"><summary class="callout-label">Se der errado — abrir a correção</summary><p><code>search_fields = (&#x27;nome_aluno&#x27;)</code>, sem vírgula, não é tupla: é só o texto entre parênteses, e a busca quebra ou se comporta mal. Tupla de um item só precisa da vírgula: <code>(&#x27;nome_aluno&#x27;,)</code>. E o nome de campo em qualquer dessas listas precisa ser exatamente o nome do campo no model, senão o Django levanta <code>FieldError</code> ao subir.</p></details>
-      <section class="minigame"><h2>Grava jogando</h2><p>Flashcard: qual é a cola deste capítulo?</p><button type="button" onclick="this.nextElementSibling.hidden=false">Virar carta</button><p hidden><strong>Cola:</strong> O que se repete fica no base.html; link interno usa o nome da rota.</p><p>Completar: comando do Django é <code>python ____</code></p><button type="button" onclick="this.textContent='manage.py ✓'">manage.py</button><button type="button" onclick="this.textContent='tenta de novo'">settings.py</button></section><aside class="advance-check">
+      <section class="minigame" data-minigame="modulo-4-partes-1-a-3"><h2>Grava jogando <span class="xp-pop" data-xp-pop hidden>+5 XP</span></h2><p>Cabeçalho repetido em todas as páginas mora onde?</p><div class="minigame-opcoes"><button type="button" data-minigame-option data-correct="0">Em cada template</button><button type="button" data-minigame-option data-correct="1">No template base</button><button type="button" data-minigame-option data-correct="0">No Admin</button></div><p class="minigame-feedback" data-minigame-feedback hidden></p><p data-feedback-errado hidden>Pensa no que muda uma vez só e tenta de novo.</p><p data-feedback-certo hidden>Repetido mora no base; filho herda com extends.</p><details><summary>Ver explicação e cola</summary><p><strong>Cola:</strong> O que se repete fica no base.html; link interno usa o nome da rota.</p></details></section><aside class="advance-check">
         <p class="cola-falada"><strong>Cola falada, de novo:</strong> O que se repete fica no base.html; link interno usa o nome da rota.</p>
         <p><strong>Exercício mínimo:</strong> feche o guia e refaça o último passo sozinho, explicando em voz alta o que cada parte faz. Travou? Volte um passo — é assim que fixa pra trabalhar na Câmara sem depender de ninguém.</p>
         <h2>Só avance se…</h2>
@@ -226,7 +226,7 @@ class AdminMatriculas(admin.ModelAdmin):
         </ul>
         <p>Não deu algum dos três? Volte um passo, sem pressa. É assim que fixa.</p>
         <h3>Faça comigo</h3><p>Refaça o passo principal deste capítulo seguindo o guia, conferindo o resultado esperado.</p>
-        <h3>Faça sozinho</h3><label class="faca-check"><input type="checkbox" data-faca-sozinho> Fiz sozinho, sem copiar, e conferi que funciona</label><p>Sem copiar: mude um nome, um texto ou um valor do que você construiu e confira que continua funcionando.</p>
+        <h3>Faça sozinho</h3><p>Alterar o cabeçalho uma vez e provar a mudança em duas páginas.</p><label class="faca-check"><input type="checkbox" data-faca-sozinho> Fiz sozinho, sem copiar, e conferi que funciona</label>
         <h3>Lembre amanhã</h3>
         <ol><li>Qual é a cola falada deste capítulo, sem olhar?</li><li>O que você construiu aqui e pra que serve no trabalho?</li><li>Se der o erro mais comum daqui, qual é a correção?</li></ol>
       </aside>

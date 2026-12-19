@@ -507,6 +507,7 @@ def shell(*, title: str, description: str, prefix: str, current: str | None, mai
   <header class="topbar">
     <button type="button" class="icon-btn menu-btn" data-open-menu aria-label="Capítulos" aria-controls="sidebar" aria-expanded="false">{ICONS['menu']}</button>
     <a class="top-brand" href="{prefix}index.html">{LOGO}<span>Guia Django</span></a>
+    <button type="button" class="icon-btn collapse-btn" data-collapse-sidebar aria-label="Recolher capítulos" aria-expanded="true" title="Recolher capítulos"><span aria-hidden="true">⇤</span><span data-collapse-label>Recolher</span></button>
     <div class="search" role="search">
       <label class="sr-only" for="busca">Buscar no guia</label>
       {ICONS['search']}
@@ -514,7 +515,6 @@ def shell(*, title: str, description: str, prefix: str, current: str | None, mai
       <kbd>/</kbd>
       <div class="search-results" id="resultados-busca" role="listbox" aria-label="Resultados da busca" hidden></div>
     </div>
-    <button type="button" class="icon-btn collapse-btn" data-collapse-sidebar aria-label="Recolher capítulos" aria-expanded="true" title="Recolher capítulos">⇤</button>
     <button type="button" class="login-btn" data-open-login aria-label="Meu progresso e identificação local">Meu progresso</button>
     <button type="button" class="icon-btn" data-theme-toggle aria-label="Alternar tema claro e escuro">{ICONS['theme']}<span data-tema-rotulo>Tema: claro</span></button>
   </header>
@@ -553,6 +553,24 @@ def shell(*, title: str, description: str, prefix: str, current: str | None, mai
 </body>
 </html>
 """
+
+
+MINIGAMES = {
+ "comecando": ("Quem assina o curso oficial?", [("Este guia",0),("Professores do IF Goiano",1),("A Câmara",0)], "Separa a origem oficial do material de apoio e tenta de novo.", "Curso oficial é do IF Goiano; este guia só traduz o caminho.", "Abrir curso e guia lado a lado, achar um “se der errado” e dizer público e pré-requisitos sem olhar."),
+ "ambiente": ("Complete: .venv\\Scripts\\____.ps1", [("Activate",1),("Run",0),("Start",0)], "No Windows o script mora em Scripts, não em bin. Tenta de novo.", "Activate liga o (.venv); sem ele, não rodo comando do projeto.", "Reabrir o VS Code, abrir terminal novo e provar o ambiente ativo sem olhar o passo a passo."),
+ "modulos-1-a-3": ("Qual é a ordem certa?", [("Template → rota → view",0),("Rota → view → template",1),("View → template → rota",0)], "Segue o endereço até a resposta e tenta de novo.", "Rota chama, view decide, template mostra.", "Criar uma rota nova, explicar o caminho em voz alta e trocar a resposta sozinho."),
+ "modulo-4-partes-1-a-3": ("Cabeçalho repetido em todas as páginas mora onde?", [("Em cada template",0),("No template base",1),("No Admin",0)], "Pensa no que muda uma vez só e tenta de novo.", "Repetido mora no base; filho herda com extends.", "Alterar o cabeçalho uma vez e provar a mudança em duas páginas."),
+ "modulo-4-partes-4-a-7": ("Tela de entrada pronta já é login funcionando?", [("Sim, já autentica",0),("Não, autenticação vem depois",1)], "Aparência não é autenticação. Tenta de novo.", "Login de verdade confere usuário e senha no servidor.", "Abrir o formulário, alterar um campo seguro, conferir e desfazer o teste."),
+ "modulo-4-partes-8-a-11": ("Formulário inválido deve…", [("Salvar mesmo assim",0),("Voltar com erro, preservando o digitado",1),("Apagar tudo",0)], "Pensa em quem digitou e errou um campo. Tenta de novo.", "Validar, salvar, avisar e redirecionar — nesta ordem.", "Cadastrar, errar de propósito, corrigir e provar mensagem + redirecionamento."),
+ "avaliacao-e-suap": ("Instalador pede administrador e você não tem. E agora?", [("Baixar versão portable",0),("Parar, seguir em SQLite e chamar o TI",1),("Usar a senha de outro",0)], "Permissão não se contorna. Tenta de novo.", "Sem admin, SQLite segue — PostgreSQL espera o TI.", "Juntar 3 evidências do que construiu e dizer o próximo estudo, com motivo."),
+ "adaptacoes-e-erros": ("Complete: python manage.py ____ (conferir o projeto)", [("check",1),("runserver",0),("migrate",0)], "Um desses só confere, sem subir servidor nem mexer no banco.", "Sintoma exato na última linha entrega metade da correção.", "Provocar um erro, registrar sintoma e causa, desfazer e provar que voltou."),
+}
+def minigame_html(ch):
+    q, opts, wrong, right, faca = MINIGAMES[ch["slug"]]
+    buttons = "".join(f'<button type="button" data-minigame-option data-correct="{c}">{html.escape(o)}</button>' for o,c in opts)
+    return f'''<section class="minigame" data-minigame="{ch["slug"]}"><h2>Grava jogando <span class="xp-pop" data-xp-pop hidden>+5 XP</span></h2><p>{html.escape(q)}</p><div class="minigame-opcoes">{buttons}</div><p class="minigame-feedback" data-minigame-feedback hidden></p><p data-feedback-errado hidden>{html.escape(wrong)}</p><p data-feedback-certo hidden>{html.escape(right)}</p><details><summary>Ver explicação e cola</summary><p><strong>Cola:</strong> {html.escape(ch["key"])}</p></details></section>'''
+def faca_sozinho(ch):
+    return MINIGAMES[ch["slug"]][4]
 
 
 def chapter_page(ch: dict, text: str, index: int) -> str:
@@ -610,7 +628,7 @@ def chapter_page(ch: dict, text: str, index: int) -> str:
   <div class="chapter-layout">
     <div class="prose">
 {body}
-      <section class="minigame"><h2>Grava jogando</h2><p>Flashcard: qual é a cola deste capítulo?</p><button type="button" onclick="this.nextElementSibling.hidden=false">Virar carta</button><p hidden><strong>Cola:</strong> {html.escape(ch["key"])}</p><p>Completar: comando do Django é <code>python ____</code></p><button type="button" onclick="this.textContent='manage.py ✓'">manage.py</button><button type="button" onclick="this.textContent='tenta de novo'">settings.py</button></section><aside class="advance-check">
+      {minigame_html(ch)}<aside class="advance-check">
         <p class="cola-falada"><strong>Cola falada, de novo:</strong> {html.escape(ch['key'])}</p>
         <p><strong>Exercício mínimo:</strong> feche o guia e refaça o último passo sozinho, explicando em voz alta o que cada parte faz. Travou? Volte um passo — é assim que fixa pra trabalhar na Câmara sem depender de ninguém.</p>
         <h2>Só avance se…</h2>
@@ -621,7 +639,7 @@ def chapter_page(ch: dict, text: str, index: int) -> str:
         </ul>
         <p>Não deu algum dos três? Volte um passo, sem pressa. É assim que fixa.</p>
         <h3>Faça comigo</h3><p>Refaça o passo principal deste capítulo seguindo o guia, conferindo o resultado esperado.</p>
-        <h3>Faça sozinho</h3><label class="faca-check"><input type="checkbox" data-faca-sozinho> Fiz sozinho, sem copiar, e conferi que funciona</label><p>Sem copiar: mude um nome, um texto ou um valor do que você construiu e confira que continua funcionando.</p>
+        <h3>Faça sozinho</h3><p>{html.escape(faca_sozinho(ch))}</p><label class="faca-check"><input type="checkbox" data-faca-sozinho> Fiz sozinho, sem copiar, e conferi que funciona</label>
         <h3>Lembre amanhã</h3>
         <ol><li>Qual é a cola falada deste capítulo, sem olhar?</li><li>O que você construiu aqui e pra que serve no trabalho?</li><li>Se der o erro mais comum daqui, qual é a correção?</li></ol>
       </aside>
@@ -663,6 +681,8 @@ def home_page(intro_text: str) -> str:
     <a class="btn btn-primary" href="capitulos/comecando.html">Começar: Antes de começar {ICONS['arrow']}</a>
     <a class="hero-erros" href="capitulos/adaptacoes-e-erros.html#10-apêndice-de-erros-rápidos">Travou num erro? Ir direto à correção</a>
   </div>
+  <section class="minigame minigame-home" data-minigame="home"><h2>Grava jogando <span class="xp-pop" data-xp-pop hidden>+5 XP</span></h2><p>Quem assina o curso oficial?</p><div class="minigame-opcoes"><button type="button" data-minigame-option data-correct="0">Este guia</button><button type="button" data-minigame-option data-correct="1">Professores do IF Goiano</button></div><p class="minigame-feedback" data-minigame-feedback hidden></p><p data-feedback-errado hidden>Separa a origem oficial do material de apoio e tenta de novo.</p><p data-feedback-certo hidden>Curso oficial é do IF Goiano; este guia só traduz o caminho.</p></section>
+  <p class="sinal-rolagem" aria-hidden="true">↓ capítulos abaixo</p>
 </section>
 <section class="path-section" aria-labelledby="caminho">
   <h2 id="caminho" class="index-title">Capítulos</h2>

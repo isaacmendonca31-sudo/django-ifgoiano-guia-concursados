@@ -382,7 +382,7 @@ python manage.py shell -c "from django.db import connection; print(connection.ve
 python manage.py check
 ```
 Esperado: `sqlite ...db.sqlite3 None` e check sem erro. Dados não migram sozinhos entre bancos.
-Quiz: instalador pede admin e você não tem: A baixa zip; B para, segue SQLite e chama TI; C usa senha de outro. Gabarito B. Feedback: permissão não se contorna.
+Quiz: instalador pede admin e você não tem: A baixa zip; B para, segue SQLite e chama TI; C usa senha de outro. Confira depois de responder: permissão não se contorna.
 Faça sozinho: provar troca SQLite→PostgreSQL→SQLite sem mostrar senha/caminho pessoal e explicar por que senha não vai no código.
 
 ## Erros sintoma → causa → correção
