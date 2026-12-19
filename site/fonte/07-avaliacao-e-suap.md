@@ -443,14 +443,20 @@ Prova final sem exposição: branch, commit pequeno, PR ou simulação, conflito
 
 **Revisão:** como você prova qual banco está ativo, sem mostrar a senha?
 
-<details><summary>Ver resposta</summary>connection.vendor, NAME e HOST — nunca a senha.</details>
+**Ver resposta** (tente antes de ler): connection.vendor, NAME e HOST — nunca a senha.
 
 **Quiz:** sem administrador, o que você faz?
 
-<details><summary>Ver resposta</summary>Para, segue em SQLite e chama o TI/GSOF.</details>
+- A) Baixa um PostgreSQL portable qualquer
+- B) Para, segue em SQLite e chama o TI/GSOF
+- C) Tenta adivinhar a senha
+
+Feedback: tente uma opção antes de ver a resposta abaixo.
+
+**Ver resposta** (tente antes de ler): Para, segue em SQLite e chama o TI/GSOF.
 
 **Faça sozinho:** 1) `git --version` 2) `git status` 3) prove o banco ativo sem expor senha.
 
 **Lembre amanhã:** o que o banco faz e o que o Git faz?
 
-<details><summary>Ver resposta</summary>Banco guarda, Git lembra.</details>
+**Ver resposta** (tente antes de ler): Banco guarda, Git lembra.
