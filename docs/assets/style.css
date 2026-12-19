@@ -1056,6 +1056,4 @@ details[open]>summary{margin-bottom:8px}
 @media(max-width:480px){details{margin:4px 0}details summary{padding:8px 12px}.antes-instalar{font-size:15px}}
 @media(max-width:480px){.chapter-head h1{font-size:24px}.objetivo{font-size:15px}.antes-instalar{font-size:14px;padding:8px 10px}.prose h2{font-size:20px;margin:10px 0 6px}.prose h3{font-size:18px;margin:8px 0 4px}.prose p{margin:6px 0}.cert-preview{max-height:160px}}
 .buscar-erro{background:var(--fundo,var(--bg,#fff))}
-body[data-current="adaptacoes-e-erros"] .carimbo{display:none}
-body[data-current="adaptacoes-e-erros"] .chapter-head>div{display:none}
 .buscar-erro input{background:var(--fundo,#fff);color:var(--texto,#111)}
