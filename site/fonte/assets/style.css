@@ -1108,3 +1108,4 @@ html[data-theme="dark"] .collapse-btn{background:#1A221C;color:#7BD88F}
 @media(max-width:400px){.collapse-btn{padding:0 8px!important;font-size:13px}.topbar .search>svg{left:8px;width:16px}.topbar .search input{padding-left:28px;font-size:14px}}
 body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:36px;pointer-events:none;background:linear-gradient(transparent,var(--fundo,#fff));z-index:60}
 html[data-theme="dark"] body::after{background:linear-gradient(transparent,#111711)}
+@media(max-width:400px){.collapse-btn{max-width:94px;white-space:normal;line-height:1.05;text-align:left}}
