@@ -1,4 +1,15 @@
-# Django (IF Goiano) — guia para concursados
+# Curso original — IF Goiano
+
+Curso **Desenvolvimento Web com Python e Framework Django**, do IF Goiano:
+https://mooc.ifgoiano.edu.br/enrol/index.php?id=394
+
+Proposta original de Mauro Soares de Lima (Edital 16/2021). Professores no
+Moodle: Douglas de França Alves, Frederico do Carmo Leite e Dorgival
+Fidellis de Souza. Material, vídeos e atividades são do curso oficial.
+
+---
+
+# Nosso guia
 
 <p align="center">
   <img src="https://img.shields.io/badge/Django-5.2_LTS-2F9E41?style=for-the-badge&logo=django&logoColor=white" alt="Django 5.2 LTS">
