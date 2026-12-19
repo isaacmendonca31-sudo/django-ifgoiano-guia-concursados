@@ -526,3 +526,9 @@ Isto não autoriza publicar.
 
 > **Cola falada, de novo em voz alta:** banco guarda, Git lembra — senha nunca no código.
 
+
+
+> Git complementar: o guia cobre instalação/configuração, commit, `.gitignore`, remoto, GitHub, branches, merge/rebase, desfazer ações e tags em texto executável. Ainda não há vídeo aprovado dessa trilha; não finja que viu vídeo, faça pelo passo escrito e confira `git status` antes de agir.
+
+
+> Pesquisa de satisfação e certificado oficial são da plataforma do IF Goiano. Este guia não responde a pesquisa por você, não marca aula como feita e não substitui o certificado oficial. Quando for concluir no curso oficial, siga as condições da plataforma: pesquisa, checklist, prazo mínimo e percentual exigido.
