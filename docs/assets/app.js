@@ -544,3 +544,5 @@
 
   if (sessionStorage.getItem("guia-stagger")) document.body.classList.add("sem-stagger");
   else sessionStorage.setItem("guia-stagger", "1");
+
+document.querySelector("[data-cert-pdf]")?.addEventListener("click", () => window.print());

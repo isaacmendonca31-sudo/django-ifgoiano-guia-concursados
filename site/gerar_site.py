@@ -587,12 +587,15 @@ def chapter_page(ch: dict, text: str, index: int) -> str:
              "modulo-4-partes-8-a-11": "Deixar o sistema utilizável de ponta a ponta.",
              "avaliacao-e-suap": "Fechar a avaliação e enxergar o trabalho real.",
              "adaptacoes-e-erros": "Achar a correção pelo sintoma exato."}[ch["slug"]]
+    idx = CHAPTERS.index(ch)
+    revisao_anterior = (f'<p class="revisao-anterior"><strong>Revisão rápida:</strong> sem olhar, qual era a cola do capítulo anterior? Era: {html.escape(CHAPTERS[idx-1]["key"])}</p>' if idx else "")
     main = f"""
 <article class="chapter">
   <nav class="breadcrumb" aria-label="Você está aqui"><a href="../index.html">Início</a><span aria-hidden="true">/</span><span>Capítulo {ch['number']}</span></nav>
   <header class="chapter-head">
     <h1>{html.escape(ch['title'])}</h1>
     <p class="objetivo"><strong>Objetivo:</strong> {objetivo_curto} <span class="objetivo-meta">Capítulo {ch['number']} de 8 · {html.escape(ch['time'])}</span></p>
+    {revisao_anterior}
     <p class="cola-falada"><strong>Cola falada — repete em voz alta:</strong> {html.escape(ch['key'])}</p>
     <details class="detalhes-capitulo"><summary>Detalhes do capítulo</summary>
     <dl class="carimbo">
@@ -678,6 +681,7 @@ def certificate_page() -> str:
   <div class="cert-wrap"><canvas id="certificado" width="2480" height="1754" aria-label="Certificado de conclusão do Guia Django"></canvas></div>
   <div class="login-actions">
     <button type="button" class="btn btn-primary" data-cert-download disabled>Baixar certificado (PNG)</button>
+    <button type="button" class="btn" data-cert-pdf disabled>Baixar em PDF (A4)</button>
     <button type="button" class="btn" data-cert-share disabled>Compartilhar</button>
     <a class="btn" href="index.html">Voltar aos capítulos</a>
   </div>
