@@ -598,7 +598,7 @@ def chapter_page(ch: dict, text: str, index: int) -> str:
     {('<label class="buscar-erro"><span>Buscar erro</span><input type="search" data-buscar-erro placeholder="Buscar erro pelo texto exato"></label>' if ch['slug']=='adaptacoes-e-erros' else '')}
     {('<p class="antes-instalar"><strong>Antes de instalar:</strong> pediu senha de administrador ou bloqueou? Para, não contorna, e chama o TI/GSOF com esta tela aberta.</p>' if ch['slug']=='ambiente' else '')}
     {revisao_anterior}
-    <p class="cola-falada"><strong>Cola falada — repete em voz alta:</strong> {html.escape(ch['key'])}</p>
+    <details class="cola-recolhida"><summary>Cola falada</summary><p class="cola-falada"><strong>Repete em voz alta:</strong> {html.escape(ch['key'])}</p></details>
     <details class="detalhes-capitulo"><summary>Detalhes do capítulo</summary>
     <dl class="carimbo">
       <div><dt>Antes dele</dt><dd>{antes}</dd></div>
@@ -660,13 +660,6 @@ def home_page(intro_text: str) -> str:
   <h1>Guia Django para concursados</h1>
   <p class="hero-lead">Curso do IF Goiano no VS Code, <strong>um passo por vez</strong>.</p>
   <div class="hero-actions">
-    <dl class="hero-orientacao">
-      <div><dt>Pra quem é</dt><dd>concursado novo da Câmara de Goiânia que vai trabalhar com sistemas web</dd></div>
-      <div><dt>Pré-requisito</dt><dd>noções de Python e HTML, computador com Windows</dd></div>
-      <div><dt>Tempo</dt><dd>8 capítulos curtos, no seu ritmo</dd></div>
-      <div><dt>Você constrói</dt><dd>um sistema acadêmico completo em Django, do zero ao cadastro com login</dd></div>
-    </dl>
-    <p class="aviso-ti"><strong>No computador da Câmara:</strong> se pedir senha de administrador, chame o TI e mostre esta página — não tente adivinhar a senha.</p>
     <a class="btn btn-primary" href="capitulos/comecando.html">Começar agora {ICONS['arrow']}</a>
     <a class="hero-erros" href="capitulos/adaptacoes-e-erros.html#10-apêndice-de-erros-rápidos">Travou num erro? Ir direto à correção</a>
   </div>
@@ -674,6 +667,14 @@ def home_page(intro_text: str) -> str:
 <section class="path-section" aria-labelledby="caminho">
   <h2 id="caminho" class="index-title">Capítulos</h2>
   <ol class="chapter-list">{''.join(rows)}</ol>
+  <details class="antes-comecar"><summary>Antes de começar: pra quem é, pré-requisitos e tempo</summary>    <dl class="hero-orientacao">
+      <div><dt>Pra quem é</dt><dd>concursado novo da Câmara de Goiânia que vai trabalhar com sistemas web</dd></div>
+      <div><dt>Pré-requisito</dt><dd>noções de Python e HTML, computador com Windows</dd></div>
+      <div><dt>Tempo</dt><dd>8 capítulos curtos, no seu ritmo</dd></div>
+      <div><dt>Você constrói</dt><dd>um sistema acadêmico completo em Django, do zero ao cadastro com login</dd></div>
+    </dl>
+    <p class="aviso-ti"><strong>No computador da Câmara:</strong> se pedir senha de administrador, chame o TI e mostre esta página — não tente adivinhar a senha.</p>
+</details>
   <p class="home-note">Guia independente, sem vínculo oficial com o IF Goiano. Curso oficial na <a href="{CURSO}" target="_blank" rel="noopener noreferrer">plataforma do IF Goiano</a>.</p>
 </section>"""
     return shell(title="Guia Django para concursados · IF Goiano no VS Code",
