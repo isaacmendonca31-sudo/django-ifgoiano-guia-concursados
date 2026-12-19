@@ -1189,3 +1189,5 @@ html,body{overflow-x:hidden}
 .row-text strong{font-size:18px}
 .row-arrow{display:none}
 }
+
+body.home-page .collapse-btn{display:none!important}
