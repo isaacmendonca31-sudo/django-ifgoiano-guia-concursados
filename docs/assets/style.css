@@ -996,3 +996,6 @@ html[data-theme="dark"] .aviso-ti{background:#2a2a18;color:#f5eeda}
 @media(max-width:640px){[data-theme-toggle] [data-tema-rotulo]{display:inline}}
 .cert-previa-selo{display:inline-block;background:#1e7a34;color:#fff;font-weight:700;padding:.2rem .6rem;border-radius:999px}
 .btn:disabled{opacity:.75;color:inherit}
+.menu-btn::after{content:"Capítulos";font-size:.9rem;margin-left:.35rem}
+.cert-actions .btn:disabled{background:#dfe8e0;color:#44524a;font-weight:700;opacity:1;box-shadow:none}
+.chapter-row{border:none;border-bottom:1px solid #e4eae5;border-radius:0;box-shadow:none}
