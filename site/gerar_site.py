@@ -514,7 +514,7 @@ def shell(*, title: str, description: str, prefix: str, current: str | None, mai
       <kbd>/</kbd>
       <div class="search-results" id="resultados-busca" role="listbox" aria-label="Resultados da busca" hidden></div>
     </div>
-    <button type="button" class="icon-btn collapse-btn" data-collapse-sidebar aria-label="Recolher capítulos" aria-expanded="true" title="Recolher capítulos">⇤</button>
+    <button type="button" class="icon-btn collapse-btn" data-collapse-sidebar aria-label="Recolher capítulos" aria-expanded="true" title="Recolher capítulos">⇤ Recolher</button>
     <button type="button" class="login-btn" data-open-login aria-label="Meu progresso e identificação local">Meu progresso</button>
     <button type="button" class="icon-btn" data-theme-toggle aria-label="Alternar tema claro e escuro">{ICONS['theme']}<span data-tema-rotulo>Tema: claro</span></button>
   </header>
@@ -610,7 +610,7 @@ def chapter_page(ch: dict, text: str, index: int) -> str:
   <div class="chapter-layout">
     <div class="prose">
 {body}
-      <section class="minigame"><h2>Grava jogando</h2><p>Flashcard: qual é a cola deste capítulo?</p><button type="button" onclick="this.nextElementSibling.hidden=false">Virar carta</button><p hidden><strong>Cola:</strong> {html.escape(ch["key"])}</p><p>Completar: comando do Django é <code>python ____</code></p><button type="button" onclick="this.textContent='manage.py ✓'">manage.py</button><button type="button" onclick="this.textContent='tenta de novo'">settings.py</button></section><aside class="advance-check">
+      <section class="minigame"><h2>Grava jogando</h2><p>Flashcard: qual é a cola deste capítulo?</p><button type="button" onclick="this.nextElementSibling.hidden=false">Virar carta</button><p hidden><strong>Cola:</strong> {html.escape(ch["key"])}</p><p>Completar: comando do Django é <code>python ____</code></p><button type="button" onclick="this.textContent='manage.py ✓ Correto!'">manage.py</button><button type="button" onclick="this.textContent='settings.py ✗ Tenta de novo'">settings.py</button></section><aside class="advance-check">
         <p class="cola-falada"><strong>Cola falada, de novo:</strong> {html.escape(ch['key'])}</p>
         <p><strong>Exercício mínimo:</strong> feche o guia e refaça o último passo sozinho, explicando em voz alta o que cada parte faz. Travou? Volte um passo — é assim que fixa pra trabalhar na Câmara sem depender de ninguém.</p>
         <h2>Só avance se…</h2>

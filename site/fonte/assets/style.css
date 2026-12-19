@@ -1074,3 +1074,5 @@ html,body,*{scrollbar-width:none!important}html::-webkit-scrollbar,body::-webkit
 .minigame{transition:transform 140ms cubic-bezier(.22,1,.36,1),opacity 140ms cubic-bezier(.22,1,.36,1)}
 @media(max-width:900px){.detalhes-capitulo{margin:0}.detalhes-capitulo>summary{min-height:44px;padding:8px}}
 .collapse-btn{width:44px;height:44px;min-width:44px}
+
+.cert-status,.cert-aviso{white-space:normal;overflow-wrap:anywhere}.collapse-btn{min-width:44px;min-height:44px}
