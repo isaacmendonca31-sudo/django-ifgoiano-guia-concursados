@@ -1118,37 +1118,7 @@ html[data-theme="dark"] body::after{background:linear-gradient(transparent,#1117
  .topbar:has(.search:focus-within) .top-brand span{display:none!important}
  .topbar:has(.search:focus-within) .search{flex:1}
 }
-/* polimento Designer: tipografia única, escala, raio, respiro */
-body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:17px}
-code,pre,kbd{font-family:Consolas,"Cascadia Mono",ui-monospace,monospace}
-h1{font-size:32px}h2{font-size:24px}
-.minigame,.chapter-row,.cert-wrap,details{border-radius:16px}
-.btn,.minigame button{transition:transform 180ms cubic-bezier(.22,1,.36,1),background-color 180ms cubic-bezier(.22,1,.36,1)}
-.btn:active{transform:translateY(2px)}
-@media(max-width:640px){.hero-clean h1{font-size:30px}.chapter-head h1{font-size:26px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-/* Manual identidade Designer */
-:root{--verde:#2F9E41;--verde-fechado:#1E7A34;--vermelho:#CD191E;--papel:#fff;--grafite:#1F2421;--marca:#FFF3B8;--pauta:#E4EAE5;--suave:#EEF6EF}
-html[data-theme="dark"]{--fundo:#111713}
-body{color:var(--grafite);line-height:1.65}
-html[data-theme="dark"] body{color:#E8F0E9}
-.btn{border-radius:14px}.btn-primary{background:var(--verde);box-shadow:0 4px 0 var(--verde-fechado)}
-.btn-primary:active{transform:translateY(2px);box-shadow:0 2px 0 var(--verde-fechado)}
-a{color:var(--verde-fechado)}html[data-theme="dark"] a{color:#4CC263}
-.minigame{background:var(--suave)}html[data-theme="dark"] .minigame{background:#1A221C}
-/* comando inteiro sem rolagem lateral + Copiar legível */
-.codeblock pre{overflow-x:hidden}
-.codeblock code{white-space:pre-wrap!important;overflow-wrap:anywhere;word-break:break-word}
-.copy-btn{min-height:44px;padding:8px 16px;background:#1E7A34;color:#fff;border:2px solid #14532D;border-radius:10px;font-weight:700}
-.copy-btn:hover{background:#14532D}
-html[data-theme="dark"] .copy-btn{background:#2F9E41;color:#fff;border-color:#4CC263}
-@media(max-width:640px){.codeblock code{font-size:13px}.codeblock pre{padding:12px}}
-@media(max-width:480px){.chapter-head h1{font-size:24px}.antes-instalar{font-size:13px}.prose p{margin:4px 0}.codeblock{margin:8px 0}}
-/* motivo modular do D */
-.row-number{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#2F9E41;color:#fff;font-weight:800;position:relative}
-.row-number::after{content:"";position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:50%;background:#CD191E}
-.minigame{position:relative;background-image:radial-gradient(circle at 14px 14px,rgba(47,158,65,.18) 5px,transparent 6px);background-size:28px 28px}
-.reading-progress span{background:repeating-linear-gradient(90deg,#2F9E41 0 14px,transparent 14px 18px)}
-.chapter-row{transition:transform 180ms cubic-bezier(.22,1,.36,1)}
-.chapter-row:hover{transform:translateX(4px)}
-@media(prefers-reduced-motion:reduce){.chapter-row{transition:none}.chapter-row:hover{transform:none}}
+
+.collapse-btn{width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;border-radius:50%!important;padding:0!important;font-size:18px;transform:none!important}
+
+pre,code{white-space:pre-wrap!important;word-break:break-word;overflow-wrap:anywhere}.copy-btn{background:#1E7A34!important;color:#fff!important;border-color:#1E7A34!important;font-weight:700}
