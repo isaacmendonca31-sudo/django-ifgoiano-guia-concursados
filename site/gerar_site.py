@@ -510,7 +510,7 @@ def shell(*, title: str, description: str, prefix: str, current: str | None, mai
     <div class="search" role="search">
       <label class="sr-only" for="busca">Buscar no guia</label>
       {ICONS['search']}
-      <input id="busca" type="search" placeholder="Buscar no guia" autocomplete="off" aria-expanded="false" aria-controls="resultados-busca">
+      <input id="busca" type="search" placeholder="Buscar" autocomplete="off" aria-expanded="false" aria-controls="resultados-busca">
       <kbd>/</kbd>
       <div class="search-results" id="resultados-busca" role="listbox" aria-label="Resultados da busca" hidden></div>
     </div>
