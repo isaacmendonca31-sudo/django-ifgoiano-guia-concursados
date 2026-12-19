@@ -1,5 +1,7 @@
 ## 10. Erros rápidos: sintoma, causa e correção
 
+**Buscar erro:** use a busca do topo com o texto exato do erro.
+
 Aqui você encontra o sintoma, a causa mais provável e a correção.
 Para o passo completo, volte à etapa indicada.
 

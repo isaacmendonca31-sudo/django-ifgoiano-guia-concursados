@@ -280,12 +280,12 @@ git log --oneline -1</code></pre></figure>
 <p><strong>Cola:</strong> segredo fora do código, DEBUG desligado, host nomeado, check sem aviso, publicar só com TI.</p>
 <ul>
 <li><strong>ESTUDO</strong> — <code>python manage.py check --deploy</code> sem aviso</li>
-<li><strong>ESTUDO</strong> — runserver fora de produção</li>
+<li><strong>ESTUDO</strong> — runserver (servidor de estudo) fora de produção — onde editar: settings.py; resultado: site só com TI; desfazer: voltar DEBUG no estudo</li>
 <li><strong>ESTUDO</strong> — TIME_ZONE America/Sao_Paulo</li>
 <li><strong>ANTES DE PUBLICAR</strong> — SECRET_KEY por ambiente, fora do Git</li>
 <li><strong>ANTES DE PUBLICAR</strong> — DEBUG desligado</li>
-<li><strong>ANTES DE PUBLICAR</strong> — ALLOWED_HOSTS sem wildcard</li>
-<li><strong>ANTES DE PUBLICAR</strong> — STATIC_ROOT e collectstatic</li>
+<li><strong>ANTES DE PUBLICAR</strong> — ALLOWED_HOSTS sem wildcard (* = qualquer endereço) — onde editar: settings.py; resultado: só host nomeado; desfazer: corrigir o nome</li>
+<li><strong>ANTES DE PUBLICAR</strong> — STATIC_ROOT e collectstatic (junta CSS/imagens) — onde rodar: terminal; resultado: arquivos reunidos; desfazer: apagar a pasta gerada</li>
 <li><strong>SÓ TI/GSOF</strong> — senha do banco como segredo</li>
 <li><strong>SÓ TI/GSOF</strong> — backup antes de publicar</li>
 </ul>

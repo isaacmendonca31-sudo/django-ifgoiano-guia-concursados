@@ -428,12 +428,12 @@ Prova final sem exposição: branch, commit pequeno, PR ou simulação, conflito
 **Cola:** segredo fora do código, DEBUG desligado, host nomeado, check sem aviso, publicar só com TI.
 
 - **ESTUDO** — `python manage.py check --deploy` sem aviso
-- **ESTUDO** — runserver fora de produção
+- **ESTUDO** — runserver (servidor de estudo) fora de produção — onde editar: settings.py; resultado: site só com TI; desfazer: voltar DEBUG no estudo
 - **ESTUDO** — TIME_ZONE America/Sao_Paulo
 - **ANTES DE PUBLICAR** — SECRET_KEY por ambiente, fora do Git
 - **ANTES DE PUBLICAR** — DEBUG desligado
-- **ANTES DE PUBLICAR** — ALLOWED_HOSTS sem wildcard
-- **ANTES DE PUBLICAR** — STATIC_ROOT e collectstatic
+- **ANTES DE PUBLICAR** — ALLOWED_HOSTS sem wildcard (* = qualquer endereço) — onde editar: settings.py; resultado: só host nomeado; desfazer: corrigir o nome
+- **ANTES DE PUBLICAR** — STATIC_ROOT e collectstatic (junta CSS/imagens) — onde rodar: terminal; resultado: arquivos reunidos; desfazer: apagar a pasta gerada
 - **SÓ TI/GSOF** — senha do banco como segredo
 - **SÓ TI/GSOF** — backup antes de publicar
 
