@@ -600,7 +600,7 @@ def chapter_page(ch: dict, text: str, index: int) -> str:
     {'' if ch['slug']=='adaptacoes-e-erros' else revisao_anterior}
     {'' if ch['slug']=='adaptacoes-e-erros' else f'<details class="cola-recolhida"><summary>Cola falada</summary><p class="cola-falada"><strong>Repete em voz alta:</strong> {html.escape(ch["key"])}</p></details>'}
     {'' if ch['slug']=='adaptacoes-e-erros' else '<details class="detalhes-capitulo"><summary>Detalhes do capítulo</summary>'}
-    <dl class="carimbo">
+    {'' if ch['slug']=='adaptacoes-e-erros' else '<dl class="carimbo">'}
       <div><dt>Antes dele</dt><dd>{antes}</dd></div>
       <div><dt>Objetivo completo</dt><dd>{html.escape(ch['summary'])}</dd></div>
       <div><dt>Ao final você terá</dt><dd>{html.escape(ch['key'])}</dd></div>
