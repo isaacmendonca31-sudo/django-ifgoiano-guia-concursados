@@ -194,3 +194,25 @@ O caminho de uma página, do clique até a tela, é sempre o mesmo:
 **rota → view → model/banco → template → navegador**. Esse é o
 padrão MVT (Model-View-Template), que o módulo 1 apresenta. É ele
 que organiza também sistemas grandes, como o SUAP.
+
+
+## Palavras que você vai ver (sempre com o mesmo nome)
+
+- **VS Code** — o editor onde você escreve o código.
+- **Django** — o molde (framework) em Python que organiza o sistema web.
+- **PATH** — a lista de pastas que o Windows consulta pra achar um programa pelo nome.
+- **.venv** — a mochila do projeto: pasta com as bibliotecas só deste projeto.
+- **ORM** — a ponte que transforma classes Python em tabelas do banco.
+- **SUAP** — o sistema administrativo usado na Câmara; este guia prepara você pra ele.
+
+## No computador da Câmara
+
+- Se o Windows pedir **senha de administrador** pra instalar, não tente adivinhar: chame o **TI** e mostre esta página.
+- O erro de **ExecutionPolicy** no terminal tem correção completa no capítulo de ambiente, com comando copiável — não precisa de admin pra ela.
+- Travou em qualquer tela? Anote o texto exato do erro e busque em **Erros rápidos**: sintoma, causa e correção no mesmo cartão.
+
+## Créditos do curso original
+
+- Proposta original Python/Django: **Mauro Soares de Lima** (Edital 16/2021).
+- Professores listados no Moodle: **Douglas de França Alves**, **Frederico do Carmo Leite** e **Dorgival Fidellis de Souza**.
+- Este guia é material de apoio independente, feito a partir do curso — não substitui o curso nem o certificado dele.
