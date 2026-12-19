@@ -1027,3 +1027,4 @@ html[data-theme="dark"] .row-meta{color:#b9c4ba!important}
 .aviso-ti-compacto{background:#fff3b8;padding:10px 14px;border-radius:8px;max-width:640px;margin:10px auto}
 html[data-theme="dark"] .aviso-ti-compacto{background:#2a2a18;color:#f5eeda}
 .chapter-row{min-height:72px}.chapter-row strong{font-size:20px}
+.aviso-ti-compacto{border-radius:14px;padding:14px 16px;font-size:17px;line-height:1.45}
