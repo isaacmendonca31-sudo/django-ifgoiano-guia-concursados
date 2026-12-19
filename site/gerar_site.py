@@ -658,6 +658,7 @@ def home_page(intro_text: str) -> str:
   <h1>Guia Django para concursados</h1>
   <p class="hero-lead">Curso do IF Goiano no VS Code, <strong>um passo por vez</strong>.</p>
   <div class="hero-actions">
+    <p class="aviso-ti"><strong>No computador da Câmara:</strong> se pedir senha de administrador, chame o TI e mostre esta página — não tente adivinhar a senha.</p>
     <p class="hero-pra-quem"><strong>Pra quem é:</strong> concursado novo da Câmara de Goiânia que vai trabalhar com sistemas web. <strong>Pré-requisito:</strong> noções de Python e HTML, computador com Windows. <strong>Tempo:</strong> 8 capítulos curtos, no seu ritmo. <strong>Você constrói:</strong> um sistema acadêmico completo em Django, do zero ao cadastro com login.</p>
     <a class="btn btn-primary" href="capitulos/comecando.html">Começar agora {ICONS['arrow']}</a>
     <a class="hero-erros" href="capitulos/adaptacoes-e-erros.html#10-apêndice-de-erros-rápidos">Travou num erro? Ir direto à correção</a>
