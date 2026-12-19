@@ -968,3 +968,6 @@ body.sem-movimento .pager a{transition:none;transform:none}
 .pager-prev:hover,.pager-prev:focus-visible{transform:translateX(-3px)}
 @media (prefers-reduced-motion:reduce){.collapse-btn,.menu-btn svg{transition:none}}
 body.sem-movimento .collapse-btn,body.sem-movimento .menu-btn svg{transition:none}
+.btn:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+.revisao-anterior{color:inherit}
+html[data-theme="dark"] .revisao-anterior{background:#1d2a20;color:#e8f2e9}
