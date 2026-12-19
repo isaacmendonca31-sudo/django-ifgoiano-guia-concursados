@@ -25,7 +25,7 @@ CHAPTERS = [
         "file": "01-comecando.md", "slug": "comecando", "number": "01",
         "title": "Antes de começar", "short": "Antes de começar",
         "kicker": "Leia antes da primeira aula",
-        "summary": "Para quem é o guia, o que você vai construir, como estudar junto dos vídeos e os conceitos que voltam o curso inteiro.",
+        "summary": "Curso de um lado, guia do outro. O conteúdo vale. Use as versões deste guia.",
         "scope": "Público, método e conceitos",
         "time": "cerca de 20 min", "sections": "seções 1 a 3",
         "key": "Aula de um lado, guia do outro. Não avance com o resultado errado.",
@@ -35,7 +35,7 @@ CHAPTERS = [
         "file": "02-ambiente.md", "slug": "ambiente", "number": "02",
         "title": "Preparar o computador", "short": "Preparar o computador",
         "kicker": "Faça uma vez, use em todas as aulas",
-        "summary": "Instalar Python e VS Code, criar e ativar o .venv, instalar o Django 5.2 LTS e deixar o banco pronto — sem as versões antigas do material do curso.",
+        "summary": "Instale VS Code, Python 3.12 e Git. Sem (.venv) no terminal, não rode comando nenhum.",
         "scope": "Instalação, .venv e banco",
         "time": "40 a 60 min", "sections": "seção 4",
         "key": "Instala, confere a versão, só então avança; sem (.venv), não rodo comando do projeto.",
@@ -45,7 +45,7 @@ CHAPTERS = [
         "file": "03-modulos-1-a-3.md", "slug": "modulos-1-a-3", "number": "03",
         "title": "Primeira página", "short": "Primeira página",
         "kicker": "A base do sistema",
-        "summary": "O mapa do projeto final e os primeiros passos: subir o servidor, criar o app edu e trocar a tela padrão por páginas suas com estilo.",
+        "summary": "Rota chama, view responde, página aparece.",
         "scope": "Projeto, rotas, views e templates",
         "time": "2 a 3 h", "sections": "seções 5 e 6",
         "key": "Rota chama a view, a view busca no model e entrega o template.",
@@ -55,7 +55,7 @@ CHAPTERS = [
         "file": "04-modulo-4-partes-1-a-3.md", "slug": "modulo-4-partes-1-a-3", "number": "04",
         "title": "Templates e Admin", "short": "Templates e Admin",
         "kicker": "Menos repetição, dados na tela",
-        "summary": "Herança e partials sem repetir cabeçalho, dados aparecendo na tela, página de detalhe e um Admin configurado para trabalhar de verdade.",
+        "summary": "Template desenha, contexto entrega, Admin cadastra.",
         "scope": "Herança, partials, dados e Admin",
         "time": "cerca de 2 h", "sections": "partes 4.1 a 4.3",
         "key": "O que se repete fica no base.html; link interno usa o nome da rota.",
@@ -65,7 +65,7 @@ CHAPTERS = [
         "file": "05-modulo-4-partes-4-a-7.md", "slug": "modulo-4-partes-4-a-7", "number": "05",
         "title": "Modelos, cadastro e login", "short": "Modelos, cadastro e login",
         "kicker": "Aluno, cursos e formulários",
-        "summary": "Aluno ligado ao usuário, modelo Curso com upload, telas de cadastro e login e a diferença prática entre GET, POST e CSRF.",
+        "summary": "Model guarda, tela mostra, login entra no próximo capítulo.",
         "scope": "Relacionamentos, mídia, GET, POST e CSRF",
         "time": "2 a 3 h", "sections": "partes 4.4 a 4.7",
         "key": "Formulário que muda dados usa POST com o token CSRF.",
@@ -75,7 +75,7 @@ CHAPTERS = [
         "file": "06-modulo-4-partes-8-a-11.md", "slug": "modulo-4-partes-8-a-11", "number": "06",
         "title": "Formulários e listas", "short": "Formulários e listas",
         "kicker": "O sistema funcionando inteiro",
-        "summary": "Autenticação, dashboard, matrícula, busca, mensagens, paginação e o cadastro completo com Forms e ModelForms validados.",
+        "summary": "Formulário confere, lista encontra, matrícula confirma.",
         "scope": "Login, matrícula, busca e Forms",
         "time": "cerca de 3 h", "sections": "partes 4.8 a 4.11",
         "key": "Valide no servidor, mostre a mensagem e redirecione depois de salvar.",
@@ -85,7 +85,7 @@ CHAPTERS = [
         "file": "07-avaliacao-e-suap.md", "slug": "avaliacao-e-suap", "number": "07",
         "title": "Avaliação e SUAP", "short": "Avaliação e SUAP",
         "kicker": "Notas, limites e próximos estudos",
-        "summary": "Notas por módulo com o porquê de cada uma, pontos fortes, limitações, veredito e o que o curso realmente ajuda a entender do SUAP.",
+        "summary": "Curso ensina, guia traduz, SUAP é o próximo passo.",
         "scope": "Notas por módulo, veredito e SUAP",
         "time": "cerca de 30 min", "sections": "seções 7 e 8",
         "key": "O curso ensina a base do Django; manter o SUAP exige estudar o SUAP em si.",
@@ -95,7 +95,7 @@ CHAPTERS = [
         "file": "08-adaptacoes-e-erros.md", "slug": "adaptacoes-e-erros", "number": "08",
         "title": "Erros rápidos", "short": "Erros rápidos",
         "kicker": "Consulta rápida quando algo quebra",
-        "summary": "Procure pelo sintoma e ache a causa provável e a correção. Também traz a lista do que foi corrigido em relação ao material do curso.",
+        "summary": "Leia o erro, ache a linha, corrija uma coisa.",
         "scope": "Sintomas, correções e adaptações",
         "time": "consulta rápida", "sections": "seções 9 e 10",
         "key": "Copie o nome exato do erro e procure pelo sintoma.",
@@ -676,9 +676,9 @@ def home_page(intro_text: str) -> str:
 <section class="hero hero-clean">
   <div class="hero-logo">{LOGO}</div>
   <h1>Guia Django</h1>
-  <p class="hero-lead">Curso do IF Goiano no VS Code, <strong>um passo por vez</strong>.</p><p class="hero-linha">Pra concursado novo · noções de Python e HTML · Windows</p>
+  <p class="hero-lead">Aprenda fazendo, <strong>um passo por vez</strong>.</p><p class="hero-linha">Pra concursado novo · noções de Python e HTML · Windows</p>
   <div class="hero-actions">
-    <a class="btn btn-primary" href="capitulos/comecando.html">Começar: Antes de começar {ICONS['arrow']}</a>
+    <a class="btn btn-primary" href="capitulos/comecando.html">Começar {ICONS['arrow']}</a>
     <a class="hero-erros" href="capitulos/adaptacoes-e-erros.html#10-apêndice-de-erros-rápidos">Travou num erro? Ir direto à correção</a>
   </div>
   <p class="sinal-rolagem" aria-hidden="true">↓ capítulos abaixo</p>
@@ -706,7 +706,7 @@ def certificate_page() -> str:
   <h1 data-cert-title>Certificado ainda bloqueado — 0 de 8</h1>
   <p class="cert-previa-selo">PRÉVIA</p><p class="cert-status" data-cert-status>Conclua os 8 capítulos para liberar seu certificado.</p>
   <div class="cert-wrap"><canvas id="certificado" width="2480" height="1754" aria-label="Certificado de conclusão do Guia Django"></canvas></div>
-  <p class="cert-aviso"><strong>Este certificado é do guia. Não substitui o certificado oficial do IFG.</strong></p><p data-cert-comecar><a class="btn btn-primary" href="capitulos/comecando.html">Começar: Antes de começar</a></p>
+  <p class="cert-aviso"><strong>Este certificado é do guia. Não substitui o certificado oficial do IFG.</strong></p><p data-cert-comecar><a class="btn btn-primary" href="capitulos/comecando.html">Começar</a></p>
   <div class="login-actions">
     <button type="button" class="btn btn-primary" data-cert-download disabled>Baixar certificado (PNG)</button>
     <button type="button" class="btn" data-cert-pdf disabled>Baixar em PDF (A4)</button>
