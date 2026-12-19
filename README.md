@@ -178,3 +178,59 @@ instituição (Google Workspace do IFG ou SUAP) e um servidor pequeno
 para validar o retorno e guardar o progresso por usuário. Com esse
 registro e um backend (o próprio Django do guia serve), o botão Entrar
 passa a autenticar de verdade e o progresso sincroniza entre aparelhos.
+
+## Site inteiro, capítulo a capítulo
+
+Site: https://luisrenaato.github.io/django-ifgoiano-guia-concursados/
+
+Home: **Guia Django** — “Aprenda fazendo, um passo por vez.” Botão **Começar**, busca, lista vertical de capítulos com nó modular, progresso e XP salvos no navegador, identificação local (não é login do IFG, sem verificação), tema claro/escuro, certificado do guia ao completar 8/8. Recolher capítulos pela setinha ao lado de Guia Django, sempre visível, abre e fecha a aba no celular.
+
+### 01 · Antes de começar
+Objetivo: Curso de um lado, guia do outro. O conteúdo vale. Use as versões deste guia.
+Pergunta: A tela do curso não bate com a sua. Primeiro passo? Conferir a versão que o guia manda usar. Feedback: Versão diferente muda a tela. Confira antes de mexer.
+Faça sozinho: abrir curso e guia lado a lado, achar um “se der errado” e dizer público e pré-requisitos sem olhar.
+
+### 02 · Preparar o computador
+Objetivo: Instale VS Code, Python 3.12 e Git. Sem (.venv) no terminal, não rode comando nenhum.
+Comandos: `winget install Microsoft.VisualStudioCode`, `winget install Python.Python.3.12`, `winget install Git.Git`, `py -3.12 -m venv .venv`, `.venv\Scripts\Activate.ps1`, `python -m pip install --upgrade pip`, `pip install "Django==5.2.*" pillow`.
+Sem admin: Pediu senha de administrador? Pare e chame o TI/GSOF.
+Pergunta: O terminal não mostra (.venv). Você roda o comando? Não. Ativo a .venv primeiro.
+Faça sozinho: reabrir o VS Code, abrir terminal novo e provar o ambiente ativo sem olhar o passo a passo.
+
+### 03 · Primeira página
+Objetivo: Rota chama, view responde, página aparece.
+Pergunta: Você abriu / e deu página não encontrada. Onde olha primeiro? Na rota em urls.py.
+Faça sozinho: criar uma rota nova, explicar o caminho em voz alta e trocar a resposta sozinho.
+
+### 04 · Templates e Admin
+Objetivo: Template desenha, contexto entrega, Admin cadastra.
+Pergunta: O cabeçalho aparece igual em toda página. Ele mora onde? No base.html, uma vez só.
+Faça sozinho: alterar o cabeçalho uma vez e provar a mudança em duas páginas.
+
+### 05 · Modelos, cadastro e login
+Objetivo: Model guarda, tela mostra, login entra no próximo capítulo.
+Pergunta: A tela de login abre, mas entrar não funciona. Isso é defeito? Não. Login entra no próximo capítulo.
+Faça sozinho: abrir o formulário, alterar um campo seguro, conferir e desfazer o teste.
+
+### 06 · Formulários e listas
+Objetivo: Formulário confere, lista encontra, matrícula confirma.
+Pergunta: O formulário foi enviado com erro. O que a página deve fazer? Voltar com o erro e manter o que foi digitado.
+Faça sozinho: cadastrar, errar de propósito, corrigir e provar mensagem + redirecionamento.
+
+### 07 · Avaliação e SUAP
+Objetivo: Curso ensina, guia traduz, SUAP é o próximo passo.
+PostgreSQL opcional, SQLite padrão. Sem admin: parar, seguir em SQLite e chamar o TI. Senha nunca no código. Checklist de produção: publicar só com TI/GSOF.
+Pergunta: O instalador pediu senha de administrador e você não tem. E agora? Parar, seguir em SQLite e chamar o TI.
+Faça sozinho: juntar 3 evidências do que construiu e dizer o próximo estudo, com motivo.
+
+### 08 · Erros rápidos
+Objetivo: Leia o erro, ache a linha, corrija uma coisa.
+Busca por sintoma, causa e correção. PATH: Modify → Optional Features → Next → Advanced Options → Add Python to environment variables → Install. Sem admin no PostgreSQL: SQLite segue, PostgreSQL espera o TI.
+Pergunta: Deu NoReverseMatch. O que você copia pra buscar ajuda? Só o nome: NoReverseMatch.
+Faça sozinho: provocar um erro, registrar sintoma e causa, desfazer e provar que voltou.
+
+### Todo capítulo
+Faça agora → comando → Resultado esperado → Se der errado. Quiz com gabarito só depois de responder, botão Ver resposta, Faça sozinho concreto, cola falada, XP uma vez por capítulo, concluir só após quiz tentado e Faça sozinho marcado.
+
+### Certificado
+Complete os 8 capítulos para gerar seu certificado do guia. Não substitui o certificado oficial do IFG. Baixar PNG, PDF A4 ou compartilhar, com nome da identificação local e data, sem código de verificação e sem carga horária inventada.
