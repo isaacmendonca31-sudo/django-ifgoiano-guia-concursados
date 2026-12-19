@@ -1,6 +1,6 @@
 ## 7. Avaliação do curso
 
-### 7.1 Critérios de avaliação: nota de 1 a 5
+### Critérios de avaliação: nota de 1 a 5
 
 Para esta avaliação não virar só uma impressão solta:
 
@@ -18,7 +18,7 @@ Assim, você consegue ver de onde cada nota saiu:
 | **Material** | O texto segura uma revisão depois, sem depender só do vídeo? E o código dá para copiar sem quebrar? |
 | **Atualidade** | Quanto do módulo você precisa adaptar — versões, comandos e práticas — para o Django de hoje? |
 
-### 7.2 Notas por módulo e parte
+### Notas por módulo e parte
 
 | Módulo | Pertinência | Clareza | Prática | Material | Atualidade |
 |---|---|---|---|---|---|
@@ -158,7 +158,7 @@ e 4, com erros que quebram ao colar justamente nas partes mais
 importantes. E a atualidade é alta no conteúdo, mas baixa no
 ambiente.
 
-### 7.3 Pontos fortes
+### Pontos fortes
 
 - **A progressão constrói um sistema de verdade.** Do servidor vazio
   ao cadastro completo com matrícula, cada módulo entrega algo
@@ -177,7 +177,7 @@ ambiente.
 - **Os conceitos envelheceram bem.** Fora o ambiente, quase tudo que
   o curso ensina continua igual e válido no Django 5.2 LTS.
 
-### 7.4 Limitações
+### Limitações
 
 - **O ambiente está defasado.** As versões, o sistema operacional e
   o editor do material estão fora de suporte. Se você seguir o
@@ -201,7 +201,7 @@ ambiente.
   publicação em produção, nem de ler e manter um sistema grande que
   já existe — que é o trabalho de verdade sobre o SUAP.
 
-### 7.5 Quem deve fazer o curso — e quem não deve
+### Quem deve fazer o curso — e quem não deve
 
 - **Quem já programa e nunca fez web com Django:** é o perfil ideal.
   Aproveita a progressão inteira e sai com o mapa completo de um
@@ -216,7 +216,7 @@ ambiente.
   Antes, você precisa de uma base de Python e de HTML. Sem ela, o
   ritmo de código novo por aula não se sustenta.
 
-### 7.6 Veredito
+### Veredito
 
 **Recomendo com ressalvas.**
 
