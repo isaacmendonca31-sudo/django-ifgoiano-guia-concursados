@@ -423,26 +423,48 @@ Troque `troque_isto_pelo_arquivo.py` pelo arquivo real mostrado no `git status`,
 7. Tag: após commit conferido, `git tag estudo-1` e `git tag --list`. Esperado: tag listada.
 Prova final sem exposição: branch, commit pequeno, PR ou simulação, conflito simples resolvido, desfazer seguro explicado e tag — prints sem senha/token/caminho pessoal.
 
-# Checklist de produção — conteúdo executável
+# Checklist de produção — Isto não autoriza publicar
 
-Fronteira: Isto não autoriza publicar. Cola: segredo fora do código, DEBUG desligado, host nomeado, check sem aviso, publicar só com TI.
+Cola: segredo fora do código, DEBUG desligado, host nomeado, check sem aviso, publicar só com TI.
 
 ## ESTUDO
-- `python manage.py check --deploy` — onde: terminal com `(.venv)`, projeto de estudo. Resultado literal esperado: `System check identified no issues (0 silenced).` Se vier aviso, ler o nome do aviso e parar; desfazer: nada foi alterado.
-- runserver fora de produção — onde: não se edita em `settings.py`; runserver é servidor de estudo local. Resultado: você continua estudando local; publicação só com TI/GSOF. Desfazer: Ctrl+C encerra o runserver.
-- TIME_ZONE America/Sao_Paulo — onde: `settings.py`, linha `TIME_ZONE`. Resultado: datas/horas no fuso de Goiânia. Desfazer: voltar a linha anterior no estudo e rodar `check`.
+**check --deploy, a conferência antes de publicar**
+Onde: terminal do VS Code, pasta do projeto, `(.venv)` ativo.
+Comando copiável:
+```powershell
+python manage.py check --deploy
+```
+Resultado literal esperado: `System check identified no issues (0 silenced).`
+Se aparecer aviso: `security.W009` chave fraca, `W018` DEBUG ligado, `W020` ALLOWED_HOSTS vazio. HTTPS/cookies só depois de domínio real, com TI. Desfazer: nada muda, é só conferência. Check limpo não autoriza publicar.
+
+**runserver fora de produção**
+Onde: não se edita em `settings.py`; runserver é servidor de estudo local. Resultado: estudo local continua; publicação só com TI/GSOF. Desfazer: Ctrl+C encerra.
+
+**TIME_ZONE e USE_TZ**
+Onde: `settings.py`. Linhas exatas:
+```python
+TIME_ZONE = "America/Sao_Paulo"
+USE_TZ = True
+```
+Resultado: datas/horas no fuso de Goiânia, guardadas com fuso. Desfazer no estudo: voltar linha anterior e rodar `python manage.py check`.
 
 ## ANTES DE PUBLICAR
-- SECRET_KEY por ambiente, fora do Git — onde: variável `DJANGO_SECRET_KEY` na sessão/cofre, `settings.py` só lê do ambiente. Resultado: nenhum valor no código/Git. Desfazer/vazou: gerar outra pelo passo do capítulo PG/Git e trocar no cofre.
-- DEBUG desligado — onde: ambiente de publicação com TI, nunca no estudo local sem entender. Resultado: erro não mostra bastidor para visitante. Desfazer: só TI volta em ambiente controlado.
-- ALLOWED_HOSTS sem wildcard — onde: `settings.py`/ambiente com TI. Resultado: só host nomeado entra; `*` qualquer endereço é proibido. Desfazer: corrigir o nome com TI.
-- STATIC_ROOT e collectstatic — onde: terminal, com TI antes de publicar. Resultado: CSS/imagens reunidos na pasta gerada. Desfazer: apagar pasta gerada no estudo.
+**SECRET_KEY por ambiente**
+Onde definir: variável `DJANGO_SECRET_KEY` na sessão/cofre; `settings.py` só lê `os.environ["DJANGO_SECRET_KEY"]`. Conferir sem imprimir: rodar `python manage.py check` e ver sem erro; nunca mostrar o valor. Desfazer/vazou: gerar outra, trocar no cofre; sessões antigas podem cair.
+**DEBUG desligado**
+Onde: ambiente de publicação com TI. Conferir sem expor: `check --deploy` sem `W018`. Desfazer limitado ao estudo local; fora dele, ligar DEBUG expõe bastidor.
+**ALLOWED_HOSTS sem wildcard**
+Onde: `settings.py`/ambiente com TI. Resultado: só host nomeado; `*` qualquer endereço proibido. Desfazer: corrigir nome com TI.
+**STATIC_ROOT e collectstatic**
+Onde: terminal com TI. Resultado: CSS/imagens reunidos. Desfazer no estudo: apagar pasta gerada.
 
 ## SÓ TI/GSOF
-- Senha do banco como segredo — onde: cofre da Câmara, nunca código/print/chat. Resultado: concursado não vê nem copia. Desfazer: TI troca a senha.
-- Backup antes de publicar — onde: rotina da TI/GSOF. Resultado: cópia restaurável confirmada pela TI. Desfazer: TI restaura; concursado não apaga backup.
+**Senha do banco como segredo**
+Onde: cofre da Câmara. Resultado: concursado não vê, não copia, não fotografa. Desfazer: TI troca.
+**Backup antes de publicar**
+Onde: rotina TI/GSOF, `pg_dump` datado fora do código. Resultado: cópia restaurável confirmada. `dumpdata` não substitui backup. Desfazer/restaurar: TI.
 
-Detalhe Batedor: avisos possíveis `security.W009` chave fraca, `W018` DEBUG, `W020` ALLOWED_HOSTS vazio; HTTPS/cookies depois de domínio real. Saída limpa não autoriza publicar. Backup PostgreSQL é `pg_dump` datado fora do código, com TI; `dumpdata` não substitui backup.
+Parada sem admin: pediu senha de administrador ou publicação real, para, segue estudo local e chama TI/GSOF com a página aberta.
 
 # Web writing — fecho PostgreSQL/Git (pronto pra aplicar)
 
@@ -500,58 +522,7 @@ Amanhã, sem olhar: onde a senha do banco pode morar, e onde ela nunca pode apar
 
 Isto não autoriza publicar.
 
-## check --deploy — a conferência antes de publicar
-**[Antes de publicar — você]**
-- **O que é:** o Django conferindo as configurações.
-- **Onde:** terminal, na pasta do projeto.
-- **Primeiro ele aponta:** chave fraca, DEBUG ligado, host vazio.
-- **Depois:** HTTPS e cookies, só com domínio real.
-- **Resultado esperado:** `System check identified no issues (0 silenced).`
-- **Check sem aviso é um item do checklist. Não autoriza publicar.**
-- **Desfazer:** nada muda; é só conferência.
-
-## TIME_ZONE — o fuso horário do sistema
-**[Estudo — você]**
-- **O que é:** o relógio que o sistema usa.
-- **Onde:** `settings.py`, o arquivo de configurações.
-- **Resultado esperado:** `America/Sao_Paulo`.
-- **Desfazer:** volta a linha anterior e salva.
-
-## SECRET_KEY — a chave secreta do sistema
-**[Antes de publicar — você]**
-- **O que é:** a chave que protege sessões e senhas.
-- **Onde:** variável de ambiente, fora do código.
-- **Resultado esperado:** nenhuma chave escrita no projeto.
-- **Desfazer:** gera outra; a antiga não volta.
-
-## DEBUG — o modo de mostrar erros
-**[Antes de publicar — você]**
-- **O que é:** ligado, mostra o erro pra qualquer um.
-- **Onde:** variável de ambiente, fora do código.
-- **Resultado esperado:** desligado fora do estudo.
-- **Desfazer:** liga de novo só no seu computador.
-
-## Senha do banco — o segredo do PostgreSQL
-**[Antes de publicar — você]**
-- **O que é:** a senha que abre o banco de dados.
-- **Onde:** variável de ambiente e cofre.
-- **Resultado esperado:** nunca no código nem no Git.
-- **Desfazer:** troca a senha com o TI/GSOF.
-
-## Backup — a cópia de segurança dos dados
-**[Só TI/GSOF]**
-- **O que é:** cópia pra recuperar se algo quebrar.
-- **Onde:** lugar definido pelo TI/GSOF.
-- **Resultado esperado:** cópia feita, restauração testada.
-- **Backup sem restauração testada é promessa.**
-- **Desfazer:** restaurar é com o TI/GSOF.
-
 ## Fecho
 
 > **Cola falada, de novo em voz alta:** banco guarda, Git lembra — senha nunca no código.
 
-## Só pro Construtor — respostas escondidas, nunca visíveis
-
-- Antes de fechar: pela prova do banco ativo do capítulo: sem variáveis DB_* na sessão, é SQLite; com elas, PostgreSQL.
-- Lembre amanhã: na variável de ambiente da sessão e no cofre; nunca no código, no Git, em print ou em arquivo do projeto.
-- Regra: resposta só aparece depois do clique. Nada em título, tooltip ou texto visível.
