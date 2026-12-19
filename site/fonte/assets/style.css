@@ -1046,3 +1046,7 @@ details summary{min-height:52px}
 .login-actions{display:grid;gap:10px}
 .login-actions .btn{width:100%}
 details[open]>summary{margin-bottom:8px}
+
+.cert-wrap{max-height:200px}
+@media(max-width:480px){.top-brand span{display:none}.topbar .search input{font-size:16px}}
+.chapter-body>p:first-of-type{margin-top:8px}
