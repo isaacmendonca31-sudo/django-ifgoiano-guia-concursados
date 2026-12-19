@@ -1071,3 +1071,5 @@ details[open]>summary{margin-bottom:8px}
 html,body,*{scrollbar-width:none!important}html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
 .collapse-btn{position:static!important;margin:8px}
 .collapse-btn{width:40px;height:40px;min-width:40px;padding:0}
+.minigame{transition:transform 140ms cubic-bezier(.22,1,.36,1),opacity 140ms cubic-bezier(.22,1,.36,1)}
+@media(max-width:900px){.detalhes-capitulo{margin:0}.detalhes-capitulo>summary{min-height:44px;padding:8px}}
