@@ -1067,3 +1067,4 @@ details[open]>summary{margin-bottom:8px}
 ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-thumb{background:rgba(47,158,65,.35)}::-webkit-scrollbar-thumb:hover{background:#1E7A34}
 .minigame{box-shadow:0 4px 0 #cfe3d2}
 *{scrollbar-width:none}::-webkit-scrollbar{width:0;height:0}
+@media(min-width:901px){.collapse-btn{position:sticky;top:96px;min-height:44px;border-radius:999px;background:#fff;border:2px solid #cfe3d2;color:#1E7A34;font-weight:700;padding:0 14px}}
