@@ -62,7 +62,7 @@
     const count = chapterIds.filter((id) => done.has(id)).length;
     $$("[data-check-for]").forEach((el) => el.classList.toggle("is-done", done.has(el.dataset.checkFor)));
     $$("[data-progress-label]").forEach((el) => {
-      const de = Number(el.dataset.n || 0);
+      const de = el.dataset.n === undefined ? count : Number(el.dataset.n);
       if (matchMedia("(prefers-reduced-motion: reduce)").matches || document.body.classList.contains("sem-movimento")) { el.textContent = `${count} de ${chapterIds.length} capítulos`; }
       else {
         const t0 = performance.now();
@@ -513,7 +513,7 @@
       const b = ev.target.closest("[data-op]"); if (!b) return;
       const fb = box.querySelector("[data-feedback]");
       if (Number(b.dataset.op) === certa) {
-        b.classList.add("certa");
+        b.classList.add("certa","check-draw");
         if (!xpCheck.has(doneBtn.dataset.doneToggle)) {
           xpCheck.add(doneBtn.dataset.doneToggle);
           store.set("guia-django-checkpoints", [...xpCheck]);
@@ -523,7 +523,7 @@
         }
         fb.textContent = `✓ Isso! ${explica}`;
       } else {
-        b.classList.add("errada");
+        b.classList.remove("shake-once"); void b.offsetWidth; b.classList.add("errada","shake-once");
         fb.textContent = `Ainda não. ${explica} Tenta de novo.`;
       }
     });
@@ -533,13 +533,16 @@
     const dlg = document.createElement("dialog");
     dlg.className = "celebra";
     const prox = document.querySelector(".pager-next");
-    dlg.innerHTML = `<div style="font-size:3rem">★</div><h2>Capítulo concluído!</h2>` +
-      `<p class="xp-ganho">+20 XP</p><p>${done.size} de ${chapterIds.length} capítulos · ${xpTotal()} XP no total</p>` +
+    dlg.innerHTML = `<div class="celebra-estrela">★</div><h2>Capítulo concluído!</h2>` +
+      `<p class="xp-ganho">+<span data-xp-conta>0</span> XP</p><p>${done.size} de ${chapterIds.length} capítulos · ${xpTotal()} XP no total</p>` +
       (prox ? `<a class="btn btn-primary" href="${prox.getAttribute("href")}">Próximo capítulo</a>` : `<a class="btn btn-primary" href="../certificado.html">Ver meu certificado</a>`) +
       ` <button type="button" class="btn" data-fecha>Ficar aqui</button>`;
     document.body.appendChild(dlg);
     dlg.querySelector("[data-fecha]").addEventListener("click", () => dlg.close());
     dlg.showModal();
+    const conta = dlg.querySelector("[data-xp-conta]");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || document.body.classList.contains("sem-movimento")) conta.textContent = "20";
+    else { const t0 = performance.now(); const passo = (a) => { const k = Math.min(1, (a - t0) / 400); conta.textContent = String(Math.round(20 * k)); if (k < 1) requestAnimationFrame(passo); }; requestAnimationFrame(passo); }
   }));
 
   if (sessionStorage.getItem("guia-stagger")) document.body.classList.add("sem-stagger");
