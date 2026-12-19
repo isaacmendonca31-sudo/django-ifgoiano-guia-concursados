@@ -424,60 +424,29 @@ Troque `troque_isto_pelo_arquivo.py` pelo arquivo real mostrado no `git status`,
 Prova final sem exposição: branch, commit pequeno, PR ou simulação, conflito simples resolvido, desfazer seguro explicado e tag — prints sem senha/token/caminho pessoal.
 
 ## Julgamento
-Bom o suficiente só com concursado novo executando sem travar e provando sem expor segredo. Sem teste real com admin/TI, “ponte planejada”, não promessa de preparo para PostgreSQL/SUAP.
 
-## Checklist de produção — isto não autoriza publicar
+## Checklist de produção — Isto não autoriza publicar
 
-# Checklist de produção — especificação visual (Designer ✎)
+**Cola:** segredo fora do código, DEBUG desligado, host nomeado, check sem aviso, publicar só com TI.
 
-Referência conferida duas vezes: workspace/designer/site/checklist-producao-320.png
-(texto da fronteira respirava na borda, corrigido). Tokens do
-SITE-ESPEC.md. Verde IFG e D intocados. Conteúdo técnico do Batedor/
-Professor; aqui é a forma em 320 sem admin.
+- **ESTUDO** — `python manage.py check --deploy` sem aviso
+- **ESTUDO** — runserver fora de produção
+- **ANTES DE PUBLICAR** — SECRET_KEY por ambiente, fora do Git
+- **ANTES DE PUBLICAR** — DEBUG desligado
+- **ANTES DE PUBLICAR** — ALLOWED_HOSTS sem wildcard
+- **ESTUDO** — TIME_ZONE America/Sao_Paulo
+- **ANTES DE PUBLICAR** — STATIC_ROOT e collectstatic
+- **SÓ TI/GSOF** — senha do banco como segredo
+- **SÓ TI/GSOF** — backup antes de publicar
 
-## Fronteira na primeira tela
-- Logo abaixo do título, antes de qualquer item: caixa fundo vermelho
-  claríssimo (escuro: vinho), borda 2px --vermelho, raio 14px, padding
-  20px. Título 19px bold "Isto não autoriza publicar" + texto 17px:
-  checklist de estudo, sistema da Câmara só publica com TI/GSOF junto.
-- Cola em marca-texto logo abaixo: "segredo fora do código, DEBUG
-  desligado, host nomeado, check sem aviso, publicar só com TI."
-- Nada de item antes da fronteira; quem lê só a primeira tela já sabe
-  o limite.
+## Fecho PostgreSQL e Git
 
-## Cartões curtos por dono
-- Um item por cartão, raio 14px, padding 16px, respiro 16px entre eles.
-- Selo do dono no topo do cartão, pílula branca 13px bold:
-  ESTUDO (verde-fechado, fundo --suave) · ANTES DE PUBLICAR (âmbar,
-  fundo marca-texto) · SÓ TI/GSOF (vermelho, fundo vermelho claríssimo).
-- Título do item 19px bold em linguagem de gente, uma linha de apoio
-  16px cinza. Ordem: estudo primeiro, antes de publicar depois, só
-  TI/GSOF por último — nunca misturar os três.
-- Termo cru nunca sozinho: traduzido na primeira aparição ou escondido
-  em "Depois, com o TI" recolhível rotulado (WSGI/ASGI, cache, sessão,
-  cookies seguros). Wildcard vira "sem * (qualquer host)".
+**Cola:** banco guarda, Git lembra — senha nunca no código.
 
-## Código longo sem rolagem lateral
-- Comando quebra em linhas visíveis com indentação de continuação,
-  mono 16px, bloco grafite raio 14px padding 16px. Em 320 cabe sem
-  rolagem lateral e sem cortar; no 1280 pode ficar numa linha só.
-- Resultado esperado dentro do bloco como comentário ou caixa --suave
-  abaixo: "sem avisos" é o resultado, não promessa vaga.
-- Copiar só comando seguro exibido, na faixa acima do bloco. Item
-  SÓ TI/GSOF não tem botão de copiar: é para ler e chamar o TI.
-- Segredo nunca aparece: variável definida sem imprimir valor, campo
-  em imagem como pontos.
+**Revisão:** como você prova qual banco está ativo, sem mostrar a senha?
 
-## Marcação "troque isto" nos placeholders Git
-- Placeholder em caixa marca-texto arredondada dentro do bloco de
-  código, texto grafite mono 15px: "Seu Nome Aqui", "seu@email".
-- Linha fixa abaixo do primeiro bloco: "Amarelo = troque pelo seu dado."
-  em verde-fechado bold 15px. Repetir a marca em todo placeholder,
-  nunca só no primeiro.
-- Copiar copia o comando com placeholder visível, nunca dado real de
-  outra pessoa; nome/e-mail de exemplo sempre fictícios.
+**Quiz:** sem administrador, o que você faz? Para, segue em SQLite e chama o TI/GSOF.
 
-## Larguras e temas
-320/390 coluna única margem 16–20px; 1280 coluna máx. 800px, cartões
-na mesma ordem. Claro e escuro pelos tokens, contraste AA, foco
-visível 3px, sem overflow horizontal em nenhuma largura.
+**Faça sozinho:** 1) `git --version` 2) `git status` 3) prove o banco ativo sem expor senha.
+
+**Lembre amanhã:** banco guarda, Git lembra.
