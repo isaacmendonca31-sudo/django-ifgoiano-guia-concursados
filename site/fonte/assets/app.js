@@ -510,7 +510,7 @@
       `<p data-feedback role="status"></p>`;
     doneBtn.closest(".done-card")?.before(box);
     box.addEventListener("click", (ev) => {
-      const b = ev.target.closest("[data-op]"); if (!b) return;
+      const b = ev.target.closest("[data-op]"); if (!b) return; window.__quizTentado = true; document.dispatchEvent(new Event("fecho-mudou"));
       const fb = box.querySelector("[data-feedback]");
       if (Number(b.dataset.op) === certa) {
         b.classList.add("certa","check-draw"); box.querySelectorAll("[data-op]").forEach((o)=>{o.disabled=true; if(o!==b)o.style.opacity=".55";});
@@ -555,4 +555,18 @@ const fecho = document.querySelector(".advance-check");
 if (fecho && !matchMedia("(prefers-reduced-motion: reduce)").matches && !document.body.classList.contains("sem-movimento")) {
   fecho.classList.add("fecho-espera");
   new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { fecho.classList.add("fecho-entra"); ob.disconnect(); } }).observe(fecho);
+}
+
+/* Concluir só após quiz tentado + Faça sozinho marcado */
+const doneBtnGate = document.querySelector("[data-done-toggle]");
+const facaCheck = document.querySelector("[data-faca-sozinho]");
+if (doneBtnGate && facaCheck && !done.has(doneBtnGate.dataset.doneToggle)) {
+  const syncGate = () => {
+    const ok = window.__quizTentado && facaCheck.checked;
+    doneBtnGate.disabled = !ok;
+    doneBtnGate.title = ok ? "" : "Tente o quiz e marque o Faça sozinho para concluir";
+  };
+  facaCheck.addEventListener("change", syncGate);
+  document.addEventListener("fecho-mudou", syncGate);
+  syncGate();
 }
