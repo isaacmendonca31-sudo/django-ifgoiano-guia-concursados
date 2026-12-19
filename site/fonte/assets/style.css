@@ -1036,3 +1036,13 @@ html[data-theme="dark"] .aviso-ti-compacto{background:#2a2a18;color:#f5eeda}
 :focus-visible{outline:3px solid #1e7a34;outline-offset:2px}
 details summary{min-height:52px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.login-btn,[data-theme-toggle],.collapse-btn{display:none!important}
+.topbar{display:flex;align-items:center;gap:8px;min-height:56px;flex-wrap:nowrap}
+.topbar .search{flex:1;min-width:0;display:flex}
+.topbar .search input{min-width:0;width:100%}
+.cert-status{display:none}
+.cert-wrap{max-height:240px}
+.login-actions{display:grid;gap:10px}
+.login-actions .btn{width:100%}
+details[open]>summary{margin-bottom:8px}
