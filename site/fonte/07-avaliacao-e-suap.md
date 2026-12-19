@@ -428,7 +428,7 @@ Prova final sem exposição: branch, commit pequeno, PR ou simulação, conflito
 **Cola:** segredo fora do código, DEBUG desligado, host nomeado, check sem aviso, publicar só com TI.
 
 - **ESTUDO** — `python manage.py check --deploy` sem aviso
-- **ESTUDO** — runserver (servidor de estudo) fora de produção — onde editar: settings.py; resultado: site só com TI; desfazer: voltar DEBUG no estudo
+- **ESTUDO** — runserver (servidor de estudo) fora de produção — não se edita em settings.py; resultado: publicação só com TI; desfazer: seguir estudando local
 - **ESTUDO** — TIME_ZONE America/Sao_Paulo
 - **ANTES DE PUBLICAR** — SECRET_KEY por ambiente, fora do Git
 - **ANTES DE PUBLICAR** — DEBUG desligado
@@ -443,7 +443,7 @@ Prova final sem exposição: branch, commit pequeno, PR ou simulação, conflito
 
 **Revisão:** como você prova qual banco está ativo, sem mostrar a senha?
 
-**Ver resposta** (tente antes de ler): connection.vendor, NAME e HOST — nunca a senha.
+**Ver resposta:** tente antes, resposta no fecho do capítulo.
 
 **Quiz:** sem administrador, o que você faz?
 
@@ -453,10 +453,10 @@ Prova final sem exposição: branch, commit pequeno, PR ou simulação, conflito
 
 Feedback: tente uma opção antes de ver a resposta abaixo.
 
-**Ver resposta** (tente antes de ler): Para, segue em SQLite e chama o TI/GSOF.
+**Ver resposta:** tente antes, resposta no fecho do capítulo.
 
 **Faça sozinho:** 1) `git --version` 2) `git status` 3) prove o banco ativo sem expor senha.
 
 **Lembre amanhã:** o que o banco faz e o que o Git faz?
 
-**Ver resposta** (tente antes de ler): Banco guarda, Git lembra.
+**Ver resposta:** tente antes, resposta no fecho do capítulo.

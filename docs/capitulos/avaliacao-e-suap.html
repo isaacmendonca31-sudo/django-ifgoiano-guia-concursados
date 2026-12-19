@@ -280,7 +280,7 @@ git log --oneline -1</code></pre></figure>
 <p><strong>Cola:</strong> segredo fora do código, DEBUG desligado, host nomeado, check sem aviso, publicar só com TI.</p>
 <ul>
 <li><strong>ESTUDO</strong> — <code>python manage.py check --deploy</code> sem aviso</li>
-<li><strong>ESTUDO</strong> — runserver (servidor de estudo) fora de produção — onde editar: settings.py; resultado: site só com TI; desfazer: voltar DEBUG no estudo</li>
+<li><strong>ESTUDO</strong> — runserver (servidor de estudo) fora de produção — não se edita em settings.py; resultado: publicação só com TI; desfazer: seguir estudando local</li>
 <li><strong>ESTUDO</strong> — TIME_ZONE America/Sao_Paulo</li>
 <li><strong>ANTES DE PUBLICAR</strong> — SECRET_KEY por ambiente, fora do Git</li>
 <li><strong>ANTES DE PUBLICAR</strong> — DEBUG desligado</li>
@@ -292,7 +292,7 @@ git log --oneline -1</code></pre></figure>
 <h2 id="fecho-postgresql-e-git"><a class="anchor" href="#fecho-postgresql-e-git" aria-label="Link direto para esta seção">#</a>Fecho PostgreSQL e Git</h2>
 <p><strong>Cola:</strong> banco guarda, Git lembra — senha nunca no código.</p>
 <p><strong>Revisão:</strong> como você prova qual banco está ativo, sem mostrar a senha?</p>
-<p><strong>Ver resposta</strong> (tente antes de ler): connection.vendor, NAME e HOST — nunca a senha.</p>
+<p><strong>Ver resposta:</strong> tente antes, resposta no fecho do capítulo.</p>
 <p><strong>Quiz:</strong> sem administrador, o que você faz?</p>
 <ul>
 <li>A) Baixa um PostgreSQL portable qualquer</li>
@@ -300,10 +300,10 @@ git log --oneline -1</code></pre></figure>
 <li>C) Tenta adivinhar a senha</li>
 </ul>
 <p>Feedback: tente uma opção antes de ver a resposta abaixo.</p>
-<p><strong>Ver resposta</strong> (tente antes de ler): Para, segue em SQLite e chama o TI/GSOF.</p>
+<p><strong>Ver resposta:</strong> tente antes, resposta no fecho do capítulo.</p>
 <p><strong>Faça sozinho:</strong> 1) <code>git --version</code> 2) <code>git status</code> 3) prove o banco ativo sem expor senha.</p>
 <p><strong>Lembre amanhã:</strong> o que o banco faz e o que o Git faz?</p>
-<p><strong>Ver resposta</strong> (tente antes de ler): Banco guarda, Git lembra.</p>
+<p><strong>Ver resposta:</strong> tente antes, resposta no fecho do capítulo.</p>
       <aside class="advance-check">
         <p class="cola-falada"><strong>Cola falada, de novo:</strong> O curso ensina a base do Django; manter o SUAP exige estudar o SUAP em si.</p>
         <p><strong>Exercício mínimo:</strong> feche o guia e refaça o último passo sozinho, explicando em voz alta o que cada parte faz. Travou? Volte um passo — é assim que fixa pra trabalhar na Câmara sem depender de ninguém.</p>
@@ -344,7 +344,7 @@ git log --oneline -1</code></pre></figure>
     <p class="login-note"><strong>Não é login do IFG</strong> e não há verificação: é só para deixar seu progresso salvo neste navegador. Em computador compartilhado, saia e apague seus dados ao terminar.</p>
     <label>Nome<input name="nome" autocomplete="name" placeholder="Seu nome" required></label>
     <label>E-mail do IFG<input name="email" type="email" autocomplete="email" placeholder="seu.nome@ifgoiano.edu.br" required></label>
-    <div class="login-actions">
+    <p class="cert-aviso"><strong>Não é certificado oficial do IF Goiano.</strong></p><div class="login-actions">
       <p class="login-error" data-login-error role="alert" hidden></p>
       <button type="submit" class="btn btn-primary login-submit">Salvar meu progresso</button>
       <button type="button" class="btn" data-close-login>Cancelar</button>
