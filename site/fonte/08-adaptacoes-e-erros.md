@@ -147,3 +147,26 @@ widget de data que não existe; rótulos de nome e sobrenome trocados;
 mensagem de senhas diferentes com texto de campo vazio; nomes de app
 e de campo trocados no meio do texto; e endereço local escrito com
 `https`, que não abre.
+
+## `python` não é reconhecido ou abre a Microsoft Store
+
+**Causa:** o Python ficou fora do PATH — a lista de pastas onde o Windows procura programas pelo nome.
+
+**Correção, sem reinstalar:**
+
+1. Fecha o VS Code.
+2. Abre **Configurações → Aplicativos → Aplicativos instalados**, acha a entrada **Python 3.12** e clica nos três pontos → **Desinstalar/Alterar**. Calma: isso **não desinstala** — abre a tela de manutenção. Ou abre o instalador do Python 3.12 de novo.
+3. Na tela de manutenção, clica em **Modify**.
+4. Em **Optional Features**, confere o **Python Launcher** marcado. Clica em **Next**.
+5. Em **Advanced Options**, marca **Add Python to environment variables**.
+6. Antes de confirmar: instalação só pro seu usuário não deve pedir senha de administrador. Se pedir e você não tiver, **para e chama o TI/GSOF**.
+7. Clica em **Install** pra confirmar a alteração.
+8. Reabre o VS Code, abre um **terminal novo** (menu Terminal → Novo Terminal) e testa: `python --version`
+
+**Resultado esperado:** `Python 3.12.x`.
+
+> A caixinha **Add python.exe to PATH** só existe na primeira tela da instalação nova. No **Modify** ela não aparece igual — não procura ela lá. Não adianta só repetir o comando.
+
+**Cola falada:** fora do PATH, Modify resolve — Optional Features, Next, Advanced Options.
+
+[Voltar pra etapa: Preparar o computador](https://luisrenaato.github.io/django-ifgoiano-guia-concursados/capitulos/ambiente.html)
