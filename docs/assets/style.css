@@ -1144,3 +1144,11 @@ a{color:var(--verde-fechado)}html[data-theme="dark"] a{color:#4CC263}
 html[data-theme="dark"] .copy-btn{background:#2F9E41;color:#fff;border-color:#4CC263}
 @media(max-width:640px){.codeblock code{font-size:13px}.codeblock pre{padding:12px}}
 @media(max-width:480px){.chapter-head h1{font-size:24px}.antes-instalar{font-size:13px}.prose p{margin:4px 0}.codeblock{margin:8px 0}}
+/* motivo modular do D */
+.row-number{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#2F9E41;color:#fff;font-weight:800;position:relative}
+.row-number::after{content:"";position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:50%;background:#CD191E}
+.minigame{position:relative;background-image:radial-gradient(circle at 14px 14px,rgba(47,158,65,.18) 5px,transparent 6px);background-size:28px 28px}
+.reading-progress span{background:repeating-linear-gradient(90deg,#2F9E41 0 14px,transparent 14px 18px)}
+.chapter-row{transition:transform 180ms cubic-bezier(.22,1,.36,1)}
+.chapter-row:hover{transform:translateX(4px)}
+@media(prefers-reduced-motion:reduce){.chapter-row{transition:none}.chapter-row:hover{transform:none}}
