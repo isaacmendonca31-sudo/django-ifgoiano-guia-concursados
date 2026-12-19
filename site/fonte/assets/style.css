@@ -1109,3 +1109,12 @@ html[data-theme="dark"] .collapse-btn{background:#1A221C;color:#7BD88F}
 body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:36px;pointer-events:none;background:linear-gradient(transparent,var(--fundo,#fff));z-index:60}
 html[data-theme="dark"] body::after{background:linear-gradient(transparent,#111711)}
 @media(max-width:400px){.collapse-btn{max-width:94px;white-space:normal;line-height:1.05;text-align:left}}
+@media(max-width:640px){
+ .menu-btn{display:none!important}
+ .top-brand{display:flex!important;gap:6px}.top-brand .logo-mark{width:28px;height:28px}
+ .top-brand span{display:block!important;font-size:15px;white-space:nowrap}
+ .collapse-btn{font-size:14px;padding:0 10px!important}
+ .topbar .search{flex:0 0 44px}.topbar .search input{padding-left:28px}
+ .topbar:has(.search:focus-within) .top-brand span{display:none!important}
+ .topbar:has(.search:focus-within) .search{flex:1}
+}
