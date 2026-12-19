@@ -675,7 +675,7 @@ def home_page(intro_text: str) -> str:
     main = f"""
 <section class="hero hero-clean">
   <div class="hero-logo">{LOGO}</div>
-  <h1>Guia Django para concursados</h1>
+  <h1>Guia Django</h1>
   <p class="hero-lead">Curso do IF Goiano no VS Code, <strong>um passo por vez</strong>.</p><p class="hero-linha">Pra concursado novo · noções de Python e HTML · Windows</p>
   <div class="hero-actions">
     <a class="btn btn-primary" href="capitulos/comecando.html">Começar: Antes de começar {ICONS['arrow']}</a>
@@ -696,7 +696,7 @@ def home_page(intro_text: str) -> str:
 </details>
   <p class="home-note">Guia independente, sem vínculo oficial com o IF Goiano. Curso oficial na <a href="{CURSO}" target="_blank" rel="noopener noreferrer">plataforma do IF Goiano</a>.</p>
 </section>"""
-    return shell(title="Guia Django para concursados · IF Goiano no VS Code",
+    return shell(title="Guia Django · IF Goiano no VS Code",
                  description="Guia de estudo para acompanhar o curso de Django do IF Goiano no Windows 11 com VS Code e Django 5.2 LTS: passo a passo, resultado esperado e erros rápidos.",
                  prefix="", current=None, main=main, body_class="home-page")
 
@@ -715,7 +715,7 @@ def certificate_page() -> str:
   </div>
   <p class="login-note">Complete os 8 capítulos para gerar seu certificado do guia.</p>
 </section>"""
-    return shell(title="Certificado · Guia Django", description="Certificado de conclusão do Guia Django para concursados.",
+    return shell(title="Certificado · Guia Django", description="Certificado de conclusão do Guia Django.",
                  prefix="", current=None, main=main, body_class="cert-body")
 
 
