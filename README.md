@@ -7,6 +7,71 @@ Proposta original de Mauro Soares de Lima (Edital 16/2021). Professores no
 Moodle: Douglas de França Alves, Frederico do Carmo Leite e Dorgival
 Fidellis de Souza. Material, vídeos e atividades são do curso oficial.
 
+### O que o curso do IFG ensina, módulo a módulo
+
+**Módulo 1 — Introdução e primeira aplicação.** O que é Django, como um
+projeto nasce, servidor de desenvolvimento no ar e a primeira resposta na
+tela. É a base de tudo: sem projeto rodando, nada depois encaixa.
+
+**Módulo 2 — Apps, rotas e views.** O projeto se divide em apps; a rota
+em `urls.py` chama a view, a view responde. Endereço primeiro: sem rota,
+página não encontrada.
+
+**Módulo 3 — Templates e arquivos estáticos.** A página sai do código
+Python e vira HTML de verdade, com CSS próprio. Template desenha, view
+entrega os dados.
+
+**Parte 4.1 — Herança, partials, contexto e URLs nomeadas.** Cabeçalho e
+rodapé moram no `base.html`, uma vez só; cada página herda. Contexto é o
+pacote de dados que a view entrega ao template. URL nomeada evita endereço
+quebrado quando a rota muda.
+
+**Parte 4.2 — Admin, dados e página de detalhe.** O Admin do Django
+cadastra e edita registros sem você escrever tela. Página de detalhe
+mostra um registro por vez, pelo endereço.
+
+**Parte 4.3 — Admin: colunas, busca, filtros e paginação.** Admin vira
+ferramenta de trabalho: lista com colunas úteis, busca, filtro e páginas
+de resultados.
+
+**Parte 4.4 — App comum, model Aluno e relacionamentos.** Model guarda no
+banco. Aluno ligado ao usuário mostra relacionamento entre tabelas, o
+coração de um sistema acadêmico.
+
+**Parte 4.5 — Model Curso, filtros e mídia (upload).** Curso com foto:
+campo de imagem exige Pillow, arquivo enviado mora em `media/`, filtro
+separa o que aparece na lista.
+
+**Parte 4.6 — Rotas e telas de cadastro, login e dashboard.** As telas
+nascem: cadastro, login e painel. Tela pronta ainda não é login
+funcionando; autenticação vem na 4.8.
+
+**Parte 4.7 — Requisições GET, POST e token CSRF.** GET pede, POST envia.
+O token CSRF prova que o formulário veio da sua página, não de um site
+estranho.
+
+**Parte 4.8 — Autenticação, dashboard, matrícula e desmatrícula.** Login
+de verdade confere usuário e senha no servidor. Aluno entra, vê o painel,
+matricula e desmatricula em curso.
+
+**Parte 4.9 — Busca, mensagens e paginação.** Lista encontra: busca por
+nome, mensagem confirma a ação, paginação divide lista grande.
+
+**Parte 4.10 — Django Forms e validação.** Formulário confere antes de
+salvar: inválido volta com erro e mantém o que foi digitado.
+
+**Parte 4.11 — ModelForms e salvando o cadastro.** Form ligado ao model
+salva direto, com validação do Django. É o cadastro completo, do clique
+ao banco.
+
+**Banco de dados no curso:** PostgreSQL, como no SUAP. No nosso guia o
+padrão de estudo é SQLite, sem servidor de banco, e PostgreSQL entra como
+ponte opcional com parada sem administrador.
+
+**Versões do material original:** antigas para o computador de hoje. O
+conteúdo vale; as versões, não. Nosso guia traduz para Windows 11, VS
+Code, Python 3.12 e Django 5.2 LTS.
+
 ---
 
 # Nosso guia
