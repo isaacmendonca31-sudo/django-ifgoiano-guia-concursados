@@ -1074,3 +1074,4 @@ html,body,*{scrollbar-width:none!important}html::-webkit-scrollbar,body::-webkit
 .minigame{transition:transform 140ms cubic-bezier(.22,1,.36,1),opacity 140ms cubic-bezier(.22,1,.36,1)}
 @media(max-width:900px){.detalhes-capitulo{margin:0}.detalhes-capitulo>summary{min-height:44px;padding:8px}}
 .collapse-btn{width:44px;height:44px;min-width:44px}
+.minigame button:active{transform:translateY(2px)}@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}.minigame .erro{color:#CD191E;animation:shake 240ms cubic-bezier(.22,1,.36,1)}.minigame .acerto{color:#1E7A34}
