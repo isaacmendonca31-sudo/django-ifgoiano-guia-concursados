@@ -588,10 +588,10 @@ def chapter_page(ch: dict, text: str, index: int) -> str:
              "avaliacao-e-suap": "Fechar a avaliação e enxergar o trabalho real.",
              "adaptacoes-e-erros": "Achar a correção pelo sintoma exato."}[ch["slug"]]
     idx = CHAPTERS.index(ch)
-    revisao_anterior = (f'<details class="revisao-anterior"><summary><strong>Revisão rápida:</strong> sem olhar, qual era a cola do capítulo anterior? <span class="ver-resposta">Ver resposta</span></summary><p tabindex="-1">{html.escape(CHAPTERS[idx-1]["key"])}</p></details>' if idx else "")
+    revisao_anterior = (f'<details class="revisao-anterior"><summary>Revisão rápida</summary><p>Sem olhar, qual era a cola do capítulo anterior?</p><p tabindex="-1">{html.escape(CHAPTERS[idx-1]["key"])}</p></details>' if idx else "")
     main = f"""
 <article class="chapter">
-  <nav class="breadcrumb" aria-label="Você está aqui"><a href="../index.html">Início</a><span aria-hidden="true">/</span><span>{html.escape(ch['short'])}</span></nav>
+  <nav class="breadcrumb"><a href="../index.html">‹ Capítulos</a></nav>
   <header class="chapter-head">
     <h1>{html.escape(ch['title'])}</h1>
     <p class="objetivo"><strong>Objetivo:</strong> {objetivo_curto} <span class="objetivo-meta">{html.escape(ch['time'])}</span></p>

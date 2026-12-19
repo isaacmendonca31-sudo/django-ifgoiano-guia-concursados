@@ -1018,3 +1018,9 @@ html[data-theme="dark"] .antes-instalar{background:#2a2a18;color:#f5eeda}
 .hero .btn-primary{min-height:56px}
 .antes-comecar{max-width:640px;margin:18px auto;text-align:left}
 @media(max-width:640px){[data-login-open],[data-tema-rotulo]{display:none!important}.topbar{min-height:56px;flex-wrap:nowrap}}
+
+[data-login-open],[data-tema-rotulo]{display:none!important}
+.chapter-row{background:none!important;border-bottom:1px solid var(--borda,#d8e2d8);border-radius:0!important;box-shadow:none!important}
+.row-meta{font-family:inherit!important;color:#5a665e!important;font-size:17px!important;font-weight:400!important}
+html[data-theme="dark"] .row-meta{color:#b9c4ba!important}
+.breadcrumb{margin-bottom:8px}
