@@ -994,3 +994,5 @@ body.sem-movimento .ver-resposta::after{transition:none}
 html[data-theme="dark"] .aviso-ti{background:#2a2a18;color:#f5eeda}
 [data-theme-toggle] [data-tema-rotulo]{font-size:.85rem;margin-left:.35rem}
 @media(max-width:640px){[data-theme-toggle] [data-tema-rotulo]{display:inline}}
+.cert-previa-selo{display:inline-block;background:#1e7a34;color:#fff;font-weight:700;padding:.2rem .6rem;border-radius:999px}
+.btn:disabled{opacity:.75;color:inherit}
