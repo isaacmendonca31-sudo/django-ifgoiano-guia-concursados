@@ -1059,3 +1059,5 @@ details[open]>summary{margin-bottom:8px}
 .buscar-erro input{background:var(--fundo,#fff);color:var(--texto,#111)}
 [data-tema="escuro"] .buscar-erro,[data-tema="escuro"] .buscar-erro input{background:#1A221C;color:#E8F0E9}
 .minigame{border:2px solid #cfe3d2;border-radius:16px;padding:20px;margin:16px 0}.minigame button{min-height:52px;border-radius:12px;padding:10px 16px;margin:6px}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-thumb{background:#2F9E41;border-radius:8px}::-webkit-scrollbar-track{background:transparent}
+@media(min-width:1024px){.sidebar{width:240px}.sidebar.collapsed{width:64px}}
