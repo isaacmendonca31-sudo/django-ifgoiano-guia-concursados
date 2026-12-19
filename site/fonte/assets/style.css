@@ -1002,3 +1002,5 @@ html[data-theme="dark"] .aviso-ti{background:#2a2a18;color:#f5eeda}
 .menu-btn{width:auto;min-height:44px;padding:0 .6rem;display:inline-flex;align-items:center;gap:.35rem}
 .topbar{gap:.5rem;flex-wrap:wrap}
 .cert-actions .btn[disabled],.cert-actions button:disabled{background:#dfe8e0!important;color:#44524a!important}
+.cert-page .btn:disabled{background:#dfe8e0!important;color:#44524a!important;box-shadow:none!important;opacity:1}
+.cert-aviso{font-size:18px;font-weight:700}
