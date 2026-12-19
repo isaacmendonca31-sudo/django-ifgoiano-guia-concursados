@@ -1191,3 +1191,13 @@ html,body{overflow-x:hidden}
 }
 
 body.home-page .collapse-btn{display:none!important}
+/* trilha simples limpa, sem pontilhado */
+.chapter-list::before,.chapter-list::after,.chapter-row::before,.chapter-row::after{content:none!important;display:none!important}
+.chapter-list{border:0!important;background:transparent;display:grid;gap:0}
+.chapter-list li{border:0!important;border-bottom:1px solid var(--linha)!important}
+.chapter-row{display:flex!important;flex-direction:row!important;text-align:left!important;align-items:center;gap:16px;padding:16px 4px;min-height:72px;background:transparent!important}
+.row-number{width:56px!important;height:56px!important;flex:0 0 56px!important;border-radius:16px!important;font-size:18px}
+.row-text{flex:1;min-width:0}
+.row-text strong{font-size:17px;font-weight:800}
+.row-meta{display:block!important;font-size:14px;color:var(--apoio);line-height:1.35;margin-top:2px}
+@media(max-width:640px){.chapter-list{gap:0}.chapter-row{padding:14px 2px}}
