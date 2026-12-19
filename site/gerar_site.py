@@ -595,6 +595,8 @@ def chapter_page(ch: dict, text: str, index: int) -> str:
   <header class="chapter-head">
     <h1>{html.escape(ch['title'])}</h1>
     <p class="objetivo"><strong>Objetivo:</strong> {objetivo_curto} <span class="objetivo-meta">{html.escape(ch['time'])}</span></p>
+    {('<label class="buscar-erro"><span>Buscar erro</span><input type="search" data-buscar-erro placeholder="Buscar erro pelo texto exato"></label>' if ch['slug']=='adaptacoes-e-erros' else '')}
+    {('<p class="antes-instalar"><strong>Antes de instalar:</strong> pediu senha de administrador ou bloqueou? Para, não contorna, e chama o TI/GSOF com esta tela aberta.</p>' if ch['slug']=='ambiente' else '')}
     {revisao_anterior}
     <p class="cola-falada"><strong>Cola falada — repete em voz alta:</strong> {html.escape(ch['key'])}</p>
     <details class="detalhes-capitulo"><summary>Detalhes do capítulo</summary>
@@ -658,8 +660,13 @@ def home_page(intro_text: str) -> str:
   <h1>Guia Django para concursados</h1>
   <p class="hero-lead">Curso do IF Goiano no VS Code, <strong>um passo por vez</strong>.</p>
   <div class="hero-actions">
+    <dl class="hero-orientacao">
+      <div><dt>Pra quem é</dt><dd>concursado novo da Câmara de Goiânia que vai trabalhar com sistemas web</dd></div>
+      <div><dt>Pré-requisito</dt><dd>noções de Python e HTML, computador com Windows</dd></div>
+      <div><dt>Tempo</dt><dd>8 capítulos curtos, no seu ritmo</dd></div>
+      <div><dt>Você constrói</dt><dd>um sistema acadêmico completo em Django, do zero ao cadastro com login</dd></div>
+    </dl>
     <p class="aviso-ti"><strong>No computador da Câmara:</strong> se pedir senha de administrador, chame o TI e mostre esta página — não tente adivinhar a senha.</p>
-    <p class="hero-pra-quem"><strong>Pra quem é:</strong> concursado novo da Câmara de Goiânia que vai trabalhar com sistemas web. <strong>Pré-requisito:</strong> noções de Python e HTML, computador com Windows. <strong>Tempo:</strong> 8 capítulos curtos, no seu ritmo. <strong>Você constrói:</strong> um sistema acadêmico completo em Django, do zero ao cadastro com login.</p>
     <a class="btn btn-primary" href="capitulos/comecando.html">Começar agora {ICONS['arrow']}</a>
     <a class="hero-erros" href="capitulos/adaptacoes-e-erros.html#10-apêndice-de-erros-rápidos">Travou num erro? Ir direto à correção</a>
   </div>
@@ -680,12 +687,12 @@ def certificate_page() -> str:
   <h1 data-cert-title>Certificado ainda bloqueado — 0 de 8</h1>
   <p class="cert-previa-selo">PRÉVIA</p><p class="cert-status" data-cert-status>Conclua os 8 capítulos para liberar seu certificado.</p>
   <div class="cert-wrap"><canvas id="certificado" width="2480" height="1754" aria-label="Certificado de conclusão do Guia Django"></canvas></div>
+  <p class="cert-aviso"><strong>Não é certificado oficial do IF Goiano.</strong></p><p data-cert-comecar><a class="btn btn-primary" href="capitulos/comecando.html">Começar: Antes de começar</a></p>
   <div class="login-actions">
     <button type="button" class="btn btn-primary" data-cert-download disabled>Baixar certificado (PNG)</button>
     <button type="button" class="btn" data-cert-pdf disabled>Baixar em PDF (A4)</button>
     <button type="button" class="btn" data-cert-share disabled>Compartilhar</button>
   </div>
-  <p class="cert-aviso"><strong>Não é certificado oficial do IF Goiano.</strong></p><p><a class="btn btn-primary" href="capitulos/comecando.html">Começar: Antes de começar</a></p>
   <p class="login-note">Certificado do guia de estudo independente, gerado no seu navegador com o nome da sua identificação local. Não é certificado oficial do IF Goiano.</p>
 </section>"""
     return shell(title="Certificado · Guia Django", description="Certificado de conclusão do Guia Django para concursados.",
