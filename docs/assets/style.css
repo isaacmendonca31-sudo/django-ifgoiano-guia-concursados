@@ -1157,3 +1157,4 @@ html[data-theme="dark"] .copy-btn{background:#2F9E41;color:#fff;border-color:#4C
 .collapse-btn [data-collapse-label]{display:none!important}
 .chapter-row{display:flex!important;align-items:center;gap:14px}
 .row-number{display:inline-grid!important;flex:0 0 34px}
+@media(max-width:260px){.top-brand span{display:none!important}}
