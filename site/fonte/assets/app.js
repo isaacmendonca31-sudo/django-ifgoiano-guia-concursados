@@ -513,7 +513,7 @@
       const b = ev.target.closest("[data-op]"); if (!b) return;
       const fb = box.querySelector("[data-feedback]");
       if (Number(b.dataset.op) === certa) {
-        b.classList.add("certa","check-draw");
+        b.classList.add("certa","check-draw"); box.querySelectorAll("[data-op]").forEach((o)=>{o.disabled=true; if(o!==b)o.style.opacity=".55";});
         if (!xpCheck.has(doneBtn.dataset.doneToggle)) {
           xpCheck.add(doneBtn.dataset.doneToggle);
           store.set("guia-django-checkpoints", [...xpCheck]);
@@ -549,3 +549,10 @@
   else sessionStorage.setItem("guia-stagger", "1");
 
 document.querySelector("[data-cert-pdf]")?.addEventListener("click", () => window.print());
+
+/* Fecho entrando uma vez (Animador) */
+const fecho = document.querySelector(".advance-check");
+if (fecho && !matchMedia("(prefers-reduced-motion: reduce)").matches && !document.body.classList.contains("sem-movimento")) {
+  fecho.classList.add("fecho-espera");
+  new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { fecho.classList.add("fecho-entra"); ob.disconnect(); } }).observe(fecho);
+}

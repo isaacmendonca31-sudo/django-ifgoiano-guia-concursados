@@ -971,3 +971,14 @@ body.sem-movimento .collapse-btn,body.sem-movimento .menu-btn svg{transition:non
 .btn:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
 .revisao-anterior{color:inherit}
 html[data-theme="dark"] .revisao-anterior{background:#1d2a20;color:#e8f2e9}
+.revisao-anterior summary{cursor:pointer}
+.ver-resposta{color:#1e7a34;font-weight:700;text-decoration:underline}
+.revisao-anterior[open] p{animation:revela 180ms cubic-bezier(.22,1,.36,1)}
+@keyframes revela{from{opacity:0;transform:translateY(6px)}}
+.checkpoint [data-op]{transition:opacity 140ms cubic-bezier(.22,1,.36,1),transform 90ms cubic-bezier(.22,1,.36,1)}
+.checkpoint [data-op]:active{transform:translateY(2px)}
+.fecho-espera{opacity:0}
+.fecho-entra{opacity:1;transition:opacity 200ms cubic-bezier(.22,1,.36,1)}
+@media (prefers-reduced-motion:reduce){.revisao-anterior[open] p{animation:none}.fecho-espera{opacity:1}}
+body.sem-movimento .revisao-anterior[open] p{animation:none}
+body.sem-movimento .fecho-espera{opacity:1}
