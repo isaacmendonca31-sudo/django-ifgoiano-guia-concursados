@@ -9,8 +9,8 @@ você faz na mão, e cada passo mostra o comando e o resultado.
 
 | Ferramenta | Versão recomendada | Para quê |
 |---|---|---|
-| Python | **3.12 (64 bits)** — é o padrão deste guia e dos vídeos; use esta versão | Linguagem do curso |
 | VS Code | Última | Editor (substitui o PyCharm Edu do curso) |
+| Python | **3.12 (64 bits)** — é o padrão deste guia e dos vídeos; use esta versão | Linguagem do curso |
 | Git | Última | Versionamento (opcional, recomendado) |
 | PostgreSQL | 16 ou 17, com pgAdmin 4 | **Opcional.** Só para a subseção 4.11; o padrão deste guia é SQLite (seção 4.10) |
 

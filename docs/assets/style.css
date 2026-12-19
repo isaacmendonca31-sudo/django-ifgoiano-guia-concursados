@@ -1073,3 +1073,4 @@ html,body,*{scrollbar-width:none!important}html::-webkit-scrollbar,body::-webkit
 .collapse-btn{width:40px;height:40px;min-width:40px;padding:0}
 .minigame{transition:transform 140ms cubic-bezier(.22,1,.36,1),opacity 140ms cubic-bezier(.22,1,.36,1)}
 @media(max-width:900px){.detalhes-capitulo{margin:0}.detalhes-capitulo>summary{min-height:44px;padding:8px}}
+.collapse-btn{width:44px;height:44px;min-width:44px}
