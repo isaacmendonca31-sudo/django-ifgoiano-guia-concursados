@@ -1050,3 +1050,5 @@ details[open]>summary{margin-bottom:8px}
 .cert-wrap{max-height:200px}
 @media(max-width:480px){.top-brand span{display:none}.topbar .search input{font-size:16px}}
 .chapter-body>p:first-of-type{margin-top:8px}
+
+@media(max-width:480px){.main{padding-top:12px}h1{font-size:28px;line-height:1.15;margin:8px 0}.objetivo{margin:6px 0}details{margin:8px 0}.antes-instalar{padding:12px 14px;margin:10px 0}}
