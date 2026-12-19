@@ -1,11 +1,12 @@
 ## 10. Erros rápidos: sintoma, causa e correção
 
+
 Aqui você encontra o sintoma, a causa mais provável e a correção.
 Para o passo completo, volte à etapa indicada.
 
 | Sintoma | Causa provável | Correção |
 |---|---|---|
-| `python` abre a Microsoft Store ou "não é reconhecido" | Python fora do PATH | Reinstalar marcando "Add python.exe to PATH" e reabrir o VS Code (4.1) |
+| `python` abre a Microsoft Store ou "não é reconhecido" | Python fora do PATH | Modify → Optional Features → Next → Advanced Options → Add Python to environment variables, reabrir o VS Code |
 | Erro de ExecutionPolicy ao ativar o `.venv` | PowerShell bloqueou o script | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` uma vez (4.5) |
 | Sem `(.venv)` no terminal | Ambiente não ativado neste terminal | `.venv\Scripts\Activate.ps1` antes de qualquer comando (4.7) |
 | `ModuleNotFoundError: No module named 'distutils'` ao instalar o Django do material | Django 3.2 não roda no Python atual | Instalar `Django==5.2.*` (4.6) |
@@ -59,7 +60,7 @@ o que você deve fazer.
 | Tema | Material | Referência |
 |---|---|---|
 | Sistema e editor | Ubuntu 18.04 e PyCharm Edu | Windows 11 e VS Code, com extensões Python, Pylance e Django |
-| Versões | Python 3.9.7, Django 3.2.7, PostgreSQL 13, todos fora de suporte | Python 3.12 ou 3.13, Django 5.2 LTS, PostgreSQL 16 ou 17 quando usado |
+| Versões | Python 3.9.7, Django 3.2.7, PostgreSQL 13, todos fora de suporte | Python 3.12, Django 5.2 LTS, PostgreSQL 16 ou 17 quando usado |
 | Driver de PostgreSQL | `psycopg2` | `psycopg[binary]`, o driver atual |
 | Comandos | Linux: `python3`, `source venv/bin/activate`, `sudo apt-get` | PowerShell: `python`, `.venv\Scripts\Activate.ps1`, instaladores do Windows |
 | Ambiente virtual | Supõe que o editor já criou | `.venv` criado por você, ativado a cada sessão, com liberação da ExecutionPolicy quando precisa |
@@ -147,3 +148,43 @@ widget de data que não existe; rótulos de nome e sobrenome trocados;
 mensagem de senhas diferentes com texto de campo vazio; nomes de app
 e de campo trocados no meio do texto; e endereço local escrito com
 `https`, que não abre.
+
+## `python` não é reconhecido ou abre a Microsoft Store
+
+**Causa:** o Python ficou fora do PATH — a lista de pastas onde o Windows procura programas pelo nome.
+
+**Correção, sem reinstalar:**
+
+1. Fecha o VS Code.
+2. Abre **Configurações → Aplicativos → Aplicativos instalados**, acha a entrada **Python 3.12** e clica nos três pontos → **Desinstalar/Alterar**. Calma: isso **não desinstala** — abre a tela de manutenção. Ou abre o instalador do Python 3.12 de novo.
+3. Na tela de manutenção, clica em **Modify**.
+4. Em **Optional Features**, confere o **Python Launcher** marcado. Clica em **Next**.
+5. Em **Advanced Options**, marca **Add Python to environment variables**.
+6. Antes de confirmar: instalação só pro seu usuário não deve pedir senha de administrador. Se pedir e você não tiver, **para e chama o TI/GSOF**.
+7. Clica em **Install** pra confirmar a alteração.
+8. Reabre o VS Code, abre um **terminal novo** (menu Terminal → Novo Terminal) e testa: `python --version`
+
+**Resultado esperado:** `Python 3.12.x`.
+
+> A caixinha **Add python.exe to PATH** só existe na primeira tela da instalação nova. No **Modify** ela não aparece igual — não procura ela lá. Não adianta só repetir o comando.
+
+**Cola falada:** fora do PATH, Modify resolve — Optional Features, Next, Advanced Options.
+
+[Voltar pra etapa: Preparar o computador](https://luisrenaato.github.io/django-ifgoiano-guia-concursados/capitulos/ambiente.html)
+
+## PostgreSQL sem administrador: para aqui
+
+**Sintoma:** o instalador do PostgreSQL — o banco de dados do curso e do SUAP — pede senha de administrador e você não tem.
+
+**Causa:** PostgreSQL local precisa de instalação com permissão de administrador. Não existe PostgreSQL portable de iniciante.
+
+**O que fazer:**
+
+1. Para antes de baixar qualquer pacote.
+2. Continua estudando em **SQLite** — o banco em arquivo local que já funciona sem instalar nada.
+3. Chama o **TI/GSOF** mostrando esta página.
+4. Não baixa zip/portable de outro site nem tenta contornar a permissão.
+
+**Resultado esperado:** estudo segue em SQLite, sem travar, até o TI instalar o PostgreSQL com você.
+
+> **Cola falada:** sem admin, SQLite segue — PostgreSQL espera o TI.

@@ -23,7 +23,7 @@
   syncThemeLabel();
   themeBtn?.addEventListener("click", () => {
     const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
+    document.documentElement.dataset.theme = next; document.querySelectorAll("[data-tema-rotulo]").forEach((e)=>{e.textContent = "Tema: " + next;});
     try { localStorage.setItem("guia-django-tema", next); } catch (_) {}
     syncThemeLabel();
   });
@@ -61,7 +61,20 @@
   const renderProgress = () => {
     const count = chapterIds.filter((id) => done.has(id)).length;
     $$("[data-check-for]").forEach((el) => el.classList.toggle("is-done", done.has(el.dataset.checkFor)));
-    $$("[data-progress-label]").forEach((el) => { el.textContent = `${count} de ${chapterIds.length} capítulos`; });
+    $$("[data-progress-label]").forEach((el) => {
+      const de = el.dataset.n === undefined ? count : Number(el.dataset.n);
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches || document.body.classList.contains("sem-movimento")) { el.textContent = `${count} de ${chapterIds.length} capítulos`; }
+      else {
+        const t0 = performance.now();
+        const passo = (agora) => {
+          const k = Math.min(1, (agora - t0) / 400);
+          el.textContent = `${Math.round(de + (count - de) * k)} de ${chapterIds.length} capítulos`;
+          if (k < 1) requestAnimationFrame(passo);
+        };
+        requestAnimationFrame(passo);
+      }
+      el.dataset.n = count;
+    });
     $$("[data-progress-bar]").forEach((bar) => {
       bar.setAttribute("aria-valuenow", String(count));
       const fill = bar.querySelector("span");
@@ -79,8 +92,27 @@
     done.has(id) ? done.delete(id) : done.add(id);
     store.set(DONE_KEY, [...done]);
     renderProgress();
+    if (done.has(id)) {
+      toast(`Capítulo concluído — ${done.size} de ${chapterIds.length}`);
+      btn.classList.add("just-done");
+      $$(`[data-check-for="${id}"]`).forEach((c) => {
+        c.classList.add("just-done");
+        c.addEventListener("animationend", () => c.classList.remove("just-done"), { once: true });
+      });
+      btn.addEventListener("animationend", () => btn.classList.remove("just-done"), { once: true });
+    }
   }));
   renderProgress();
+
+  const semMov = () => matchMedia("(prefers-reduced-motion: reduce)").matches || document.body.classList.contains("sem-movimento");
+  function toast(msg) {
+    let el = document.querySelector(".toast");
+    if (!el) { el = document.createElement("div"); el.className = "toast"; el.setAttribute("role", "status"); document.body.appendChild(el); }
+    el.textContent = msg;
+    requestAnimationFrame(() => el.classList.add("show"));
+    clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 1800);
+  }
+  window.__toast = toast;
 
   /* Copiar código */
   $$("[data-copy]").forEach((btn) => btn.addEventListener("click", async () => {
@@ -93,7 +125,7 @@
         ta.value = code; ta.style.position = "fixed"; ta.style.opacity = "0";
         document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
       }
-      btn.textContent = "Copiado ✓";
+      btn.textContent = "Copiado ✓"; window.__toast?.("Código copiado");
     } catch (_) { btn.textContent = "Não consegui copiar"; }
     btn.classList.add("is-copied");
     setTimeout(() => { btn.textContent = original; btn.classList.remove("is-copied"); }, 1800);
@@ -220,7 +252,12 @@
     if (progress) progress.style.transform = `scaleX(${pct / 100})`;
     toTop?.classList.toggle("is-visible", window.scrollY > 700);
   };
-  window.addEventListener("scroll", onScroll, { passive: true });
+  let scrollTick = false;
+  window.addEventListener("scroll", () => {
+    if (scrollTick) return;
+    scrollTick = true;
+    requestAnimationFrame(() => { onScroll(); scrollTick = false; });
+  }, { passive: true });
   onScroll();
   toTop?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
 
@@ -243,7 +280,7 @@
     document.body.classList.toggle("sidebar-collapsed", collapsed);
     collapseBtn?.setAttribute("aria-pressed", String(collapsed));
     collapseBtn?.setAttribute("aria-label", collapsed ? "Mostrar barra lateral" : "Minimizar barra lateral");
-    if (collapseBtn) collapseBtn.textContent = collapsed ? "⇥" : "⇤";
+    collapseBtn?.classList.toggle("girado", collapsed);
   };
   collapseBtn?.addEventListener("click", () => {
     store.set("guia-django-sidebar", !(store.get("guia-django-sidebar", false) === true));
@@ -272,7 +309,7 @@
     const email = loginForm.email.value.trim().toLowerCase().slice(0, 120);
     if (!nome || !/^[a-z0-9._%+-]+@([a-z0-9-]+\.)*ifgoiano\.edu\.br$/.test(email)) {
       const err = $("[data-login-error]");
-      if (err) { err.textContent = "Use seu e-mail institucional do IFG (@ifgoiano.edu.br)."; err.hidden = false; }
+      if (err) { loginDialog?.classList.remove("shake"); void loginDialog?.offsetWidth; loginDialog?.classList.add("shake"); err.textContent = "Use seu e-mail institucional do IFG (@ifgoiano.edu.br)."; err.hidden = false; }
       return;
     }
     const key = `guia-django-concluidos:${email}`;
@@ -329,70 +366,89 @@
     const complete = chapterIds.every((id) => done.has(id));
     const p = store.get("guia-django-perfil", null);
     const nome = p?.nome || "Seu nome";
-    const status = $("[data-cert-status]");
+    const status = $("[data-cert-status]"); const titulo=$("[data-cert-title]"); if(titulo) titulo.textContent=complete?"Certificado liberado":`Certificado ainda bloqueado — ${done.size} de 8`; const selo=$(".cert-previa-selo"); if(selo) selo.style.display=complete?"none":""; const com=$("[data-cert-comecar]"); if(com) com.style.display=complete?"none":"";
     if (status) status.textContent = complete
       ? `Parabéns, ${nome.split(" ")[0]}! Você concluiu os 8 capítulos.`
-      : `Faltam ${chapterIds.filter((id) => !done.has(id)).length} capítulo(s). Conclua todos para liberar o certificado com seu nome.`;
+      : `Certificado ainda bloqueado — ${done.size} de 8. Faltam ${chapterIds.filter((id) => !done.has(id)).length} capítulo(s).`;
     const ctx = certCanvas.getContext("2d");
     const W = 1600, H = 1131;
-    // Certificado profissional: faixa lateral sólida com cubos como textura da logo
-    ctx.fillStyle = "#fdfdfb"; ctx.fillRect(0, 0, W, H);
-    const band = ctx.createLinearGradient(0, 0, 0, H);
-    band.addColorStop(0, "#14532d"); band.addColorStop(1, "#1e7a34");
-    ctx.fillStyle = band; ctx.fillRect(0, 0, 300, H);
-    // cubos da logo como textura discreta na faixa (não furos de caderno)
-    for (let r = 0; r < 14; r++) for (let c = 0; c < 4; c++) {
-      const a = 0.05 + ((r * 4 + c) % 5) * 0.035;
-      ctx.fillStyle = `rgba(255,255,255,${a})`;
-      ctx.beginPath(); ctx.roundRect(28 + c * 66, 300 + r * 60, 46, 46, 10); ctx.fill();
+    // Certificado — especificação acabada do Designer, aplicada fielmente
+    const W2 = 2480, H2 = 1754;
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W2, H2);
+    ctx.fillStyle = "#1e7a34"; ctx.fillRect(0, 0, 560, H2);
+    ctx.fillStyle = "#ffffff"; ctx.textAlign = "left"; ctx.font = "700 40px 'Segoe UI', sans-serif";
+    ctx.fillText("PERCURSO", 70, 150); ctx.fillText(complete ? "CONCLUÍDO" : "EM ANDAMENTO", 70, 205);
+    ctx.fillRect(70, 240, 100, 10);
+    const percurso = ["Antes de começar","Preparar o computador","Primeira página","Templates e Admin","Modelos, cadastro e login","Formulários e listas","Avaliação e SUAP","Erros rápidos"];
+    ctx.textAlign = "center";
+    for (let i = 0; i < 8; i++) {
+      const y = 320 + i * 168;
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath(); ctx.roundRect(70, y, 90, 90, 20); ctx.fill();
+      ctx.fillStyle = "#1e7a34"; ctx.font = "700 34px 'Segoe UI', sans-serif";
+      ctx.fillText(String(i + 1).padStart(2, "0"), 115, y + 58);
+      ctx.fillStyle = "#ffffff"; ctx.font = "700 36px 'Segoe UI', sans-serif"; ctx.textAlign = "left";
+      const palavras = percurso[i].split(" "); let linha = "", linhas = [];
+      palavras.forEach((w) => { if (ctx.measureText(linha + " " + w).width > 335 && linha) { linhas.push(linha); linha = w; } else linha = linha ? linha + " " + w : w; });
+      linhas.push(linha);
+      linhas.slice(0, 2).forEach((l, k) => ctx.fillText(l, 195, y + (linhas.length > 1 ? 40 + k * 42 : 58)));
+      ctx.textAlign = "center";
     }
-    ctx.fillStyle = "#c9a227"; ctx.fillRect(300, 0, 6, H);
-    // D modular branco no topo da faixa
-    const mx = 78, my = 84, m = 44, g = 10;
+    ctx.strokeStyle = "#c4d8c8"; ctx.lineWidth = 3;
+    ctx.strokeRect(652, 92, 2340 - 652, 1662 - 92);
+    // lockup: D modular aprovado 128x128
+    const mx = 760, my = 190, m = 30, g = 8;
+    ctx.fillStyle = "#2f9e41";
+    ctx.beginPath(); ctx.roundRect(mx, my, 128, 128, 28); ctx.fill();
     ctx.fillStyle = "#ffffff";
     [[0,0],[1,0],[0,1],[2,1],[0,2],[1,2],[2,2]].forEach(([c, r]) => {
-      ctx.beginPath(); ctx.roundRect(mx + c * (m + g), my + r * (m + g), m, m, 9); ctx.fill();
+      ctx.beginPath(); ctx.roundRect(mx + 14 + c * (m + g), my + 14 + r * (m + g), m, m, 8); ctx.fill();
     });
     ctx.fillStyle = "#cd191e";
-    ctx.beginPath(); ctx.arc(mx + 2 * (m + g) + m / 2, my + m / 2, 21, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "rgba(255,255,255,.92)"; ctx.textAlign = "left";
-    ctx.font = "700 27px 'Segoe UI', sans-serif";
-    ctx.fillText("GUIA DJANGO", 78, 292);
-    ctx.font = "400 23px 'Segoe UI', sans-serif"; ctx.fillStyle = "rgba(255,255,255,.72)";
-    ctx.fillText("para concursados", 78, 328);
-    // conteúdo alinhado à esquerda, respiro de documento oficial
-    const X = 430;
-    ctx.fillStyle = "#1e7a34"; ctx.font = "700 30px 'Segoe UI', sans-serif";
-    ctx.fillText("CERTIFICADO DE CONCLUSÃO", X, 210);
-    ctx.fillStyle = "#c9a227"; ctx.fillRect(X, 238, 120, 5);
-    ctx.fillStyle = "#5a665e"; ctx.font = "400 34px 'Segoe UI', sans-serif";
-    ctx.fillText("Certificamos que", X, 340);
-    ctx.fillStyle = complete ? "#16241a" : "#9aa79d";
-    ctx.font = "700 78px Georgia, 'Times New Roman', serif";
-    ctx.fillText(complete ? nome : "— conclua o guia —", X, 448);
-    ctx.fillStyle = "#3d4740"; ctx.font = "400 35px 'Segoe UI', sans-serif";
-    ctx.fillText("concluiu os 8 capítulos do guia de estudo do curso", X, 548);
-    ctx.fillText("Desenvolvimento Web com Python e Framework Django", X, 604);
-    ctx.fillText("(IF Goiano), no Windows com VS Code e Django 5.2 LTS.", X, 660);
+    ctx.beginPath(); ctx.arc(mx + 14 + 2 * (m + g) + m / 2, my + 14 + m / 2, 17, 0, Math.PI * 2); ctx.fill();
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#1e7a34"; ctx.font = "700 40px 'Segoe UI', sans-serif";
+    ctx.fillText("GUIA DJANGO PARA CONCURSADOS", 928, 248);
+    ctx.fillStyle = "#5a665e"; ctx.font = "400 36px 'Segoe UI', sans-serif";
+    ctx.fillText("Guia de estudo independente", 928, 300);
+    ctx.fillStyle = "#1f2421"; ctx.font = "700 92px 'Segoe UI', sans-serif";
+    ctx.fillText("Certificado de conclusão", 760, 540);
+    ctx.fillStyle = "#2f9e41"; ctx.fillRect(760, 620, 180, 12);
+    ctx.fillStyle = "#5a665e"; ctx.font = "400 46px 'Segoe UI', sans-serif";
+    ctx.fillText("Este registro declara que", 760, 740);
+    let nomeSize = 92;
+    ctx.font = `700 ${nomeSize}px 'Segoe UI', sans-serif`;
+    const nomeTexto = complete ? nome : "— conclua o guia —";
+    while (ctx.measureText(nomeTexto).width > 1480 && nomeSize > 64) {
+      nomeSize -= 4; ctx.font = `700 ${nomeSize}px 'Segoe UI', sans-serif`;
+    }
+    ctx.fillStyle = complete ? "#1f2421" : "#9aa79d";
+    ctx.fillText(nomeTexto, 760, 870);
+    ctx.fillStyle = "#1f2421"; ctx.font = "400 46px 'Segoe UI', sans-serif";
+    ctx.fillText("concluiu os 8 capítulos do guia de estudo do curso", 760, 1000);
+    ctx.fillText("Desenvolvimento Web com Python e Framework Django (IF Goiano),", 760, 1066);
+    ctx.fillText("no Windows, com VS Code e Django 5.2 LTS.", 760, 1132);
+    ctx.strokeStyle = "#c4d8c8"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(760, 1330); ctx.lineTo(2240, 1330); ctx.stroke();
     const data = new Date().toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
-    ctx.fillStyle = "#5a665e"; ctx.font = "400 32px 'Segoe UI', sans-serif";
-    ctx.fillText(`Goiânia, ${data}.`, X, 790);
-    ctx.strokeStyle = "#b9c6bc"; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(X, 930); ctx.lineTo(X + 420, 930); ctx.stroke();
-    ctx.fillStyle = "#5a665e"; ctx.font = "400 25px 'Segoe UI', sans-serif";
-    ctx.fillText("Guia Django para concursados", X, 972);
-    ctx.font = "700 27px 'Segoe UI', sans-serif"; ctx.fillStyle = "#3d4740";
-    ctx.fillText("Conclusão autodeclarada no guia de estudo independente.", X, 1046);
-    ctx.font = "400 27px 'Segoe UI', sans-serif"; ctx.fillStyle = "#5a665e";
-    ctx.fillText("Não é certificado oficial do IF Goiano.", X, 1088);
-    const dl = $("[data-cert-download]"), sh = $("[data-cert-share]");
-    if (complete) { dl.disabled = false; sh.disabled = false; }
-    dl?.addEventListener("click", () => {
+    ctx.fillStyle = "#1e7a34"; ctx.font = "700 30px 'Segoe UI', sans-serif";
+    ctx.fillText("DATA", 760, 1410);
+    ctx.fillText("CAPÍTULOS", 1750, 1410);
+    ctx.fillStyle = "#1f2421"; ctx.font = "400 40px 'Segoe UI', sans-serif";
+    ctx.fillText(complete ? `Goiânia, ${data}` : "—", 760, 1475);
+    ctx.fillText(complete ? "8 de 8 concluídos" : `${done.size} de 8 concluídos`, 1750, 1475);
+    ctx.fillStyle = "#5a665e"; ctx.font = "700 34px 'Segoe UI', sans-serif";
+    ctx.fillText("Conclusão autodeclarada em guia de estudo independente.", 760, 1570);
+    ctx.fillText("Não é certificado oficial do IF Goiano.", 760, 1620);
+    const dl = $("[data-cert-download]"), sh = $("[data-cert-share]"), pdf = $("[data-cert-pdf]");
+    [dl, sh, pdf].forEach((b) => { if (b) b.disabled = !complete; });
+    if (!complete) { certCanvas.style.filter = "blur(6px)"; certCanvas.style.opacity = ".55"; }
+    dl?.addEventListener("click", () => { if (!complete) return;
       const a = document.createElement("a");
       a.href = certCanvas.toDataURL("image/png");
       a.download = "certificado-guia-django.png"; a.click();
     });
-    sh?.addEventListener("click", async () => {
+    sh?.addEventListener("click", async () => { if (!complete) return;
       const blob = await new Promise((r) => certCanvas.toBlob(r, "image/png"));
       const file = new File([blob], "certificado-guia-django.png", { type: "image/png" });
       if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], title: "Certificado Guia Django" });
@@ -416,3 +472,109 @@
     });
   });
 })();
+
+  /* Trilha + XP + celebração + checkpoint (Designer) */
+  const xpCheck = new Set(store.get("guia-django-checkpoints", []));
+  const xpTotal = () => done.size * 20 + xpCheck.size * 5;
+  const topbar = document.querySelector(".topbar");
+  if (topbar && !document.querySelector(".xp-pill")) {
+    const pill = document.createElement("span");
+    pill.className = "xp-pill"; pill.textContent = `★ ${xpTotal()} XP`;
+    pill.setAttribute("aria-label", `${xpTotal()} pontos de experiência`);
+    topbar.appendChild(pill);
+  }
+  const rows = $$(".chapter-row");
+  const atual = chapterIds.find((id) => !done.has(id));
+  rows.forEach((row, i) => {
+    const id = chapterIds[i];
+    if (done.has(id)) row.classList.add("is-done");
+    if (id === atual) row.classList.add("is-current");
+  });
+  const QUIZ = {
+    "comecando": ["Qual é a regra de ouro do guia?", ["Avançar mesmo com resultado errado", "Só avançar com o resultado esperado na tela", "Decorar tudo antes de codar"], 1, "Resultado esperado na tela antes de avançar."],
+    "ambiente": ["Sem (.venv) no terminal, você…", ["Roda o comando mesmo assim", "Não roda comando nenhum: ativa o .venv antes", "Apaga o projeto"], 1, "Sem (.venv) ativo, nenhum comando do projeto."],
+    "modulos-1-a-3": ["Quem chama a view?", ["O template", "A rota (URL)", "O banco de dados"], 1, "Rota chama a view, que entrega o template."],
+    "modulo-4-partes-1-a-3": ["O que se repete em toda página fica…", ["Copiado em cada template", "No base.html, com herança", "No Admin"], 1, "Herança: o repetido mora no base.html."],
+    "modulo-4-partes-4-a-7": ["Formulário que muda dados usa…", ["GET sem token", "POST com token CSRF", "Só HTML"], 1, "POST + CSRF protege o envio."],
+    "modulo-4-partes-8-a-11": ["Depois de salvar um formulário válido, o certo é…", ["Ficar na mesma tela sem mensagem", "Mensagem de sucesso e redirecionar", "Apagar os dados"], 1, "Validar, avisar e redirecionar."],
+    "avaliacao-e-suap": ["O curso sozinho te prepara pra manter o SUAP?", ["Sim, totalmente", "Dá a base do Django; SUAP exige estudar o SUAP", "Não ensina nada"], 1, "Base sim, SUAP é estudo próprio."],
+    "adaptacoes-e-erros": ["Travou num erro. Primeiro passo?", ["Reinstalar tudo", "Copiar o nome exato do erro e procurar pelo sintoma", "Ignorar"], 1, "Sintoma exato acha a correção rápido."],
+  };
+  const doneBtn = document.querySelector("[data-done-toggle]");
+  if (doneBtn && QUIZ[doneBtn.dataset.doneToggle]) {
+    const [pergunta, opcoes, certa, explica] = QUIZ[doneBtn.dataset.doneToggle];
+    const box = document.createElement("section");
+    box.className = "checkpoint";
+    box.innerHTML = `<h2>Checkpoint rápido</h2><p><strong>${pergunta}</strong></p>` +
+      opcoes.map((o, i) => `<button type="button" data-op="${i}">${o}</button>`).join("") +
+      `<p data-feedback role="status"></p>`;
+    doneBtn.closest(".done-card")?.before(box);
+    box.addEventListener("click", (ev) => {
+      const b = ev.target.closest("[data-op]"); if (!b) return; window.__quizTentado = true; document.dispatchEvent(new Event("fecho-mudou"));
+      const fb = box.querySelector("[data-feedback]");
+      if (Number(b.dataset.op) === certa) {
+        b.classList.add("certa","check-draw"); box.querySelectorAll("[data-op]").forEach((o)=>{o.disabled=true; if(o!==b)o.style.opacity=".55";});
+        if (!xpCheck.has(doneBtn.dataset.doneToggle)) {
+          xpCheck.add(doneBtn.dataset.doneToggle);
+          store.set("guia-django-checkpoints", [...xpCheck]);
+          toast("+5 XP — checkpoint certo!"); const pill = document.querySelector(".xp-pill");
+          pill?.classList.add("pop");
+          pill?.addEventListener("animationend", () => pill.classList.remove("pop"), { once: true });
+        }
+        fb.textContent = `✓ Isso! ${explica}`;
+      } else {
+        b.classList.remove("shake-once"); void b.offsetWidth; b.classList.add("errada","shake-once");
+        fb.textContent = `Ainda não. ${explica} Tenta de novo.`;
+      }
+    });
+  }
+  $$("[data-done-toggle]").forEach((btn) => btn.addEventListener("click", () => {
+    if (!done.has(btn.dataset.doneToggle)) return;
+    const dlg = document.createElement("dialog");
+    dlg.className = "celebra";
+    const prox = document.querySelector(".pager-next");
+    dlg.innerHTML = `<div class="celebra-estrela">★</div><h2>Capítulo concluído!</h2>` +
+      `<p class="xp-ganho">+<span data-xp-conta>0</span> XP</p><p>${done.size} de ${chapterIds.length} capítulos · ${xpTotal()} XP no total</p>` +
+      (prox ? `<a class="btn btn-primary" href="${prox.getAttribute("href")}">Próximo capítulo</a>` : `<a class="btn btn-primary" href="../certificado.html">Ver meu certificado</a>`) +
+      ` <button type="button" class="btn" data-fecha>Ficar aqui</button>`;
+    document.body.appendChild(dlg);
+    dlg.querySelector("[data-fecha]").addEventListener("click", () => dlg.close());
+    dlg.showModal();
+    const conta = dlg.querySelector("[data-xp-conta]");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || document.body.classList.contains("sem-movimento")) conta.textContent = "20";
+    else { const t0 = performance.now(); const passo = (a) => { const k = Math.min(1, (a - t0) / 400); conta.textContent = String(Math.round(20 * k)); if (k < 1) requestAnimationFrame(passo); }; requestAnimationFrame(passo); }
+  }));
+
+  if (sessionStorage.getItem("guia-stagger")) document.body.classList.add("sem-stagger");
+  else sessionStorage.setItem("guia-stagger", "1");
+
+document.querySelector("[data-cert-pdf]")?.addEventListener("click", () => window.print());
+
+/* Fecho entrando uma vez (Animador) */
+const fecho = document.querySelector(".advance-check");
+if (fecho && !matchMedia("(prefers-reduced-motion: reduce)").matches && !document.body.classList.contains("sem-movimento")) {
+  fecho.classList.add("fecho-espera");
+  new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { fecho.classList.add("fecho-entra"); ob.disconnect(); } }).observe(fecho);
+}
+
+/* Concluir só após quiz tentado + Faça sozinho marcado */
+const doneBtnGate = document.querySelector("[data-done-toggle]");
+const facaCheck = document.querySelector("[data-faca-sozinho]");
+if (doneBtnGate && facaCheck && !done.has(doneBtnGate.dataset.doneToggle)) {
+  const syncGate = () => {
+    const ok = window.__quizTentado && facaCheck.checked;
+    doneBtnGate.setAttribute("aria-disabled", String(!ok));
+    doneBtnGate.classList.toggle("travado", !ok);
+  };
+  doneBtnGate.addEventListener("click", (ev) => {
+    if (doneBtnGate.getAttribute("aria-disabled") === "true") {
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      toast(!window.__quizTentado ? "Falta tentar o quiz rápido" : "Falta marcar o Faça sozinho");
+    }
+  }, true);
+  facaCheck.addEventListener("change", syncGate);
+  document.addEventListener("fecho-mudou", syncGate);
+  syncGate();
+}
+
+document.querySelector('[data-buscar-erro]')?.addEventListener('input',e=>{const q=e.target.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');document.querySelectorAll('.prose h2,.prose h3').forEach(h=>{const show=!q||h.textContent.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q);h.style.display=show?'':'none';});});

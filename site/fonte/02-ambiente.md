@@ -1,14 +1,15 @@
 ## 4. Ambiente no Windows 11 com VS Code
 
+
 **Faça agora:** instale Python 3.12 e VS Code pelos passos abaixo,
 uma única vez. No curso o PyCharm fazia isso sozinho; no VS Code
 você faz na mão, e cada passo mostra o comando e o resultado.
 
-### 4.1 Instalar as ferramentas
+### Instalar as ferramentas
 
 | Ferramenta | Versão recomendada | Para quê |
 |---|---|---|
-| Python | **3.12 (64 bits)** — é a versão dos comandos deste guia; 3.13 e 3.14 também funcionam; **não use 3.15** com o Django 5.2 deste guia | Linguagem do curso |
+| Python | **3.12 (64 bits)** — é o padrão deste guia e dos vídeos; use esta versão | Linguagem do curso |
 | VS Code | Última | Editor (substitui o PyCharm Edu do curso) |
 | Git | Última | Versionamento (opcional, recomendado) |
 | PostgreSQL | 16 ou 17, com pgAdmin 4 | **Opcional.** Só para a subseção 4.11; o padrão deste guia é SQLite (seção 4.10) |
@@ -32,14 +33,14 @@ winget install Git.Git
 ```
 
 **Resultado esperado:** em um terminal novo, `python --version`
-responde `Python 3.12.x` (ou 3.13.x).
+responde `Python 3.12.x`.
 
 **Se der errado:** você digita `python` e abre a Microsoft Store, ou
 aparece "python não é reconhecido". Em geral, o Python ficou fora do
 PATH ou nem foi instalado. Reinstale marcando "Add python.exe to
 PATH", feche e reabra o VS Code e teste de novo.
 
-### 4.2 Extensões do VS Code
+### Extensões do VS Code
 
 **Ação:** no VS Code, clique no ícone de blocos (Extensões) na barra
 esquerda, busque e instale: **Python** (Microsoft), **Pylance** (vem
@@ -47,7 +48,7 @@ junto com a extensão Python) e **Django** (Baptiste Darthenay).
 
 **Resultado esperado:** as três extensões aparecem como instaladas.
 
-### 4.3 Criar a pasta de trabalho e abrir no VS Code
+### Criar a pasta de trabalho e abrir no VS Code
 
 **Decida a pasta agora (uma das duas):**
 
@@ -64,7 +65,7 @@ escolhida. Se ele perguntar se você confia nos autores, confirme.
 **Resultado esperado:** o nome da pasta aparece no topo do Explorer,
 à esquerda.
 
-### 4.4 Criar o ambiente virtual (.venv)
+### Criar o ambiente virtual (.venv)
 
 Um **ambiente virtual** é uma pasta com uma cópia isolada do Python
 e das bibliotecas de um projeto. Na prática, é ali que o Django
@@ -85,7 +86,7 @@ com milhares de arquivos dentro. Isso é normal: é a cópia isolada do
 Python. Essa pasta não é código do projeto e nunca vai para o Git
 (seção 4.8).
 
-### 4.5 Ativar o ambiente virtual
+### Ativar o ambiente virtual
 
 Criar não basta. Cada terminal novo começa **sem** o ambiente
 ativo, então ativar faz parte do início de cada sessão (seção 4.7).
@@ -118,7 +119,7 @@ assinatura de scripts baixados da internet. Não desliga antivírus
 nem abre o computador inteiro. Você não precisa trocar para o
 Command Prompt; liberar uma vez resolve de vez.
 
-### 4.6 Instalar as dependências
+### Instalar as dependências
 
 **Ação:** com `(.venv)` visível no terminal:
 
@@ -168,7 +169,7 @@ instalação. Se der errado assim, geralmente é porque o `.venv` não
 estava ativo na hora de instalar. Confira o `(.venv)`, ative e
 instale de novo.
 
-### 4.7 Interpretador do VS Code e início de cada sessão
+### Interpretador do VS Code e início de cada sessão
 
 **Ação:** pressione **Ctrl+Shift+P**, digite
 `Python: Select Interpreter` e escolha a opção com `.venv` no caminho
@@ -199,7 +200,7 @@ Guarde esta frase: comando do Django é sempre
 `python manage.py <comando>`, de dentro da pasta do `manage.py`, com
 o `(.venv)` ativo. Metade dos erros do curso é essa frase quebrada.
 
-### 4.8 Git sem enviar o ambiente virtual
+### Git sem enviar o ambiente virtual
 
 **Ação:** antes do primeiro commit, crie um arquivo `.gitignore` na
 raiz da pasta de trabalho, **com o ponto no nome**:
@@ -232,7 +233,7 @@ Crie ou corrija o `.gitignore`, rode `git reset` no terminal para
 desfazer a preparação e confira: a lista tem que cair para só os
 arquivos do projeto.
 
-### 4.9 Dois servidores diferentes: aplicação e banco de dados
+### Dois servidores diferentes: aplicação e banco de dados
 
 A palavra "servidor" aparece no curso com dois sentidos diferentes,
 e confundir os dois é uma dúvida bem comum. São dois programas
@@ -260,7 +261,7 @@ por baixo ajuda a ler mensagens de erro e, mais tarde, a investigar
 consulta lenta. Mas escrever o SQL na mão não é preciso neste
 curso.
 
-### 4.10 Banco padrão: SQLite, sem servidor de banco
+### Banco padrão: SQLite, sem servidor de banco
 
 A referência deste guia usa **SQLite por padrão**. Repare que o
 SQLite não é um servidor: é um único arquivo local (`db.sqlite3`,
@@ -282,7 +283,7 @@ O SQLite dá conta do curso inteiro. A troca para PostgreSQL, a
 seguir, é opcional e serve para deixar o estudo mais parecido com o
 ambiente do curso original e com o do SUAP.
 
-### 4.11 Opcional: PostgreSQL, como no curso e no SUAP
+### Opcional: PostgreSQL, como no curso e no SUAP
 
 O curso original e o SUAP usam **PostgreSQL**, que é um servidor de
 banco de verdade: um programa separado, que precisa estar instalado
@@ -352,7 +353,7 @@ usar o PostgreSQL. **Nunca** escreva a senha em arquivo versionado
 guardar os valores, ele já está no `.gitignore` (seção 4.8).
 
 **Passo 4 — Driver e criação das tabelas.** O driver é o **psycopg**
-(já instalado na seção 4.6; ele substitui o `psycopg2` do material).
+(ele substitui o `psycopg2` do material). Se você seguiu o guia com SQLite, ele ainda não está instalado: instale agora com `pip install "psycopg[binary]"` dentro do `.venv` ativo.
 Com as variáveis definidas e o `(.venv)` ativo, na pasta do
 `manage.py`:
 
@@ -391,7 +392,7 @@ as páginas continua sendo o runserver.
    SQLite também não migram sozinhos — crie o superusuário e os
    dados de exemplo de novo neste banco.
 
-### 4.12 Desenvolvimento e produção são ambientes diferentes
+### Desenvolvimento e produção são ambientes diferentes
 
 Tudo neste guia é **desenvolvimento**: o `runserver` serve as
 páginas e também os arquivos estáticos e de mídia, com
@@ -418,12 +419,12 @@ O curso não cobre publicação em produção. O ponto aqui é você
 reconhecer essa fronteira: comando e configuração de estudo não se
 copiam para um servidor real sem essa troca de ambiente.
 
-### 4.13 Confira: o ambiente está pronto?
+### Confira: o ambiente está pronto?
 
 Antes de ir para o módulo 1, confira estes cinco sinais. Se algum
 faltar, volte à subseção indicada:
 
-- [ ] `python --version` responde 3.12.x ou 3.13.x (4.1).
+- [ ] `python --version` responde 3.12.x.
 - [ ] A pasta `.venv` existe e o terminal mostra `(.venv)` (4.4 e 4.5).
 - [ ] `python -m django --version` responde `5.2.x` (4.6).
 - [ ] O canto do VS Code mostra o interpretador com `.venv` (4.7).
@@ -438,3 +439,9 @@ e o navegador abrir `http://127.0.0.1:8000/`.
 Com os cinco sinais, o ambiente está pronto. PostgreSQL continua
 opcional: ele é a ponte para o ambiente do curso original e do
 SUAP, não um requisito para estudar.
+
+
+> SQLite primeiro para você destravar. PostgreSQL é a ponte depois, com admin/TI ou máquina própria. Sem senha de administrador, para antes de baixar, segue em SQLite e chama o TI/GSOF. Não existe PostgreSQL portable de iniciante.
+
+
+> SECRET_KEY mora no ambiente/cofre, nunca no código nem no Git. Se vazar, gera outra e troca no cofre; sessões antigas podem cair.

@@ -1,6 +1,6 @@
 ## 7. Avaliação do curso
 
-### 7.1 Critérios de avaliação: nota de 1 a 5
+### Critérios de avaliação: nota de 1 a 5
 
 Para esta avaliação não virar só uma impressão solta:
 
@@ -18,7 +18,7 @@ Assim, você consegue ver de onde cada nota saiu:
 | **Material** | O texto segura uma revisão depois, sem depender só do vídeo? E o código dá para copiar sem quebrar? |
 | **Atualidade** | Quanto do módulo você precisa adaptar — versões, comandos e práticas — para o Django de hoje? |
 
-### 7.2 Notas por módulo e parte
+### Notas por módulo e parte
 
 | Módulo | Pertinência | Clareza | Prática | Material | Atualidade |
 |---|---|---|---|---|---|
@@ -158,7 +158,7 @@ e 4, com erros que quebram ao colar justamente nas partes mais
 importantes. E a atualidade é alta no conteúdo, mas baixa no
 ambiente.
 
-### 7.3 Pontos fortes
+### Pontos fortes
 
 - **A progressão constrói um sistema de verdade.** Do servidor vazio
   ao cadastro completo com matrícula, cada módulo entrega algo
@@ -177,7 +177,7 @@ ambiente.
 - **Os conceitos envelheceram bem.** Fora o ambiente, quase tudo que
   o curso ensina continua igual e válido no Django 5.2 LTS.
 
-### 7.4 Limitações
+### Limitações
 
 - **O ambiente está defasado.** As versões, o sistema operacional e
   o editor do material estão fora de suporte. Se você seguir o
@@ -201,7 +201,7 @@ ambiente.
   publicação em produção, nem de ler e manter um sistema grande que
   já existe — que é o trabalho de verdade sobre o SUAP.
 
-### 7.5 Quem deve fazer o curso — e quem não deve
+### Quem deve fazer o curso — e quem não deve
 
 - **Quem já programa e nunca fez web com Django:** é o perfil ideal.
   Aproveita a progressão inteira e sai com o mapa completo de um
@@ -216,7 +216,7 @@ ambiente.
   Antes, você precisa de uma base de Python e de HTML. Sem ela, o
   ritmo de código novo por aula não se sustenta.
 
-### 7.6 Veredito
+### Veredito
 
 **Recomendo com ressalvas.**
 
@@ -321,3 +321,214 @@ Depois de concluir o curso, esta é uma ordem que faz sentido:
 9. **O SUAP em si:** a documentação interna dele, a estrutura de
    módulos e o acompanhamento de quem já o mantém. É essa etapa que
    transforma a base do curso em capacidade de trabalho.
+
+# PostgreSQL ponte SUAP + Git complementar — trilha única executável
+
+Cola: “banco guarda, Git lembra — senha nunca no código; sem admin, não baixo”.
+
+## Regra de parada
+Sem senha de administrador: para antes de baixar PostgreSQL, segue em SQLite e chama TI/GSOF com a página aberta. Não existe PostgreSQL portable de iniciante. Com admin/TI ou máquina própria, segue.
+
+## Termos traduzidos
+Backup lógico = cópia dos dados em arquivo. Serviço = programa que roda sozinho no Windows. Porta 5432 = número onde o PostgreSQL escuta. Privilégio mínimo = permissão só do necessário. Driver = tradutor Django↔banco. Variável de ambiente = valor na sessão do terminal, fora do código. Commit = salvar uma versão no histórico.
+
+## PostgreSQL com admin/TI
+1. Antes: projeto em SQLite rodando, `(.venv)` no prompt, cópia da pasta. Resultado: servidor sobe e página abre.
+2. Instalador oficial EDB com TI/admin, telas: Welcome → Installation Directory → Select Components → Data Directory → Password/Retype Password → Port 5432 → Advanced Options/Locale → Pre Installation Summary → Finish. Senha vale para superusuário e conta de serviço `postgres`; guardar no cofre da Câmara. Instalador não mexe no PATH. Provas: serviço em execução e pgAdmin conecta. Como o instalador não mexe no PATH, `psql` pode não responder no terminal: isso não prova falha; conferir por pgAdmin/serviço ou, com TI, pelo caminho completo do `psql.exe`.
+3. pgAdmin clique a clique: abrir pgAdmin → conectar servidor local → Login/Group Roles → Create → Login/Group Role → Name `academico_estudo` → Definition: Password com TI/cofre → Privileges: Can login Yes; Superuser No; Create DB No; Create roles No → Save. Databases → Create → Database → Database `academico_estudo`, Owner `academico_estudo`, Encoding UTF8 → Save. Resultado: banco/usuário na árvore, conexão de estudo funciona, privilégio mínimo conferido.
+4. Driver, terminal com `(.venv)`:
+```powershell
+python -m pip install "psycopg[binary]"
+```
+Registrar manualmente em `requirements.txt` só a linha curada `psycopg[binary]>=3.2,<4`. Nunca `pip freeze > requirements.txt`.
+5. Variáveis só na sessão, senha mascarada:
+```powershell
+$env:DB_ENGINE="postgresql"
+$env:DB_NAME="academico_estudo"
+$env:DB_USER="academico_estudo"
+$env:DB_HOST="localhost"
+$env:DB_PORT="5432"
+$segura = Read-Host "Senha do banco de estudo" -AsSecureString
+$env:DB_PASSWORD = (New-Object System.Net.NetworkCredential("", $segura)).Password
+$bytes = New-Object byte[] 50; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes); $env:DJANGO_SECRET_KEY = [Convert]::ToBase64String($bytes); Remove-Variable bytes
+```
+Resultado: digitar senha não mostra caracteres; SECRET_KEY de estudo é gerada nova na sessão, sem imprimir e sem reutilizar a do projeto; fechar terminal apaga variáveis. Se SECRET_KEY vazar: gerar outra, trocar no ambiente/cofre, invalidar sessões e nunca registrar o valor.
+6. `settings.py`: no topo conferir `import os` e `BASE_DIR`; substituir o bloco `DATABASES` e a linha `SECRET_KEY` por leitura do ambiente, sem cair calado no SQLite quando PostgreSQL foi pedido:
+```python
+SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
+if os.environ.get("DB_ENGINE") == "postgresql":
+    DATABASES = {"default": {"ENGINE": "django.db.backends.postgresql", "NAME": os.environ["DB_NAME"], "USER": os.environ["DB_USER"], "PASSWORD": os.environ["DB_PASSWORD"], "HOST": os.environ.get("DB_HOST", "localhost"), "PORT": os.environ.get("DB_PORT", "5432")}}
+else:
+    DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "db.sqlite3"}}
+```
+7. Prova segura do banco ativo, sem senha:
+```powershell
+python manage.py shell -c "from django.db import connection; print(connection.vendor, connection.settings_dict['NAME'], connection.settings_dict.get('HOST'))"
+```
+PostgreSQL esperado: `postgresql academico_estudo localhost`. Nunca imprimir `settings_dict` inteiro, porque contém PASSWORD.
+8. Conferências e saídas literais:
+```powershell
+python manage.py check
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py test
+python manage.py runserver
+```
+`check` → `System check identified no issues (0 silenced).` `migrate` → linhas `Applying ... OK`. `createsuperuser` → Username, Email address, Password, Password (again), `Superuser created successfully.` `test` → `OK` ao final. Admin abre, login funciona, registro criado continua após reiniciar.
+9. Retorno ao SQLite:
+```powershell
+Remove-Item Env:DB_ENGINE,Env:DB_NAME,Env:DB_USER,Env:DB_PASSWORD,Env:DB_HOST,Env:DB_PORT -ErrorAction SilentlyContinue
+python manage.py shell -c "from django.db import connection; print(connection.vendor, connection.settings_dict['NAME'], connection.settings_dict.get('HOST'))"
+python manage.py check
+```
+Esperado: `sqlite ...db.sqlite3 None` e check sem erro. Dados não migram sozinhos entre bancos.
+Quiz: instalador pede admin e você não tem: A baixa zip; B para, segue SQLite e chama TI; C usa senha de outro. Gabarito B. Feedback: permissão não se contorna.
+Faça sozinho: provar troca SQLite→PostgreSQL→SQLite sem mostrar senha/caminho pessoal e explicar por que senha não vai no código.
+
+## Erros sintoma → causa → correção
+- `password authentication failed` → senha/usuário errados → conferir pgAdmin e redigitar com `Read-Host -AsSecureString`, nunca comum.
+- `could not connect` → serviço parado/porta errada → Serviços e `DB_PORT=5432`; sem admin, TI.
+- `database does not exist` → banco/nome errado → pgAdmin ou `DB_NAME`.
+- Variável some ao reabrir → era só da sessão → repetir bloco; esperado.
+- Superusuário do SQLite não entra → bancos separados → criar no PostgreSQL.
+- `KeyError: DJANGO_SECRET_KEY` → variável ausente → gerar outra na sessão pelo passo 5.
+
+## Git complementar executável
+Ordem VS Code → Python → Git. Sem admin: Portable ensinado ou TI. Nove páginas oficiais sem cortar: Instalando o Git; Enviando alterações; Ignorando arquivos; Repositórios remotos; GitHub; Branches; Merge e rebase; Desfazendo ações; Tags. Cada etapa: cola, comando copiável, resultado esperado, ponto de parada seguro e erro→correção.
+1. Identidade:
+```powershell
+git --version
+git config --global user.name "Troque Isto Pelo Seu Nome"
+git config --global user.email "troque.isto@exemplo.invalid"
+git config --global --list
+```
+Troque os dois placeholders pelos seus dados reais; exemplo preenchido sem dado pessoal: `git config --global user.name "Maria Exemplo"` e `git config --global user.email "maria.exemplo@exemplo.invalid"`. Esperado: versão, nome e e-mail reais no `--list`. Erro “not recognized” → PATH/terminal novo ou TI/Portable.
+2. Iniciar e ignorar:
+```powershell
+git init
+git status
+```
+`.gitignore` com `.venv/`, `__pycache__/`, `db.sqlite3`, `.env`. Esperado: status não lista `.venv` nem segredo.
+3. Commit:
+```powershell
+git add troque_isto_pelo_arquivo.py
+git status
+git commit -m "mensagem clara"
+git log --oneline -1
+```
+Troque `troque_isto_pelo_arquivo.py` pelo arquivo real mostrado no `git status`, por exemplo `git add edu/views.py`. Esperado: commit criado. Erro “nothing to commit” → conferir status/arquivo.
+4. Remoto/GitHub e autenticação clique a clique: criar repositório no GitHub → copiar URL HTTPS → `git remote add origin troque-isto-pela-url-https-do-repositorio` (exemplo sem dado pessoal: `https://github.com/exemplo/projeto-estudo.git`) → `git branch -M main` → `git push -u origin main` → navegador/credential manager abre → entrar na conta → autorizar → voltar ao terminal. Nunca token colado no chat. Esperado: push termina e GitHub mostra commit. Erro autenticação → repetir login no navegador, não colar senha no terminal.
+5. Branch/merge/rebase: `git switch -c troque-isto-pela-tarefa` (exemplo: `git switch -c ajuste-login`); trabalhar; `git status` limpo antes de merge; `git switch main`; `git merge troque-isto-pela-tarefa` (mesmo nome criado antes). Conflito → abrir arquivo, escolher trecho certo, `git add`, `git commit`. Rebase só com árvore limpa e explicação de reescrever histórico.
+6. Desfazer com parada: dizer o que será perdido antes; `git restore troque-isto-pelo-arquivo` (exemplo: `git restore edu/views.py`) descarta alteração não commitada; `git revert HEAD` desfaz commit com novo commit seguro. Nunca `reset --hard` como primeira opção.
+7. Tag: após commit conferido, `git tag estudo-1` e `git tag --list`. Esperado: tag listada.
+Prova final sem exposição: branch, commit pequeno, PR ou simulação, conflito simples resolvido, desfazer seguro explicado e tag — prints sem senha/token/caminho pessoal.
+
+# Checklist de produção — Isto não autoriza publicar
+
+Cola: segredo fora do código, DEBUG desligado, host nomeado, check sem aviso, publicar só com TI.
+
+## ESTUDO
+**check --deploy, a conferência antes de publicar**
+Onde: terminal do VS Code, pasta do projeto, `(.venv)` ativo.
+Comando copiável:
+```powershell
+python manage.py check --deploy
+```
+Resultado literal esperado: `System check identified no issues (0 silenced).`
+Se aparecer aviso: `security.W009` chave fraca, `W018` DEBUG ligado, `W020` ALLOWED_HOSTS vazio. HTTPS/cookies só depois de domínio real, com TI. Desfazer: nada muda, é só conferência. Check limpo não autoriza publicar.
+
+**runserver fora de produção**
+Onde: não se edita em `settings.py`; runserver é servidor de estudo local. Resultado: estudo local continua; publicação só com TI/GSOF. Desfazer: Ctrl+C encerra.
+
+**TIME_ZONE e USE_TZ**
+Onde: `settings.py`. Linhas exatas:
+```python
+TIME_ZONE = "America/Sao_Paulo"
+USE_TZ = True
+```
+Resultado: datas/horas no fuso de Goiânia, guardadas com fuso. Desfazer no estudo: voltar linha anterior e rodar `python manage.py check`.
+
+## ANTES DE PUBLICAR
+**SECRET_KEY por ambiente**
+Onde definir: variável `DJANGO_SECRET_KEY` na sessão/cofre; `settings.py` só lê `os.environ["DJANGO_SECRET_KEY"]`. Conferir sem imprimir: rodar `python manage.py check` e ver sem erro; nunca mostrar o valor. Desfazer/vazou: gerar outra, trocar no cofre; sessões antigas podem cair.
+**DEBUG desligado**
+Onde: ambiente de publicação com TI. Conferir sem expor: `check --deploy` sem `W018`. Desfazer limitado ao estudo local; fora dele, ligar DEBUG expõe bastidor.
+**ALLOWED_HOSTS sem wildcard**
+Onde: `settings.py`/ambiente com TI. Resultado: só host nomeado; `*` qualquer endereço proibido. Desfazer: corrigir nome com TI.
+**STATIC_ROOT e collectstatic**
+Onde: terminal com TI. Resultado: CSS/imagens reunidos. Desfazer no estudo: apagar pasta gerada.
+
+## SÓ TI/GSOF
+**Senha do banco como segredo**
+Onde: cofre da Câmara. Resultado: concursado não vê, não copia, não fotografa. Desfazer: TI troca.
+**Backup antes de publicar**
+Onde: rotina TI/GSOF, `pg_dump` datado fora do código. Resultado: cópia restaurável confirmada. `dumpdata` não substitui backup. Desfazer/restaurar: TI.
+
+Parada sem admin: pediu senha de administrador ou publicação real, para, segue estudo local e chama TI/GSOF com a página aberta.
+
+# Web writing — fecho PostgreSQL/Git (pronto pra aplicar)
+
+## Abertura do capítulo
+
+> **Cola falada, repete em voz alta:** banco guarda, Git lembra — senha nunca no código.
+
+- **PostgreSQL:** o banco de dados do curso e do SUAP, onde tabelas e dados ficam guardados.
+- **Git:** o histórico das versões do seu código.
+- **Commit:** salvar uma versão nesse histórico.
+
+## Antes de fechar
+
+Sem olhar pra cima: como você sabe qual banco está ativo agora, SQLite ou PostgreSQL?
+
+[Botão visível: Ver resposta]
+
+## Quiz rápido — 1 pergunta
+
+O instalador do PostgreSQL pede senha de administrador e você não tem. O que você faz?
+
+- A) Baixa um portable/zip de outro site
+- B) Para, segue em SQLite e chama o TI/GSOF
+- C) Tenta senhas até acertar
+
+[Responder — gabarito só depois da tentativa]
+
+## Faça sozinho — Câmara, concreto e verificável
+
+1. **[Estudo — você]** Terminal novo do VS Code: roda `git --version`.
+   Resultado esperado: a versão responde.
+   Não respondeu? Fecha e reabre o VS Code, terminal novo, testa de novo.
+   Ainda não? Para e chama o TI/GSOF — pode ser PATH sem admin.
+2. **[Estudo — você]** Abre a pasta do projeto no VS Code.
+   Arquivo → Abrir Pasta.
+   Terminal novo: roda `git status`.
+   Lê em voz alta o que mudou.
+   Deu "not a git repository"? Ainda não é repositório.
+   Volta pra etapa do Git e inicializa lá.
+3. **[Antes de publicar — você]** Abre o `.gitignore`.
+   Confere a linha `.env`.
+   Roda `git status`.
+   Nenhum arquivo de segredo listado.
+   Apareceu algo sensível? Para.
+   **[Só TI/GSOF]** Não abre, não fotografa, não procura senha na tela.
+   Chama o TI/GSOF.
+
+## Lembre amanhã
+
+Amanhã, sem olhar: onde a senha do banco pode morar, e onde ela nunca pode aparecer?
+
+[Botão visível: Ver resposta]
+
+# Checklist — itens secos em web writing (frases curtas pra 320)
+
+Isto não autoriza publicar.
+
+## Fecho
+
+> **Cola falada, de novo em voz alta:** banco guarda, Git lembra — senha nunca no código.
+
+
+
+> Git complementar: o guia cobre instalação/configuração, commit, `.gitignore`, remoto, GitHub, branches, merge/rebase, desfazer ações e tags em texto executável. Ainda não há vídeo aprovado dessa trilha; não finja que viu vídeo, faça pelo passo escrito e confira `git status` antes de agir.
+
+
+> Pesquisa de satisfação e certificado oficial são da plataforma do IF Goiano. Este guia não responde a pesquisa por você, não marca aula como feita e não substitui o certificado oficial. Quando for concluir no curso oficial, siga as condições da plataforma: pesquisa, checklist, prazo mínimo e percentual exigido.

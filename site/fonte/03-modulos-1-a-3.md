@@ -375,3 +375,6 @@ exatamente o caminho que não foi encontrado.
 - `UnicodeDecodeError` em template com acento: o arquivo foi salvo
   sem UTF-8. Salve pelo VS Code conferindo a codificação no canto
   inferior direito, que deve ser UTF-8.
+
+
+> No curso, templates podem aparecer dentro do app. Neste guia, templates ficam na raiz em `templates/`, para você achar tudo num lugar só. Se a tela do curso mostrar outro caminho, segue o caminho deste capítulo e confere o resultado esperado.
