@@ -984,3 +984,7 @@ body.sem-movimento .revisao-anterior[open] p{animation:none}
 body.sem-movimento .fecho-espera{opacity:1}
 .aviso-ti{max-width:640px;margin:12px auto;padding:12px 16px;border-left:5px solid #cd191e;background:var(--surface,#fdf3f3);border-radius:10px;line-height:1.55}
 html[data-theme="dark"] .aviso-ti{background:#2a1d1d;color:#f5e8e8}
+.ver-resposta::after{content:" ›";display:inline-block;transition:transform 200ms cubic-bezier(.22,1,.36,1)}
+.revisao-anterior[open] .ver-resposta::after{transform:rotate(90deg)}
+@media (prefers-reduced-motion:reduce){.ver-resposta::after{transition:none}}
+body.sem-movimento .ver-resposta::after{transition:none}
