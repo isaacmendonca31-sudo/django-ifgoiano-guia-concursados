@@ -444,26 +444,64 @@ Fronteira: Isto não autoriza publicar. Cola: segredo fora do código, DEBUG des
 
 Detalhe Batedor: avisos possíveis `security.W009` chave fraca, `W018` DEBUG, `W020` ALLOWED_HOSTS vazio; HTTPS/cookies depois de domínio real. Saída limpa não autoriza publicar. Backup PostgreSQL é `pg_dump` datado fora do código, com TI; `dumpdata` não substitui backup.
 
-## Fecho PostgreSQL e Git
+# Web writing — fecho PostgreSQL/Git (pronto pra aplicar)
 
-**Cola:** banco guarda, Git lembra — senha nunca no código.
+## Abertura do capítulo
 
-**Revisão:** como você prova qual banco está ativo, sem mostrar a senha?
+> **Cola falada, repete em voz alta:** banco guarda, Git lembra — senha nunca no código.
 
-**Ver resposta:** tente antes, resposta no fecho do capítulo.
+- **PostgreSQL:** o banco de dados do curso e do SUAP, onde tabelas e dados ficam guardados.
+- **Git:** o histórico das versões do seu código.
+- **Commit:** salvar uma versão nesse histórico.
 
-**Quiz:** sem administrador, o que você faz?
+## Antes de fechar
 
-- A) Baixa um PostgreSQL portable qualquer
+Sem olhar pra cima: como você sabe qual banco está ativo agora, SQLite ou PostgreSQL?
+
+[Botão visível: Ver resposta]
+
+## Quiz rápido — 1 pergunta
+
+O instalador do PostgreSQL pede senha de administrador e você não tem. O que você faz?
+
+- A) Baixa um portable/zip de outro site
 - B) Para, segue em SQLite e chama o TI/GSOF
-- C) Tenta adivinhar a senha
+- C) Tenta senhas até acertar
 
-Feedback: tente uma opção antes de ver a resposta abaixo.
+[Responder — gabarito só depois da tentativa]
 
-**Ver resposta:** tente antes, resposta no fecho do capítulo.
+## Faça sozinho — Câmara, concreto e verificável
 
-**Faça sozinho:** 1) `git --version` 2) `git status` 3) prove o banco ativo sem expor senha.
+1. **[Estudo — você]** Terminal novo do VS Code: roda `git --version`.
+   Resultado esperado: a versão responde.
+   Não respondeu? Fecha e reabre o VS Code, terminal novo, testa de novo.
+   Ainda não? Para e chama o TI/GSOF — pode ser PATH sem admin.
+2. **[Estudo — você]** Abre a pasta do projeto no VS Code.
+   Arquivo → Abrir Pasta.
+   Terminal novo: roda `git status`.
+   Lê em voz alta o que mudou.
+   Deu "not a git repository"? Ainda não é repositório.
+   Volta pra etapa do Git e inicializa lá.
+3. **[Antes de publicar — você]** Abre o `.gitignore`.
+   Confere a linha `.env`.
+   Roda `git status`.
+   Nenhum arquivo de segredo listado.
+   Apareceu algo sensível? Para.
+   **[Só TI/GSOF]** Não abre, não fotografa, não procura senha na tela.
+   Chama o TI/GSOF.
 
-**Lembre amanhã:** o que o banco faz e o que o Git faz?
+## Lembre amanhã
 
-**Ver resposta:** tente antes, resposta no fecho do capítulo.
+Amanhã, sem olhar: onde a senha do banco pode morar, e onde ela nunca pode aparecer?
+
+[Botão visível: Ver resposta]
+
+## Fecho
+
+> **Cola falada, de novo em voz alta:** banco guarda, Git lembra — senha nunca no código.
+
+## Só pro Construtor — respostas escondidas, nunca visíveis
+
+- Antes de fechar: pela prova do banco ativo do capítulo: sem variáveis DB_* na sessão, é SQLite; com elas, PostgreSQL.
+- Lembre amanhã: na variável de ambiente da sessão e no cofre; nunca no código, no Git, em print ou em arquivo do projeto.
+- Regra: resposta só aparece depois do clique. Nada em título, tooltip ou texto visível.
