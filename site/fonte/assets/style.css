@@ -1224,3 +1224,7 @@ html[data-theme="dark"] .chapter-body>p:first-child{background:#3a3416;color:#ff
 @keyframes pulso-no{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
 .nav-link.is-current .nav-num{animation:pulso-no 2.4s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.nav-link.is-current .nav-num{animation:none}.btn-primary{transition:none}}
+/* noite: nós redondos 3D */
+.row-number{border-radius:50%!important;box-shadow:0 4px 0 #1E7A34}
+.chapter-row:active .row-number{transform:translateY(2px);box-shadow:0 2px 0 #1E7A34}
+.path-section h2{background:#2F9E41;color:#fff;border-radius:16px;padding:14px 18px}
