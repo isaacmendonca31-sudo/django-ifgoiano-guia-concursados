@@ -1305,3 +1305,24 @@ html,body,*{scrollbar-width:thin!important;scrollbar-color:rgba(47,158,65,.35) t
 ::-webkit-scrollbar-thumb{background:rgba(47,158,65,.35)!important;border-radius:999px!important}
 ::-webkit-scrollbar-thumb:hover{background:rgba(30,122,52,.7)!important}
 [data-tema="escuro"] ::-webkit-scrollbar-thumb{background:rgba(76,194,99,.35)!important}
+/* Home alinhada + capitulos no topo (Luis 2026-12-20) */
+body.home-page .page{margin-left:0!important}
+body.home-page .main{max-width:880px;margin:0 auto;width:100%}
+body.home-page .topbar{max-width:1180px;margin:0 auto;width:100%}
+.top-chapters{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.top-chapters a{color:var(--apoio);text-decoration:none;font-size:.92rem;font-weight:600;padding:6px 9px;border-radius:8px}
+.top-chapters a:hover{color:var(--texto);background:var(--azul-fundo)}
+@media(max-width:900px){.top-chapters{display:none}}
+/* Responsivo total (Luis 2026-12-20) */
+img,video,iframe{max-width:100%;height:auto}
+.topbar{flex-wrap:wrap;gap:8px}
+.search{flex:1 1 180px;min-width:0}
+@media(max-width:900px){
+  .top-chapters{display:flex;order:3;flex-basis:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
+  body.home-page .main{padding-left:16px;padding-right:16px}
+  .hero-clean{padding-top:32px}
+}
+@media(max-width:480px){
+  .top-brand span{display:none}
+  .login-btn{font-size:.85rem;padding:6px 8px}
+}
