@@ -510,9 +510,7 @@ def shell(*, title: str, description: str, prefix: str, current: str | None, mai
 {sidebar(prefix, current)}
 <div class="page">
   <header class="topbar">
-    <button type="button" class="icon-btn menu-btn" data-open-menu aria-label="Capítulos" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5l-7 7 7 7"/><path d="M19 5v14"/></svg></button>
     <a class="top-brand" href="{prefix}index.html">{LOGO}<span>Guia Django</span></a>
-    <nav class="top-chapters" aria-label="Capítulos">{''.join(f'<a href="{prefix}capitulos/{c["slug"]}.html">{c["number"]}</a>' for c in CHAPTERS)}</nav>
     <div class="search" role="search">
       <label class="sr-only" for="busca">Buscar no guia</label>
       {ICONS['search']}
