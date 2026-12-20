@@ -1,9 +1,9 @@
 ## 4. Ambiente no Windows 11 com VS Code
 
 
-**Cola:** instala, confere a versão, só então avança.
+**Cola:** sem (.venv), não rodo comando do projeto.
 
-**Faça agora** no PowerShell, um comando por vez:
+**Faça agora:** instale o VS Code (User setup). No PowerShell, um comando por vez:
 
 ```powershell
 winget install Microsoft.VisualStudioCode
