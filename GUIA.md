@@ -994,7 +994,7 @@ em [`projeto-final/templates/edu/home.html`](projeto-final/templates/edu/home.ht
        },
    ]
 
-   STATIC_URL = 'static/'
+   STATIC_URL = '/static/'
    STATICFILES_DIRS = [BASE_DIR / 'static']
    ```
 
