@@ -1236,3 +1236,4 @@ html[data-theme="dark"] .chapter-body>p:first-child{background:#3a3416;color:#ff
 .prose a{color:#1E7A34;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 .prose a:hover{color:#2F9E41}
 [data-theme=dark] .prose a{color:#4CC263}
+.prose figure img,.prose img{max-width:min(720px,100%);display:block;margin:40px auto}
