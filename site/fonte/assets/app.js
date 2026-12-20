@@ -70,7 +70,7 @@
     });
     const titulos = { "comecando": "Antes de começar", "ambiente": "Preparar o computador", "modulos-1-a-3": "Primeira página", "modulo-4-partes-1-a-3": "Templates e Admin", "modulo-4-partes-4-a-7": "Modelos, cadastro e login", "modulo-4-partes-8-a-11": "Formulários e listas", "avaliacao-e-suap": "Avaliação e SUAP", "adaptacoes-e-erros": "Erros rápidos" };
     $$("[data-comecar]").forEach((el) => {
-      if (atual) { el.href = `${el.href.includes("/capitulos/") ? "../" : ""}capitulos/${atual}.html`; el.textContent = `${done.size ? "Continuar" : "Começar"}: ${titulos[atual]}`; }
+      if (atual) { el.href = `${location.pathname.includes("/capitulos/") ? "../" : ""}capitulos/${atual}.html`; el.textContent = `${done.size ? "Continuar" : "Começar"}: ${titulos[atual]}`; }
     });
     $$("[data-progress-label]").forEach((el) => {
       const de = el.dataset.n === undefined ? count : Number(el.dataset.n);
