@@ -575,6 +575,22 @@ def faca_sozinho(ch):
     return MINIGAMES[ch["slug"]][4]
 
 
+VIDEOS = {
+    "comecando": [("piloto-v1-antes-de-comecar.mp4", "Vídeo: antes de começar")],
+    "ambiente": [("piloto-v2a.mp4", "Vídeo parte 1: preparar o computador"),
+                 ("piloto-v2b.mp4", "Vídeo parte 2: preparar o computador")],
+}
+
+
+def video_html(ch: dict) -> str:
+    itens = []
+    for arquivo, titulo in VIDEOS.get(ch["slug"], []):
+        if (FONTE / "videos" / arquivo).exists():
+            itens.append(f'<figure class="video-capitulo"><figcaption>{html.escape(titulo)}</figcaption>'
+                         f'<video controls preload="metadata" playsinline src="../videos/{arquivo}"></video></figure>')
+    return "".join(itens)
+
+
 def chapter_page(ch: dict, text: str, index: int) -> str:
     global CURRENT_CHAPTER
     CURRENT_CHAPTER = ch["slug"]
@@ -626,6 +642,7 @@ def chapter_page(ch: dict, text: str, index: int) -> str:
     <h1>{html.escape(ch['title'])}</h1>
     {('<label class="buscar-erro"><span>Buscar erro</span><input type="search" data-buscar-erro placeholder="Buscar erro"></label>' if ch['slug']=='adaptacoes-e-erros' else '')}
   </header>
+  {video_html(ch)}
   <div class="chapter-layout">
     <div class="prose">
 {body}
@@ -735,6 +752,13 @@ def main() -> None:
     for asset in (FONTE / "assets").iterdir():
         if asset.is_file():
             shutil.copyfile(asset, out_assets / asset.name)
+    fonte_videos = FONTE / "videos"
+    if fonte_videos.exists():
+        out_videos = SAIDA / "videos"
+        out_videos.mkdir(exist_ok=True)
+        for video in fonte_videos.iterdir():
+            if video.is_file():
+                shutil.copyfile(video, out_videos / video.name)
 
     (SAIDA / "index.html").write_text(home_page(intro), encoding="utf-8")
     (SAIDA / "certificado.html").write_text(certificate_page(), encoding="utf-8")

@@ -1272,3 +1272,6 @@ html[data-theme="dark"] .row-node.is-current .node-play svg{fill:#0d1a10}
 .btn-comecar-total{width:100%}
 html[data-theme="dark"] .btn-comecar{background:#4CC263;color:#0d1a10}
 @media(prefers-reduced-motion:reduce){.row-node{transition:none!important}}
+.video-capitulo{margin:16px 0}
+.video-capitulo figcaption{font-weight:800;font-size:16px;margin-bottom:8px}
+.video-capitulo video{width:100%;max-width:880px;border-radius:16px;background:#111713;display:block}
