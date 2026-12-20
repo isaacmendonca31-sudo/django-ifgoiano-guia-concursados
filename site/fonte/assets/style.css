@@ -1341,3 +1341,4 @@ img,video,iframe{max-width:100%;height:auto}
   .top-chapters{flex-basis:100%!important;overflow-x:auto!important;flex-wrap:nowrap!important;-webkit-overflow-scrolling:touch}
   .top-chapters a{flex:0 0 auto}
 }
+.topbar nav,.top-nav{overflow-x:auto;scrollbar-width:none;min-width:0}
