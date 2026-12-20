@@ -1326,3 +1326,5 @@ img,video,iframe{max-width:100%;height:auto}
   .top-brand span{display:none}
   .login-btn{font-size:.85rem;padding:6px 8px}
 }
+.topbar{flex-wrap:nowrap!important}
+.search{flex:0 1 auto;min-width:0}
