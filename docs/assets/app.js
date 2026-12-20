@@ -110,7 +110,7 @@
     if (!el) { el = document.createElement("div"); el.className = "toast"; el.setAttribute("role", "status"); document.body.appendChild(el); }
     el.textContent = msg;
     requestAnimationFrame(() => el.classList.add("show"));
-    clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 1800);
+    clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 2400);
   }
   window.__toast = toast;
 

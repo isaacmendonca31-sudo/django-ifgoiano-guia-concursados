@@ -870,7 +870,7 @@ body:not(.sidebar-collapsed) .nav-link .nav-num{display:none}
   background:linear-gradient(180deg,rgba(255,255,255,.45) 0 35%,transparent 36%),var(--azul)}
 @keyframes check-draw{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
 .just-done svg path,.nav-check.just-done path{stroke-dasharray:24;animation:check-draw 300ms var(--curva)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,8px);opacity:0;z-index:200;
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,6px);opacity:0;z-index:200;
   background:#1f2421;color:#fff;padding:12px 20px;border-radius:12px;font-weight:700;pointer-events:none;
   transition:transform 200ms var(--curva),opacity 200ms var(--curva)}
 .toast.show{transform:translate(-50%,0);opacity:1}
