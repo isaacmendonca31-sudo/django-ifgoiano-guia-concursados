@@ -1238,3 +1238,4 @@ html[data-theme="dark"] .chapter-body>p:first-child{background:#3a3416;color:#ff
 [data-theme=dark] .prose a{color:#4CC263}
 .prose figure img,.prose img{max-width:min(720px,100%);display:block;margin:40px auto}
 .certificado .btn-primario,.cert-bloqueado .btn-primario{width:100%;min-height:56px}
+.index-title{font-family:inherit;text-transform:none;letter-spacing:0;font-size:18px;font-weight:800}
