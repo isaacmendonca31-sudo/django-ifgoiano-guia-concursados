@@ -297,6 +297,7 @@
     collapseBtn?.classList.toggle("girado", collapsed);
   };
   collapseBtn?.addEventListener("click", () => {
+    if (window.innerWidth <= 900) { setMenu(false); return; }
     if (innerWidth <= 900) { setMenu(!document.body.classList.contains("menu-open")); collapseBtn.setAttribute("aria-expanded", String(document.body.classList.contains("menu-open"))); return; }
     store.set("guia-django-sidebar", !(store.get("guia-django-sidebar", false) === true));
     syncCollapse();
