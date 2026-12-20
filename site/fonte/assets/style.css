@@ -1277,3 +1277,15 @@ html[data-theme="dark"] .btn-comecar{background:#4CC263;color:#0d1a10}
 .video-capitulo video{width:100%;max-width:880px;border-radius:16px;background:#111713;display:block}
 .cert-page .btn:disabled{background:#EEF1EE!important;color:#8A968C!important;box-shadow:none!important;cursor:not-allowed}
 html[data-theme="dark"] .cert-page .btn:disabled{background:#1A221C!important;color:#5F6E62!important}
+
+/* seta de recolher evidente, do lado do nome (como no Isaac) */
+.sidebar-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin:0 2px 20px}
+.sidebar-head .brand{margin:0}
+.sidebar-head .brand small{display:block}
+.collapse-btn{display:grid;place-items:center;width:40px;height:40px;flex:0 0 auto;margin-top:2px;
+  border:1.5px solid var(--linha-forte);border-radius:10px;background:var(--superficie);color:var(--texto);cursor:pointer}
+.collapse-btn:hover{border-color:#2f9e41;color:#1e7a34}
+.collapse-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+body.sidebar-collapsed .sidebar-head{flex-direction:column;align-items:center}
+body.sidebar-collapsed .collapse-btn{transform:rotate(180deg)}
+@media(max-width:900px){.collapse-btn{display:none}}

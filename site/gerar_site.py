@@ -442,6 +442,9 @@ ICONS = {
 }
 
 
+COLLAPSE_BTN = '<button type="button" class="collapse-btn" data-collapse-sidebar aria-label="Recolher capítulos" aria-expanded="true" title="Recolher capítulos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5l-7 7 7 7"/><path d="M19 5v14"/></svg></button>'
+
+
 def sidebar(prefix: str, current: str | None) -> str:
     items = []
     home_current = ' aria-current="page"' if current is None else ""
@@ -458,7 +461,7 @@ def sidebar(prefix: str, current: str | None) -> str:
         )
     return f"""
 <aside class="sidebar" id="sidebar" aria-label="Capítulos do guia">
-  <a class="brand" href="{prefix}index.html">{LOGO}<span><strong>Guia Django</strong></span></a>
+  <div class="sidebar-head"><a class="brand" href="{prefix}index.html">{LOGO}<span><strong>Guia Django</strong><small>IF Goiano · VS Code</small></span></a>{COLLAPSE_BTN if current else ""}</div>
   <div class="progress-card">
     <div class="progress-head"><span>Progresso</span><strong data-progress-label>0 de {len(CHAPTERS)} capítulos</strong></div>
     <div class="progress-track" role="progressbar" aria-label="Progresso nos capítulos" aria-valuemin="0" aria-valuemax="{len(CHAPTERS)}" aria-valuenow="0" data-progress-bar><span></span></div>
@@ -509,7 +512,6 @@ def shell(*, title: str, description: str, prefix: str, current: str | None, mai
   <header class="topbar">
     <button type="button" class="icon-btn menu-btn" data-open-menu aria-label="Capítulos" aria-controls="sidebar" aria-expanded="false">{ICONS['menu']}</button>
     <a class="top-brand" href="{prefix}index.html">{LOGO}<span>Guia Django</span></a>
-    <button type="button" class="icon-btn collapse-btn" data-collapse-sidebar aria-label="Recolher capítulos" aria-expanded="true" title="Recolher capítulos"><span aria-hidden="true">⇤</span><span data-collapse-label>Recolher capítulos</span></button>
     <div class="search" role="search">
       <label class="sr-only" for="busca">Buscar no guia</label>
       {ICONS['search']}
