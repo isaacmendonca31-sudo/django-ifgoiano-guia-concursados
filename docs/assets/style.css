@@ -1328,3 +1328,17 @@ img,video,iframe{max-width:100%;height:auto}
 }
 .topbar{flex-wrap:nowrap!important}
 .search{flex:0 1 auto;min-width:0}
+/* Topo alinhado mobile (REVISOR 2026-12-20) */
+@media(max-width:900px){
+  .topbar{display:flex;align-items:center;flex-wrap:wrap}
+  .topbar .search{flex:1 1 auto;order:0}
+  .top-chapters{order:10}
+}
+/* Topo mobile sem corte (portoes 2026-12-20) */
+@media(max-width:900px){
+  .topbar{flex-wrap:wrap!important}
+  .topbar .search{flex:1 1 140px!important;min-width:120px!important}
+  .top-chapters{flex-basis:100%!important;overflow-x:auto!important;flex-wrap:nowrap!important;-webkit-overflow-scrolling:touch}
+  .top-chapters a{flex:0 0 auto}
+}
+.topbar nav,.top-nav{overflow-x:auto;scrollbar-width:none;min-width:0}
