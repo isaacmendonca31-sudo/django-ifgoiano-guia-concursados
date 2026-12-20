@@ -216,7 +216,7 @@ urlpatterns = [
     },
 ]
 
-STATIC_URL = &#x27;static/&#x27;
+STATIC_URL = &#x27;/static/&#x27;
 STATICFILES_DIRS = [BASE_DIR / &#x27;static&#x27;]</code></pre></figure>
 <p>Templates e estáticos na raiz são compartilhados por todos os apps. O que não pode é misturar dois desenhos sem saber qual arquivo está em uso. Com o mesmo nome em dois lugares, o Django usa o primeiro que encontra, e a sua edição no outro parece não salvar.</p></li>
 <li><p>Crie <code>templates/edu/home.html</code> com HTML válido e em português:</p>
