@@ -581,6 +581,13 @@ VIDEOS = {
     "comecando": [("piloto-v1-antes-de-comecar.mp4", "Vídeo: antes de começar")],
     "ambiente": [("piloto-v2a.mp4", "Vídeo parte 1: preparar o computador"),
                  ("piloto-v2b.mp4", "Vídeo parte 2: preparar o computador")],
+    "modulos-1-a-3": [("cap3-primeira-pagina.mp4", "Vídeo: primeira página")],
+    "modulo-4-partes-1-a-3": [("cap4a-templates.mp4", "Vídeo: templates"),
+                              ("cap4b-admin.mp4", "Vídeo: admin")],
+    "modulo-4-partes-4-a-7": [("cap5-modelos-login.mp4", "Vídeo: modelos, cadastro e login")],
+    "modulo-4-partes-8-a-11": [("cap6-formularios-listas.mp4", "Vídeo: formulários e listas")],
+    "avaliacao-e-suap": [("cap7-avaliacao-suap.mp4", "Vídeo: avaliação e SUAP")],
+    "adaptacoes-e-erros": [("cap8-erros-rapidos.mp4", "Vídeo: erros rápidos")],
 }
 
 
