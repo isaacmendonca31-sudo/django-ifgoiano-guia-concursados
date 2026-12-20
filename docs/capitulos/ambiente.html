@@ -122,8 +122,9 @@ pip install &quot;Django==5.2.*&quot; pillow</code></pre></figure>
 <aside class="callout callout-success"><p class="callout-label">✓ Resultado esperado — confira antes de avançar</p><p>Linhas <code>Successfully installed Django-5.2.x</code> e <code>pillow-...</code>. Confira com <code>python -m django --version</code>, que responde <code>5.2.x</code>.</p></aside>
 <p>Se a sua pasta já tem um <code>requirements.txt</code>, como no repositório de referência, o caminho equivalente é:</p>
 <figure class="codeblock"><figcaption><span>Digite no terminal (PowerShell)</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-powershell">pip install -r requirements.txt</code></pre></figure>
-<p>E, depois de instalar qualquer biblioteca nova, registre a lista:</p>
-<figure class="codeblock"><figcaption><span>Digite no terminal (PowerShell)</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-powershell">pip freeze &gt; requirements.txt</code></pre></figure>
+<p>Registre manualmente no <code>requirements.txt</code> só as linhas curadas:</p>
+<figure class="codeblock"><figcaption><span>text</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-text">Django&gt;=5.2,&lt;5.3
+psycopg[binary]&gt;=3.2,&lt;4</code></pre></figure>
 <p>É o <code>requirements.txt</code> que permite a outra pessoa recriar o seu ambiente: ela cria o próprio <code>.venv</code> e roda <code>pip install -r requirements.txt</code>. Por isso o <code>.venv</code> em si nunca é compartilhado nem versionado.</p>
 <details class="callout callout-danger"><summary class="callout-label">Se der errado — abrir a correção</summary><p><code>django-admin</code> não é reconhecido depois da instalação. Se der errado assim, geralmente é porque o <code>.venv</code> não estava ativo na hora de instalar. Confira o <code>(.venv)</code>, ative e instale de novo.</p></details>
 <h3 id="interpretador-do-vs-code-e-início-de-cada-sessão"><a class="anchor" href="#interpretador-do-vs-code-e-início-de-cada-sessão" aria-label="Link direto para esta seção">#</a>Interpretador do VS Code e início de cada sessão</h3>
