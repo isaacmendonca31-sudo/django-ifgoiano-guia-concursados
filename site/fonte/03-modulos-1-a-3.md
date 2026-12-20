@@ -1,3 +1,13 @@
+**Cola:** rota chama, view responde, página aparece.
+
+**Faça agora**, no terminal com (.venv):
+
+```powershell
+django-admin startproject academico .
+```
+
+**Resultado esperado:** `manage.py` na raiz da pasta.
+
 ## 5. Projeto final: apps, pastas e rotas
 
 Esta é a estrutura em que o passo a passo termina. Ela é um pouco
