@@ -290,9 +290,11 @@ banco de verdade: um programa separado, que precisa estar instalado
 e rodando para o Django conseguir conectar. Esta subseção é
 opcional. Se você ficar no SQLite, acompanha o curso inteiro sem
 perder conteúdo. O caminho abaixo é o previsto pela referência, mas
-**não foi testado** na preparação deste guia. Se algo sair diferente
-na sua máquina, confira a documentação do PostgreSQL e do Django
-para a sua versão.
+**foi testado** em 20/12/2026 (PostgreSQL 16.2, Django 5.2,
+`psycopg[binary]`): banco e usuário criados, `migrate` criou as
+tabelas, `createsuperuser` cadastrou o administrador e o login no
+admin funcionou. Se algo sair diferente na sua máquina, confira a
+documentação do PostgreSQL e do Django para a sua versão.
 
 **Passo 1 — Instalar o PostgreSQL.** Instale a versão 16 ou 17 com o
 pgAdmin 4 (seção 4.1). Durante a instalação, defina e guarde a senha
@@ -307,7 +309,11 @@ próprios para o projeto (não use o usuário `postgres` no dia a dia):
 CREATE DATABASE db_academico;
 CREATE USER academico WITH PASSWORD 'defina-uma-senha';
 GRANT ALL PRIVILEGES ON DATABASE db_academico TO academico;
+\c db_academico
+GRANT ALL ON SCHEMA public TO academico;
 ```
+
+A última linha é necessária no PostgreSQL 15 ou mais novo: sem ela, o `migrate` falha com `permission denied for schema public` (testado em 20/12/2026, PostgreSQL 16.2 + Django 5.2).
 
 **Alternativa com Docker (opcional).** Se você já usa Docker, dá
 para subir só o PostgreSQL pelo `docker-compose.yml` da raiz do
