@@ -1226,3 +1226,6 @@ html[data-theme="dark"] .chapter-body>p:first-child{background:#3a3416;color:#ff
 .row-number{border-radius:50%!important;box-shadow:0 4px 0 #1E7A34}
 .chapter-row:active .row-number{transform:translateY(2px);box-shadow:0 2px 0 #1E7A34}
 .path-section h2{background:#2F9E41;color:#fff;border-radius:16px;padding:14px 18px}
+/* noite: trilha nós grandes */
+.row-number{width:72px;height:72px;font-size:22px}
+.chapter-row{gap:18px;padding:14px 0}
