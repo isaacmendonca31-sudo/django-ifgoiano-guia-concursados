@@ -683,7 +683,7 @@ def home_page(intro_text: str) -> str:
   <p class="sinal-rolagem" aria-hidden="true">↓ capítulos abaixo</p>
 </section>
 <section class="path-section" aria-labelledby="caminho">
-  <h2 id="caminho" class="index-title">Capítulos</h2>
+  <h2 id="caminho" class="index-title">Continue de onde parou</h2>
   <ol class="chapter-list">{''.join(rows)}</ol>
   <details class="antes-comecar"><summary>Antes de começar: pra quem é, pré-requisitos e tempo</summary>    <dl class="hero-orientacao">
       <div><dt>Pra quem é</dt><dd>concursado novo da Câmara de Goiânia que vai trabalhar com sistemas web</dd></div>

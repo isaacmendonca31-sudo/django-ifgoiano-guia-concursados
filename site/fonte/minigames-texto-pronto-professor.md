@@ -4,11 +4,11 @@ Regra visual: interação na cara, explicação atrás de “ver explicação”
 
 ## 01 Antes de começar — flashcards
 Frente: Tela do curso não bate com a sua. Verso: procura passo equivalente no guia e só avança com resultado esperado. Cola: curso mostra, guia traduz, resultado confere.
-Quiz: Quem assina o curso oficial? A guia B professores IF Goiano C Câmara. <details><summary>Conferir resposta</summary>Resposta: B.</details> Errado: separa origem oficial de material de apoio.
+Quiz: Quem assina o curso oficial? A guia B professores IF Goiano C Câmara. Gabarito B. Errado: separa origem oficial de material de apoio.
 
 ## 02 Preparar — ordenar + completar
 Ordenar: VS Code → Python → Git → terminal novo → conferir versões. Errado: editor primeiro para aparecer no Git.
-Completar: `.\.venv\Scripts\____.ps1` opções Activate/Run/Start. <details><summary>Conferir resposta</summary>Resposta: Activate.</details> Errado: Windows usa Scripts, não bin.
+Completar: `.\.venv\Scripts\____.ps1` opções Activate/Run/Start. Gabarito Activate. Errado: Windows usa Scripts, não bin.
 
 ## 03 Primeira página — ordenar + caçar erro
 Ordenar: rota chama → view decide → template mostra. Errado: segue o endereço até a resposta.
@@ -24,7 +24,7 @@ Caçar erro: model sem relacionamento aluno/curso. Certo: matrícula liga aluno 
 
 ## 06 Formulários/listas — ordenar + quiz
 Ordenar: validar → salvar → avisar → redirecionar. Errado: pensa no atualizar depois de enviar.
-Quiz: Form inválido deve? A salvar B voltar com erro preservando digitado C apagar. <details><summary>Conferir resposta</summary>Resposta: B.</details>
+Quiz: Form inválido deve? A salvar B voltar com erro preservando digitado C apagar. Gabarito B.
 
 ## 07 Avaliação/SUAP/PG/Git — cards + flashcards
 Card: sem admin, para e chama TI. Explicação: PostgreSQL sem admin não é rota de iniciante.
@@ -32,4 +32,4 @@ Flashcard: Git status antes de quê? Verso: antes de add/commit/push, para não 
 
 ## 08 Erros rápidos — caçar erro + completar
 Caçar erro: sintoma exato na última linha. Certo: erro lido direito entrega metade do caminho.
-Completar: `python manage.py ____` para conferir projeto. Opções check/runserver/migrate. <details><summary>Conferir resposta</summary>Resposta: check.</details>
+Completar: `python manage.py ____` para conferir projeto. Opções check/runserver/migrate. Gabarito check.

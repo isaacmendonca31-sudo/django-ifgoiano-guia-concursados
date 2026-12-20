@@ -110,7 +110,7 @@
     if (!el) { el = document.createElement("div"); el.className = "toast"; el.setAttribute("role", "status"); document.body.appendChild(el); }
     el.textContent = msg;
     requestAnimationFrame(() => el.classList.add("show"));
-    clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 1800);
+    clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 2400);
   }
   window.__toast = toast;
 
@@ -201,7 +201,7 @@
           <strong>${highlight(entry.title, terms)}</strong>
           <span>${highlight(snippetFor(entry, terms), terms)}</span>
         </a>`).join("")
-      : `<div class="search-empty">Nada encontrado para “${escapeHtml(query)}”.<br>Tente uma palavra simples — <strong>senha</strong>, <strong>instalar</strong>, <strong>login</strong> — ou o nome exato do erro.</div>`;
+      : `<div class="search-empty">Nada por aqui ainda para “${escapeHtml(query)}”.<br>Tente <strong>senha</strong>, <strong>instalar</strong>, <strong>login</strong> ou o nome exato do erro.</div>`;
     resultsBox.hidden = false;
     input.setAttribute("aria-expanded", "true");
   };
