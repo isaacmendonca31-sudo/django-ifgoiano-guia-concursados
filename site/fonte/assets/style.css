@@ -1328,3 +1328,9 @@ img,video,iframe{max-width:100%;height:auto}
 }
 .topbar{flex-wrap:nowrap!important}
 .search{flex:0 1 auto;min-width:0}
+/* Topo alinhado mobile (REVISOR 2026-12-20) */
+@media(max-width:900px){
+  .topbar{display:flex;align-items:center;flex-wrap:wrap}
+  .topbar .search{flex:1 1 auto;order:0}
+  .top-chapters{order:10}
+}
