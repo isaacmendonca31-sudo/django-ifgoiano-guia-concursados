@@ -64,18 +64,7 @@
   <nav class="breadcrumb"><a href="../index.html">‹ Capítulos</a></nav>
   <header class="chapter-head">
     <h1>Formulários e listas</h1>
-    <p class="objetivo"><strong>Objetivo:</strong> Deixar o sistema utilizável de ponta a ponta. <span class="objetivo-meta">cerca de 3 h</span></p>
     
-    
-    <details class="revisao-anterior"><summary>Revisão rápida</summary><p>Sem olhar, qual era a cola do capítulo anterior?</p><p tabindex="-1">Formulário que muda dados usa POST com o token CSRF.</p></details>
-    <details class="cola-recolhida"><summary>Cola falada</summary><p class="cola-falada"><strong>Repete em voz alta:</strong> Valide no servidor, mostre a mensagem e redirecione depois de salvar.</p></details>
-    <details class="detalhes-capitulo"><summary>Detalhes do capítulo</summary>
-    <dl class="carimbo">
-      <div><dt>Antes dele</dt><dd>capítulo 05 — Modelos, cadastro e login</dd></div>
-      <div><dt>Objetivo completo</dt><dd>Formulário confere, lista encontra, matrícula confirma.</dd></div>
-      <div><dt>Ao final você terá</dt><dd>Valide no servidor, mostre a mensagem e redirecione depois de salvar.</dd></div>
-      <div><dt>Código da etapa</dt><dd><a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/etapas/modulo-04-11" target="_blank" rel="noopener noreferrer" aria-label="Código da etapa no GitHub (abre em nova aba)">etapas/modulo-04-11 no GitHub</a></dd></div>
-    </dl></details>
   </header>
   <div class="chapter-layout">
     <div class="prose">
@@ -107,7 +96,12 @@ def entrar(request):
                 return redirect(&#x27;dashboard&#x27;)
         messages.error(request, &#x27;E-mail ou senha inválidos.&#x27;)
         return redirect(&#x27;login&#x27;)
-    return render(request, &#x27;comum/login.html&#x27;)</code></pre></figure>
+    return render(request, &#x27;comum/login.html&#x27;)</code></pre></figure><details class="detalhes-capitulo"><summary>Objetivo, aviso e detalhes</summary>
+    <p class="objetivo"><strong>Objetivo:</strong> Deixar o sistema utilizável de ponta a ponta. <span class="objetivo-meta">cerca de 3 h</span></p>
+    
+    <details class="revisao-anterior"><summary>Revisão rápida</summary><p>Sem olhar, qual era a cola do capítulo anterior?</p><p tabindex="-1">Formulário que muda dados usa POST com o token CSRF.</p></details>
+    <p class="cola-falada"><strong>Cola falada:</strong> Valide no servidor, mostre a mensagem e redirecione depois de salvar.</p>
+    <dl class="carimbo"><div><dt>Antes dele</dt><dd>capítulo 05 — Modelos, cadastro e login</dd></div><div><dt>Objetivo completo</dt><dd>Formulário confere, lista encontra, matrícula confirma.</dd></div><div><dt>Ao final você terá</dt><dd>Valide no servidor, mostre a mensagem e redirecione depois de salvar.</dd></div><div><dt>Código da etapa</dt><dd><a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/etapas/modulo-04-11" target="_blank" rel="noopener noreferrer">etapas/modulo-04-11 no GitHub</a></dd></div></dl></details>
 <p>Correções: o <code>filter(...).first()</code> substitui a sequência do material, que faz duas consultas e quebra se houver dois usuários com o mesmo e-mail — repare que e-mail não é único no <code>auth_user</code>. Mensagem de falha por <code>print</code> no terminal não chega a quem está usando a tela; o jeito certo é o framework de mensagens (<code>messages.error</code>), exibido no template (parte 4.9). E não diga se foi o e-mail ou a senha que errou. Dizer &quot;e-mail não cadastrado&quot; entrega a qualquer pessoa quais e-mails têm conta no sistema.</p></li>
 <li><p><strong>Menu conforme a sessão e logout.</strong> Em <code>_header.html</code>, o <code>{% if user.is_authenticated %}</code> mostra Dashboard, o nome da pessoa e o botão de sair; senão, mostra Cadastro e Login. O material escreve uma vez <code>user.authenticated</code>, sem o <code>is_</code>. No template, isso falha em silêncio e o menu nunca muda. E repare: o sair é formulário POST, não link:</p>
 <figure class="codeblock"><figcaption><span>Código do template — digite no arquivo indicado</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-html">&lt;form action=&quot;{% url &#x27;logout&#x27; %}&quot; method=&quot;post&quot;&gt;
