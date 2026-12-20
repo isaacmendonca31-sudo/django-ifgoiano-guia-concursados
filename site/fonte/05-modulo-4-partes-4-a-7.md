@@ -1,3 +1,11 @@
+**Cola:** model guarda, tela mostra, login entra no próximo capítulo.
+
+**Faça agora**, no terminal com (.venv):
+
+```powershell
+python manage.py startapp comum
+```
+
 ### Parte 4.4 App comum, model Aluno e relacionamentos
 
 **Objetivo:** criar o app `comum`, com o model `Aluno` ligado ao

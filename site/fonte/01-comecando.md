@@ -1,3 +1,7 @@
+**Cola:** curso de um lado, guia do outro. Use as versões deste guia.
+
+**Faça agora:** abra o curso e este guia lado a lado.
+
 ## 1. Público, objetivo e pré-requisitos
 
 ### Público

@@ -1,3 +1,7 @@
+**Cola:** leia o erro, ache a linha, corrija uma coisa.
+
+**Faça agora:** copie só o nome do erro e busque aqui.
+
 ## 10. Erros rápidos: sintoma, causa e correção
 
 
