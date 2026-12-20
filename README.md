@@ -760,10 +760,11 @@ referência, o caminho equivalente é:
 pip install -r requirements.txt
 ```
 
-E, depois de instalar qualquer biblioteca nova, registre a lista:
+Registre manualmente no `requirements.txt` só as linhas curadas:
 
-```powershell
-pip freeze > requirements.txt
+```text
+Django>=5.2,<5.3
+psycopg[binary]>=3.2,<4
 ```
 
 É o `requirements.txt` que permite a outra pessoa recriar o seu
@@ -3012,7 +3013,7 @@ Backup lógico = cópia dos dados em arquivo. Serviço = programa que roda sozin
 ```powershell
 python -m pip install "psycopg[binary]"
 ```
-Registrar manualmente em `requirements.txt` só a linha curada `psycopg[binary]>=3.2,<4`. Nunca `pip freeze > requirements.txt`.
+Registrar manualmente em `requirements.txt` só a linha curada `psycopg[binary]>=3.2,<4`. Nunca `Django>=5.2,<5.3`.
 5. Variáveis só na sessão, senha mascarada:
 ```powershell
 $env:DB_ENGINE="postgresql"
@@ -3274,7 +3275,7 @@ o que você deve fazer.
 | Driver de PostgreSQL | `psycopg2` | `psycopg[binary]`, o driver atual |
 | Comandos | Linux: `python3`, `source venv/bin/activate`, `sudo apt-get` | PowerShell: `python`, `.venv\Scripts\Activate.ps1`, instaladores do Windows |
 | Ambiente virtual | Supõe que o editor já criou | `.venv` criado por você, ativado a cada sessão, com liberação da ExecutionPolicy quando precisa |
-| Dependências | Instaladas sem registro | `requirements.txt` gerado com `pip freeze`, usado para recriar o ambiente; `.venv` nunca versionado |
+| Dependências | Instaladas sem registro | `requirements.txt` com linhas curadas `Django>=5.2,<5.3` e `psycopg[binary]>=3.2,<4`, usado para recriar o ambiente; `.venv` nunca versionado |
 | Banco padrão | PostgreSQL desde o início | SQLite por padrão, sem servidor de banco; PostgreSQL opcional, por variáveis de ambiente (`DB_ENGINE`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT`), sem senha no código |
 | Visual | Arquivos e estilo do pacote do curso | Material original: CSS próprio e leve, sem arquivos do curso e sem CDN |
 

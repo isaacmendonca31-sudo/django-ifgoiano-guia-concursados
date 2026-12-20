@@ -150,10 +150,11 @@ referência, o caminho equivalente é:
 pip install -r requirements.txt
 ```
 
-E, depois de instalar qualquer biblioteca nova, registre a lista:
+Registre manualmente no `requirements.txt` só as linhas curadas:
 
-```powershell
-pip freeze > requirements.txt
+```text
+Django>=5.2,<5.3
+psycopg[binary]>=3.2,<4
 ```
 
 É o `requirements.txt` que permite a outra pessoa recriar o seu

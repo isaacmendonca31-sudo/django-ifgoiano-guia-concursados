@@ -68,7 +68,7 @@ o que você deve fazer.
 | Driver de PostgreSQL | `psycopg2` | `psycopg[binary]`, o driver atual |
 | Comandos | Linux: `python3`, `source venv/bin/activate`, `sudo apt-get` | PowerShell: `python`, `.venv\Scripts\Activate.ps1`, instaladores do Windows |
 | Ambiente virtual | Supõe que o editor já criou | `.venv` criado por você, ativado a cada sessão, com liberação da ExecutionPolicy quando precisa |
-| Dependências | Instaladas sem registro | `requirements.txt` gerado com `pip freeze`, usado para recriar o ambiente; `.venv` nunca versionado |
+| Dependências | Instaladas sem registro | `requirements.txt` com linhas curadas `Django>=5.2,<5.3` e `psycopg[binary]>=3.2,<4`, usado para recriar o ambiente; `.venv` nunca versionado |
 | Banco padrão | PostgreSQL desde o início | SQLite por padrão, sem servidor de banco; PostgreSQL opcional, por variáveis de ambiente (`DB_ENGINE`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT`), sem senha no código |
 | Visual | Arquivos e estilo do pacote do curso | Material original: CSS próprio e leve, sem arquivos do curso e sem CDN |
 
