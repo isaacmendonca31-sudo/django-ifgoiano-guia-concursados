@@ -1232,3 +1232,4 @@ html[data-theme="dark"] .chapter-body>p:first-child{background:#3a3416;color:#ff
 .path-section h2{background:#1E7A34;font-size:18px;padding:16px 20px}
 .advance-check ol{background:#EEF6EF;border-radius:16px;padding:20px 20px 20px 40px}
 [data-theme=dark] .advance-check ol{background:#1A221C}
+::selection{background:#FFF3B8;color:#1F2421}
