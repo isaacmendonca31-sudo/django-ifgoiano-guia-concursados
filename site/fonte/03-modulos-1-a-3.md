@@ -1,12 +1,6 @@
 **Cola:** rota chama, view responde, página aparece.
 
-**Faça agora**, no terminal com (.venv):
-
-```powershell
-django-admin startproject academico .
-```
-
-**Resultado esperado:** `manage.py` na raiz da pasta.
+**Neste capítulo:** você cria o projeto `academico`, o app `edu` e a primeira página — o comando de criar o projeto está no Módulo 1, passo 1, rode ele uma vez só, lá.
 
 ## 5. Projeto final: apps, pastas e rotas
 

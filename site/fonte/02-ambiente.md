@@ -283,6 +283,8 @@ ambiente do curso original e com o do SUAP.
 
 ### Opcional: PostgreSQL, como no curso e no SUAP
 
+> **Seguindo na ordem? Pule esta subseção agora e volte depois do capítulo 3.** Os comandos `python manage.py ...` daqui só funcionam com o projeto já criado; antes disso, o padrão do guia é SQLite e nada aqui é necessário.
+
 O curso original e o SUAP usam **PostgreSQL**, que é um servidor de
 banco de verdade: um programa separado, que precisa estar instalado
 e rodando para o Django conseguir conectar. Esta subseção é

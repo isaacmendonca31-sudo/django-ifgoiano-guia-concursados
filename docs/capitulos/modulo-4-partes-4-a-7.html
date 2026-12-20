@@ -70,20 +70,19 @@
   <div class="chapter-layout">
     <div class="prose">
 <p><strong>Cola:</strong> model guarda, tela mostra, login entra no próximo capítulo.</p>
-<p><strong>Faça agora</strong>, no terminal com (.venv):</p>
-<figure class="codeblock"><figcaption><span>Digite no terminal (PowerShell)</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-powershell">python manage.py startapp comum</code></pre></figure><details class="detalhes-capitulo"><summary>Objetivo, aviso e detalhes</summary>
-    <p class="objetivo"><strong>Objetivo:</strong> Cadastrar, entrar e proteger páginas. <span class="objetivo-meta">2 a 3 h</span></p>
-    
-    <details class="revisao-anterior"><summary>Revisão rápida</summary><p>Sem olhar, qual era a cola do capítulo anterior?</p><p tabindex="-1">O que se repete fica no base.html; link interno usa o nome da rota.</p></details>
-    <p class="cola-falada"><strong>Cola falada:</strong> Formulário que muda dados usa POST com o token CSRF.</p>
-    <dl class="carimbo"><div><dt>Antes dele</dt><dd>capítulo 04 — Templates e Admin</dd></div><div><dt>Objetivo completo</dt><dd>Model guarda, tela mostra, login entra no próximo capítulo.</dd></div><div><dt>Ao final você terá</dt><dd>Formulário que muda dados usa POST com o token CSRF.</dd></div><div><dt>Código da etapa</dt><dd><a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/etapas/modulo-04-07" target="_blank" rel="noopener noreferrer">etapas/modulo-04-07 no GitHub</a></dd></div></dl></details>
+<p><strong>Neste capítulo:</strong> você cria o app <code>comum</code> e liga aluno, curso e matrícula — o comando de criar o app está na Parte 4.4, passo 1, rode ele uma vez só, lá.</p>
 <h2 id="parte-44-app-comum-model-aluno-e-relacionamentos"><a class="anchor" href="#parte-44-app-comum-model-aluno-e-relacionamentos" aria-label="Link direto para esta seção">#</a>Parte 4.4 App comum, model Aluno e relacionamentos</h2>
 <p class="goal"><strong>Neste passo você vai:</strong> Criar o app <code>comum</code>, com o model <code>Aluno</code> ligado ao usuário do Django, e relacionar <code>Matricula</code> com <code>Aluno</code>.</p>
 <p class="files-line"><strong>Arquivos desta parte:</strong> <code>comum/models.py</code>, <code>comum/admin.py</code>, <code>edu/models.py</code>, <code>edu/admin.py</code>, <code>academico/settings.py</code>. Conferência: <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/blob/main/etapas/modulo-04-04/README.md"> 5 </a> e <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/etapas/modulo-04-04/codigo"> 6 </a>; versão final em <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/blob/main/projeto-final/comum/models.py"> 7 </a>.</p>
 <p class="steps-label">Passo a passo</p>
 <ol>
 <li><p>Crie o app e registre em <code>INSTALLED_APPS</code>, ao lado de <code>&#x27;edu&#x27;</code>:</p>
-<figure class="codeblock"><figcaption><span>Digite no terminal (PowerShell)</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-powershell">python manage.py startapp comum</code></pre></figure>
+<figure class="codeblock"><figcaption><span>Digite no terminal (PowerShell)</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-powershell">python manage.py startapp comum</code></pre></figure><details class="detalhes-capitulo"><summary>Objetivo, aviso e detalhes</summary>
+    <p class="objetivo"><strong>Objetivo:</strong> Cadastrar, entrar e proteger páginas. <span class="objetivo-meta">2 a 3 h</span></p>
+    
+    <details class="revisao-anterior"><summary>Revisão rápida</summary><p>Sem olhar, qual era a cola do capítulo anterior?</p><p tabindex="-1">O que se repete fica no base.html; link interno usa o nome da rota.</p></details>
+    <p class="cola-falada"><strong>Cola falada:</strong> Formulário que muda dados usa POST com o token CSRF.</p>
+    <dl class="carimbo"><div><dt>Antes dele</dt><dd>capítulo 04 — Templates e Admin</dd></div><div><dt>Objetivo completo</dt><dd>Model guarda, tela mostra, login entra no próximo capítulo.</dd></div><div><dt>Ao final você terá</dt><dd>Formulário que muda dados usa POST com o token CSRF.</dd></div><div><dt>Código da etapa</dt><dd><a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/etapas/modulo-04-07" target="_blank" rel="noopener noreferrer">etapas/modulo-04-07 no GitHub</a></dd></div></dl></details>
 <p>O material chama o app de &quot;curso&quot; em um trecho e de &quot;comum&quot; no resto. O nome certo aqui é <code>comum</code>.</p></li>
 <li><p>Defina <code>Aluno</code> em <code>comum/models.py</code>. A ideia aqui é simples: nome e e-mail já existem no usuário do Django (<code>auth_user</code>), então <code>Aluno</code> não repete esses campos. Ele aponta para o usuário, numa relação de um para um, e guarda só o que é específico do aluno:</p>
 <figure class="codeblock"><figcaption><span>Código Python — digite no arquivo indicado</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-python">from django.contrib.auth.models import User

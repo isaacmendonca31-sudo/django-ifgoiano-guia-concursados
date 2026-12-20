@@ -1,10 +1,6 @@
 **Cola:** model guarda, tela mostra, login entra no próximo capítulo.
 
-**Faça agora**, no terminal com (.venv):
-
-```powershell
-python manage.py startapp comum
-```
+**Neste capítulo:** você cria o app `comum` e liga aluno, curso e matrícula — o comando de criar o app está na Parte 4.4, passo 1, rode ele uma vez só, lá.
 
 ### Parte 4.4 App comum, model Aluno e relacionamentos
 
