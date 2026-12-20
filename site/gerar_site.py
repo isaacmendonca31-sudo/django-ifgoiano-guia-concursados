@@ -437,6 +437,8 @@ ICONS = {
     "external": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg>',
     "top": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>',
     "home": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11 8-7 8 7v9h-6v-6h-4v6H4Z"/></svg>',
+    "play": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>',
+    "lock": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>',
 }
 
 
@@ -662,10 +664,11 @@ def home_page(intro_text: str) -> str:
     global CURRENT_CHAPTER
     CURRENT_CHAPTER = ""
     rows = []
-    for ch in CHAPTERS:
+    for i, ch in enumerate(CHAPTERS):
+        estado = "is-current" if i == 0 else "is-next"
         rows.append(f"""
 <li><a class="chapter-row" href="capitulos/{ch['slug']}.html">
-  <span class="row-number" aria-hidden="true">{ch['number']}</span>
+  <span class="row-node {estado}" data-node-for="{ch['slug']}" aria-hidden="true"><span class="node-icon node-play">{ICONS['play']}</span><span class="node-icon node-check">{ICONS['check']}</span><span class="node-icon node-lock">{ICONS['lock']}</span></span>
   <span class="row-text"><strong>{html.escape(ch['title'])}</strong>
   <span class="row-meta">{html.escape(ch['scope'])}</span></span>
   <span class="row-check" data-check-for="{ch['slug']}" aria-hidden="true">{ICONS['check']}</span>
@@ -677,13 +680,13 @@ def home_page(intro_text: str) -> str:
   <h1>Guia Django</h1>
   <p class="hero-lead">Aprenda fazendo, <strong>um passo por vez</strong>.</p><p class="hero-linha">Pra concursado novo · noções de Python e HTML · Windows</p>
   <div class="hero-actions">
-    <a class="btn btn-primary" href="capitulos/comecando.html">Começar {ICONS['arrow']}</a>
+    <a class="btn btn-primary btn-comecar" data-comecar href="capitulos/comecando.html">Começar: Antes de começar</a>
     <a class="hero-erros" href="capitulos/adaptacoes-e-erros.html#10-apêndice-de-erros-rápidos">Travou num erro? Ir direto à correção</a>
   </div>
   <p class="sinal-rolagem" aria-hidden="true">↓ capítulos abaixo</p>
 </section>
 <section class="path-section" aria-labelledby="caminho">
-  <h2 id="caminho" class="index-title">Continue de onde parou</h2>
+  <div class="path-banner"><span class="path-banner-logo" aria-hidden="true">{LOGO}</span><span class="path-banner-texto"><h2 id="caminho" class="index-title">Continue de onde parou</h2><span class="path-banner-apoio">8 capítulos, um passo por vez</span></span></div>
   <ol class="chapter-list">{''.join(rows)}</ol>
   <details class="antes-comecar"><summary>Antes de começar: pra quem é, pré-requisitos e tempo</summary>    <dl class="hero-orientacao">
       <div><dt>Pra quem é</dt><dd>concursado novo da Câmara de Goiânia que vai trabalhar com sistemas web</dd></div>
@@ -705,7 +708,7 @@ def certificate_page() -> str:
   <h1 data-cert-title>Certificado ainda bloqueado — 0 de 8</h1>
   <p class="cert-previa-selo">PRÉVIA</p><p class="cert-status" data-cert-status>Conclua os 8 capítulos para liberar seu certificado.</p>
   <div class="cert-wrap"><canvas id="certificado" width="2480" height="1754" aria-label="Certificado de conclusão do Guia Django"></canvas></div>
-  <p class="cert-aviso"><strong>Este certificado é do guia. Não substitui o certificado oficial do IFG.</strong></p><p data-cert-comecar><a class="btn btn-primary" href="capitulos/comecando.html">Começar</a></p>
+  <p class="cert-aviso"><strong>Este certificado é do guia. Não substitui o certificado oficial do IFG.</strong></p><p data-cert-comecar><a class="btn btn-primary btn-comecar btn-comecar-total" data-comecar href="capitulos/comecando.html">Começar: Antes de começar</a></p>
   <div class="login-actions">
     <button type="button" class="btn btn-primary" data-cert-download disabled>Baixar certificado (PNG)</button>
     <button type="button" class="btn" data-cert-pdf disabled>Baixar em PDF (A4)</button>

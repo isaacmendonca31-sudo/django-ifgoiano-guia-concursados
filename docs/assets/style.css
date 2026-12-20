@@ -1239,3 +1239,36 @@ html[data-theme="dark"] .chapter-body>p:first-child{background:#3a3416;color:#ff
 .prose figure img,.prose img{max-width:min(720px,100%);display:block;margin:40px auto}
 .certificado .btn-primario,.cert-bloqueado .btn-primario{width:100%;min-height:56px}
 .index-title{font-family:inherit;text-transform:none;letter-spacing:0;font-size:18px;font-weight:800}
+
+/* espec Designer correção matriz: nós sem número, banner, Começar nomeando capítulo */
+.chapter-list{display:grid;gap:28px}
+.chapter-list li{border:0!important}
+.chapter-row{gap:16px;padding:0;min-height:72px}
+.row-node{display:inline-grid;place-items:center;width:72px;height:72px;flex:0 0 72px;border-radius:50%;background:#EEF6EF;color:#1F2421}
+.row-node .node-icon{display:none;place-items:center}
+.row-node .node-icon svg{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.row-node.is-next .node-lock{display:grid}
+.row-node.is-next .node-lock svg{width:24px;height:24px}
+.row-node.is-done{background:#2F9E41;color:#fff;box-shadow:0 4px 0 #1E7A34}
+.row-node.is-done .node-check{display:grid}
+.row-node.is-done .node-check svg{width:28px;height:28px;stroke-width:3}
+.row-node.is-current{width:92px;height:92px;flex-basis:92px;background:#2F9E41;color:#fff;box-shadow:0 4px 0 #1E7A34}
+.row-node.is-current .node-play{display:grid}
+.row-node.is-current .node-play svg{width:28px;height:28px;fill:#fff;stroke:none;margin-left:4px}
+.chapter-row:active .row-node.is-current,.chapter-row:active .row-node.is-done{transform:translateY(2px);box-shadow:0 2px 0 #1E7A34}
+.row-text strong{font-size:16px;font-weight:800}
+.row-meta{font-size:13px!important}
+html[data-theme="dark"] .row-node.is-next{background:#1A221C;color:#E8F0E9}
+html[data-theme="dark"] .row-node.is-done,html[data-theme="dark"] .row-node.is-current{background:#4CC263;color:#0d1a10;box-shadow:0 4px 0 #1E7A34}
+html[data-theme="dark"] .row-node.is-current .node-play svg{fill:#0d1a10}
+.path-banner{display:flex;align-items:center;gap:14px;background:#1E7A34;border-radius:16px;padding:16px 20px;margin:0 0 28px}
+.path-banner-logo{display:grid;place-items:center;flex:0 0 auto}
+.path-banner-logo svg{width:32px;height:32px}
+.path-banner .index-title{background:none!important;color:#fff;font-size:18px;font-weight:800;font-family:inherit;text-transform:none;letter-spacing:0;margin:0;padding:0}
+.path-banner-apoio{display:block;color:#DFF3E2;font-size:14px;line-height:1.35;margin-top:2px}
+.path-section h2{background:none;padding:0}
+.btn-comecar{min-height:56px;border-radius:14px;background:#2F9E41;box-shadow:0 4px 0 #1E7A34;color:#fff;font-weight:800;font-size:17px}
+.btn-comecar:active{transform:translateY(2px);box-shadow:0 2px 0 #1E7A34}
+.btn-comecar-total{width:100%}
+html[data-theme="dark"] .btn-comecar{background:#4CC263;color:#0d1a10}
+@media(prefers-reduced-motion:reduce){.row-node{transition:none!important}}
