@@ -64,18 +64,7 @@
   <nav class="breadcrumb"><a href="../index.html">‹ Capítulos</a></nav>
   <header class="chapter-head">
     <h1>Templates e Admin</h1>
-    <p class="objetivo"><strong>Objetivo:</strong> Guardar dados de verdade no banco. <span class="objetivo-meta">cerca de 2 h</span></p>
     
-    
-    <details class="revisao-anterior"><summary>Revisão rápida</summary><p>Sem olhar, qual era a cola do capítulo anterior?</p><p tabindex="-1">Rota chama a view, a view busca no model e entrega o template.</p></details>
-    <details class="cola-recolhida"><summary>Cola falada</summary><p class="cola-falada"><strong>Repete em voz alta:</strong> O que se repete fica no base.html; link interno usa o nome da rota.</p></details>
-    <details class="detalhes-capitulo"><summary>Detalhes do capítulo</summary>
-    <dl class="carimbo">
-      <div><dt>Antes dele</dt><dd>capítulo 03 — Primeira página</dd></div>
-      <div><dt>Objetivo completo</dt><dd>Template desenha, contexto entrega, Admin cadastra.</dd></div>
-      <div><dt>Ao final você terá</dt><dd>O que se repete fica no base.html; link interno usa o nome da rota.</dd></div>
-      <div><dt>Código da etapa</dt><dd><a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/etapas/modulo-04-03" target="_blank" rel="noopener noreferrer" aria-label="Código da etapa no GitHub (abre em nova aba)">etapas/modulo-04-03 no GitHub</a></dd></div>
-    </dl></details>
   </header>
   <div class="chapter-layout">
     <div class="prose">
@@ -88,7 +77,12 @@
 <p class="steps-label">Passo a passo</p>
 <ol>
 <li><p>No menu, nada de <code>href=&quot;index.html&quot;</code> nem <code>href=&quot;#&quot;</code>. Use a tag <code>url</code> com o nome da rota e aspas retas — o material traz aspas curvas, e elas quebram o template:</p>
-<figure class="codeblock"><figcaption><span>Código do template — digite no arquivo indicado</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-html">&lt;li&gt;&lt;a href=&quot;{% url &#x27;home&#x27; %}&quot;&gt;Início&lt;/a&gt;&lt;/li&gt;</code></pre></figure></li>
+<figure class="codeblock"><figcaption><span>Código do template — digite no arquivo indicado</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-html">&lt;li&gt;&lt;a href=&quot;{% url &#x27;home&#x27; %}&quot;&gt;Início&lt;/a&gt;&lt;/li&gt;</code></pre></figure><details class="detalhes-capitulo"><summary>Objetivo, aviso e detalhes</summary>
+    <p class="objetivo"><strong>Objetivo:</strong> Guardar dados de verdade no banco. <span class="objetivo-meta">cerca de 2 h</span></p>
+    
+    <details class="revisao-anterior"><summary>Revisão rápida</summary><p>Sem olhar, qual era a cola do capítulo anterior?</p><p tabindex="-1">Rota chama a view, a view busca no model e entrega o template.</p></details>
+    <p class="cola-falada"><strong>Cola falada:</strong> O que se repete fica no base.html; link interno usa o nome da rota.</p>
+    <dl class="carimbo"><div><dt>Antes dele</dt><dd>capítulo 03 — Primeira página</dd></div><div><dt>Objetivo completo</dt><dd>Template desenha, contexto entrega, Admin cadastra.</dd></div><div><dt>Ao final você terá</dt><dd>O que se repete fica no base.html; link interno usa o nome da rota.</dd></div><div><dt>Código da etapa</dt><dd><a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/etapas/modulo-04-03" target="_blank" rel="noopener noreferrer">etapas/modulo-04-03 no GitHub</a></dd></div></dl></details></li>
 <li><p>Crie <code>templates/base.html</code> com tudo que as páginas têm em comum: o <code>head</code> com os CSS, o cabeçalho, o rodapé, os scripts e, no meio, o bloco onde cada página entra:</p>
 <figure class="codeblock"><figcaption><span>Código do template — digite no arquivo indicado</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-html">{% load static %}
 &lt;!DOCTYPE html&gt;
