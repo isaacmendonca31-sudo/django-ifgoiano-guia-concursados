@@ -579,7 +579,7 @@ def faca_sozinho(ch):
 
 VIDEOS = {
     "comecando": [("piloto-v1-antes-de-comecar.mp4", "Vídeo: antes de começar")],
-    "ambiente": [("piloto-v2a.mp4", "Vídeo parte 1: preparar o computador"),
+    "ambiente": [("cap2a-instalar-programas.mp4", "Vídeo parte 1: preparar o computador"),
                  ("piloto-v2b.mp4", "Vídeo parte 2: preparar o computador")],
     "modulos-1-a-3": [("cap3-primeira-pagina.mp4", "Vídeo: primeira página")],
     "modulo-4-partes-1-a-3": [("cap4a-templates.mp4", "Vídeo: templates"),
