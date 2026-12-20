@@ -1217,3 +1217,10 @@ body.sem-movimento .reading-progress span{transition:none}
 .chapter-body>p:first-child{background:#FFF3B8;border-radius:10px;padding:10px 14px;display:inline-block}
 html[data-theme="dark"] .chapter-body>p:first-child{background:#3a3416;color:#fff3b8}
 @media(max-width:640px){.chapter-head h1{font-size:24px}}
+/* noite: tátil Duolingo contido */
+.btn-primary{box-shadow:0 4px 0 #1E7A34;transition:transform 90ms cubic-bezier(.22,1,.36,1),box-shadow 90ms}
+.btn-primary:active{transform:translateY(2px);box-shadow:0 2px 0 #1E7A34}
+.progress-track{height:14px;border-radius:999px}
+@keyframes pulso-no{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.nav-link.is-current .nav-num{animation:pulso-no 2.4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.nav-link.is-current .nav-num{animation:none}.btn-primary{transition:none}}
