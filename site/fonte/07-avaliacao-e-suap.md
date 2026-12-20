@@ -1,3 +1,11 @@
+**Cola:** curso ensina, guia traduz, SUAP é o próximo passo.
+
+**Faça agora**, no terminal com (.venv):
+
+```powershell
+git status
+```
+
 ## 7. Avaliação do curso
 
 ### Critérios de avaliação: nota de 1 a 5
