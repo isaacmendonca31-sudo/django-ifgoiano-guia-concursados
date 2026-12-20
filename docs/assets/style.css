@@ -870,9 +870,9 @@ body:not(.sidebar-collapsed) .nav-link .nav-num{display:none}
   background:linear-gradient(180deg,rgba(255,255,255,.45) 0 35%,transparent 36%),var(--azul)}
 @keyframes check-draw{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
 .just-done svg path,.nav-check.just-done path{stroke-dasharray:24;animation:check-draw 300ms var(--curva)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,8px);opacity:0;z-index:200;
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,6px);opacity:0;z-index:200;
   background:#1f2421;color:#fff;padding:12px 20px;border-radius:12px;font-weight:700;pointer-events:none;
-  transition:transform 200ms var(--curva),opacity 200ms var(--curva)}
+  transition:transform 180ms var(--curva),opacity 180ms var(--curva)}
 .toast.show{transform:translate(-50%,0);opacity:1}
 @keyframes shake-once{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .shake{animation:shake-once 240ms var(--curva)}
@@ -1217,3 +1217,23 @@ body.sem-movimento .reading-progress span{transition:none}
 .chapter-body>p:first-child{background:#FFF3B8;border-radius:10px;padding:10px 14px;display:inline-block}
 html[data-theme="dark"] .chapter-body>p:first-child{background:#3a3416;color:#fff3b8}
 @media(max-width:640px){.chapter-head h1{font-size:24px}}
+/* noite: tátil Duolingo contido */
+.btn-primary{box-shadow:0 4px 0 #1E7A34;transition:transform 90ms cubic-bezier(.22,1,.36,1),box-shadow 90ms}
+.btn-primary:active{transform:translateY(2px);box-shadow:0 2px 0 #1E7A34}
+.progress-track{height:14px;border-radius:999px}
+@media(prefers-reduced-motion:reduce){.btn-primary{transition:none}}
+/* noite: nós redondos 3D */
+.row-number{border-radius:50%!important;box-shadow:0 4px 0 #1E7A34}
+.chapter-row:active .row-number{transform:translateY(2px);box-shadow:0 2px 0 #1E7A34}
+.path-section h2{background:#2F9E41;color:#fff;border-radius:16px;padding:14px 18px}
+/* noite: trilha nós grandes */
+.row-number{width:72px;height:72px;font-size:22px}
+.chapter-row{gap:18px;padding:14px 0}
+.path-section h2{background:#1E7A34;font-size:18px;padding:16px 20px}
+.advance-check ol{background:#EEF6EF;border-radius:16px;padding:20px 20px 20px 40px}
+[data-theme=dark] .advance-check ol{background:#1A221C}
+::selection{background:#FFF3B8;color:#1F2421}
+.prose a{color:#1E7A34;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.prose a:hover{color:#2F9E41}
+[data-theme=dark] .prose a{color:#4CC263}
+.prose figure img,.prose img{max-width:min(720px,100%);display:block;margin:40px auto}
