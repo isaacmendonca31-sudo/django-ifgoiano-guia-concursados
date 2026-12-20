@@ -64,7 +64,7 @@ escolhida. Se ele perguntar se você confia nos autores, confirme.
 
 ### Criar o ambiente virtual (.venv)
 
-Um **ambiente virtual** é uma pasta com uma cópia isolada do Python
+Um **ambiente virtual (.venv)** — a mochila do projeto — é uma pasta com uma cópia isolada do Python
 e das bibliotecas de um projeto. Na prática, é ali que o Django
 deste curso vai morar, sem mexer com outros projetos nem com o
 Python do sistema. A pasta se chama `.venv`, com ponto no início.
@@ -389,7 +389,7 @@ as páginas continua sendo o runserver.
    migrations antigas no projeto. Rode `python manage.py migrate`
    com as variáveis definidas. Se aparecer `relation "..." does not
    exist`, é exatamente isso: falta migrar neste banco. Os dados do
-   SQLite também não migram sozinhos — crie o superusuário e os
+   SQLite também não migram sozinhos — crie o superuser (`createsuperuser`) e os
    dados de exemplo de novo neste banco.
 
 ### Desenvolvimento e produção são ambientes diferentes

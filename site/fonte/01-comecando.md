@@ -205,7 +205,7 @@ que organiza também sistemas grandes, como o SUAP.
 - **VS Code** — o editor onde você escreve o código.
 - **Django** — o molde (framework) em Python que organiza o sistema web.
 - **PATH** — a lista de pastas que o Windows consulta pra achar um programa pelo nome.
-- **.venv** — a mochila do projeto: pasta com as bibliotecas só deste projeto.
+- **Ambiente virtual (.venv)** — a mochila do projeto: pasta com as bibliotecas só deste projeto. É esse o nome usado no guia inteiro.
 - **ORM** — a ponte que transforma classes Python em tabelas do banco.
 - **SUAP** — o sistema administrativo usado na Câmara; este guia prepara você pra ele.
 
