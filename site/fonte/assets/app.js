@@ -381,7 +381,7 @@
     const complete = chapterIds.every((id) => done.has(id));
     const p = store.get("guia-django-perfil", null);
     const nome = p?.nome || "Seu nome";
-    const status = $("[data-cert-status]"); const titulo=$("[data-cert-title]"); if(titulo) titulo.textContent=complete?"Certificado liberado":`Certificado ainda bloqueado — ${done.size} de 8`; const selo=$(".cert-previa-selo"); if(selo) selo.style.display=complete?"none":""; const com=$("[data-cert-comecar]"); if(com) com.style.display=complete?"none":"";
+    const status = $("[data-cert-status]"); const titulo=$("[data-cert-title]"); if(titulo) titulo.textContent=complete?"Certificado liberado":`Certificado ainda bloqueado — ${done.size} de 8`; const selo=$(".cert-previa-selo"); if(selo) selo.style.display=complete?"none":""; const com=$("[data-cert-comecar]"); if(com) com.style.display=complete?"none":""; const nota=$(".cert-page .login-note"); if(nota) nota.textContent=complete?"Certificado liberado: baixe em PNG ou PDF, ou compartilhe.":"Complete os 8 capítulos para gerar seu certificado do guia.";
     if (status) status.textContent = complete
       ? `Parabéns, ${nome.split(" ")[0]}! Você concluiu os 8 capítulos.`
       : `Certificado ainda bloqueado — ${done.size} de 8. Faltam ${chapterIds.filter((id) => !done.has(id)).length} capítulo(s).`;
