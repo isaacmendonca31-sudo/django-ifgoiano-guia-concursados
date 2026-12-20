@@ -1298,3 +1298,10 @@ body.sidebar-collapsed .collapse-btn{transform:rotate(180deg)}
   body.home-page .menu-btn{display:none!important}
 }
 @media(max-width:900px){body.menu-open .sidebar{z-index:140}}
+/* Scroll verdinho quase imperceptivel (Luis 2026-12-20) */
+html,body,*{scrollbar-width:thin!important;scrollbar-color:rgba(47,158,65,.35) transparent!important}
+::-webkit-scrollbar{display:block!important;width:6px!important;height:6px!important}
+::-webkit-scrollbar-track{background:transparent!important}
+::-webkit-scrollbar-thumb{background:rgba(47,158,65,.35)!important;border-radius:999px!important}
+::-webkit-scrollbar-thumb:hover{background:rgba(30,122,52,.7)!important}
+[data-tema="escuro"] ::-webkit-scrollbar-thumb{background:rgba(76,194,99,.35)!important}
