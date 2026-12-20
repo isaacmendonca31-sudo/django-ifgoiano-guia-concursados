@@ -872,7 +872,7 @@ body:not(.sidebar-collapsed) .nav-link .nav-num{display:none}
 .just-done svg path,.nav-check.just-done path{stroke-dasharray:24;animation:check-draw 300ms var(--curva)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,6px);opacity:0;z-index:200;
   background:#1f2421;color:#fff;padding:12px 20px;border-radius:12px;font-weight:700;pointer-events:none;
-  transition:transform 200ms var(--curva),opacity 200ms var(--curva)}
+  transition:transform 180ms var(--curva),opacity 180ms var(--curva)}
 .toast.show{transform:translate(-50%,0);opacity:1}
 @keyframes shake-once{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .shake{animation:shake-once 240ms var(--curva)}
