@@ -1,3 +1,7 @@
+**Cola:** template desenha, contexto entrega, Admin cadastra.
+
+**Faça agora:** crie `templates/edu/home.html` na raiz.
+
 ### Parte 4.1 Herança, partials, contexto e URLs nomeadas
 
 O módulo 4 é o módulo grande do curso. Ele começa otimizando os
