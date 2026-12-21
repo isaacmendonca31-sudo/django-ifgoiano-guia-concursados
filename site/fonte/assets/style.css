@@ -1346,3 +1346,16 @@ img,video,iframe{max-width:100%;height:auto}
 @media(min-width:901px){body.home-page .top-chapters{display:none!important}}
 .top-chapters{display:none!important}
 .video-capitulo figcaption{font-size:17px}
+
+/* correção matriz 8b0320c: certificado inteiro, rodapé livre, erros aberto */
+.cert-wrap.cert-liberado{max-height:none!important}
+.cert-nome{display:grid;gap:6px;font-weight:700;margin:14px 0}
+.cert-nome input{min-height:48px;border:1px solid var(--linha-forte);border-radius:12px;padding:10px 14px;font:inherit;background:var(--surface,#fff);color:inherit}
+footer,.site-footer{padding-bottom:96px}
+.row-node.is-open{background:#EEF6EF;color:#1E7A34}
+.row-node.is-open .node-play{display:grid}
+.row-node.is-open .node-play svg{width:24px;height:24px;fill:#1E7A34;stroke:none;margin-left:3px}
+html[data-theme="dark"] .row-node.is-open{background:#1A221C;color:#4CC263}
+.video-nota{font-size:14px;opacity:.85;margin:4px 0 10px}
+
+[hidden]{display:none!important}

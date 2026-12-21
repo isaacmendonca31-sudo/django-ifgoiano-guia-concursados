@@ -66,8 +66,16 @@
       const id = el.dataset.nodeFor;
       el.classList.toggle("is-done", done.has(id));
       el.classList.toggle("is-current", id === atual);
-      el.classList.toggle("is-next", !done.has(id) && id !== atual);
+      el.classList.toggle("is-next", !done.has(id) && id !== atual && id !== "adaptacoes-e-erros");
+      el.classList.toggle("is-open", id === "adaptacoes-e-erros" && !done.has(id) && id !== atual);
     });
+    const banner = $("[data-path-banner]");
+    if (banner) { banner.hidden = count === 0;
+      const bt = banner.querySelector(".index-title");
+      if (bt && atual) bt.textContent = `Continue de onde parou`;
+      const ba = banner.querySelector(".path-banner-apoio");
+      if (ba && atual) ba.textContent = `${count} de 8 concluídos · próximo: ${{ "comecando": "Antes de começar", "ambiente": "Preparar o computador", "modulos-1-a-3": "Primeira página", "modulo-4-partes-1-a-3": "Templates e Admin", "modulo-4-partes-4-a-7": "Modelos, cadastro e login", "modulo-4-partes-8-a-11": "Formulários e listas", "avaliacao-e-suap": "Avaliação e SUAP", "adaptacoes-e-erros": "Erros rápidos" }[atual]}`;
+    }
     const titulos = { "comecando": "Antes de começar", "ambiente": "Preparar o computador", "modulos-1-a-3": "Primeira página", "modulo-4-partes-1-a-3": "Templates e Admin", "modulo-4-partes-4-a-7": "Modelos, cadastro e login", "modulo-4-partes-8-a-11": "Formulários e listas", "avaliacao-e-suap": "Avaliação e SUAP", "adaptacoes-e-erros": "Erros rápidos" };
     $$("[data-comecar]").forEach((el) => {
       if (atual) { el.href = `${location.pathname.includes("/capitulos/") ? "../" : ""}capitulos/${atual}.html`; el.textContent = `${done.size ? "Continuar" : "Começar"}: ${titulos[atual]}`; }
@@ -382,6 +390,15 @@
     const complete = chapterIds.every((id) => done.has(id));
     const p = store.get("guia-django-perfil", null);
     const nome = p?.nome || "Seu nome";
+    const nomeWrap = $("[data-cert-nome-wrap]"), nomeInput = $("[data-cert-nome]");
+    if (nomeWrap && complete) { nomeWrap.hidden = false;
+      if (nomeInput) { nomeInput.value = p?.nome || "";
+        nomeInput.addEventListener("change", () => {
+          const v = nomeInput.value.trim(); if (!v) return;
+          store.set("guia-django-perfil", { ...(p || {}), nome: v });
+          location.reload();
+        }); } }
+    certCanvas.closest(".cert-wrap")?.classList.toggle("cert-liberado", complete);
     const status = $("[data-cert-status]"); const titulo=$("[data-cert-title]"); if(titulo) titulo.textContent=complete?"Certificado liberado":`Certificado ainda bloqueado — ${done.size} de 8`; const selo=$(".cert-previa-selo"); if(selo) selo.style.display=complete?"none":""; const com=$("[data-cert-comecar]"); if(com) com.style.display=complete?"none":""; const nota=$(".cert-page .login-note"); if(nota) nota.textContent=complete?"Certificado liberado: baixe em PNG ou PDF, ou compartilhe.":"Complete os 8 capítulos para gerar seu certificado do guia.";
     if (status) status.textContent = complete
       ? `Parabéns, ${nome.split(" ")[0]}! Você concluiu os 8 capítulos.`
@@ -424,7 +441,7 @@
     ctx.beginPath(); ctx.arc(mx + 14 + 2 * (m + g) + m / 2, my + 14 + m / 2, 17, 0, Math.PI * 2); ctx.fill();
     ctx.textAlign = "left";
     ctx.fillStyle = "#1e7a34"; ctx.font = "700 40px 'Segoe UI', sans-serif";
-    ctx.fillText("GUIA DJANGO PARA CONCURSADOS", 928, 248);
+    ctx.fillText("GUIA DJANGO", 928, 248);
     ctx.fillStyle = "#5a665e"; ctx.font = "400 36px 'Segoe UI', sans-serif";
     ctx.fillText("Guia de estudo independente", 928, 300);
     ctx.fillStyle = "#1f2421"; ctx.font = "700 92px 'Segoe UI', sans-serif";
