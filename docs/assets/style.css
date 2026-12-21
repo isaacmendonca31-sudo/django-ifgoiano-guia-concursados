@@ -1345,3 +1345,4 @@ img,video,iframe{max-width:100%;height:auto}
 /* Capitulos no topo so mobile (Luis 2026-12-20) */
 @media(min-width:901px){body.home-page .top-chapters{display:none!important}}
 .top-chapters{display:none!important}
+.video-capitulo figcaption{font-size:17px}
