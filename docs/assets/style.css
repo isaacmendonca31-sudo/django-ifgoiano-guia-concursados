@@ -1360,3 +1360,4 @@ html[data-theme="dark"] .row-node.is-open{background:#1A221C;color:#4CC263}
 
 [hidden]{display:none!important}
 footer{padding-bottom:96px}
+input,textarea,select{max-width:100%;box-sizing:border-box}
