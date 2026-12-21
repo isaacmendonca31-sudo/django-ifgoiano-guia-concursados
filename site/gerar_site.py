@@ -596,7 +596,7 @@ def video_html(ch: dict) -> str:
     for arquivo, titulo in VIDEOS.get(ch["slug"], []):
         if (FONTE / "videos" / arquivo).exists():
             itens.append(f'<figure class="video-capitulo"><figcaption>{html.escape(titulo)}</figcaption>'
-                         f'<video controls preload="metadata" playsinline src="../videos/{arquivo}"></video></figure>')
+                         f'<p class="video-nota">Assista no computador, ao lado do VS Code, pausando pra fazer junto.</p><video controls preload="metadata" playsinline src="../videos/{arquivo}"></video></figure>')
     return "".join(itens)
 
 
