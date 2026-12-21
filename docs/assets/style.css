@@ -1362,3 +1362,4 @@ html[data-theme="dark"] .row-node.is-open{background:#1A221C;color:#4CC263}
 footer{padding-bottom:96px}
 input,textarea,select{max-width:100%;box-sizing:border-box}
 .cert-nome small{font-weight:400;opacity:.85}.trilha-nota{font-size:14px;opacity:.85;margin:0 0 18px}
+footer{padding-bottom:120px!important}
