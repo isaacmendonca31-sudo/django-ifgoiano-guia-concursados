@@ -474,7 +474,7 @@
     ctx.fillText("Conclusão autodeclarada em guia de estudo independente.", 760, 1570);
     ctx.fillText("Não é certificado oficial do IF Goiano.", 760, 1620);
     const dl = $("[data-cert-download]"), sh = $("[data-cert-share]"), pdf = $("[data-cert-pdf]");
-    [dl, sh, pdf].forEach((b) => { if (b) b.disabled = !complete; });
+    [dl, sh, pdf].forEach((b) => { if (b) b.disabled = !complete || !p?.nome; });
     if (!complete) { certCanvas.style.filter = "blur(6px)"; certCanvas.style.opacity = ".55"; }
     dl?.addEventListener("click", () => { if (!complete) return;
       const a = document.createElement("a");

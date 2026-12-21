@@ -671,7 +671,7 @@ def chapter_page(ch: dict, text: str, index: int) -> str:
         <ol><li>Qual é a cola falada deste capítulo, sem olhar?</li><li>O que você construiu aqui e pra que serve no trabalho?</li><li>Se der o erro mais comum daqui, qual é a correção?</li></ol>
       </aside>
       <section class="done-card" aria-label="Concluir capítulo">
-        <div><h2>Terminou este capítulo?</h2><p>Marque pra registrar seu progresso (<span data-progress-label>0 de 8 capítulos</span>). Marcar libera o próximo capítulo na trilha. Você pode desmarcar quando quiser revisar.</p></div>
+        <div><h2>Terminou este capítulo?</h2><p>Marque pra registrar seu progresso (<span data-progress-label>0 de 8 capítulos</span>). O próximo capítulo está logo abaixo, quando quiser. Você pode desmarcar quando quiser revisar.</p></div>
         <button type="button" class="done-btn" data-done-toggle="{ch['slug']}" aria-pressed="false">{ICONS['check']}<span>Marcar como concluído</span></button>
       </section>
       <nav class="pager" aria-label="Capítulo anterior e próximo">{prev_link}{next_link}</nav>
@@ -712,7 +712,7 @@ def home_page(intro_text: str) -> str:
 </section>
 <section class="path-section" aria-labelledby="caminho">
   <div class="path-banner" data-path-banner hidden><span class="path-banner-logo" aria-hidden="true">{LOGO}</span><span class="path-banner-texto"><h2 id="caminho" class="index-title">Continue de onde parou</h2><span class="path-banner-apoio">8 capítulos, um passo por vez</span></span></div>
-  <ol class="chapter-list">{''.join(rows)}</ol>
+  <p class="trilha-nota">Capítulos abrem um por vez, ao concluir o anterior. Erros rápidos fica sempre aberto.</p><ol class="chapter-list">{''.join(rows)}</ol>
   <details class="antes-comecar"><summary>Antes de começar: pra quem é, pré-requisitos e tempo</summary>    <dl class="hero-orientacao">
       <div><dt>Pra quem é</dt><dd>concursado novo da Câmara de Goiânia que vai trabalhar com sistemas web</dd></div>
       <div><dt>Pré-requisito</dt><dd>noções de Python e HTML, computador com Windows</dd></div>
@@ -732,7 +732,7 @@ def certificate_page() -> str:
 <section class="cert-page">
   <h1 data-cert-title>Certificado ainda bloqueado — 0 de 8</h1>
   <p class="cert-previa-selo">PRÉVIA</p><p class="cert-status" data-cert-status>Conclua os 8 capítulos para liberar seu certificado.</p>
-  <label class="cert-nome" data-cert-nome-wrap hidden>Nome no certificado<input type="text" data-cert-nome autocomplete="name" placeholder="Seu nome completo"></label>
+  <label class="cert-nome" data-cert-nome-wrap hidden>Nome no certificado<input type="text" data-cert-nome autocomplete="name" placeholder="Seu nome completo"><small>Digite seu nome e confira na prévia abaixo. Os botões liberam depois disso.</small></label>
   <div class="cert-wrap"><canvas id="certificado" width="2480" height="1754" aria-label="Certificado de conclusão do Guia Django"></canvas></div>
   <p class="cert-aviso"><strong>Este certificado é do guia. Não substitui o certificado oficial do IFG.</strong></p><p data-cert-comecar><a class="btn btn-primary btn-comecar btn-comecar-total" data-comecar href="capitulos/comecando.html">Começar: Antes de começar</a></p>
   <div class="login-actions">
