@@ -1,4 +1,4 @@
-# Módulo 4.3 — Admin: colunas, busca, filtros e paginação
+# Módulo 4.3 — Melhorando o Admin
 
 ## Objetivo
 
@@ -18,7 +18,7 @@ Tudo isso fica numa classe `ModelAdmin`, uma para cada model.
 4. Defina `ordering` para a lista já abrir ordenada (mais recentes primeiro).
 5. Registre com o decorador `@admin.register(Matricula)` e recarregue o Admin.
 
-Se quiser ver cada passo com calma, com o que deve aparecer na tela e os
+Se quiser ver cada passo com calma, com o que deve aparecer na tela e as
 blocos **Se der errado**, abra a parte correspondente do [GUIA.md](../../GUIA.md).
 
 ## Resultado esperado
