@@ -883,8 +883,8 @@ def shell(*, title: str, description: str, prefix: str, current: str | None, mai
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(description, quote=True)}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='10' fill='%230c4b33'/%3E%3Cpath d='M15 13v18M15 13h7a9 9 0 0 1 0 18h-7' fill='none' stroke='%23b8f1cc' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
-<script>try{{var t=localStorage.getItem('guia-django-tema');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';var l=JSON.parse(localStorage.getItem('guia-django-layout-v2')||'null');if(l&&typeof l==='object'){{var lw=Math.min(360,Math.max(220,Number(l.leftW)||264));var tw=Math.min(340,Math.max(180,Number(l.tocW)||240));document.documentElement.style.setProperty('--sidebar-w',lw+'px');document.documentElement.style.setProperty('--toc-w',tw+'px');}}var pr=JSON.parse(localStorage.getItem('guia-django-preferencias-v4')||'null');if(pr&&typeof pr==='object'){{if(pr.textoGrande===true)document.documentElement.dataset.texto='grande';if(pr.reduzirMovimento===true)document.documentElement.dataset.movimento='reduzido';}}}}catch(e){{}}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='10' fill='%230b2e5c'/%3E%3Cpath d='M15 13v18M15 13h7a9 9 0 0 1 0 18h-7' fill='none' stroke='%23bcd6ff' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>try{{var t=localStorage.getItem('guia-django-tema');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';var l=JSON.parse(localStorage.getItem('guia-django-layout-v2')||'null');if(l&&typeof l==='object'){{var lw=Math.min(360,Math.max(220,Number(l.leftW)||264));var tw=Math.min(340,Math.max(180,Number(l.tocW)||240));document.documentElement.style.setProperty('--sidebar-w',lw+'px');document.documentElement.style.setProperty('--toc-w',tw+'px');}}var pr=JSON.parse(localStorage.getItem('guia-django-preferencias-v4')||'null');if(pr&&typeof pr==='object'){{if(pr.textoGrande===true)document.documentElement.dataset.texto='grande';if(pr.reduzirMovimento===true)document.documentElement.dataset.movimento='reduzido';var pals=['azul','verde','roxo','laranja','rosa','turquesa','dourado','grafite'];if(pals.indexOf(pr.paleta)>=0)document.documentElement.dataset.paleta=pr.paleta;}}}}catch(e){{}}</script>
 <link rel="stylesheet" href="{prefix}assets/style.css?v={ASSET_VERSION}">
 </head>
 <body class="{body_class}" data-current="{current or 'inicio'}">
@@ -911,6 +911,20 @@ def shell(*, title: str, description: str, prefix: str, current: str | None, mai
     <button type="button" class="icon-btn icon-btn-text" data-pref-texto aria-pressed="false" aria-label="Texto maior" title="Texto maior">A+</button>
     <button type="button" class="icon-btn icon-btn-text" data-pref-movimento aria-pressed="false" aria-label="Reduzir movimento" title="Reduzir movimento">◐</button>
     <button type="button" class="icon-btn" data-focus-toggle aria-pressed="false" aria-label="Modo foco: recolher as barras laterais" title="Modo foco">{ICONS['focus']}</button>
+    <div class="palette-wrap">
+      <button type="button" class="icon-btn" data-palette-toggle aria-haspopup="true" aria-expanded="false" aria-label="Trocar combinação de cores" title="Cores do tema">🎨</button>
+      <div class="palette-panel" data-palette-panel hidden role="group" aria-label="Combinações de cores">
+        <p>Combinação de cores</p>
+        <button type="button" class="palette-option" data-palette-option="azul" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#175cd3 55%,#bcd6ff 55%)" aria-hidden="true"></span>Azul e branco</button>
+        <button type="button" class="palette-option" data-palette-option="verde" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#0c4b33 55%,#b8f1cc 55%)" aria-hidden="true"></span>Verde Django</button>
+        <button type="button" class="palette-option" data-palette-option="roxo" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#6941c6 55%,#d9d6fe 55%)" aria-hidden="true"></span>Roxo lavanda</button>
+        <button type="button" class="palette-option" data-palette-option="laranja" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#dc6803 55%,#fedf89 55%)" aria-hidden="true"></span>Laranja pôr do sol</button>
+        <button type="button" class="palette-option" data-palette-option="rosa" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#c11574 55%,#fbcfe8 55%)" aria-hidden="true"></span>Rosa magenta</button>
+        <button type="button" class="palette-option" data-palette-option="turquesa" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#0e7490 55%,#a5f3fc 55%)" aria-hidden="true"></span>Turquesa</button>
+        <button type="button" class="palette-option" data-palette-option="dourado" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#b54708 55%,#fde68a 55%)" aria-hidden="true"></span>Dourado âmbar</button>
+        <button type="button" class="palette-option" data-palette-option="grafite" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#344054 55%,#eaecf0 55%)" aria-hidden="true"></span>Grafite</button>
+      </div>
+    </div>
     <button type="button" class="icon-btn" data-theme-toggle aria-label="Alternar tema claro e escuro">{ICONS['theme']}</button>
   </header>
   <p class="storage-warning" data-storage-warning hidden role="status">Este navegador não está salvando progresso, checks e anotações. Você pode estudar normalmente, mas o estado pode sumir ao fechar a página.</p>
@@ -1208,13 +1222,13 @@ def not_found_page() -> str:
 <title>Página não encontrada · Guia Django</title>
 <meta name="description" content="Essa página não existe no guia. Volte para a trilha e continue de onde parou.">
 <style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f7f6f2;color:#1e2622;
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eef4fb;color:#0b1f3a;
 font-family:ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:24px;box-sizing:border-box}
-main{max-width:520px;text-align:center;background:#fff;border:1px solid #e3e2da;border-radius:16px;padding:36px 28px}
-h1{margin:0 0 10px;font-size:1.7rem} p{line-height:1.6;color:#5d6a62}
-a{display:inline-block;margin-top:14px;background:#14532d;color:#fff;text-decoration:none;font-weight:700;
+main{max-width:520px;text-align:center;background:#fff;border:1px solid #c9d9ee;border-radius:16px;padding:36px 28px}
+h1{margin:0 0 10px;font-size:1.7rem} p{line-height:1.6;color:#43597a}
+a{display:inline-block;margin-top:14px;background:#175cd3;color:#fff;text-decoration:none;font-weight:700;
 padding:12px 20px;border-radius:10px}
-@media(prefers-color-scheme:dark){body{background:#121714;color:#e9edea}main{background:#1a211d;border-color:#2a332d}p{color:#a8b4ab}}
+@media(prefers-color-scheme:dark){body{background:#000;color:#fff}main{background:#071426;border-color:#1c3a66}p{color:#b8cbe8}}
 </style>
 </head>
 <body>
