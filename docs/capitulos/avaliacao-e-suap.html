@@ -298,19 +298,9 @@ USE_TZ = True</code></pre></figure>
 </ul>
 <h2 id="antes-de-fechar"><a class="anchor" href="#antes-de-fechar" aria-label="Link direto para esta seção">#</a>Antes de fechar</h2>
 <p>Sem olhar pra cima: como você sabe qual banco está ativo agora, SQLite ou PostgreSQL?</p>
-<p>&lt;details&gt;&lt;summary&gt;Ver resposta&lt;/summary&gt;</p>
-<p>Confira a configuração do banco no <code>settings.py</code> e no terminal: se as variáveis <code>DB_*</code> estão definidas e o <code>DATABASES</code> aponta pro PostgreSQL, é ele que está ativo; sem isso, o estudo segue em SQLite.</p>
-<p>&lt;/details&gt;</p>
+<details class="resposta-recolhivel"><summary>Ver resposta</summary><p>Confira a configuração do banco no <code>settings.py</code> e no terminal: se as variáveis <code>DB_*</code> estão definidas e o <code>DATABASES</code> aponta pro PostgreSQL, é ele que está ativo; sem isso, o estudo segue em SQLite.</p></details>
 <h2 id="quiz-rápido-1-pergunta"><a class="anchor" href="#quiz-rápido-1-pergunta" aria-label="Link direto para esta seção">#</a>Quiz rápido — 1 pergunta</h2>
-<p>O instalador do PostgreSQL pede senha de administrador e você não tem. O que você faz?</p>
-<ul>
-<li>A) Baixa um portable/zip de outro site</li>
-<li>B) Para, segue em SQLite e chama o TI/GSOF</li>
-<li>C) Tenta senhas até acertar</li>
-</ul>
-<p>&lt;details&gt;&lt;summary&gt;Ver gabarito&lt;/summary&gt;</p>
-<p><strong>B)</strong> Para, segue em SQLite e chama o TI/GSOF. Nunca baixe instalador de outro site nem tente senhas.</p>
-<p>&lt;/details&gt;</p>
+<p>Responda no <strong>Grava jogando</strong> logo abaixo, tocando na alternativa: o instalador do PostgreSQL pede senha de administrador e você não tem — o que você faz? Errar não pune: o feedback explica e você tenta de novo.</p>
 <h2 id="faça-sozinho-câmara-concreto-e-verificável"><a class="anchor" href="#faça-sozinho-câmara-concreto-e-verificável" aria-label="Link direto para esta seção">#</a>Faça sozinho — Câmara, concreto e verificável</h2>
 <ol>
 <li><strong>[Estudo — você]</strong> Terminal novo do VS Code: roda <code>git --version</code>. Resultado esperado: a versão responde. Não respondeu? Fecha e reabre o VS Code, terminal novo, testa de novo. Ainda não? Para e chama o TI/GSOF — pode ser PATH sem admin.</li>
@@ -319,9 +309,7 @@ USE_TZ = True</code></pre></figure>
 </ol>
 <h2 id="lembre-amanhã"><a class="anchor" href="#lembre-amanhã" aria-label="Link direto para esta seção">#</a>Lembre amanhã</h2>
 <p>Amanhã, sem olhar: onde a senha do banco pode morar, e onde ela nunca pode aparecer?</p>
-<p>&lt;details&gt;&lt;summary&gt;Ver resposta&lt;/summary&gt;</p>
-<p>A senha do banco mora só no cofre/variável de ambiente da TI. Ela nunca pode aparecer no código, no Git, em print ou em mensagem.</p>
-<p>&lt;/details&gt;</p>
+<details class="resposta-recolhivel"><summary>Ver resposta</summary><p>A senha do banco mora só no cofre/variável de ambiente da TI. Ela nunca pode aparecer no código, no Git, em print ou em mensagem.</p></details>
 <h2 id="checklist-final"><a class="anchor" href="#checklist-final" aria-label="Link direto para esta seção">#</a>Checklist final</h2>
 <p>Isto não autoriza publicar.</p>
 <aside class="callout callout-note"><p class="callout-label">Informação</p><p><strong>Cola falada, de novo em voz alta:</strong> banco guarda, Git lembra — senha nunca no código.</p></aside>

@@ -493,17 +493,9 @@ Confira a configuração do banco no `settings.py` e no terminal: se as variáve
 
 ## Quiz rápido — 1 pergunta
 
-O instalador do PostgreSQL pede senha de administrador e você não tem. O que você faz?
-
-- A) Baixa um portable/zip de outro site
-- B) Para, segue em SQLite e chama o TI/GSOF
-- C) Tenta senhas até acertar
-
-<details><summary>Ver gabarito</summary>
-
-**B)** Para, segue em SQLite e chama o TI/GSOF. Nunca baixe instalador de outro site nem tente senhas.
-
-</details>
+Responda no **Grava jogando** logo abaixo, tocando na alternativa: o instalador do
+PostgreSQL pede senha de administrador e você não tem — o que você faz? Errar não
+pune: o feedback explica e você tenta de novo.
 
 ## Faça sozinho — Câmara, concreto e verificável
 

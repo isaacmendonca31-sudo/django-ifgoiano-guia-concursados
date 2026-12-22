@@ -274,6 +274,19 @@ def render_blocks(lines: list[str], offset: int = 0, in_list: bool = False) -> s
             out.append(video_figure(marcador.group(1)))
             i += 1
             continue
+        abre = re.fullmatch(r"\s*<details><summary>([^<]{1,60})</summary>\s*", line)
+        if abre:
+            buf = []
+            i += 1
+            while i < len(lines) and not re.fullmatch(r"\s*</details>\s*", lines[i]):
+                buf.append(lines[i])
+                i += 1
+            i += 1  # consome o </details>
+            inner = render_blocks(buf, offset)
+            out.append(
+                f'<details class="resposta-recolhivel"><summary>{html.escape(abre.group(1))}</summary>{inner}</details>'
+            )
+            continue
         heading = HEADING_RE.match(line)
         if heading:
             level = min(6, max(2, len(heading.group(1)) + offset))
@@ -344,6 +357,7 @@ def render_blocks(lines: list[str], offset: int = 0, in_list: bool = False) -> s
             nxt = lines[i]
             if (HEADING_RE.match(nxt) or re.match(r"^\s*```", nxt) or LIST_RE.match(nxt)
                     or re.fullmatch(r"\s*\[\[video:[A-Za-z0-9._-]+\]\]\s*", nxt)
+                    or re.fullmatch(r"\s*<details><summary>[^<]{1,60}</summary>\s*", nxt)
                     or nxt.lstrip().startswith(">") or ("|" in nxt and i + 1 < len(lines) and is_table_sep(lines[i + 1]))):
                 break
             buf.append(nxt.strip())

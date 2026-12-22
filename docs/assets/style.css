@@ -1413,3 +1413,12 @@ html[data-theme="dark"] .topbar [data-theme-toggle]{background:#1a221c}
 html[data-theme="dark"] .home-concluido{background:#1a221c;color:#4cc263;border-color:#2f9e41}
 .home-concluido[hidden]{display:none!important}
 @media(max-width:640px){.home-concluido{font-size:15px;padding:12px 14px}}
+
+/* recolhível de resposta (cap.7 e futuros) — alvo de toque ≥44px, claro + escuro */
+.resposta-recolhivel{border:2px solid #cfe3d2;border-radius:16px;padding:6px 18px;margin:16px 0;background:var(--fundo,#fff)}
+.resposta-recolhivel>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:#1e7a34}
+.resposta-recolhivel[open]>summary{margin-bottom:4px}
+.resposta-recolhivel p{margin:8px 0 14px}
+html[data-theme="dark"] .resposta-recolhivel{border-color:#2c3a2f;color:inherit}
+html[data-theme="dark"] .resposta-recolhivel>summary{color:#4cc263}
+@media(max-width:640px){.resposta-recolhivel{padding:4px 14px;border-radius:14px}}
