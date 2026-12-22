@@ -342,7 +342,7 @@ Backup lógico = cópia dos dados em arquivo. Serviço = programa que roda sozin
 ## PostgreSQL com admin/TI
 1. Antes: projeto em SQLite rodando, `(.venv)` no prompt, cópia da pasta. Resultado: servidor sobe e página abre.
 2. Instalador oficial EDB com TI/admin, telas: Welcome → Installation Directory → Select Components → Data Directory → Password/Retype Password → Port 5432 → Advanced Options/Locale → Pre Installation Summary → Finish. Senha vale para o superuser do PostgreSQL e a conta de serviço `postgres`; guardar no cofre da Câmara. Instalador não mexe no PATH. Provas: serviço em execução e pgAdmin conecta. Como o instalador não mexe no PATH, `psql` pode não responder no terminal: isso não prova falha; conferir por pgAdmin/serviço ou, com TI, pelo caminho completo do `psql.exe`.
-3. pgAdmin clique a clique: abrir pgAdmin → conectar servidor local → Login/Group Roles → Create → Login/Group Role → Name `academico_estudo` → Definition: Password com TI/cofre → Privileges: Can login Yes; Superuser No; Create DB No; Create roles No → Save. Databases → Create → Database → Database `academico_estudo`, Owner `academico_estudo`, Encoding UTF8 → Save. Resultado: banco/usuário na árvore, conexão de estudo funciona, privilégio mínimo conferido.
+3. pgAdmin clique a clique: abrir pgAdmin → conectar servidor local → Login/Group Roles → Create → Login/Group Role → Name `academico_estudo` → Definition: Password com TI/cofre → Privileges: Can login Yes; Superuser No; Create DB Yes (só para o Django criar o banco de teste separado no `python manage.py test`; sem isso ele para com `permission denied to create database` — testado em 22/12/2026); Create roles No → Save. Databases → Create → Database → Database `academico_estudo`, Owner `academico_estudo`, Encoding UTF8 → Save. Resultado: banco/usuário na árvore, conexão de estudo funciona, privilégio mínimo conferido.
 4. Driver, terminal com `(.venv)`:
 ```powershell
 python -m pip install "psycopg[binary]"
@@ -388,7 +388,7 @@ Remove-Item Env:DB_ENGINE,Env:DB_NAME,Env:DB_USER,Env:DB_PASSWORD,Env:DB_HOST,En
 python manage.py shell -c "from django.db import connection; print(connection.vendor, connection.settings_dict['NAME'], connection.settings_dict.get('HOST'))"
 python manage.py check
 ```
-Esperado: `sqlite ...db.sqlite3 None` e check sem erro. Dados não migram sozinhos entre bancos.
+Esperado: `sqlite ...db.sqlite3` (HOST vazio no SQLite) e check sem erro — conferido em 22/12/2026. Dados não migram sozinhos entre bancos.
 Quiz: instalador pede admin e você não tem: A baixa zip; B para, segue SQLite e chama TI; C usa senha de outro. Confira depois de responder: permissão não se contorna.
 Faça sozinho: provar troca SQLite→PostgreSQL→SQLite sem mostrar senha/caminho pessoal e explicar por que senha não vai no código.
 
@@ -396,6 +396,7 @@ Faça sozinho: provar troca SQLite→PostgreSQL→SQLite sem mostrar senha/camin
 - `password authentication failed` → senha/usuário errados → conferir pgAdmin e redigitar com `Read-Host -AsSecureString`, nunca comum.
 - `could not connect` → serviço parado/porta errada → Serviços e `DB_PORT=5432`; sem admin, TI.
 - `database does not exist` → banco/nome errado → pgAdmin ou `DB_NAME`.
+- `permission denied to create database` no `python manage.py test` → role sem Create DB → pgAdmin → role `academico_estudo` → Privileges → Create DB Yes (Superuser e Create roles continuam No).
 - Variável some ao reabrir → era só da sessão → repetir bloco; esperado.
 - Superusuário do SQLite não entra → bancos separados → criar no PostgreSQL.
 - `KeyError: DJANGO_SECRET_KEY` → variável ausente → gerar outra na sessão pelo passo 5.
