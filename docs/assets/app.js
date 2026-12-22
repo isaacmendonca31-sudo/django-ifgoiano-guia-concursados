@@ -631,7 +631,29 @@ if (doneBtnGate && facaCheck && !done.has(doneBtnGate.dataset.doneToggle)) {
   syncGate();
 }
 
-document.querySelector('[data-buscar-erro]')?.addEventListener('input',e=>{const q=e.target.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');document.querySelectorAll('.prose h2,.prose h3').forEach(h=>{const show=!q||h.textContent.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q);h.style.display=show?'':'none';});});
+/* Busca de erros (cap. 8): filtra as linhas da tabela de sintomas. */
+(() => {
+  const input = document.querySelector("[data-buscar-erro]");
+  if (!input) return;
+  const norm = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const rows = [...document.querySelectorAll(".prose table tbody tr")];
+  const aviso = document.createElement("p");
+  aviso.className = "buscar-erro-aviso";
+  aviso.setAttribute("role", "status");
+  input.closest(".buscar-erro")?.after(aviso);
+  input.addEventListener("input", () => {
+    const q = norm(input.value.trim());
+    let visiveis = 0;
+    rows.forEach((row) => {
+      const show = !q || norm(row.textContent).includes(q);
+      row.style.display = show ? "" : "none";
+      if (show) visiveis += 1;
+    });
+    aviso.textContent = !q ? "" : visiveis
+      ? visiveis + (visiveis === 1 ? " erro encontrado." : " erros encontrados.")
+      : "Nenhum erro com esse nome. Tente o nome exato do erro, como ModuleNotFoundError.";
+  });
+})();
 
 /* Controles do vídeo abaixo do quadro: a legenda queimada (2 linhas,
    no rodapé do vídeo) nunca fica sob os controles nativos. */

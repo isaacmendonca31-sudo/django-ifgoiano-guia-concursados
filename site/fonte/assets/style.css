@@ -1376,3 +1376,5 @@ footer{padding-bottom:120px!important}
 .video-busca{flex:1;min-width:0;accent-color:#2f9e41;height:44px;cursor:pointer}
 .video-tempo{flex:none;font-size:14px;font-variant-numeric:tabular-nums;opacity:.92}
 @media(max-width:480px){.video-tempo{font-size:12.5px}.video-controles{gap:6px;padding:6px 8px}}
+.buscar-erro-aviso{font-size:14.5px;font-weight:700;color:#1e7a34;margin:6px 0 12px;min-height:1.2em}
+html[data-theme="dark"] .buscar-erro-aviso{color:#4cc263}
