@@ -24,7 +24,7 @@ desmatricular.
 5. Crie `matricular`: exige login, pega o curso pelo id e cria a matrícula com `get_or_create` (sem duplicar).
 6. Crie `desmatricular`: apaga só a matrícula daquele aluno naquele curso, e volta para a dashboard.
 
-Se quiser ver cada passo com calma, com o que deve aparecer na tela e os
+Se quiser ver cada passo com calma, com o que deve aparecer na tela e as
 blocos **Se der errado**, abra a parte correspondente do [GUIA.md](../../GUIA.md).
 
 ## Resultado esperado
