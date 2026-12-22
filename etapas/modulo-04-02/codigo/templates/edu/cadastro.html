@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Cadastro{% endblock %}
+
+{% block conteudo %}
+    <h1>Cadastro</h1>
+    {# Nesta fase é só a página. O formulário de verdade, com validação
+       e salvamento no banco, chega nas partes 4.6 a 4.11. #}
+    <p>Em breve: formulário de cadastro do aluno.</p>
+    <p><a href="{% url 'home' %}">Voltar para a lista</a></p>
+{% endblock %}

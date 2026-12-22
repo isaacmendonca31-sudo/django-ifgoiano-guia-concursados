@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Matrículas{% endblock %}
+
+{% block conteudo %}
+    <h1>Matrículas cadastradas</h1>
+    <ul>
+        {% for matricula in matriculas %}
+            <li>
+                <a href="{% url 'matricula_detalhe' matricula.id %}">
+                    {{ matricula.aluno_nome }} em {{ matricula.curso_nome }}
+                </a>
+            </li>
+        {% empty %}
+            <li>Nenhuma matrícula ainda. Cadastre uma pelo Admin.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
