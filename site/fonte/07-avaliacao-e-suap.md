@@ -473,9 +473,7 @@ Onde: rotina TI/GSOF, `pg_dump` datado fora do código. Resultado: cópia restau
 
 Parada sem admin: pediu senha de administrador ou publicação real, para, segue estudo local e chama TI/GSOF com a página aberta.
 
-# Web writing — fecho PostgreSQL/Git (pronto pra aplicar)
-
-## Abertura do capítulo
+## Fecho: PostgreSQL e Git
 
 > **Cola falada, repete em voz alta:** banco guarda, Git lembra — senha nunca no código.
 
@@ -487,7 +485,11 @@ Parada sem admin: pediu senha de administrador ou publicação real, para, segue
 
 Sem olhar pra cima: como você sabe qual banco está ativo agora, SQLite ou PostgreSQL?
 
-[Botão visível: Ver resposta]
+<details><summary>Ver resposta</summary>
+
+Confira a configuração do banco no `settings.py` e no terminal: se as variáveis `DB_*` estão definidas e o `DATABASES` aponta pro PostgreSQL, é ele que está ativo; sem isso, o estudo segue em SQLite.
+
+</details>
 
 ## Quiz rápido — 1 pergunta
 
@@ -497,7 +499,11 @@ O instalador do PostgreSQL pede senha de administrador e você não tem. O que v
 - B) Para, segue em SQLite e chama o TI/GSOF
 - C) Tenta senhas até acertar
 
-[Responder — gabarito só depois da tentativa]
+<details><summary>Ver gabarito</summary>
+
+**B)** Para, segue em SQLite e chama o TI/GSOF. Nunca baixe instalador de outro site nem tente senhas.
+
+</details>
 
 ## Faça sozinho — Câmara, concreto e verificável
 
@@ -523,13 +529,15 @@ O instalador do PostgreSQL pede senha de administrador e você não tem. O que v
 
 Amanhã, sem olhar: onde a senha do banco pode morar, e onde ela nunca pode aparecer?
 
-[Botão visível: Ver resposta]
+<details><summary>Ver resposta</summary>
 
-# Checklist — itens secos em web writing (frases curtas pra 320)
+A senha do banco mora só no cofre/variável de ambiente da TI. Ela nunca pode aparecer no código, no Git, em print ou em mensagem.
+
+</details>
+
+## Checklist final
 
 Isto não autoriza publicar.
-
-## Fecho
 
 > **Cola falada, de novo em voz alta:** banco guarda, Git lembra — senha nunca no código.
 
