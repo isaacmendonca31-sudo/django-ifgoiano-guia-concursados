@@ -24,7 +24,7 @@ dados são o contexto.
 5. Separe o cabeçalho e o rodapé em `templates/partials/_header.html` e `_footer.html`, incluídos com `{% include %}`.
 6. Na view, monte um dicionário de contexto e exiba os valores no template com `{{ variavel }}`.
 
-Se quiser ver cada passo com calma, com o que deve aparecer na tela e os
+Se quiser ver cada passo com calma, com o que deve aparecer na tela e as
 blocos **Se der errado**, abra a parte correspondente do [GUIA.md](../../GUIA.md).
 
 ## Resultado esperado
