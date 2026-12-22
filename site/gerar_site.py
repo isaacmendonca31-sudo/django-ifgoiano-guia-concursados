@@ -811,7 +811,7 @@ SEARCH_ALIASES = [
      "app aplicação rota url view template MVT startapp include path"),
 ]
 
-LOGO = """<svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true"><rect x="3" y="3" width="38" height="38" rx="10"/><path d="M15 13v18M15 13h7a9 9 0 0 1 0 18h-7" fill="none"/></svg>"""
+LOGO = """<svg class="logo-mark" viewBox="0 0 45 45" aria-hidden="true"><rect class="logo-bg" x="1" y="1" width="43" height="43" rx="9"/><rect class="logo-mod" x="7" y="7" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="18" y="7" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="7" y="18" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="29" y="18" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="7" y="29" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="18" y="29" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="29" y="29" width="9.5" height="9.5" rx="2"/><circle class="logo-ponto" cx="33.8" cy="11.8" r="4.8"/></svg>"""
 
 ICONS = {
     "menu": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
@@ -883,7 +883,7 @@ def shell(*, title: str, description: str, prefix: str, current: str | None, mai
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(description, quote=True)}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='10' fill='%230b2e5c'/%3E%3Cpath d='M15 13v18M15 13h7a9 9 0 0 1 0 18h-7' fill='none' stroke='%23bcd6ff' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 45 45'%3E%3Crect x='1' y='1' width='43' height='43' rx='9' fill='%230b2e5c'/%3E%3Cg fill='%23bcd6ff'%3E%3Crect x='7' y='7' width='9.5' height='9.5' rx='2'/%3E%3Crect x='18' y='7' width='9.5' height='9.5' rx='2'/%3E%3Crect x='7' y='18' width='9.5' height='9.5' rx='2'/%3E%3Crect x='29' y='18' width='9.5' height='9.5' rx='2'/%3E%3Crect x='7' y='29' width='9.5' height='9.5' rx='2'/%3E%3Crect x='18' y='29' width='9.5' height='9.5' rx='2'/%3E%3Crect x='29' y='29' width='9.5' height='9.5' rx='2'/%3E%3C/g%3E%3Ccircle cx='33.8' cy='11.8' r='4.8' fill='%23fdb022'/%3E%3C/svg%3E">
 <script>try{{var t=localStorage.getItem('guia-django-tema');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';var l=JSON.parse(localStorage.getItem('guia-django-layout-v2')||'null');if(l&&typeof l==='object'){{var lw=Math.min(360,Math.max(220,Number(l.leftW)||264));var tw=Math.min(340,Math.max(180,Number(l.tocW)||240));document.documentElement.style.setProperty('--sidebar-w',lw+'px');document.documentElement.style.setProperty('--toc-w',tw+'px');}}var pr=JSON.parse(localStorage.getItem('guia-django-preferencias-v4')||'null');if(pr&&typeof pr==='object'){{if(pr.textoGrande===true)document.documentElement.dataset.texto='grande';if(pr.reduzirMovimento===true)document.documentElement.dataset.movimento='reduzido';var pals=['azul','verde','roxo','laranja','rosa','turquesa','dourado','grafite'];if(pals.indexOf(pr.paleta)>=0)document.documentElement.dataset.paleta=pr.paleta;}}}}catch(e){{}}</script>
 <link rel="stylesheet" href="{prefix}assets/style.css?v={ASSET_VERSION}">
 </head>
@@ -917,11 +917,11 @@ def shell(*, title: str, description: str, prefix: str, current: str | None, mai
         <p>Combinação de cores</p>
         <button type="button" class="palette-option" data-palette-option="azul" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#175cd3 55%,#bcd6ff 55%)" aria-hidden="true"></span>Azul e branco</button>
         <button type="button" class="palette-option" data-palette-option="verde" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#0c4b33 55%,#b8f1cc 55%)" aria-hidden="true"></span>Verde Django</button>
-        <button type="button" class="palette-option" data-palette-option="roxo" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#6941c6 55%,#d9d6fe 55%)" aria-hidden="true"></span>Roxo lavanda</button>
-        <button type="button" class="palette-option" data-palette-option="laranja" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#dc6803 55%,#fedf89 55%)" aria-hidden="true"></span>Laranja pôr do sol</button>
-        <button type="button" class="palette-option" data-palette-option="rosa" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#c11574 55%,#fbcfe8 55%)" aria-hidden="true"></span>Rosa magenta</button>
-        <button type="button" class="palette-option" data-palette-option="turquesa" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#0e7490 55%,#a5f3fc 55%)" aria-hidden="true"></span>Turquesa</button>
-        <button type="button" class="palette-option" data-palette-option="dourado" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#b54708 55%,#fde68a 55%)" aria-hidden="true"></span>Dourado âmbar</button>
+        <button type="button" class="palette-option" data-palette-option="roxo" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#6d28d9 55%,#ddd6fe 55%)" aria-hidden="true"></span>Roxo lavanda</button>
+        <button type="button" class="palette-option" data-palette-option="laranja" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#ea580c 55%,#fed7aa 55%)" aria-hidden="true"></span>Laranja pôr do sol</button>
+        <button type="button" class="palette-option" data-palette-option="rosa" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#be123c 55%,#fecdd3 55%)" aria-hidden="true"></span>Rosa magenta</button>
+        <button type="button" class="palette-option" data-palette-option="turquesa" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#0f766e 55%,#99f6e4 55%)" aria-hidden="true"></span>Turquesa</button>
+        <button type="button" class="palette-option" data-palette-option="dourado" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#b45309 55%,#fde68a 55%)" aria-hidden="true"></span>Dourado âmbar</button>
         <button type="button" class="palette-option" data-palette-option="grafite" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#344054 55%,#eaecf0 55%)" aria-hidden="true"></span>Grafite</button>
       </div>
     </div>
