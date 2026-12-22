@@ -24,7 +24,7 @@ aluno também ganha foto, que é um arquivo de mídia.
 5. Adicione `foto = ImageField(upload_to='alunos/', blank=True, null=True)` ao `Aluno` (requer Pillow) e migre.
 6. Configure `MEDIA_URL`/`MEDIA_ROOT` e faça o Django servir a mídia no `urls.py` principal, só em desenvolvimento (`DEBUG`).
 
-Se quiser ver cada passo com calma, com o que deve aparecer na tela e os
+Se quiser ver cada passo com calma, com o que deve aparecer na tela e as
 blocos **Se der errado**, abra a parte correspondente do [GUIA.md](../../GUIA.md).
 
 ## Resultado esperado
