@@ -905,6 +905,9 @@
     else delete document.documentElement.dataset.texto;
     if (prefs.reduzirMovimento) document.documentElement.dataset.movimento = "reduzido";
     else delete document.documentElement.dataset.movimento;
+    document.documentElement.dataset.paleta = prefs.paleta || "azul";
+    $$("[data-palette-option]").forEach((b) =>
+      b.setAttribute("aria-pressed", String(b.dataset.paletteOption === (prefs.paleta || "azul"))));
     $("[data-pref-texto]")?.setAttribute("aria-pressed", String(Boolean(prefs.textoGrande)));
     $("[data-pref-movimento]")?.setAttribute("aria-pressed", String(Boolean(prefs.reduzirMovimento)));
   };
@@ -914,6 +917,22 @@
   $("[data-pref-movimento]")?.addEventListener("click", () => {
     prefs.reduzirMovimento = !prefs.reduzirMovimento; writeJson(PREF_KEY, prefs); applyPrefs();
   });
+  const palettePanel = $("[data-palette-panel]");
+  const paletteToggle = $("[data-palette-toggle]");
+  const closePalette = () => { if (palettePanel) palettePanel.hidden = true;
+    paletteToggle?.setAttribute("aria-expanded", "false"); };
+  paletteToggle?.addEventListener("click", () => {
+    const open = palettePanel.hidden;
+    palettePanel.hidden = !open;
+    paletteToggle.setAttribute("aria-expanded", String(open));
+  });
+  $$("[data-palette-option]").forEach((b) => b.addEventListener("click", () => {
+    prefs.paleta = b.dataset.paletteOption; writeJson(PREF_KEY, prefs); applyPrefs(); closePalette();
+  }));
+  document.addEventListener("click", (e) => {
+    if (palettePanel && !palettePanel.hidden && !e.target.closest(".palette-wrap")) closePalette();
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePalette(); });
   applyPrefs();
 
   /* Exportar / importar progresso (formato versionado, só chaves do guia) */
