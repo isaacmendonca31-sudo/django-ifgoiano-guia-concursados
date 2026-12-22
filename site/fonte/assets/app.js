@@ -906,6 +906,10 @@
     if (prefs.reduzirMovimento) document.documentElement.dataset.movimento = "reduzido";
     else delete document.documentElement.dataset.movimento;
     document.documentElement.dataset.paleta = prefs.paleta || "azul";
+    const favCores = {azul:["#0b2e5c","#bcd6ff","#fdb022"],verde:["#0c3c26","#b8f1cc","#f2c14e"],roxo:["#2e1065","#ddd6fe","#fbbf24"],laranja:["#7c2d12","#fed7aa","#93c5fd"],rosa:["#4c0519","#fecdd3","#93c5fd"],turquesa:["#042f2e","#99f6e4","#fbbf24"],dourado:["#451a03","#fde68a","#93c5fd"],grafite:["#101828","#eaecf0","#fdb022"]};
+    const fc = favCores[prefs.paleta || "azul"] || favCores.azul;
+    const favSvg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 45 45'><rect x='1' y='1' width='43' height='43' rx='9' fill='" + fc[0] + "'/><g fill='" + fc[1] + "'><rect x='7' y='7' width='9.5' height='9.5' rx='2'/><rect x='18' y='7' width='9.5' height='9.5' rx='2'/><rect x='7' y='18' width='9.5' height='9.5' rx='2'/><rect x='29' y='18' width='9.5' height='9.5' rx='2'/><rect x='7' y='29' width='9.5' height='9.5' rx='2'/><rect x='18' y='29' width='9.5' height='9.5' rx='2'/><rect x='29' y='29' width='9.5' height='9.5' rx='2'/></g><circle cx='33.8' cy='11.8' r='4.8' fill='" + fc[2] + "'/></svg>";
+    document.querySelectorAll('link[rel="icon"]').forEach((l) => { l.href = "data:image/svg+xml," + encodeURIComponent(favSvg); });
     $$("[data-palette-option]").forEach((b) =>
       b.setAttribute("aria-pressed", String(b.dataset.paletteOption === (prefs.paleta || "azul"))));
     $("[data-pref-texto]")?.setAttribute("aria-pressed", String(Boolean(prefs.textoGrande)));
