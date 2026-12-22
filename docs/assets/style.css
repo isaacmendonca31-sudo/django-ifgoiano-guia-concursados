@@ -1384,3 +1384,8 @@ html[data-theme="dark"] .buscar-erro-aviso{color:#4cc263}
 @media(max-width:640px){[data-tema-rotulo]{display:none!important}}
 .prefs .theme-segmented{display:flex!important;margin:0;min-width:150px}
 body.sidebar-collapsed .prefs{display:none}
+
+/* regra do Luis: desktop sem capítulos na home; celular com capítulos */
+@media(min-width:901px){
+  .home-page .chapter-list,.home-page .trilha-nota,.home-page .path-banner{display:none!important}
+}
