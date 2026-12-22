@@ -526,7 +526,6 @@
     });
   });
 
-})();
 
   /* Trilha + XP + celebração + checkpoint (Designer) */
   const xpCheck = new Set(store.get("guia-django-checkpoints", []));
@@ -631,6 +630,8 @@ if (doneBtnGate && facaCheck && !done.has(doneBtnGate.dataset.doneToggle)) {
   document.addEventListener("fecho-mudou", syncGate);
   syncGate();
 }
+
+})();
 
 /* Busca de erros (cap. 8): filtra as linhas da tabela de sintomas. */
 (() => {
