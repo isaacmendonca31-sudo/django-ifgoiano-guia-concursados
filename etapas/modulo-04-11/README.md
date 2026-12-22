@@ -22,7 +22,7 @@ aluno ligado a ele.
 5. Salve o usuário com `set_password()` (nunca guarde a senha em texto puro). Depois salve o aluno ligado a ele, tudo dentro de `transaction.atomic()`.
 6. Confirme com mensagem de sucesso e redirecione para o `login`; teste entrar com a conta nova.
 
-Se quiser ver cada passo com calma, com o que deve aparecer na tela e os
+Se quiser ver cada passo com calma, com o que deve aparecer na tela e as
 blocos **Se der errado**, abra a parte correspondente do [GUIA.md](../../GUIA.md).
 
 ## Resultado esperado
