@@ -74,12 +74,12 @@
     const concluido = count === chapterIds.length;
     const banner = $("[data-path-banner]");
     if (banner) { banner.hidden = count === 0 || concluido; /* 8/8: selo + botao bastam, banner repetia a frase */
-      const bt = banner.querySelector(".index-title");
-      if (bt) bt.textContent = concluido ? "Você concluiu o guia" : "Continue de onde parou";
-      const ba = banner.querySelector(".path-banner-apoio");
-      if (ba) ba.textContent = concluido
-        ? "8 de 8 concluídos · certificado liberado"
-        : `${count} de 8 concluídos · próximo: ${titulos[atual]}`;
+      if (!concluido) {
+        const bt = banner.querySelector(".index-title");
+        if (bt) bt.textContent = "Continue de onde parou";
+        const ba = banner.querySelector(".path-banner-apoio");
+        if (ba) ba.textContent = `${count} de 8 concluídos · próximo: ${titulos[atual]}`;
+      }
     }
     $$("[data-comecar]").forEach((el) => {
       if (atual) {
@@ -516,6 +516,9 @@
       apply();
     });
   });
+  const xpCheck = new Set(store.get("guia-django-checkpoints", []));
+  const xpTotal = () => done.size * 20 + xpCheck.size * 5
+    + chapterIds.filter((id) => store.get("guia-minigame-xp:" + id, false)).length * 5;
   /* Minigame: feedback sem vazar gabarito, +5 XP uma vez por capítulo */
   $$("[data-minigame]").forEach((box) => {
     const slug = box.dataset.minigame;
@@ -539,9 +542,6 @@
 
 
   /* Trilha + XP + celebração + checkpoint (Designer) */
-  const xpCheck = new Set(store.get("guia-django-checkpoints", []));
-  const xpTotal = () => done.size * 20 + xpCheck.size * 5
-    + chapterIds.filter((id) => store.get("guia-minigame-xp:" + id, false)).length * 5;
   const topbar = document.querySelector(".topbar");
   if (topbar && !document.querySelector(".xp-pill")) {
     const pill = document.createElement("span");
