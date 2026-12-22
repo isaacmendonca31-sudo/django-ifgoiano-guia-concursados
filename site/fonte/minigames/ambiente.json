@@ -1,0 +1,104 @@
+{
+ "capitulo": "ambiente",
+ "jogos": [
+  {
+   "cartoes": [
+    {
+     "frente": "Para que serve a .venv?",
+     "verso": "É a mochila do projeto: guarda as bibliotecas dele separadas do resto do computador."
+    },
+    {
+     "frente": "Como sei que a .venv está ativa?",
+     "verso": "O terminal mostra (.venv) no começo da linha."
+    },
+    {
+     "frente": "O instalador pediu senha de administrador e você não tem. E agora?",
+     "verso": "Para, não contorna, segue em SQLite e chama o TI/GSOF mostrando a página."
+    },
+    {
+     "frente": "A .venv vai para o Git?",
+     "verso": "Não. Ela fica no .gitignore; o que viaja é o requirements.txt."
+    }
+   ],
+   "id": "flashcards-ambiente",
+   "tipo": "flashcards",
+   "titulo": "Flashcards: ambiente sem briga",
+   "xp": 10
+  },
+  {
+   "id": "ordenar-ritual",
+   "instrucao": "A ordem que evita metade dos erros de ambiente.",
+   "passos": [
+    "Abrir a pasta do projeto no VS Code",
+    "Ativar a .venv no terminal",
+    "Conferir (.venv) e o interpretador selecionado",
+    "Rodar python manage.py runserver"
+   ],
+   "tipo": "ordenar",
+   "titulo": "Ordene o ritual de início de sessão",
+   "xp": 10
+  },
+  {
+   "feedback_certo": "Achou: Django 3.2.7 é a versão antiga do material. Aqui é Django 5.2, pelo requirements.txt.",
+   "feedback_errado": "Essa linha está ok. Procure a versão que o guia manda não instalar.",
+   "id": "caca-erro-ambiente",
+   "instrucao": "Toque na linha que está errada.",
+   "linha_errada": 1,
+   "linhas": [
+    "PS C:\\curso-django> .venv\\Scripts\\Activate.ps1",
+    "(.venv) PS C:\\curso-django> pip install django==3.2.7",
+    "(.venv) PS C:\\curso-django> python -m django --version",
+    "(.venv) PS C:\\curso-django> python manage.py runserver"
+   ],
+   "tipo": "caca-erro",
+   "titulo": "Caça-erro: qual linha quebra?",
+   "xp": 10
+  },
+  {
+   "feedback_certo": "Isso. Quase sempre é terminal fora da .venv ou dependência não instalada nela.",
+   "feedback_errado": "Antes de tudo: confira o (.venv) no terminal. Pacote instalado fora da mochila não aparece dentro dela.",
+   "id": "quiz-ambiente",
+   "opcoes": [
+    {
+     "correta": false,
+     "texto": "Reinstalar o Windows"
+    },
+    {
+     "correta": true,
+     "texto": "Ver se o terminal mostra (.venv) e instalar pelo requirements.txt"
+    },
+    {
+     "correta": false,
+     "texto": "Apagar a pasta do projeto"
+    }
+   ],
+   "pergunta": "Deu ModuleNotFoundError: No module named 'django'. Primeira conferência?",
+   "tipo": "quiz",
+   "titulo": "Quiz rápido",
+   "xp": 5
+  },
+  {
+   "id": "checkpoint-luis",
+   "tipo": "quiz",
+   "titulo": "Checkpoint rápido (do Luis)",
+   "xp": 5,
+   "pergunta": "Sem (.venv) no terminal, você…",
+   "opcoes": [
+    {
+     "texto": "Roda o comando mesmo assim",
+     "correta": false
+    },
+    {
+     "texto": "Não roda comando nenhum do projeto: ativa a .venv antes",
+     "correta": true
+    },
+    {
+     "texto": "Apaga o projeto",
+     "correta": false
+    }
+   ],
+   "feedback_certo": "Sem (.venv) ativo, nenhum comando do projeto. O comando iria para o lugar errado.",
+   "feedback_errado": "Sem a mochila ativa, o Python do projeto não é o que responde."
+  }
+ ]
+}

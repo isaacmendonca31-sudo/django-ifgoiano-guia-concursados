@@ -1,0 +1,105 @@
+{
+ "capitulo": "modulos-1-a-3",
+ "jogos": [
+  {
+   "cartoes": [
+    {
+     "frente": "Quem chama quem: rota ou view?",
+     "verso": "A rota (urls.py) chama a view. Sem rota, nada responde."
+    },
+    {
+     "frente": "Para que serve o template?",
+     "verso": "É a tela: o HTML que a view entrega pronta para o navegador."
+    },
+    {
+     "frente": "STATIC_URL neste guia é o quê?",
+     "verso": "'/static/' — com barra no começo, para o CSS carregar em qualquer página."
+    },
+    {
+     "frente": "O foguete do Django ainda aparece na raiz. Sinal de quê?",
+     "verso": "A rota '' ainda não está chamando a sua view, ou o servidor antigo continua rodando."
+    }
+   ],
+   "id": "flashcards-base",
+   "tipo": "flashcards",
+   "titulo": "Flashcards: rota, view, template",
+   "xp": 10
+  },
+  {
+   "id": "ordenar-requisicao",
+   "instrucao": "Do navegador até a tela pronta.",
+   "passos": [
+    "Navegador pede o endereço",
+    "urls.py casa a rota",
+    "A view busca os dados",
+    "O template monta o HTML",
+    "Navegador mostra a página"
+   ],
+   "tipo": "ordenar",
+   "titulo": "Ordene o caminho de um clique",
+   "xp": 10
+  },
+  {
+   "feedback_certo": "Achou: sem a barra inicial, o caminho do CSS fica relativo e quebra nas páginas internas. Use '/static/'.",
+   "feedback_errado": "Essa linha está ok. Olhe a configuração dos arquivos estáticos.",
+   "id": "caca-erro-base",
+   "instrucao": "Toque na linha que está errada.",
+   "linha_errada": 2,
+   "linhas": [
+    "path('', views.home, name='home'),",
+    "return render(request, 'edu/home.html')",
+    "STATIC_URL = 'static/'",
+    "{% load static %}"
+   ],
+   "tipo": "caca-erro",
+   "titulo": "Caça-erro: qual linha quebra?",
+   "xp": 10
+  },
+  {
+   "feedback_certo": "Isso. Rota chama a view; sem rota casando, o Django responde 404.",
+   "feedback_errado": "404 na entrada é rota: confira path('', include('edu.urls')) e a rota vazia do app.",
+   "id": "quiz-base",
+   "opcoes": [
+    {
+     "correta": false,
+     "texto": "No template"
+    },
+    {
+     "correta": false,
+     "texto": "No banco de dados"
+    },
+    {
+     "correta": true,
+     "texto": "Na rota, em urls.py"
+    }
+   ],
+   "pergunta": "Você abriu / e deu página não encontrada (404). Onde olha primeiro?",
+   "tipo": "quiz",
+   "titulo": "Quiz rápido",
+   "xp": 5
+  },
+  {
+   "id": "checkpoint-luis",
+   "tipo": "quiz",
+   "titulo": "Checkpoint rápido (do Luis)",
+   "xp": 5,
+   "pergunta": "Quem chama a view?",
+   "opcoes": [
+    {
+     "texto": "O template",
+     "correta": false
+    },
+    {
+     "texto": "A rota (URL)",
+     "correta": true
+    },
+    {
+     "texto": "O banco de dados",
+     "correta": false
+    }
+   ],
+   "feedback_certo": "Rota chama a view, que busca os dados e entrega o template.",
+   "feedback_errado": "Quem recebe o endereço primeiro e decide quem responde?"
+  }
+ ]
+}

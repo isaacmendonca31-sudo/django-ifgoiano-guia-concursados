@@ -1,0 +1,88 @@
+{
+ "capitulo": "comecando",
+ "jogos": [
+  {
+   "cartoes": [
+    {
+     "frente": "Qual é o fluxo de estudo do guia?",
+     "verso": "Vídeo do IF Goiano → material → guia adaptado → programar no VS Code."
+    },
+    {
+     "frente": "O guia substitui o curso oficial?",
+     "verso": "Não. Ele acompanha e adapta; vídeos, material e certificado oficial são do IF Goiano."
+    },
+    {
+     "frente": "Onde fica o código de verdade?",
+     "verso": "No seu projeto, no VS Code. O laboratório do site é só simulação, não roda Django."
+    },
+    {
+     "frente": "Dados de teste podem ser dados reais de alunos?",
+     "verso": "Não. Use dados fictícios. Senha, token e dado pessoal não vão para código, print nem Git."
+    }
+   ],
+   "id": "flashcards-fluxo",
+   "tipo": "flashcards",
+   "titulo": "Flashcards: o mapa do guia",
+   "xp": 10
+  },
+  {
+   "id": "ordenar-fluxo",
+   "instrucao": "Use as setas para deixar os passos na ordem do guia.",
+   "passos": [
+    "Vídeo do IF Goiano",
+    "Material da aula",
+    "Guia: assimilar e adaptar",
+    "Programar no VS Code"
+   ],
+   "tipo": "ordenar",
+   "titulo": "Ordene o fluxo de estudo",
+   "xp": 10
+  },
+  {
+   "feedback_certo": "Isso. O conceito continua valendo; mudam versões e lugar dos cliques.",
+   "feedback_errado": "Não precisa igualar o ambiente do vídeo. O guia traduz cada passo para Windows 11 e VS Code.",
+   "id": "quiz-comecando",
+   "opcoes": [
+    {
+     "correta": false,
+     "texto": "Instalo Ubuntu e PyCharm para ficar igual ao vídeo"
+    },
+    {
+     "correta": true,
+     "texto": "Sigo o conceito da aula e adapto os cliques para Windows e VS Code pelo guia"
+    },
+    {
+     "correta": false,
+     "texto": "Pulo a aula, porque o ambiente é diferente"
+    }
+   ],
+   "pergunta": "O vídeo mostra Ubuntu e PyCharm. O que você faz?",
+   "tipo": "quiz",
+   "titulo": "Quiz rápido",
+   "xp": 5
+  },
+  {
+   "id": "checkpoint-luis",
+   "tipo": "quiz",
+   "titulo": "Checkpoint rápido (do Luis)",
+   "xp": 5,
+   "pergunta": "Qual é a regra de ouro do guia?",
+   "opcoes": [
+    {
+     "texto": "Avançar mesmo com o resultado errado",
+     "correta": false
+    },
+    {
+     "texto": "Só avançar com o resultado esperado na tela",
+     "correta": true
+    },
+    {
+     "texto": "Decorar tudo antes de codar",
+     "correta": false
+    }
+   ],
+   "feedback_certo": "Resultado esperado na tela antes de avançar. É o checkpoint de cada passo.",
+   "feedback_errado": "Pense no que prova que o passo deu certo antes de ir para o próximo."
+  }
+ ]
+}

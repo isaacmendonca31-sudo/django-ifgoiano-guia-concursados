@@ -1,0 +1,89 @@
+{
+ "capitulo": "modulo-4-partes-8-a-11",
+ "jogos": [
+  {
+   "cartoes": [
+    {
+     "frente": "Logout e desmatricular usam GET ou POST?",
+     "verso": "POST, com confirmação. GET é para ler, não para apagar nem sair."
+    },
+    {
+     "frente": "Matricular duas vezes no mesmo curso: quem impede?",
+     "verso": "A regra no banco (UniqueConstraint) junto do get_or_create na view."
+    },
+    {
+     "frente": "Cadastro válido cria o quê, junto?",
+     "verso": "Usuário + aluno na mesma operação. Nada de salvar pela metade."
+    },
+    {
+     "frente": "Login errado mostra qual mensagem?",
+     "verso": "Uma genérica, sem dizer se o erro foi usuário ou senha."
+    }
+   ],
+   "id": "flashcards-fechar-ciclo",
+   "tipo": "flashcards",
+   "titulo": "Flashcards: fechar o ciclo",
+   "xp": 10
+  },
+  {
+   "id": "ordenar-cadastro",
+   "instrucao": "Do formulário até o novo login funcionando.",
+   "passos": [
+    "Preencher o formulário",
+    "Validar os campos (Forms/ModelForms)",
+    "Criar usuário e aluno juntos",
+    "Redirecionar com mensagem de sucesso",
+    "Entrar com o novo login"
+   ],
+   "tipo": "ordenar",
+   "titulo": "Ordene o cadastro completo",
+   "xp": 10
+  },
+  {
+   "feedback_certo": "Isso. Área do aluno pede login; sem login, volta para a tela de entrar.",
+   "feedback_errado": "Dashboard é área logada: deslogado, o Django redireciona para o login.",
+   "id": "quiz-fechar-ciclo",
+   "opcoes": [
+    {
+     "correta": false,
+     "texto": "Ver a dashboard mesmo assim"
+    },
+    {
+     "correta": true,
+     "texto": "Ser redirecionado para o login"
+    },
+    {
+     "correta": false,
+     "texto": "Erro 500"
+    }
+   ],
+   "pergunta": "Deslogado, você abriu /comum/dashboard/. O esperado é:",
+   "tipo": "quiz",
+   "titulo": "Quiz rápido",
+   "xp": 5
+  },
+  {
+   "id": "checkpoint-luis",
+   "tipo": "quiz",
+   "titulo": "Checkpoint rápido (do Luis)",
+   "xp": 5,
+   "pergunta": "Depois de salvar um formulário válido, o certo é…",
+   "opcoes": [
+    {
+     "texto": "Ficar na mesma tela, sem mensagem",
+     "correta": false
+    },
+    {
+     "texto": "Mensagem de sucesso e redirecionar",
+     "correta": true
+    },
+    {
+     "texto": "Apagar os dados digitados",
+     "correta": false
+    }
+   ],
+   "feedback_certo": "Validar, avisar e redirecionar: assim atualizar a página não envia de novo.",
+   "feedback_errado": "Sem redirecionar, um F5 reenvia o formulário."
+  }
+ ]
+}

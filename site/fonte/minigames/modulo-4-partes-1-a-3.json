@@ -1,0 +1,89 @@
+{
+ "capitulo": "modulo-4-partes-1-a-3",
+ "jogos": [
+  {
+   "cartoes": [
+    {
+     "frente": "Cabeçalho repetido em toda página mora onde?",
+     "verso": "No base.html (ou num partial). Mudou uma vez, mudou em todas."
+    },
+    {
+     "frente": "Link interno se escreve como?",
+     "verso": "{% url 'nome_da_rota' %}, usando o name= da rota, não o endereço digitado na mão."
+    },
+    {
+     "frente": "Registro aparece como 'Matricula object (1)'. Falta o quê?",
+     "verso": "O __str__ no model, para o Django saber como mostrar o registro."
+    },
+    {
+     "frente": "Admin vazio, sem o seu model. Primeira conferência?",
+     "verso": "admin.site.register no admin.py e o app em INSTALLED_APPS."
+    }
+   ],
+   "id": "flashcards-templates-admin",
+   "tipo": "flashcards",
+   "titulo": "Flashcards: templates e Admin",
+   "xp": 10
+  },
+  {
+   "id": "ordenar-admin",
+   "instrucao": "O caminho de um dado novo aparecendo no site.",
+   "passos": [
+    "Criar o model",
+    "makemigrations e migrate",
+    "Registrar no Admin e cadastrar um registro",
+    "A view busca os registros",
+    "O template mostra a lista"
+   ],
+   "tipo": "ordenar",
+   "titulo": "Ordene: do model até a tela",
+   "xp": 10
+  },
+  {
+   "feedback_certo": "Isso. Confira name=, namespace e os parâmetros passados no {% url %}.",
+   "feedback_errado": "NoReverseMatch é rota nomeada: o {% url %} procurou um nome que não existe (ou faltou parâmetro).",
+   "id": "quiz-templates-admin",
+   "opcoes": [
+    {
+     "correta": true,
+     "texto": "O nome usado no {% url %} não bate com o name= da rota"
+    },
+    {
+     "correta": false,
+     "texto": "O banco está vazio"
+    },
+    {
+     "correta": false,
+     "texto": "O CSS não carregou"
+    }
+   ],
+   "pergunta": "Deu NoReverseMatch ao abrir a página. Causa provável?",
+   "tipo": "quiz",
+   "titulo": "Quiz rápido",
+   "xp": 5
+  },
+  {
+   "id": "checkpoint-luis",
+   "tipo": "quiz",
+   "titulo": "Checkpoint rápido (do Luis)",
+   "xp": 5,
+   "pergunta": "O que se repete em toda página fica…",
+   "opcoes": [
+    {
+     "texto": "Copiado em cada template",
+     "correta": false
+    },
+    {
+     "texto": "No base.html, com herança",
+     "correta": true
+    },
+    {
+     "texto": "No Admin",
+     "correta": false
+    }
+   ],
+   "feedback_certo": "Herança: o repetido mora no base.html. Muda uma vez, muda em todas.",
+   "feedback_errado": "Copiar em cada página é o problema que esta parte resolve."
+  }
+ ]
+}

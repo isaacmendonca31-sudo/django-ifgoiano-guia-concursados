@@ -1,0 +1,75 @@
+{
+ "capitulo": "avaliacao-e-suap",
+ "jogos": [
+  {
+   "cartoes": [
+    {
+     "frente": "Quais são os 5 critérios da régua?",
+     "verso": "Pertinência, clareza, prática, material e atualidade."
+    },
+    {
+     "frente": "O curso revela a versão do Django do SUAP?",
+     "verso": "Não. Isso não é público aqui; quem sabe é a equipe/TI."
+    },
+    {
+     "frente": "Estudo local é igual a produção?",
+     "verso": "Não. Produção tem deploy, segurança e processo da TI/GSOF. runserver é só estudo."
+    },
+    {
+     "frente": "SECRET_KEY pode ir para o Git?",
+     "verso": "Não. Segredo fica fora do código versionado."
+    }
+   ],
+   "id": "flashcards-avaliacao",
+   "tipo": "flashcards",
+   "titulo": "Flashcards: avaliação e SUAP",
+   "xp": 10
+  },
+  {
+   "feedback_certo": "Isso. Permissão não se contorna: SQLite segue o estudo, PostgreSQL espera o TI.",
+   "feedback_errado": "Sem senha de admin, para antes de baixar, segue em SQLite e chama o TI/GSOF com a página aberta.",
+   "id": "quiz-avaliacao",
+   "opcoes": [
+    {
+     "correta": false,
+     "texto": "Baixar um PostgreSQL portable de outro site"
+    },
+    {
+     "correta": false,
+     "texto": "Usar a senha de um colega"
+    },
+    {
+     "correta": true,
+     "texto": "Parar, seguir em SQLite e chamar o TI/GSOF"
+    }
+   ],
+   "pergunta": "O instalador do PostgreSQL pediu senha de administrador e você não tem. E agora?",
+   "tipo": "quiz",
+   "titulo": "Quiz rápido",
+   "xp": 5
+  },
+  {
+   "id": "checkpoint-luis",
+   "tipo": "quiz",
+   "titulo": "Checkpoint rápido (do Luis)",
+   "xp": 5,
+   "pergunta": "O curso sozinho te prepara para manter o SUAP?",
+   "opcoes": [
+    {
+     "texto": "Sim, totalmente",
+     "correta": false
+    },
+    {
+     "texto": "Dá a base do Django; SUAP exige estudar o SUAP",
+     "correta": true
+    },
+    {
+     "texto": "Não ensina nada",
+     "correta": false
+    }
+   ],
+   "feedback_certo": "Base sim. Manter o SUAP é estudo próprio, com a equipe.",
+   "feedback_errado": "A pilha é a mesma, mas regras e versão interna não estão no curso."
+  }
+ ]
+}

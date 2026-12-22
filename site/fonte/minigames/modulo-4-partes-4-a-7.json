@@ -1,0 +1,92 @@
+{
+ "capitulo": "modulo-4-partes-4-a-7",
+ "jogos": [
+  {
+   "cartoes": [
+    {
+     "frente": "Foto enviada pelo usuário fica em static/ ou media/?",
+     "verso": "Em media/. static/ é CSS, JS e imagem do próprio site."
+    },
+    {
+     "frente": "Formulário de login usa GET ou POST?",
+     "verso": "POST, com {% csrf_token %}. Senha por GET vai parar na URL."
+    },
+    {
+     "frente": "Aluno ligado ao User é que tipo de relação?",
+     "verso": "OneToOne: um usuário, um aluno."
+    },
+    {
+     "frente": "403 Forbidden ao enviar o formulário. Suspeito número um?",
+     "verso": "Faltou o {% csrf_token %} dentro do <form method=\"post\">."
+    }
+   ],
+   "id": "flashcards-modelos-login",
+   "tipo": "flashcards",
+   "titulo": "Flashcards: modelos e formulários",
+   "xp": 10
+  },
+  {
+   "feedback_certo": "Achou: login por GET joga a senha na URL. É POST com {% csrf_token %}.",
+   "feedback_errado": "Olhe o método do formulário: senha nunca viaja na URL.",
+   "id": "caca-erro-csrf",
+   "instrucao": "Toque na linha que está errada.",
+   "linha_errada": 0,
+   "linhas": [
+    "<form method=\"get\" action=\"/comum/login/\">",
+    "  <input type=\"text\" name=\"usuario\">",
+    "  <input type=\"password\" name=\"senha\">",
+    "  <button type=\"submit\">Entrar</button>",
+    "</form>"
+   ],
+   "tipo": "caca-erro",
+   "titulo": "Caça-erro: qual linha quebra?",
+   "xp": 10
+  },
+  {
+   "feedback_certo": "Isso. Mídia tem configuração própria, separada dos estáticos.",
+   "feedback_errado": "Foto é mídia: confira MEDIA_ROOT/MEDIA_URL, a rota de mídia em desenvolvimento e foto.url.",
+   "id": "quiz-modelos-login",
+   "opcoes": [
+    {
+     "correta": true,
+     "texto": "MEDIA_ROOT, MEDIA_URL e o uso de foto.url no template"
+    },
+    {
+     "correta": false,
+     "texto": "A senha do Admin"
+    },
+    {
+     "correta": false,
+     "texto": "O nome do app"
+    }
+   ],
+   "pergunta": "A foto do curso não aparece na tela. O que conferir?",
+   "tipo": "quiz",
+   "titulo": "Quiz rápido",
+   "xp": 5
+  },
+  {
+   "id": "checkpoint-luis",
+   "tipo": "quiz",
+   "titulo": "Checkpoint rápido (do Luis)",
+   "xp": 5,
+   "pergunta": "Formulário que muda dados usa…",
+   "opcoes": [
+    {
+     "texto": "GET sem token",
+     "correta": false
+    },
+    {
+     "texto": "POST com token CSRF",
+     "correta": true
+    },
+    {
+     "texto": "Só HTML, sem método",
+     "correta": false
+    }
+   ],
+   "feedback_certo": "POST + {% csrf_token %} protege o envio e tira a senha da URL.",
+   "feedback_errado": "Senha e cadastro não podem viajar na URL."
+  }
+ ]
+}

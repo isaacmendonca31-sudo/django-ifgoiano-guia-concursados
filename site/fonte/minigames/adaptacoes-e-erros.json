@@ -1,0 +1,92 @@
+{
+ "capitulo": "adaptacoes-e-erros",
+ "jogos": [
+  {
+   "cartoes": [
+    {
+     "frente": "TemplateDoesNotExist. Primeira conferência?",
+     "verso": "Pasta, nome do arquivo e o caminho passado ao render()."
+    },
+    {
+     "frente": "ExecutionPolicy bloqueou o script. E agora?",
+     "verso": "Libere uma vez para o usuário atual e ative a .venv de novo."
+    },
+    {
+     "frente": "manage.py check passou, mas a tela quebra. Resolveu?",
+     "verso": "Não. Check não prova a tela; procure pelo sintoma exato."
+    },
+    {
+     "frente": "Vai pedir ajuda a uma IA. O que apagar antes?",
+     "verso": "Senha, token, chave secreta e dados pessoais do erro e do print."
+    }
+   ],
+   "id": "flashcards-erros",
+   "tipo": "flashcards",
+   "titulo": "Flashcards: destrave pelo sintoma",
+   "xp": 10
+  },
+  {
+   "feedback_certo": "Achou: POST sem {% csrf_token %} toma 403. O token vai dentro do formulário.",
+   "feedback_errado": "Procure o que falta dentro do formulário POST.",
+   "id": "caca-erro-erros",
+   "instrucao": "Toque na linha que está errada.",
+   "linha_errada": 2,
+   "linhas": [
+    "<html lang=\"pt-BR\">",
+    "<a href=\"{% url 'home' %}\">Início</a>",
+    "<form method=\"post\">",
+    "  <input type=\"password\" name=\"senha\">",
+    "</form>"
+   ],
+   "tipo": "caca-erro",
+   "titulo": "Caça-erro: qual linha quebra?",
+   "xp": 10
+  },
+  {
+   "feedback_certo": "Isso. E só fecha quando a tela volta a funcionar, não só o check.",
+   "feedback_errado": "O caminho é pelo sintoma: causa provável, correção e prova na tela.",
+   "id": "quiz-erros",
+   "opcoes": [
+    {
+     "correta": false,
+     "texto": "Apagar o projeto e começar do zero"
+    },
+    {
+     "correta": true,
+     "texto": "Sintoma → causa provável → correção → tela funcionando"
+    },
+    {
+     "correta": false,
+     "texto": "Ignorar o erro e seguir a aula"
+    }
+   ],
+   "pergunta": "Qual é o caminho de destrave do guia?",
+   "tipo": "quiz",
+   "titulo": "Quiz rápido",
+   "xp": 5
+  },
+  {
+   "id": "checkpoint-luis",
+   "tipo": "quiz",
+   "titulo": "Checkpoint rápido (do Luis)",
+   "xp": 5,
+   "pergunta": "Travou num erro. Primeiro passo?",
+   "opcoes": [
+    {
+     "texto": "Reinstalar tudo",
+     "correta": false
+    },
+    {
+     "texto": "Copiar o nome exato do erro e procurar pelo sintoma",
+     "correta": true
+    },
+    {
+     "texto": "Ignorar e seguir",
+     "correta": false
+    }
+   ],
+   "feedback_certo": "Sintoma exato acha a correção rápido, sem ruído.",
+   "feedback_errado": "O nome do erro é a melhor palavra de busca que você tem."
+  }
+ ]
+}
