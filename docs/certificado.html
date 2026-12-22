@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Certificado do guia · Guia Django</title>
 <meta name="description" content="Lembrança simbólica de conclusão dos 8 capítulos do guia. Não substitui o certificado oficial do IF Goiano.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='10' fill='%230c4b33'/%3E%3Cpath d='M15 13v18M15 13h7a9 9 0 0 1 0 18h-7' fill='none' stroke='%23b8f1cc' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
-<script>try{var t=localStorage.getItem('guia-django-tema');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';var l=JSON.parse(localStorage.getItem('guia-django-layout-v2')||'null');if(l&&typeof l==='object'){var lw=Math.min(360,Math.max(220,Number(l.leftW)||264));var tw=Math.min(340,Math.max(180,Number(l.tocW)||240));document.documentElement.style.setProperty('--sidebar-w',lw+'px');document.documentElement.style.setProperty('--toc-w',tw+'px');}var pr=JSON.parse(localStorage.getItem('guia-django-preferencias-v4')||'null');if(pr&&typeof pr==='object'){if(pr.textoGrande===true)document.documentElement.dataset.texto='grande';if(pr.reduzirMovimento===true)document.documentElement.dataset.movimento='reduzido';}}catch(e){}</script>
-<link rel="stylesheet" href="assets/style.css?v=220f6b884be3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='10' fill='%230b2e5c'/%3E%3Cpath d='M15 13v18M15 13h7a9 9 0 0 1 0 18h-7' fill='none' stroke='%23bcd6ff' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('guia-django-tema');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';var l=JSON.parse(localStorage.getItem('guia-django-layout-v2')||'null');if(l&&typeof l==='object'){var lw=Math.min(360,Math.max(220,Number(l.leftW)||264));var tw=Math.min(340,Math.max(180,Number(l.tocW)||240));document.documentElement.style.setProperty('--sidebar-w',lw+'px');document.documentElement.style.setProperty('--toc-w',tw+'px');}var pr=JSON.parse(localStorage.getItem('guia-django-preferencias-v4')||'null');if(pr&&typeof pr==='object'){if(pr.textoGrande===true)document.documentElement.dataset.texto='grande';if(pr.reduzirMovimento===true)document.documentElement.dataset.movimento='reduzido';var pals=['azul','verde','roxo','laranja','rosa','turquesa','dourado','grafite'];if(pals.indexOf(pr.paleta)>=0)document.documentElement.dataset.paleta=pr.paleta;}}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css?v=6ec988edeccc">
 </head>
 <body class="cert-page-body" data-current="inicio">
 <script>try{var l=JSON.parse(localStorage.getItem('guia-django-layout-v2')||'null');if(l&&typeof l==='object'){if(l.leftCollapsed===true)document.body.classList.add('left-collapsed');if(l.tocCollapsed===true)document.body.classList.add('toc-collapsed');}}catch(e){}</script>
@@ -47,6 +47,20 @@
     <button type="button" class="icon-btn icon-btn-text" data-pref-texto aria-pressed="false" aria-label="Texto maior" title="Texto maior">A+</button>
     <button type="button" class="icon-btn icon-btn-text" data-pref-movimento aria-pressed="false" aria-label="Reduzir movimento" title="Reduzir movimento">◐</button>
     <button type="button" class="icon-btn" data-focus-toggle aria-pressed="false" aria-label="Modo foco: recolher as barras laterais" title="Modo foco"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <div class="palette-wrap">
+      <button type="button" class="icon-btn" data-palette-toggle aria-haspopup="true" aria-expanded="false" aria-label="Trocar combinação de cores" title="Cores do tema">🎨</button>
+      <div class="palette-panel" data-palette-panel hidden role="group" aria-label="Combinações de cores">
+        <p>Combinação de cores</p>
+        <button type="button" class="palette-option" data-palette-option="azul" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#175cd3 55%,#bcd6ff 55%)" aria-hidden="true"></span>Azul e branco</button>
+        <button type="button" class="palette-option" data-palette-option="verde" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#0c4b33 55%,#b8f1cc 55%)" aria-hidden="true"></span>Verde Django</button>
+        <button type="button" class="palette-option" data-palette-option="roxo" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#6941c6 55%,#d9d6fe 55%)" aria-hidden="true"></span>Roxo lavanda</button>
+        <button type="button" class="palette-option" data-palette-option="laranja" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#dc6803 55%,#fedf89 55%)" aria-hidden="true"></span>Laranja pôr do sol</button>
+        <button type="button" class="palette-option" data-palette-option="rosa" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#c11574 55%,#fbcfe8 55%)" aria-hidden="true"></span>Rosa magenta</button>
+        <button type="button" class="palette-option" data-palette-option="turquesa" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#0e7490 55%,#a5f3fc 55%)" aria-hidden="true"></span>Turquesa</button>
+        <button type="button" class="palette-option" data-palette-option="dourado" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#b54708 55%,#fde68a 55%)" aria-hidden="true"></span>Dourado âmbar</button>
+        <button type="button" class="palette-option" data-palette-option="grafite" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#344054 55%,#eaecf0 55%)" aria-hidden="true"></span>Grafite</button>
+      </div>
+    </div>
     <button type="button" class="icon-btn" data-theme-toggle aria-label="Alternar tema claro e escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></button>
   </header>
   <p class="storage-warning" data-storage-warning hidden role="status">Este navegador não está salvando progresso, checks e anotações. Você pode estudar normalmente, mas o estado pode sumir ao fechar a página.</p>
@@ -83,7 +97,7 @@
   </footer>
 </div>
 <button type="button" class="to-top" data-to-top aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
-<script src="assets/search-index.js?v=220f6b884be3"></script>
-<script src="assets/app.js?v=220f6b884be3"></script>
+<script src="assets/search-index.js?v=6ec988edeccc"></script>
+<script src="assets/app.js?v=6ec988edeccc"></script>
 </body>
 </html>
