@@ -531,7 +531,7 @@
           if (!store.get(chave, false)) { store.set(chave, true); const xp = box.querySelector("[data-xp-pop]"); if (xp) { xp.hidden = false; xp.classList.add("pop"); } }
         } else {
           btn.classList.add("erro");
-          if (fb) { fb.hidden = false; fb.textContent = box.querySelector("[data-feedback-errado]")?.textContent || "Tenta de novo."; }
+          if (fb) { fb.hidden = false; fb.textContent = "Não foi dessa vez — " + (box.querySelector("[data-feedback-errado]")?.textContent || "tenta de novo."); }
         }
       });
     });
