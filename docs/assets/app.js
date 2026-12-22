@@ -632,3 +632,38 @@ if (doneBtnGate && facaCheck && !done.has(doneBtnGate.dataset.doneToggle)) {
 }
 
 document.querySelector('[data-buscar-erro]')?.addEventListener('input',e=>{const q=e.target.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');document.querySelectorAll('.prose h2,.prose h3').forEach(h=>{const show=!q||h.textContent.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q);h.style.display=show?'':'none';});});
+
+/* Controles do vídeo abaixo do quadro: a legenda queimada (2 linhas,
+   no rodapé do vídeo) nunca fica sob os controles nativos. */
+document.querySelectorAll(".video-capitulo video").forEach((video) => {
+  video.removeAttribute("controls");
+  const bar = document.createElement("div");
+  bar.className = "video-controles";
+  bar.innerHTML = '<button type="button" class="video-btn" aria-label="Reproduzir vídeo">▶</button>' +
+    '<input type="range" class="video-busca" min="0" max="1000" value="0" aria-label="Posição do vídeo">' +
+    '<span class="video-tempo">0:00 / 0:00</span>' +
+    '<button type="button" class="video-btn video-tela" aria-label="Tela cheia">⛶</button>';
+  video.after(bar);
+  const btn = bar.querySelector(".video-btn");
+  const seek = bar.querySelector(".video-busca");
+  const tempo = bar.querySelector(".video-tempo");
+  const fmt = (s) => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+  const sync = () => {
+    btn.textContent = video.paused ? "▶" : "❚❚";
+    btn.setAttribute("aria-label", video.paused ? "Reproduzir vídeo" : "Pausar vídeo");
+    if (video.duration) seek.value = String(Math.round(video.currentTime / video.duration * 1000));
+    tempo.textContent = fmt(video.currentTime) + " / " + fmt(video.duration);
+  };
+  const toggle = () => { if (video.paused) video.play(); else video.pause(); };
+  btn.addEventListener("click", toggle);
+  video.addEventListener("click", toggle);
+  video.addEventListener("play", sync);
+  video.addEventListener("pause", sync);
+  video.addEventListener("timeupdate", sync);
+  video.addEventListener("loadedmetadata", sync);
+  seek.addEventListener("input", () => { if (video.duration) video.currentTime = seek.value / 1000 * video.duration; });
+  bar.querySelector(".video-tela").addEventListener("click", () => {
+    if (video.requestFullscreen) video.requestFullscreen();
+  });
+  sync();
+});

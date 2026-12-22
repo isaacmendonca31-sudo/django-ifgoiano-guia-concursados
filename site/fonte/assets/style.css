@@ -1365,3 +1365,14 @@ input,textarea,select{max-width:100%;box-sizing:border-box}
 footer{padding-bottom:120px!important}
 
 .footer{padding-bottom:140px!important}
+
+/* controles do vídeo fora do quadro (legenda livre) */
+.video-capitulo video{border-radius:16px 16px 0 0}
+.video-controles{display:flex;align-items:center;gap:10px;max-width:880px;box-sizing:border-box;
+  background:#111713;color:#fff;padding:8px 12px;border-radius:0 0 16px 16px}
+.video-btn{flex:none;width:44px;height:44px;border:0;border-radius:10px;background:#2f9e41;color:#fff;
+  font-size:17px;cursor:pointer;display:grid;place-items:center}
+.video-btn:hover{background:#1e7a34}
+.video-busca{flex:1;min-width:0;accent-color:#2f9e41;height:44px;cursor:pointer}
+.video-tempo{flex:none;font-size:14px;font-variant-numeric:tabular-nums;opacity:.92}
+@media(max-width:480px){.video-tempo{font-size:12.5px}.video-controles{gap:6px;padding:6px 8px}}
