@@ -65,7 +65,7 @@ CHAPTERS = [
         "file": "05-modulo-4-partes-4-a-7.md", "slug": "modulo-4-partes-4-a-7", "number": "05",
         "title": "Modelos, cadastro e login", "short": "Modelos, cadastro e login",
         "kicker": "Aluno, cursos e formulários",
-        "summary": "Model guarda, tela mostra, login entra no próximo capítulo.",
+        "summary": "Model guarda, tela mostra, cadastro e login entram aqui (Parte 4.6).",
         "scope": "Guarde dados e monte cadastro",
         "time": "2 a 3 h", "sections": "partes 4.4 a 4.7",
         "key": "Formulário que muda dados usa POST com o token CSRF.",
