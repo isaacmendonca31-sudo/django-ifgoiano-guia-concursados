@@ -1,8 +1,8 @@
 **Cola:** template desenha, contexto entrega, Admin cadastra.
 
-**Faça agora:** crie `templates/edu/home.html` na raiz.
-
 [[video:cap4a-templates.mp4]]
+
+**Faça agora:** crie `templates/edu/home.html` na raiz.
 
 ### Parte 4.1 Herança, partials, contexto e URLs nomeadas
 

@@ -1,4 +1,4 @@
-**Cola:** model guarda, tela mostra, login entra no próximo capítulo.
+**Cola:** model guarda, tela mostra, cadastro e login entram aqui (Parte 4.6).
 
 **Neste capítulo:** você cria o app `comum` e liga aluno, curso e matrícula — o comando de criar o app está na Parte 4.4, passo 1, rode ele uma vez só, lá.
 
