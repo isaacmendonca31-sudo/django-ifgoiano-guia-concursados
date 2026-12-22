@@ -1,10 +1,6 @@
-**Cola:** template desenha, contexto entrega, Admin cadastra.
+### Parte 4.1 Otimizando templates
 
 [[video:cap4a-templates.mp4]]
-
-**Faça agora:** crie `templates/edu/home.html` na raiz.
-
-### Parte 4.1 Herança, partials, contexto e URLs nomeadas
 
 O módulo 4 é o módulo grande do curso. Ele começa otimizando os
 templates e segue por Admin, modelos e relacionamentos,
@@ -109,9 +105,9 @@ template com dados.
 coladas do material. Confira o nome cadastrado em `edu/urls.py` e
 troque as aspas por aspas retas.
 
-[[video:cap4b-admin.mp4]]
-
 ### Parte 4.2 Admin, dados e página de detalhe
+
+[[video:cap4b-admin.mp4]]
 
 **Objetivo:** criar o primeiro model, cadastrar registros pelo
 Admin, listar os dados na página inicial e abrir uma página de
@@ -244,7 +240,7 @@ detalhe.
   salvo, o app está fora do `INSTALLED_APPS` ou o comando rodou fora
   da pasta do `manage.py`.
 
-### Parte 4.3 Admin: colunas, busca, filtros e paginação
+### Parte 4.3 Melhorando o Admin
 
 **Objetivo:** configurar a listagem do Admin com colunas, busca,
 filtro e paginação.

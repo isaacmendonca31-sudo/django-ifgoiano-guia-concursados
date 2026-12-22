@@ -1,8 +1,6 @@
-**Cola:** rota chama, view responde, página aparece.
+## 5. Arquitetura do projeto final
 
-**Neste capítulo:** você cria o projeto `academico`, o app `edu` e a primeira página — o comando de criar o projeto está no Módulo 1, passo 1, rode ele uma vez só, lá.
-
-## 5. Projeto final: apps, pastas e rotas
+[[video:cap3-primeira-pagina.mp4]]
 
 Esta é a estrutura em que o passo a passo termina. Ela é um pouco
 diferente da que aparece nas aulas — templates e estáticos na raiz,
@@ -379,6 +377,3 @@ exatamente o caminho que não foi encontrado.
 - `UnicodeDecodeError` em template com acento: o arquivo foi salvo
   sem UTF-8. Salve pelo VS Code conferindo a codificação no canto
   inferior direito, que deve ser UTF-8.
-
-
-> No curso, templates podem aparecer dentro do app. Neste guia, templates ficam na raiz em `templates/`, para você achar tudo num lugar só. Se a tela do curso mostrar outro caminho, segue o caminho deste capítulo e confere o resultado esperado.

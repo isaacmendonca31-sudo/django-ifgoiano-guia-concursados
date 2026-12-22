@@ -1,45 +1,50 @@
 ## 4. Ambiente no Windows 11 com VS Code
 
+No curso, o PyCharm cria o ambiente virtual, escolhe o
+interpretador e abre o terminal sozinho. O VS Code não faz nada
+disso por conta própria, então você faz os passos abaixo uma única
+vez. Cada passo mostra o que fazer, o comando e o que deve
+acontecer.
 
-**Cola:** sem (.venv), não rodo comando do projeto.
+### 4.1 Instalar as ferramentas
 
 [[video:cap2a-instalar-programas.mp4]]
 
-**Faça agora:** instale o VS Code (User setup). No PowerShell, um comando por vez:
-
-```powershell
-winget install Microsoft.VisualStudioCode
-winget install Python.Python.3.12
-winget install Git.Git
-```
+> **Aviso:** se algum instalador pedir **senha de administrador**
+> e você não tiver, pare aqui, não contorne o bloqueio e chame o
+> **TI/GSOF** mostrando esta página. O estudo pode seguir em
+> SQLite (seção 4.10) enquanto o PostgreSQL espera o TI.
 
 | Ferramenta | Versão recomendada | Para quê |
 |---|---|---|
+| Python | 3.12 ou 3.13 (64 bits) | Linguagem do curso |
 | VS Code | Última | Editor (substitui o PyCharm Edu do curso) |
-| Python | **3.12 (64 bits)** — é o padrão deste guia e dos vídeos; use esta versão | Linguagem do curso |
 | Git | Última | Versionamento (opcional, recomendado) |
 | PostgreSQL | 16 ou 17, com pgAdmin 4 | **Opcional.** Só para a subseção 4.11; o padrão deste guia é SQLite (seção 4.10) |
 
-**Caminho recomendado (um só, para não misturar):** baixe o Python
-3.12 no site oficial (python.org). Na **primeira tela** do
-instalador, antes de clicar em qualquer botão, marque a caixinha
-**"Add python.exe to PATH"** no rodapé da janela — PATH é a lista
-de pastas onde o Windows procura programas pelo nome; sem essa
-caixinha, o comando `python` não é encontrado depois. Só então
-clique em **Install Now**. Instale também o VS Code e o Git pelos
-sites oficiais.
+**Ação:** instale o Python pelo site oficial e, na **primeira tela**
+do instalador, antes de qualquer botão, marque **"Add python.exe to
+PATH"** no rodapé. PATH é a lista de pastas onde o Windows procura
+programas pelo nome; sem essa caixinha, o comando `python` não é
+encontrado depois. Só então clique em **Install Now**. Um caminho
+só, para não misturar: site oficial **ou** terminal — se já usa
+terminal, dá para instalar pelo PowerShell:
 
-**Alternativa, só se você já usa terminal:** o comando `winget` acima instala os três. Escolha um caminho ou outro, não os dois.
+```powershell
+winget install Python.Python.3.12
+winget install Microsoft.VisualStudioCode
+winget install Git.Git
+```
 
 **Resultado esperado:** em um terminal novo, `python --version`
-responde `Python 3.12.x`.
+responde `Python 3.12.x` (ou 3.13.x).
 
 **Se der errado:** você digita `python` e abre a Microsoft Store, ou
 aparece "python não é reconhecido". Em geral, o Python ficou fora do
 PATH ou nem foi instalado. Reinstale marcando "Add python.exe to
 PATH", feche e reabra o VS Code e teste de novo.
 
-### Extensões do VS Code
+### 4.2 Extensões do VS Code
 
 **Ação:** no VS Code, clique no ícone de blocos (Extensões) na barra
 esquerda, busque e instale: **Python** (Microsoft), **Pylance** (vem
@@ -47,28 +52,28 @@ junto com a extensão Python) e **Django** (Baptiste Darthenay).
 
 **Resultado esperado:** as três extensões aparecem como instaladas.
 
-[[video:cap2b-mochila-conferir.mp4]]
+### 4.3 Criar a pasta de trabalho e abrir no VS Code
 
-### Criar a pasta de trabalho e abrir no VS Code
-
-**Decida a pasta agora (uma das duas):**
+**Decida a pasta agora (uma das duas, sem misturar):**
 
 - **Acompanhando o curso (recomendado):** crie a pasta
   `Documentos\curso-django`. É nela que você digita tudo.
 - **Só conferindo o código pronto:** abra a raiz do repositório de
-  referência, clonado ou descompactado. Não misture os dois: o
-  projeto que você digita não vai dentro do repositório de
-  referência.
+  referência, clonado ou descompactado. O projeto que você digita
+  não vai dentro do repositório de referência.
 
-No VS Code, vá em **Arquivo > Abrir Pasta** e selecione a pasta
-escolhida. Se ele perguntar se você confia nos autores, confirme.
+**Ação:** no VS Code, vá em **Arquivo > Abrir Pasta** e selecione a
+pasta escolhida. Se ele
+perguntar se você confia nos autores, confirme.
 
 **Resultado esperado:** o nome da pasta aparece no topo do Explorer,
 à esquerda.
 
-### Criar o ambiente virtual (.venv)
+### 4.4 Criar o ambiente virtual (.venv)
 
-Um **ambiente virtual (.venv)** — a mochila do projeto — é uma pasta com uma cópia isolada do Python
+[[video:cap2b-mochila-conferir.mp4]]
+
+Um **ambiente virtual** é uma pasta com uma cópia isolada do Python
 e das bibliotecas de um projeto. Na prática, é ali que o Django
 deste curso vai morar, sem mexer com outros projetos nem com o
 Python do sistema. A pasta se chama `.venv`, com ponto no início.
@@ -87,10 +92,10 @@ com milhares de arquivos dentro. Isso é normal: é a cópia isolada do
 Python. Essa pasta não é código do projeto e nunca vai para o Git
 (seção 4.8).
 
-### Ativar o ambiente virtual
+### 4.5 Ativar o ambiente virtual
 
 Criar não basta. Cada terminal novo começa **sem** o ambiente
-ativo, então ativar faz parte do início de cada sessão (seção 4.7).
+ativo, então ativar faz parte do ritual de cada sessão (seção 4.7).
 
 **Ação:**
 
@@ -102,6 +107,8 @@ ativo, então ativar faz parte do início de cada sessão (seção 4.7).
 terminal. Sem esse sinal, nenhum comando de instalação vale para o
 projeto: o `pip` instala fora do ambiente isolado.
 
+> **Cola:** sem `(.venv)`, não rodo comando do projeto.
+
 **Se der errado:** erro de **ExecutionPolicy** ("a execução de
 scripts foi desabilitada neste sistema"). O PowerShell barrou o
 script de ativação, mas o seu `.venv` está certo. Libere a política
@@ -112,39 +119,38 @@ Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 .venv\Scripts\Activate.ps1
 ```
 
-**O que esse comando faz, sem susto:** o Windows bloqueia scripts
-por segurança. `RemoteSigned`, só para o seu usuário
-(`-Scope CurrentUser`), permite rodar scripts criados no seu
-computador — como o de ativar o `.venv` — e continua exigindo
+Você não precisa trocar para o Command Prompt. Liberar a política
+uma vez resolve de vez. E sem susto: `RemoteSigned`, só para o seu
+usuário (`-Scope CurrentUser`), permite rodar scripts criados no
+seu computador — como o de ativar a `.venv` — e continua exigindo
 assinatura de scripts baixados da internet. Não desliga antivírus
-nem abre o computador inteiro. Você não precisa trocar para o
-Command Prompt; liberar uma vez resolve de vez.
+nem abre o computador inteiro, e não precisa de senha de
+administrador.
 
-### Instalar as dependências
-
-**Ação:** com `(.venv)` visível no terminal:
+### 4.6 Instalar as dependências
 
 **Decida pelo seu caso (um caminho só):** pasta própria do curso,
 use o comando direto abaixo. Clonou o repositório de referência,
 use o `requirements.txt` dele, mais abaixo. Não rode os dois.
 
+**Ação:** com `(.venv)` visível no terminal:
+
 ```powershell
 python -m pip install --upgrade pip
-pip install "Django==5.2.*" pillow
+pip install "Django==5.2.*" "psycopg[binary]" pillow
 ```
 
 - **Django 5.2 LTS** é a versão atual de suporte longo. Não instale
   o Django 3.2.7 do material, que nem roda no Python 3.12, nem o 5.1
   de alguns manuais, que já saiu de suporte.
-- **psycopg** é o driver de PostgreSQL para Python (substitui o
-  `psycopg2` do material). Ele é **opcional** e só entra na seção
-  4.11, se você for usar PostgreSQL. Para estudar com SQLite, não
-  instale agora.
+- **psycopg** é o driver atual de PostgreSQL para Python, no lugar
+  do `psycopg2` do material. Mesmo com o SQLite como padrão, deixar
+  o driver instalado prepara o ambiente para a seção 4.11.
 - **Pillow** é exigido pelo campo de imagem (`ImageField`) da foto do
   aluno (parte 4.5).
 
-**Resultado esperado:** linhas `Successfully installed Django-5.2.x`
-e `pillow-...`. Confira com
+**Resultado esperado:** linhas `Successfully installed Django-5.2.x`,
+`psycopg-3.x` e `pillow-...`. Confira com
 `python -m django --version`, que responde `5.2.x`.
 
 Se a sua pasta já tem um `requirements.txt`, como no repositório de
@@ -154,11 +160,10 @@ referência, o caminho equivalente é:
 pip install -r requirements.txt
 ```
 
-Registre manualmente no `requirements.txt` só as linhas curadas:
+E, depois de instalar qualquer biblioteca nova, registre a lista:
 
-```text
-Django>=5.2,<5.3
-psycopg[binary]>=3.2,<4
+```powershell
+pip freeze > requirements.txt
 ```
 
 É o `requirements.txt` que permite a outra pessoa recriar o seu
@@ -171,7 +176,7 @@ instalação. Se der errado assim, geralmente é porque o `.venv` não
 estava ativo na hora de instalar. Confira o `(.venv)`, ative e
 instale de novo.
 
-### Interpretador do VS Code e início de cada sessão
+### 4.7 Selecionar o interpretador e o ritual de cada sessão
 
 **Ação:** pressione **Ctrl+Shift+P**, digite
 `Python: Select Interpreter` e escolha a opção com `.venv` no caminho
@@ -202,9 +207,9 @@ Guarde esta frase: comando do Django é sempre
 `python manage.py <comando>`, de dentro da pasta do `manage.py`, com
 o `(.venv)` ativo. Metade dos erros do curso é essa frase quebrada.
 
-[[video:git-complementar.mp4]]
+### 4.8 Git sem enviar o ambiente virtual
 
-### Git sem enviar o ambiente virtual
+[[video:git-complementar.mp4]]
 
 **Ação:** antes do primeiro commit, crie um arquivo `.gitignore` na
 raiz da pasta de trabalho, **com o ponto no nome**:
@@ -237,7 +242,7 @@ Crie ou corrija o `.gitignore`, rode `git reset` no terminal para
 desfazer a preparação e confira: a lista tem que cair para só os
 arquivos do projeto.
 
-### Dois servidores diferentes: aplicação e banco de dados
+### 4.9 Dois servidores diferentes: aplicação e banco de dados
 
 A palavra "servidor" aparece no curso com dois sentidos diferentes,
 e confundir os dois é uma dúvida bem comum. São dois programas
@@ -265,7 +270,7 @@ por baixo ajuda a ler mensagens de erro e, mais tarde, a investigar
 consulta lenta. Mas escrever o SQL na mão não é preciso neste
 curso.
 
-### Banco padrão: SQLite, sem servidor de banco
+### 4.10 Banco padrão: SQLite, sem servidor de banco
 
 A referência deste guia usa **SQLite por padrão**. Repare que o
 SQLite não é um servidor: é um único arquivo local (`db.sqlite3`,
@@ -287,20 +292,22 @@ O SQLite dá conta do curso inteiro. A troca para PostgreSQL, a
 seguir, é opcional e serve para deixar o estudo mais parecido com o
 ambiente do curso original e com o do SUAP.
 
-### Opcional: PostgreSQL, como no curso e no SUAP
+### 4.11 Opcional: PostgreSQL, como no curso e no SUAP
 
-> **Seguindo na ordem? Pule esta subseção agora e volte depois do capítulo 3.** Os comandos `python manage.py ...` daqui só funcionam com o projeto já criado; antes disso, o padrão do guia é SQLite e nada aqui é necessário.
+> **Seguindo na ordem?** Pule esta subseção agora e volte depois do
+> capítulo de módulos 1 a 3: os comandos `manage.py` daqui pressupõem
+> um projeto já criado. E, sem senha de administrador, para antes de
+> baixar, segue em SQLite e chama o TI/GSOF — não existe PostgreSQL
+> portable de iniciante.
 
 O curso original e o SUAP usam **PostgreSQL**, que é um servidor de
 banco de verdade: um programa separado, que precisa estar instalado
 e rodando para o Django conseguir conectar. Esta subseção é
 opcional. Se você ficar no SQLite, acompanha o curso inteiro sem
 perder conteúdo. O caminho abaixo é o previsto pela referência, mas
-**foi testado** em 20/12/2026 (PostgreSQL 16.2, Django 5.2,
-`psycopg[binary]`): banco e usuário criados, `migrate` criou as
-tabelas, `createsuperuser` cadastrou o administrador e o login no
-admin funcionou. Se algo sair diferente na sua máquina, confira a
-documentação do PostgreSQL e do Django para a sua versão.
+**não foi testado** na preparação deste guia. Se algo sair diferente
+na sua máquina, confira a documentação do PostgreSQL e do Django
+para a sua versão.
 
 **Passo 1 — Instalar o PostgreSQL.** Instale a versão 16 ou 17 com o
 pgAdmin 4 (seção 4.1). Durante a instalação, defina e guarde a senha
@@ -312,14 +319,13 @@ ferramenta de linha de comando `psql`, crie um banco e um usuário
 próprios para o projeto (não use o usuário `postgres` no dia a dia):
 
 ```sql
-CREATE DATABASE db_academico;
 CREATE USER academico WITH PASSWORD 'defina-uma-senha';
-GRANT ALL PRIVILEGES ON DATABASE db_academico TO academico;
-\c db_academico
-GRANT ALL ON SCHEMA public TO academico;
+CREATE DATABASE db_academico OWNER academico;
 ```
 
-A última linha é necessária no PostgreSQL 15 ou mais novo: sem ela, o `migrate` falha com `permission denied for schema public` (testado em 20/12/2026, PostgreSQL 16.2 + Django 5.2).
+O `OWNER academico` importa: do PostgreSQL 15 em diante, só o dono do
+banco cria tabelas no schema `public`. Sem isso, o `migrate` volta
+`permission denied for schema public`.
 
 **Alternativa com Docker (opcional).** Se você já usa Docker, dá
 para subir só o PostgreSQL pelo `docker-compose.yml` da raiz do
@@ -365,7 +371,7 @@ usar o PostgreSQL. **Nunca** escreva a senha em arquivo versionado
 guardar os valores, ele já está no `.gitignore` (seção 4.8).
 
 **Passo 4 — Driver e criação das tabelas.** O driver é o **psycopg**
-(ele substitui o `psycopg2` do material). Se você seguiu o guia com SQLite, ele ainda não está instalado: instale agora com `pip install "psycopg[binary]"` dentro do `.venv` ativo.
+(já instalado na seção 4.6; ele substitui o `psycopg2` do material).
 Com as variáveis definidas e o `(.venv)` ativo, na pasta do
 `manage.py`:
 
@@ -382,29 +388,14 @@ páginas em `http://127.0.0.1:8000/`, como sempre. Repare na divisão
 de papéis: quem guarda os dados agora é o PostgreSQL; quem entrega
 as páginas continua sendo o runserver.
 
-**Se der errado:** confira nesta ordem, sem chutar:
+**Se der errado:** erro de conexão (`could not connect`, `password
+authentication failed`) geralmente é, nesta ordem: serviço do
+PostgreSQL parado, variáveis não definidas neste terminal, ou nome
+de banco, usuário e senha diferentes dos que você criou no passo 2.
+Já `No module named 'psycopg'` quer dizer que o driver não está
+instalado no `.venv` ativo.
 
-1. **Serviço ligado?** `could not connect` na porta 5432 quase
-   sempre é o serviço do PostgreSQL parado (ou o contêiner do Docker
-   desligado). Ligue o serviço e tente de novo.
-2. **Variáveis neste terminal?** As variáveis `DB_*` valem só para o
-   terminal em que foram definidas. Terminal novo, variáveis novas.
-3. **Banco, usuário e senha batem?** `password authentication
-   failed` quer dizer que o servidor respondeu, mas recusou a
-   combinação usuário e senha. Confira o que foi criado no passo 2 —
-   a senha é a do usuário do projeto, não a do `postgres`.
-4. **Driver instalado?** `No module named 'psycopg'` quer dizer que
-   o driver não está no `.venv` ativo. Ative o `.venv` e instale as
-   dependências de novo (seção 4.6).
-5. **Tabelas criadas neste banco?** Trocar de banco não leva as
-   tabelas junto: o PostgreSQL novo começa vazio, mesmo com as
-   migrations antigas no projeto. Rode `python manage.py migrate`
-   com as variáveis definidas. Se aparecer `relation "..." does not
-   exist`, é exatamente isso: falta migrar neste banco. Os dados do
-   SQLite também não migram sozinhos — crie o superuser (`createsuperuser`) e os
-   dados de exemplo de novo neste banco.
-
-### Desenvolvimento e produção são ambientes diferentes
+### 4.12 Desenvolvimento e produção são ambientes diferentes
 
 Tudo neste guia é **desenvolvimento**: o `runserver` serve as
 páginas e também os arquivos estáticos e de mídia, com
@@ -431,29 +422,17 @@ O curso não cobre publicação em produção. O ponto aqui é você
 reconhecer essa fronteira: comando e configuração de estudo não se
 copiam para um servidor real sem essa troca de ambiente.
 
-### Confira: o ambiente está pronto?
+### 4.13 Confira: o ambiente está pronto?
 
-Antes de ir para o módulo 1, confira estes cinco sinais. Se algum
-faltar, volte à subseção indicada:
+Antes de seguir, confira os cinco sinais:
 
-- [ ] `python --version` responde 3.12.x.
-- [ ] A pasta `.venv` existe e o terminal mostra `(.venv)` (4.4 e 4.5).
-- [ ] `python -m django --version` responde `5.2.x` (4.6).
-- [ ] O canto do VS Code mostra o interpretador com `.venv` (4.7).
-- [ ] Você sabe em qual pasta está trabalhando: o prompt do
-  terminal mostra `Documentos\curso-django` (ou a raiz do
-  repositório de referência) (4.3).
+1. `python --version` responde `Python 3.12.x` (ou 3.13.x).
+2. A pasta `.venv` existe e o terminal mostra `(.venv)`.
+3. `python -m django --version` responde `5.2.x`.
+4. O canto inferior direito do VS Code mostra o interpretador com
+   `.venv` no caminho.
+5. Você sabe em qual pasta está: a do curso, onde você digita, ou a
+   do repositório de referência, só para conferir.
 
-O `runserver` ainda **não** entra aqui: o projeto Django só é
-criado no módulo 1. Lá, o sinal de que deu certo é o servidor subir
-e o navegador abrir `http://127.0.0.1:8000/`.
-
-Com os cinco sinais, o ambiente está pronto. PostgreSQL continua
-opcional: ele é a ponte para o ambiente do curso original e do
-SUAP, não um requisito para estudar.
-
-
-> SQLite primeiro para você destravar. PostgreSQL é a ponte depois, com admin/TI ou máquina própria. Sem senha de administrador, para antes de baixar, segue em SQLite e chama o TI/GSOF. Não existe PostgreSQL portable de iniciante.
-
-
-> SECRET_KEY mora no ambiente/cofre, nunca no código nem no Git. Se vazar, gera outra e troca no cofre; sessões antigas podem cair.
+O que **não** conferir ainda: o `runserver` e a página do foguete
+são do módulo 1. Ambiente pronto é isto aqui.
