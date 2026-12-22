@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block titulo %}{{ curso.nome }} — Sistema de Matrículas{% endblock %}
+
+{% block conteudo %}
+    <p><a href="{% url 'home' %}">← Voltar para os cursos</a></p>
+    <h1>{{ curso.nome }}</h1>
+    <p>Carga horária: {{ curso.carga_horaria }} horas</p>
+    {% if curso.descricao %}<p>{{ curso.descricao }}</p>{% endif %}
+
+    {% if user.is_authenticated %}
+        {# Matricular e desmatricular mudam o banco: POST com CSRF, nunca link GET.
+           A resposta volta como mensagem (messages) na dashboard. #}
+        <form action="{% url 'matricular' curso.id %}" method="post">
+            {% csrf_token %}
+            <button type="submit">Matricular-se</button>
+        </form>
+        <form action="{% url 'desmatricular' curso.id %}" method="post">
+            {% csrf_token %}
+            <button type="submit">Cancelar matrícula</button>
+        </form>
+    {% else %}
+        <p>Faça login para se matricular neste curso.</p>
+    {% endif %}
+{% endblock %}

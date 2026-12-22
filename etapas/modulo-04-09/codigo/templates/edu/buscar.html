@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Buscar cursos — Sistema de Matrículas{% endblock %}
+
+{% block conteudo %}
+    <h1>Buscar cursos</h1>
+    {# Busca é leitura: GET, com o termo na URL (?q=...), dá para compartilhar. #}
+    <form action="{% url 'buscar' %}" method="get">
+        <label for="q">Nome do curso</label>
+        <input id="q" type="search" name="q" value="{{ termo }}">
+        <button type="submit">Buscar</button>
+    </form>
+    <ul>
+        {% for curso in cursos %}
+            <li>
+                <a href="{% url 'curso_detalhe' curso.id %}">{{ curso.nome }}</a>
+                ({{ curso.carga_horaria }}h)
+            </li>
+        {% empty %}
+            <li>Nenhum curso encontrado{% if termo %} para "{{ termo }}"{% endif %}.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
