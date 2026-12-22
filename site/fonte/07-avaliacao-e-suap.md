@@ -1,4 +1,4 @@
-**Cola:** curso ensina, guia traduz, SUAP é o próximo passo.
+**Resumo:** curso ensina, guia traduz, SUAP é o próximo passo.
 
 **Faça agora**, no terminal com (.venv):
 
@@ -330,19 +330,19 @@ Depois de concluir o curso, esta é uma ordem que faz sentido:
    módulos e o acompanhamento de quem já o mantém. É essa etapa que
    transforma a base do curso em capacidade de trabalho.
 
-# PostgreSQL ponte SUAP + Git complementar — trilha única executável
+# PostgreSQL e Git: o banco do SUAP e o histórico do seu código
 
 
-## Regra de parada
+## Se pedir senha de administrador, pare aqui
 Sem senha de administrador: para antes de baixar PostgreSQL, segue em SQLite e chama TI/GSOF com a página aberta. Não existe PostgreSQL portable de iniciante. Com admin/TI ou máquina própria, segue.
 
 ## Termos traduzidos
 Backup lógico = cópia dos dados em arquivo. Serviço = programa que roda sozinho no Windows. Porta 5432 = número onde o PostgreSQL escuta. Privilégio mínimo = permissão só do necessário. Driver = tradutor Django↔banco. Variável de ambiente = valor na sessão do terminal, fora do código. Commit = salvar uma versão no histórico.
 
-## PostgreSQL com admin/TI
+## Instalar o PostgreSQL (com admin ou TI)
 1. Antes: projeto em SQLite rodando, `(.venv)` no prompt, cópia da pasta. Resultado: servidor sobe e página abre.
 2. Instalador oficial EDB com TI/admin, telas: Welcome → Installation Directory → Select Components → Data Directory → Password/Retype Password → Port 5432 → Advanced Options/Locale → Pre Installation Summary → Finish. Senha vale para o superuser do PostgreSQL e a conta de serviço `postgres`; guardar no cofre da Câmara. Instalador não mexe no PATH. Provas: serviço em execução e pgAdmin conecta. Como o instalador não mexe no PATH, `psql` pode não responder no terminal: isso não prova falha; conferir por pgAdmin/serviço ou, com TI, pelo caminho completo do `psql.exe`.
-3. pgAdmin clique a clique: abrir pgAdmin → conectar servidor local → Login/Group Roles → Create → Login/Group Role → Name `academico_estudo` → Definition: Password com TI/cofre → Privileges: Can login Yes; Superuser No; Create DB Yes (só para o Django criar o banco de teste separado no `python manage.py test`; sem isso ele para com `permission denied to create database` — testado em 22/12/2026); Create roles No → Save. Databases → Create → Database → Database `academico_estudo`, Owner `academico_estudo`, Encoding UTF8 → Save. Resultado: banco/usuário na árvore, conexão de estudo funciona, privilégio mínimo conferido.
+3. pgAdmin clique a clique: abrir pgAdmin → conectar servidor local → Login/Group Roles → Create → Login/Group Role → Name `academico_estudo` → Definition: Password com TI/cofre → Privileges: Can login Yes; Superuser No; Create DB Yes (só para o Django criar o banco de teste separado no `python manage.py test`; sem isso ele para com `permission denied to create database`); Create roles No → Save. Databases → Create → Database → Database `academico_estudo`, Owner `academico_estudo`, Encoding UTF8 → Save. Resultado: banco/usuário na árvore, conexão de estudo funciona, privilégio mínimo conferido.
 4. Driver, terminal com `(.venv)`:
 ```powershell
 python -m pip install "psycopg[binary]"
@@ -388,11 +388,11 @@ Remove-Item Env:DB_ENGINE,Env:DB_NAME,Env:DB_USER,Env:DB_PASSWORD,Env:DB_HOST,En
 python manage.py shell -c "from django.db import connection; print(connection.vendor, connection.settings_dict['NAME'], connection.settings_dict.get('HOST'))"
 python manage.py check
 ```
-Esperado: `sqlite ...db.sqlite3` (HOST vazio no SQLite) e check sem erro — conferido em 22/12/2026. Dados não migram sozinhos entre bancos.
+Esperado: `sqlite ...db.sqlite3` (HOST vazio no SQLite) e check sem erro. Dados não migram sozinhos entre bancos.
 Quiz: instalador pede admin e você não tem: A baixa zip; B para, segue SQLite e chama TI; C usa senha de outro. Confira depois de responder: permissão não se contorna.
 Faça sozinho: provar troca SQLite→PostgreSQL→SQLite sem mostrar senha/caminho pessoal e explicar por que senha não vai no código.
 
-## Erros sintoma → causa → correção
+## Se der erro: sintoma, causa e correção
 - `password authentication failed` → senha/usuário errados → conferir pgAdmin e redigitar com `Read-Host -AsSecureString`, nunca comum.
 - `could not connect` → serviço parado/porta errada → Serviços e `DB_PORT=5432`; sem admin, TI.
 - `database does not exist` → banco/nome errado → pgAdmin ou `DB_NAME`.
@@ -401,8 +401,8 @@ Faça sozinho: provar troca SQLite→PostgreSQL→SQLite sem mostrar senha/camin
 - Superusuário do SQLite não entra → bancos separados → criar no PostgreSQL.
 - `KeyError: DJANGO_SECRET_KEY` → variável ausente → gerar outra na sessão pelo passo 5.
 
-## Git complementar executável
-Ordem VS Code → Python → Git. Sem admin: Portable ensinado ou TI. Nove páginas oficiais sem cortar: Instalando o Git; Enviando alterações; Ignorando arquivos; Repositórios remotos; GitHub; Branches; Merge e rebase; Desfazendo ações; Tags. Cada etapa: cola, comando copiável, resultado esperado, ponto de parada seguro e erro→correção.
+## Git passo a passo
+Ordem VS Code → Python → Git. Sem admin: Portable ensinado ou TI. Os temas, na ordem: Instalando o Git; Enviando alterações; Ignorando arquivos; Repositórios remotos; GitHub; Branches; Merge e rebase; Desfazendo ações; Tags. Em cada etapa: comando copiável, resultado esperado, ponto de parada seguro e o que fazer se der erro.
 1. Identidade:
 ```powershell
 git --version
@@ -429,13 +429,13 @@ Troque `troque_isto_pelo_arquivo.py` pelo arquivo real mostrado no `git status`,
 5. Branch/merge/rebase: `git switch -c troque-isto-pela-tarefa` (exemplo: `git switch -c ajuste-login`); trabalhar; `git status` limpo antes de merge; `git switch main`; `git merge troque-isto-pela-tarefa` (mesmo nome criado antes). Conflito → abrir arquivo, escolher trecho certo, `git add`, `git commit`. Rebase só com árvore limpa e explicação de reescrever histórico.
 6. Desfazer com parada: dizer o que será perdido antes; `git restore troque-isto-pelo-arquivo` (exemplo: `git restore edu/views.py`) descarta alteração não commitada; `git revert HEAD` desfaz commit com novo commit seguro. Nunca `reset --hard` como primeira opção.
 7. Tag: após commit conferido, `git tag estudo-1` e `git tag --list`. Esperado: tag listada.
-Prova final sem exposição: branch, commit pequeno, PR ou simulação, conflito simples resolvido, desfazer seguro explicado e tag — prints sem senha/token/caminho pessoal.
+Pra fechar, confira sem expor nada: branch, commit pequeno, PR ou simulação, conflito simples resolvido, desfazer seguro explicado e tag — prints sem senha/token/caminho pessoal.
 
-# Checklist de produção — Isto não autoriza publicar
+# O que conferir antes de publicar — e o que é só da TI
 
-Cola: segredo fora do código, DEBUG desligado, host nomeado, check sem aviso, publicar só com TI.
+Resumo: segredo fora do código, DEBUG desligado, host nomeado, check sem aviso, publicar só com TI.
 
-## ESTUDO
+## O que você confere no seu computador
 **check --deploy, a conferência antes de publicar**
 Onde: terminal do VS Code, pasta do projeto, `(.venv)` ativo.
 Comando copiável:
@@ -456,17 +456,17 @@ USE_TZ = True
 ```
 Resultado: datas/horas no fuso de Goiânia, guardadas com fuso. Desfazer no estudo: voltar linha anterior e rodar `python manage.py check`.
 
-## ANTES DE PUBLICAR
+## O que conferir com a TI antes de publicar
 **SECRET_KEY por ambiente**
 Onde definir: variável `DJANGO_SECRET_KEY` na sessão/cofre; `settings.py` só lê `os.environ["DJANGO_SECRET_KEY"]`. Conferir sem imprimir: rodar `python manage.py check` e ver sem erro; nunca mostrar o valor. Desfazer/vazou: gerar outra, trocar no cofre; sessões antigas podem cair.
 **DEBUG desligado**
-Onde: ambiente de publicação com TI. Conferir sem expor: `check --deploy` sem `W018`. Desfazer limitado ao estudo local; fora dele, ligar DEBUG expõe bastidor.
+Onde: ambiente de publicação com TI. Conferir sem expor: `check --deploy` sem `W018`. Desfazer limitado ao estudo local; fora dele, ligar DEBUG expõe detalhes internos do sistema.
 **ALLOWED_HOSTS sem wildcard**
 Onde: `settings.py`/ambiente com TI. Resultado: só host nomeado; `*` qualquer endereço proibido. Desfazer: corrigir nome com TI.
 **STATIC_ROOT e collectstatic**
 Onde: terminal com TI. Resultado: CSS/imagens reunidos. Desfazer no estudo: apagar pasta gerada.
 
-## SÓ TI/GSOF
+## O que fica só com a TI/GSOF
 **Senha do banco como segredo**
 Onde: cofre da Câmara. Resultado: concursado não vê, não copia, não fotografa. Desfazer: TI troca.
 **Backup antes de publicar**
@@ -474,9 +474,9 @@ Onde: rotina TI/GSOF, `pg_dump` datado fora do código. Resultado: cópia restau
 
 Parada sem admin: pediu senha de administrador ou publicação real, para, segue estudo local e chama TI/GSOF com a página aberta.
 
-## Fecho: PostgreSQL e Git
+## Pra guardar: PostgreSQL e Git
 
-> **Cola falada, repete em voz alta:** banco guarda, Git lembra — senha nunca no código.
+> **Pra guardar, repete em voz alta:** banco guarda, Git lembra — senha nunca no código.
 
 - **PostgreSQL:** o banco de dados do curso e do SUAP, onde tabelas e dados ficam guardados.
 - **Git:** o histórico das versões do seu código.
@@ -500,22 +500,22 @@ pune: o feedback explica e você tenta de novo.
 
 ## Faça sozinho — Câmara, concreto e verificável
 
-1. **[Estudo — você]** Terminal novo do VS Code: roda `git --version`.
+1. Terminal novo do VS Code: roda `git --version`.
    Resultado esperado: a versão responde.
    Não respondeu? Fecha e reabre o VS Code, terminal novo, testa de novo.
    Ainda não? Para e chama o TI/GSOF — pode ser PATH sem admin.
-2. **[Estudo — você]** Abre a pasta do projeto no VS Code.
+2. Abre a pasta do projeto no VS Code.
    Arquivo → Abrir Pasta.
    Terminal novo: roda `git status`.
    Lê em voz alta o que mudou.
    Deu "not a git repository"? Ainda não é repositório.
    Volta pra etapa do Git e inicializa lá.
-3. **[Antes de publicar — você]** Abre o `.gitignore`.
+3. Abre o `.gitignore`.
    Confere a linha `.env`.
    Roda `git status`.
    Nenhum arquivo de segredo listado.
    Apareceu algo sensível? Para.
-   **[Só TI/GSOF]** Não abre, não fotografa, não procura senha na tela.
+   Isso é com a TI/GSOF: não abre, não fotografa, não procura senha na tela.
    Chama o TI/GSOF.
 
 ## Lembre amanhã
@@ -528,15 +528,15 @@ A senha do banco mora só no cofre/variável de ambiente da TI. Ela nunca pode a
 
 </details>
 
-## Checklist final
+## Pra revisar antes de fechar
 
 Isto não autoriza publicar.
 
-> **Cola falada, de novo em voz alta:** banco guarda, Git lembra — senha nunca no código.
+> **De novo, em voz alta:** banco guarda, Git lembra — senha nunca no código.
 
 
 
-> Git complementar: o guia cobre instalação/configuração, commit, `.gitignore`, remoto, GitHub, branches, merge/rebase, desfazer ações e tags em texto executável. Ainda não há vídeo aprovado dessa trilha; não finja que viu vídeo, faça pelo passo escrito e confira `git status` antes de agir.
+> O Git aqui vai pelo passo escrito: instalação e configuração, commit, `.gitignore`, remoto, GitHub, branches, merge/rebase, desfazer ações e tags. Faça pelo passo a passo e confira `git status` antes de agir.
 
 
 > Pesquisa de satisfação e certificado oficial são da plataforma do IF Goiano. Este guia não responde a pesquisa por você, não marca aula como feita e não substitui o certificado oficial. Quando for concluir no curso oficial, siga as condições da plataforma: pesquisa, checklist, prazo mínimo e percentual exigido.
