@@ -1378,3 +1378,9 @@ footer{padding-bottom:120px!important}
 @media(max-width:480px){.video-tempo{font-size:12.5px}.video-controles{gap:6px;padding:6px 8px}}
 .buscar-erro-aviso{font-size:14.5px;font-weight:700;color:#1e7a34;margin:6px 0 12px;min-height:1.2em}
 html[data-theme="dark"] .buscar-erro-aviso{color:#4cc263}
+
+/* tema visível: rótulo no topo + Claro/Escuro dentro do Personalizar */
+[data-tema-rotulo]{display:inline!important;font-size:.9rem;font-weight:700;margin-left:.35rem}
+@media(max-width:640px){[data-tema-rotulo]{display:none!important}}
+.prefs .theme-segmented{display:flex!important;margin:0;min-width:150px}
+body.sidebar-collapsed .prefs{display:none}

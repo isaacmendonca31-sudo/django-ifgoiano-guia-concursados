@@ -17,13 +17,14 @@
   const themeBtn = $("[data-theme-toggle]");
   const syncThemeLabel = () => {
     const dark = document.documentElement.dataset.theme === "dark";
+    document.querySelectorAll("[data-tema-rotulo]").forEach((e) => { e.textContent = "Tema: " + (dark ? "escuro" : "claro"); });
     themeBtn?.setAttribute("aria-label", dark ? "Usar tema claro" : "Usar tema escuro");
     themeBtn?.setAttribute("title", dark ? "Tema claro" : "Tema escuro");
   };
   syncThemeLabel();
   themeBtn?.addEventListener("click", () => {
     const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next; document.querySelectorAll("[data-tema-rotulo]").forEach((e)=>{e.textContent = "Tema: " + next;});
+    document.documentElement.dataset.theme = next; document.querySelectorAll("[data-tema-rotulo]").forEach((e)=>{e.textContent = "Tema: " + (next === "dark" ? "escuro" : "claro");});
     try { localStorage.setItem("guia-django-tema", next); } catch (_) {}
     syncThemeLabel();
   });
