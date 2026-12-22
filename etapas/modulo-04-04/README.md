@@ -22,7 +22,7 @@ aluno com uma chave estrangeira, em vez de guardar o nome como texto solto.
 5. Em `edu/models.py`, troque o nome em texto por `aluno = ForeignKey(Aluno, on_delete=CASCADE, related_name='matriculas')`.
 6. Migre de novo e confira no Admin: um aluno, várias matrículas.
 
-Se quiser ver cada passo com calma, com o que deve aparecer na tela e os
+Se quiser ver cada passo com calma, com o que deve aparecer na tela e as
 blocos **Se der errado**, abra a parte correspondente do [GUIA.md](../../GUIA.md).
 
 ## Resultado esperado
