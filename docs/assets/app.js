@@ -7,12 +7,19 @@
       try { const v = localStorage.getItem(key); return v === null ? fallback : JSON.parse(v); }
       catch (_) { return fallback; }
     },
-    set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) {} }
+    set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (_) { return false; } }
   };
   const normalize = (s) => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const escapeHtml = (s) => s.replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const prefix = document.body.dataset.current === "inicio" ? "" : "../";
   const scrollBehavior = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  try {
+    localStorage.setItem("guia-django-teste-armazenamento", "1");
+    localStorage.removeItem("guia-django-teste-armazenamento");
+  } catch (_) {
+    const warning = $("[data-storage-warning]");
+    if (warning) warning.hidden = false;
+  }
 
   /* Tema */
   const themeBtn = $("[data-theme-toggle]");
@@ -37,10 +44,10 @@
   const savedLayout = rawLayout && typeof rawLayout === "object" && !Array.isArray(rawLayout) ? rawLayout : null;
   const layout = {
     leftW: clampW("left", Number(savedLayout?.leftW) || LIMITS.left.def),
-    leftCollapsed: Boolean(savedLayout?.leftCollapsed),
+    leftCollapsed: savedLayout?.leftCollapsed === true,
     tocW: clampW("toc", Number(savedLayout?.tocW) || LIMITS.toc.def),
     // Em telas médias, sem preferência salva, o sumário começa recolhido.
-    tocCollapsed: savedLayout ? Boolean(savedLayout.tocCollapsed)
+    tocCollapsed: savedLayout ? savedLayout.tocCollapsed === true
       : window.innerWidth <= 1180 && window.innerWidth > 900,
   };
   const collapseLeftBtn = $("[data-collapse-left]");
@@ -151,9 +158,17 @@
   const scrim = $("[data-close-menu]");
   const tocOpenBtn = $("[data-open-toc]");
   const syncScrim = () => {
-    const anyOpen = document.body.classList.contains("menu-open") || document.body.classList.contains("toc-open");
+    const menuOpen = document.body.classList.contains("menu-open");
+    const tocOpen = document.body.classList.contains("toc-open");
+    const anyOpen = menuOpen || tocOpen;
     if (scrim) scrim.hidden = !anyOpen;
     document.body.style.overflow = anyOpen ? "hidden" : "";
+    const page = $(".page");
+    if (page) page.inert = anyOpen;
+    const sidebarEl = $(".sidebar");
+    if (sidebarEl) sidebarEl.inert = tocOpen;
+    const tocEl = $(".toc");
+    if (tocEl) tocEl.inert = menuOpen;
   };
   const setMenu = (open, returnFocus = true) => {
     const wasOpen = document.body.classList.contains("menu-open");
@@ -179,10 +194,11 @@
       : document.body.classList.contains("toc-open") ? $(".toc") : null;
     if (!drawer) return;
     const focusable = $$("a[href], button:not([disabled]), [tabindex]:not([tabindex='-1'])", drawer)
-      .filter((el) => el.offsetParent !== null);
+      .filter((el) => el.getClientRects().length && getComputedStyle(el).visibility !== "hidden");
     if (!focusable.length) return;
     const first = focusable[0], last = focusable[focusable.length - 1];
-    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    if (!drawer.contains(document.activeElement)) { event.preventDefault(); (event.shiftKey ? last : first).focus(); }
+    else if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
     else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
   };
   document.addEventListener("keydown", trapDrawerTab);
@@ -224,6 +240,19 @@
     renderProgress();
   }));
   renderProgress();
+  window.addEventListener("storage", (event) => {
+    if (event.key !== DONE_KEY) return;
+    const next = store.get(DONE_KEY, []);
+    done = new Set(Array.isArray(next) ? next.filter((id) => chapterIds.includes(id)) : []);
+    renderProgress();
+  });
+  document.addEventListener("click", (event) => {
+    const btn = event.target.closest?.("[data-done-toggle]");
+    if (btn?.getAttribute("aria-disabled") === "true") {
+      event.preventDefault(); event.stopPropagation();
+      document.querySelector(`[data-mission-status="${btn.dataset.doneToggle}"]`)?.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
+    }
+  }, true);
 
   /* Copiar código */
   $$("[data-copy]").forEach((btn) => btn.addEventListener("click", async () => {
@@ -231,15 +260,22 @@
     const original = btn.dataset.originalLabel || btn.textContent;
     btn.dataset.originalLabel = original;
     clearTimeout(Number(btn.dataset.copyTimer || 0));
+    btn.setAttribute("aria-live", "polite");
+    const fallbackCopy = () => {
+      const ta = document.createElement("textarea");
+      ta.value = code; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (_) { ok = false; }
+      ta.remove();
+      return ok;
+    };
+    let copied = false;
     try {
-      if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(code);
-      else {
-        const ta = document.createElement("textarea");
-        ta.value = code; ta.style.position = "fixed"; ta.style.opacity = "0";
-        document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
-      }
-      btn.textContent = "Copiado ✓";
-    } catch (_) { btn.textContent = "Não consegui copiar"; }
+      if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(code); copied = true; }
+    } catch (_) { copied = false; }
+    if (!copied) copied = fallbackCopy();
+    btn.textContent = copied ? "Copiado ✓" : "Não consegui copiar";
     btn.classList.add("is-copied");
     btn.dataset.copyTimer = String(setTimeout(() => { btn.textContent = original; btn.classList.remove("is-copied"); }, 1800));
   }));
@@ -255,12 +291,18 @@
     a: "[aáàâãä]", e: "[eéèêë]", i: "[iíìîï]", o: "[oóòôõö]", u: "[uúùûü]", c: "[cç]", n: "[nñ]",
   }[ch] || ch.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))).join("");
   const highlight = (text, terms) => {
-    let out = escapeHtml(text);
-    terms.forEach((term) => {
-      if (!term) return;
-      out = out.replace(new RegExp(`(${accentPattern(term)})`, "ig"), "<mark>$1</mark>");
-    });
-    return out;
+    const usable = [...new Set(terms.map(normalize).filter((term) => term.length >= 2))]
+      .sort((a, b) => b.length - a.length);
+    if (!usable.length) return escapeHtml(text);
+    const pattern = new RegExp(`(${usable.map(accentPattern).join("|")})`, "ig");
+    let out = "";
+    let last = 0;
+    for (const match of text.matchAll(pattern)) {
+      out += escapeHtml(text.slice(last, match.index));
+      out += `<mark>${escapeHtml(match[0])}</mark>`;
+      last = match.index + match[0].length;
+    }
+    return out + escapeHtml(text.slice(last));
   };
   const snippetFor = (entry, terms) => {
     const text = entry.text || "";
@@ -283,7 +325,10 @@
     if (!input || !resultsBox) return;
     const query = input.value.trim();
     if (query.length < 2) { closeSearch(); return; }
-    const terms = query.split(/\s+/).filter(Boolean);
+    const stopwords = new Set(["a", "o", "as", "os", "de", "da", "do", "das", "dos", "e", "em", "na", "no", "nas", "nos", "um", "uma", "para", "por"]);
+    const rawTerms = query.split(/\s+/).filter(Boolean);
+    const usefulTerms = rawTerms.filter((term) => !stopwords.has(normalize(term)));
+    const terms = usefulTerms.length ? usefulTerms : rawTerms;
     const normalizedTerms = terms.map(normalize);
     currentResults = index.map((entry) => {
       const title = normalize(entry.title);
@@ -297,18 +342,19 @@
         if (text.includes(term)) score += 2;
       }
       if (title.includes(normalize(query))) score += 14;
+      else if (text.includes(normalize(query))) score += 8;
       return { entry, score };
     }).filter((r) => r.score > 0).sort((a, b) => b.score - a.score).slice(0, 9).map((r) => r.entry);
 
     activeIndex = currentResults.length ? 0 : -1;
     resultsBox.innerHTML = currentResults.length
       ? currentResults.map((entry, i) => `
-        <a id="resultado-busca-${i}" class="search-result${i === activeIndex ? " is-active" : ""}" role="option" aria-selected="${i === activeIndex}" href="${prefix}${escapeHtml(entry.url)}">
+        <a id="resultado-busca-${i}" class="search-result${i === activeIndex ? " is-active" : ""}" role="option" tabindex="-1" aria-selected="${i === activeIndex}" href="${prefix}${escapeHtml(entry.url)}">
           <small>${escapeHtml(entry.chapter)}</small>
           <strong>${highlight(entry.title, terms)}</strong>
           <span>${highlight(snippetFor(entry, terms), terms)}</span>
         </a>`).join("")
-      : `<div class="search-empty">Nada por aqui com “${escapeHtml(query)}”. Tente o nome do erro ou do conceito.</div>`;
+      : `<div class="search-empty" role="status">Nada por aqui com “${escapeHtml(query)}”. Tente o nome do erro ou do conceito.</div>`;
     resultsBox.hidden = false;
     input.setAttribute("aria-expanded", "true");
     if (activeIndex >= 0) input.setAttribute("aria-activedescendant", `resultado-busca-${activeIndex}`);
@@ -332,7 +378,7 @@
       event.preventDefault();
       window.location.href = links[activeIndex].href;
     } else if (event.key === "Escape") {
-      closeSearch(); input.blur();
+      closeSearch();
     }
   });
   document.addEventListener("click", (event) => {
@@ -349,7 +395,7 @@
   /* Atalhos */
   document.addEventListener("keydown", (event) => {
     const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || "") || document.activeElement?.isContentEditable;
-    if (event.key === "/" && !typing) { event.preventDefault(); input?.focus(); input?.select(); }
+    if (event.key === "/" && !event.ctrlKey && !event.metaKey && !event.altKey && !typing) { event.preventDefault(); input?.focus(); input?.select(); }
     if (event.key === "Escape") { setMenu(false); setTocDrawer(false); }
   });
 
@@ -380,4 +426,461 @@
     }, { rootMargin: "-18% 0px -72% 0px" });
     tocLinks.forEach((_, id) => { const el = document.getElementById(id); if (el) observer.observe(el); });
   }
+})();
+
+/* v3 — painel de estudo: continuar, status e anotações locais */
+(() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const chapters = [
+    ["comecando", "01", "Começando pelo começo"],
+    ["ambiente", "02", "Ambiente no Windows 11 com VS Code"],
+    ["modulos-1-a-3", "03", "Módulos 1 a 3: a base do sistema"],
+    ["modulo-4-partes-1-a-3", "04", "Módulo 4, partes 4.1 a 4.3"],
+    ["modulo-4-partes-4-a-7", "05", "Módulo 4, partes 4.4 a 4.7"],
+    ["modulo-4-partes-8-a-11", "06", "Módulo 4, partes 4.8 a 4.11"],
+    ["avaliacao-e-suap", "07", "Avaliação do curso e relação com o SUAP"],
+    ["adaptacoes-e-erros", "08", "Adaptações e erros rápidos"],
+  ];
+  const ids = chapters.map(([id]) => id);
+  const readJson = (key, fallback) => {
+    try { const v = JSON.parse(localStorage.getItem(key) || "null"); return v ?? fallback; }
+    catch (_) { return fallback; }
+  };
+  const writeJson = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (_) { return false; } };
+  const current = document.body.dataset.current;
+  let visited = readJson("guia-django-visitados", []);
+  if (!Array.isArray(visited)) visited = [];
+  visited = visited.filter((id) => ids.includes(id));
+  if (ids.includes(current)) {
+    if (!visited.includes(current)) visited.push(current);
+    writeJson("guia-django-visitados", visited);
+    writeJson("guia-django-ultimo-capitulo", current);
+  }
+  const renderStudyState = () => {
+    const savedDone = readJson("guia-django-concluidos", []);
+    const done = new Set(Array.isArray(savedDone) ? savedDone.filter((id) => ids.includes(id)) : []);
+    const last = readJson("guia-django-ultimo-capitulo", null);
+    const count = done.size;
+    const percent = Math.round((count / chapters.length) * 100);
+    const firstOpen = chapters.find(([id]) => !done.has(id));
+    const lastChapter = chapters.find(([id]) => id === last && !done.has(id) && visited.includes(id));
+    const continueChapter = lastChapter || firstOpen;
+    $$("[data-progress-percent]").forEach((el) => { el.textContent = `${percent}%`; });
+    $$("[data-remaining]").forEach((el) => {
+      const left = chapters.length - count;
+      el.textContent = left === 0 ? "Trilha concluída" : `${left} ${left === 1 ? "capítulo" : "capítulos"}`;
+    });
+    $$("[data-remaining-chapters]").forEach((el) => {
+      const left = chapters.length - count;
+      el.textContent = left === 0 ? "Todos os capítulos concluídos"
+        : `Faltam ${left} ${left === 1 ? "capítulo" : "capítulos"} para concluir`;
+    });
+    $$("[data-current-place]").forEach((el) => {
+      el.textContent = count === chapters.length ? "Trilha concluída"
+        : continueChapter ? `Capítulo ${continueChapter[1]}`
+        : "Começo da trilha";
+    });
+    $$("[data-next-step]").forEach((el) => {
+      el.textContent = continueChapter ? `Capítulo ${continueChapter[1]} · ${continueChapter[2]}` : "Revisar o projeto final";
+    });
+    const link = $("[data-continue-link]");
+    const label = $("[data-continue-label]");
+    const note = $("[data-continue-note]");
+    if (link && label) {
+      if (!continueChapter) {
+        link.href = "capitulos/avaliacao-e-suap.html";
+        label.textContent = "Revisar a avaliação e o SUAP";
+        if (note) note.textContent = "Você marcou todos os capítulos como concluídos. Dá para revisar qualquer um na trilha.";
+      } else {
+        link.href = `capitulos/${continueChapter[0]}.html`;
+        const resuming = ids.includes(last) && continueChapter[0] === last && visited.includes(last);
+        label.textContent = resuming ? "Continuar de onde parou" : count ? "Ir para o próximo capítulo" : "Começar a trilha";
+        if (note) note.textContent = resuming && firstOpen && firstOpen[0] !== continueChapter[0]
+          ? `Você parou no capítulo ${continueChapter[1]}. O capítulo ${firstOpen[1]} continua aberto na trilha.`
+          : resuming ? `Continue pelo capítulo ${continueChapter[1]} · ${continueChapter[2]}.`
+          : count || visited.length ? "O botão leva ao primeiro capítulo ainda não concluído."
+          : "Seu progresso fica salvo neste navegador.";
+      }
+    }
+    chapters.forEach(([id]) => {
+      let status = "Não iniciado";
+      if (done.has(id)) status = "Concluído";
+      else if (id === current) status = "Você está aqui";
+      else if (id === last && lastChapter) status = "Continuar aqui";
+      else if (firstOpen && id === firstOpen[0]) status = lastChapter ? "Ainda aberto" : "Próximo passo";
+      else if (visited.includes(id)) status = "Visitado";
+      $$(`[data-status-for="${id}"], [data-status-pill="${id}"], [data-chapter-status="${id}"]`)
+        .forEach((el) => { el.textContent = status; });
+      $$(`[data-chapter-card="${id}"]`).forEach((el) => {
+        const title = chapters.find(([cid]) => cid === id)[2];
+        el.setAttribute("aria-label", `Capítulo ${chapters.find(([cid]) => cid === id)[1]}: ${title}. Status: ${status}.`);
+        el.classList.toggle("is-done-card", done.has(id));
+        el.classList.toggle("is-next-card", Boolean(continueChapter && id === continueChapter[0] && !done.has(id)));
+      });
+    });
+  };
+  $$("[data-done-toggle]").forEach((btn) => btn.addEventListener("click", () => setTimeout(renderStudyState, 0)));
+  window.addEventListener("storage", renderStudyState);
+  renderStudyState();
+
+  /* Anotações por capítulo, só neste navegador */
+  $$("[data-notes-for]").forEach((textarea) => {
+    const id = textarea.dataset.notesFor;
+    const key = `guia-django-notas-${id}`;
+    const status = textarea.closest(".notes-card")?.querySelector("[data-notes-status]");
+    try { textarea.value = localStorage.getItem(key) || ""; } catch (_) {}
+    if (status && textarea.value.trim()) status.textContent = "Anotação salva neste navegador";
+    let timer = 0;
+    const saveNotes = () => {
+      clearTimeout(timer);
+      let saved = true;
+      try { localStorage.setItem(key, textarea.value); } catch (_) { saved = false; }
+      if (status) status.textContent = !saved ? "Não consegui salvar neste navegador"
+        : textarea.value.trim() ? "Anotação salva neste navegador" : "Salva automaticamente neste navegador";
+    };
+    window.addEventListener("storage", (event) => {
+      if (event.key === key && document.activeElement !== textarea) textarea.value = event.newValue || "";
+    });
+    textarea.addEventListener("input", () => {
+      if (status) status.textContent = "Salvando…";
+      clearTimeout(timer);
+      timer = setTimeout(saveNotes, 350);
+    });
+    textarea.addEventListener("blur", saveNotes);
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") saveNotes(); });
+    const clearBtn = $(`[data-notes-clear="${id}"]`);
+    clearBtn?.addEventListener("click", () => {
+      if (!textarea.value.trim()) { if (status) status.textContent = "Nada para limpar"; return; }
+      if (clearBtn.dataset.confirming !== "1") {
+        clearBtn.dataset.confirming = "1";
+        clearBtn.textContent = "Clique de novo para apagar";
+        setTimeout(() => { clearBtn.dataset.confirming = ""; clearBtn.textContent = "Limpar anotações"; }, 4000);
+        return;
+      }
+      clearBtn.dataset.confirming = "";
+      clearBtn.textContent = "Limpar anotações";
+      textarea.value = "";
+      try { localStorage.removeItem(key); } catch (_) {}
+      if (status) status.textContent = "Anotações limpas";
+      textarea.focus();
+    });
+  });
+
+  /* Percentual de leitura no painel da aula */
+  const readingLabels = $$("[data-reading-label]");
+  if (readingLabels.length) {
+    const updateReading = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? Math.round(Math.min(100, (window.scrollY / max) * 100)) : 100;
+      readingLabels.forEach((el) => { el.textContent = `${pct}%`; });
+    };
+    window.addEventListener("scroll", updateReading, { passive: true });
+    updateReading();
+  }
+})();
+
+/* v3.2 — missão prática + laboratório rápido (simulação, sem Django no navegador) */
+(() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const readJson = (key, fallback) => {
+    try { const v = JSON.parse(localStorage.getItem(key) || "null"); return v ?? fallback; }
+    catch (_) { return fallback; }
+  };
+  const writeJson = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (_) { return false; } };
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+  /* Checks da missão, salvos por capítulo neste navegador */
+  $$("[data-mission-check]").forEach((box) => {
+    const slug = box.dataset.missionCheck;
+    const key = `guia-django-missao-${slug}`;
+    const boxes = $$(`[data-mission-check="${slug}"]`);
+    let saved = readJson(key, []);
+    if (!Array.isArray(saved)) saved = [];
+    boxes.forEach((item, i) => { item.checked = saved[i] === true; });
+    const render = (save = true) => {
+      const state = boxes.map((item) => item.checked);
+      const savedOk = save ? writeJson(key, state) : true;
+      const done = state.filter(Boolean).length;
+      $$(`[data-mission-count="${slug}"]`).forEach((el) => { el.textContent = `${done} de ${boxes.length}`; });
+      $$(`[data-mission-bar="${slug}"]`).forEach((bar) => {
+        bar.setAttribute("aria-valuenow", String(done));
+        const fill = bar.querySelector("span");
+        if (fill) fill.style.width = `${boxes.length ? (done / boxes.length) * 100 : 0}%`;
+      });
+      if (!savedOk) {
+        $$(`[data-mission-status="${slug}"]`).forEach((el) => {
+          el.textContent = "Não consegui salvar os checks neste navegador. O progresso pode sumir ao recarregar.";
+        });
+      }
+      boxes.forEach((item) => item.closest("li")?.classList.toggle("is-checked", item.checked));
+    };
+    if (!box.dataset.missionBound) {
+      boxes.forEach((item) => item.addEventListener("change", () => render()));
+      boxes.forEach((item) => { item.dataset.missionBound = "1"; });
+      window.addEventListener("storage", (event) => {
+        if (event.key !== key) return;
+        let next = [];
+        try { next = JSON.parse(event.newValue || "[]"); } catch (_) { next = []; }
+        boxes.forEach((item, i) => { item.checked = Array.isArray(next) && next[i] === true; });
+        render(false);
+      });
+    }
+    render(false);
+  });
+
+  /* Laboratório rápido: regras pequenas e explícitas, sem eval e sem servidor */
+  const labResult = (title, body, tone = "info") =>
+    `<p class="lab-result-kicker">${esc(title)}</p><div class="lab-result lab-result-${tone}">${body}</div>`;
+
+  const runLab = (lab) => {
+    const kind = lab.dataset.lab;
+    const out = $("[data-lab-output]", lab);
+    if (!out) return;
+    const field = (name) => $(`[data-lab-field="${name}"]`, lab);
+    const val = (name) => field(name)?.value ?? "";
+    const checked = (name) => Boolean(field(name)?.checked);
+
+    if (kind === "flow") {
+      const order = [val("a"), val("b"), val("c"), val("d")];
+      const expected = ["Vídeo do IF Goiano", "Material", "Guia", "VS Code"];
+      if (order.some((item) => !item)) {
+        out.innerHTML = labResult("Complete o fluxo", "<p>Escolha os quatro passos. A ideia é não pular direto para o código sem assimilar a adaptação.</p>");
+      } else if (order.join("|") === expected.join("|")) {
+        out.innerHTML = labResult("Fluxo fechado", "<p><strong>Vídeo → material → guia → VS Code.</strong> É esse o conceito: o guia traduz, você programa.</p>", "success");
+      } else {
+        out.innerHTML = labResult("Quase", `<p>Você montou: <strong>${esc(order.join(" → "))}</strong>.</p><p>O fluxo do guia é <strong>vídeo → material → guia → VS Code</strong>.</p>`, "warning");
+      }
+      return;
+    }
+
+    if (kind === "command") {
+      const map = {
+        check: ["Checagem do projeto", "<p>Esperado: <code>System check identified no issues</code>. Se aparecer erro, ele aponta arquivo e linha.</p>", "success"],
+        run: ["Servidor local", "<p>Esperado: endereço <code>http://127.0.0.1:8000/</code> no terminal. O terminal fica ocupado; <code>Ctrl+C</code> para.</p>", "success"],
+        migrate: ["Banco atualizado", "<p>Esperado: migrações aplicadas ou <code>No migrations to apply</code>. Isso mexe no banco local do projeto.</p>", "info"],
+        pip: ["Cuidado", "<p>Instalar solto pode pegar versão errada. Prefira o <code>requirements.txt</code> do projeto/guia, dentro da <code>.venv</code>.</p>", "warning"],
+      };
+      const [title, body, tone] = map[val("command")] || map.check;
+      out.innerHTML = labResult(title, body, tone);
+      return;
+    }
+
+    if (kind === "route") {
+      const raw = (val("path").trim() || "/").split(/[?#]/)[0];
+      let path = raw.startsWith("/") ? raw : `/${raw}`;
+      if (path.length > 1 && !path.endsWith("/")) path += "/";
+      let view = null;
+      if (path === "/") view = "home";
+      else if (/^\/cursos\/\d+\/$/.test(path)) view = "curso_detalhe";
+      else if (path === "/buscar/") view = "buscar";
+      else if (path.startsWith("/admin/")) view = "admin do Django";
+      else if (path === "/cadastro/") view = "cadastrar";
+      else if (path === "/entrar/" || path === "/login/") view = "entrar";
+      out.innerHTML = view
+        ? labResult("Rota encontrada", `<p><code>${esc(path)}</code> chamaria a view <strong>${esc(view)}</strong> neste mapa simplificado.</p><p>No projeto real, quem decide é o <code>urls.py</code>.</p>`, "success")
+        : labResult("404 neste mapa", `<p><code>${esc(path)}</code> não casa com nenhuma rota simulada.</p><p>Confira barra final, nome da rota e <code>include()</code> no VS Code.</p>`, "warning");
+      return;
+    }
+
+    if (kind === "template") {
+      const name = val("name");
+      const filter = val("filter");
+      let result = name;
+      if (filter === "title") result = name.toLowerCase().replace(/(^|[\s-])\S/g, (m) => m.toUpperCase());
+      if (filter === "upper") result = name.toUpperCase();
+      if (filter === "lower") result = name.toLowerCase();
+      if (filter === "length") result = String([...name].length);
+      if (filter === "default") result = name.trim() ? name : "aluno";
+      out.innerHTML = labResult("Saída simulada",
+        `<p><code>{{ nome|${esc(filter === "default" ? 'default:"aluno"' : filter)} }}</code></p><p class="lab-big">${esc(result || "(vazio)")}</p><p>É leitura de template, não renderização do Django.</p>`,
+        "success");
+      return;
+    }
+
+    if (kind === "csrf") {
+      const method = val("method");
+      const csrf = checked("csrf");
+      const password = checked("password");
+      if (method === "GET" && password) {
+        out.innerHTML = labResult("Não faça isso", "<p>Senha por <strong>GET</strong> vai para a URL e histórico. Login/cadastro é <strong>POST</strong>.</p>", "danger");
+      } else if (method === "POST" && !csrf) {
+        out.innerHTML = labResult("403 Forbidden", "<p>POST sem <code>{% csrf_token %}</code> é barrado pelo Django. É proteção, não bug.</p>", "danger");
+      } else if (method === "POST") {
+        out.innerHTML = labResult("Envio aceito na simulação", "<p>POST com token CSRF passa da barreira. A view ainda precisa validar os dados.</p>", "success");
+      } else {
+        out.innerHTML = labResult("GET de leitura", "<p>GET serve para buscar/ler, como a busca de cursos. Não use para salvar nem apagar.</p>", "info");
+      }
+      return;
+    }
+
+    if (kind === "enroll") {
+      const logged = checked("logged");
+      const active = checked("active");
+      const enrolled = checked("enrolled");
+      let title = "Botão da tela";
+      let body = "";
+      let tone = "info";
+      if (!logged) { body = "<p>Mostrar <strong>Entrar para se matricular</strong>. Dashboard e matrícula pedem login.</p>"; tone = "warning"; }
+      else if (enrolled) { body = "<p>Mostrar <strong>Você já está matriculado</strong> e opção de desmatricular por POST com confirmação.</p>"; tone = "success"; }
+      else if (!active) { body = "<p>Curso inativo não entra na lista pública. Detalhe tende a 404 para quem não está matriculado.</p>"; tone = "warning"; }
+      else { body = "<p>Mostrar <strong>Matricular-se</strong>. Ao salvar, impedir duplicidade também no banco.</p>"; tone = "success"; }
+      out.innerHTML = labResult(title, body, tone);
+      return;
+    }
+
+    if (kind === "decision") {
+      const map = {
+        ambientacao: ["Serve bem", "<p>Para ambientação em Django/VS Code, o curso com o guia cumpre o papel.</p>", "success"],
+        suap: ["Ajuda a entender", "<p>Dá base de Django, Admin, auth e modelos. Não revela versão interna nem regras do SUAP.</p>", "info"],
+        producao: ["Não basta sozinho", "<p>Produção pede deploy, segurança, testes, logs e processo da equipe. O curso é começo, não teto.</p>", "warning"],
+        certificado: ["Confira a regra", "<p>Certificado depende da plataforma do IF Goiano, nota e pesquisa. O guia não emite certificado.</p>", "warning"],
+      };
+      const [title, body, tone] = map[val("goal")] || map.ambientacao;
+      out.innerHTML = labResult(title, body, tone);
+      return;
+    }
+
+    if (kind === "error") {
+      const map = {
+        "NoReverseMatch": ["Rota nomeada não encontrada", "<p>Confira <code>name=</code> no <code>urls.py</code>, namespace e parâmetros do <code>{% url %}</code>.</p>"],
+        "TemplateDoesNotExist": ["Template não achado", "<p>Confira pasta, nome do arquivo e caminho passado ao <code>render()</code>.</p>"],
+        "403 Forbidden": ["Provável CSRF", "<p>Formulário POST precisa de <code>{% csrf_token %}</code>. Logout e exclusão também são POST.</p>"],
+        "ExecutionPolicy": ["PowerShell bloqueou script", "<p>Libere uma vez para o usuário atual e ative a <code>.venv</code> de novo.</p>"],
+        "ModuleNotFoundError": ["Pacote fora da .venv", "<p>Confira <code>(.venv)</code> no terminal e instale pelo <code>requirements.txt</code>.</p>"],
+      };
+      const [title, body] = map[val("error")] || map.NoReverseMatch;
+      out.innerHTML = labResult(title, body, "warning");
+    }
+  };
+
+  $$("[data-lab]").forEach((lab) => {
+    let labTimer = 0;
+    $$("[data-lab-field]", lab).forEach((field) => {
+      const eventName = field.type === "text" ? "input" : "change";
+      field.addEventListener(eventName, () => {
+        clearTimeout(labTimer);
+        labTimer = setTimeout(() => runLab(lab), field.type === "text" ? 250 : 0);
+      });
+    });
+    runLab(lab);
+  });
+})();
+
+/* v3.3 — missão como pré-requisito para concluir + progresso em três escalas */
+(() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const readJson = (key, fallback) => {
+    try { const v = JSON.parse(localStorage.getItem(key) || "null"); return v ?? fallback; }
+    catch (_) { return fallback; }
+  };
+  const writeJson = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (_) { return false; } };
+  const missionTotals = {
+    "comecando": 4, "ambiente": 4, "modulos-1-a-3": 5,
+    "modulo-4-partes-1-a-3": 5, "modulo-4-partes-4-a-7": 5,
+    "modulo-4-partes-8-a-11": 5, "avaliacao-e-suap": 4, "adaptacoes-e-erros": 4,
+  };
+
+  const renderCheckpointsTotal = () => {
+    let doneChecks = 0;
+    let totalChecks = 0;
+    Object.entries(missionTotals).forEach(([slug, total]) => {
+      totalChecks += total;
+      const saved = readJson(`guia-django-missao-${slug}`, []);
+      if (Array.isArray(saved)) doneChecks += saved.slice(0, total).filter((item) => item === true).length;
+    });
+    $$("[data-checkpoints-total]").forEach((el) => {
+      el.textContent = `${doneChecks} de ${totalChecks} checks de missão`;
+    });
+  };
+
+  const syncGate = (slug) => {
+    const boxes = $$(`[data-mission-check="${slug}"]`);
+    if (!boxes.length) return;
+    const checksDone = boxes.every((box) => box.checked);
+    const worked = readJson(`guia-django-missao-funcionou-${slug}`, "");
+    const ready = checksDone && worked === "sim";
+    const doneSaved = readJson("guia-django-concluidos", []);
+    const alreadyDone = Array.isArray(doneSaved) && doneSaved.includes(slug);
+
+    $$(`[data-mission-worked="${slug}"]`).forEach((radio) => {
+      radio.checked = radio.value === worked;
+    });
+    $$(`[data-mission-unlock="${slug}"]`).forEach((panel) => {
+      panel.hidden = worked !== "nao";
+    });
+    $$(`[data-done-toggle="${slug}"]`).forEach((btn) => {
+      const enabled = ready || alreadyDone;
+      btn.disabled = false;
+      btn.setAttribute("aria-disabled", String(!enabled));
+      btn.setAttribute("aria-describedby", `missao-status-${slug}`);
+      btn.title = enabled
+        ? (alreadyDone ? "Desmarcar capítulo concluído" : "Marcar capítulo como concluído")
+        : "Complete os checks da missão e marque “Funcionou” para concluir";
+      btn.classList.toggle("is-gated", !enabled);
+    });
+    $$(`[data-mission-status="${slug}"]`).forEach((el) => {
+      if (alreadyDone) el.textContent = "Capítulo concluído. Você pode desmarcar para revisar; a missão continua salva.";
+      else if (ready) el.textContent = "Missão completa e código funcionando. Agora dá para concluir o capítulo.";
+      else if (worked === "nao") el.textContent = "Ainda não funcionou: use o caminho de destrave. Ler e navegar continua livre; concluir espera a missão.";
+      else if (checksDone) el.textContent = "Checks feitos. Falta declarar: seu código funcionou?";
+      else el.textContent = "Para concluir o capítulo: checks essenciais + “Funcionou”. Ler e navegar continua livre.";
+    });
+    renderCheckpointsTotal();
+  };
+
+  Object.keys(missionTotals).forEach((slug) => {
+    $$(`[data-mission-check="${slug}"]`).forEach((box) =>
+      box.addEventListener("change", () => setTimeout(() => syncGate(slug), 0)));
+    $$(`[data-mission-worked="${slug}"]`).forEach((radio) =>
+      radio.addEventListener("change", () => {
+        if (radio.checked) writeJson(`guia-django-missao-funcionou-${slug}`, radio.value);
+        syncGate(slug);
+      }));
+    $$(`[data-done-toggle="${slug}"]`).forEach((btn) =>
+      btn.addEventListener("click", () => setTimeout(() => syncGate(slug), 0)));
+
+    const codeField = $(`[data-mission-code="${slug}"]`);
+    if (codeField) {
+      const key = `guia-django-missao-codigo-${slug}`;
+      try { codeField.value = localStorage.getItem(key) || ""; } catch (_) {}
+      let timer = 0;
+      const note = codeField.closest(".mission-code")?.querySelector("p");
+      const save = () => {
+        let saved = true;
+        try { localStorage.setItem(key, codeField.value); } catch (_) { saved = false; }
+        if (note && !saved) note.textContent = "Não consegui salvar neste navegador. Copie seu código antes de sair da página.";
+      };
+      window.addEventListener("storage", (event) => {
+        if (event.key === key && document.activeElement !== codeField) codeField.value = event.newValue || "";
+      });
+      codeField.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(save, 350); });
+      codeField.addEventListener("blur", save);
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") save();
+      });
+    }
+    syncGate(slug);
+  });
+  renderCheckpointsTotal();
+  window.addEventListener("storage", () => {
+    Object.keys(missionTotals).forEach(syncGate);
+    renderCheckpointsTotal();
+  });
+
+  /* Busca também por Ctrl/⌘+K, além de / */
+  document.addEventListener("keydown", (event) => {
+    const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || "") || document.activeElement?.isContentEditable;
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k" && !typing) {
+      event.preventDefault();
+      const input = $("#busca");
+      input?.focus();
+      input?.select();
+    }
+  });
 })();
