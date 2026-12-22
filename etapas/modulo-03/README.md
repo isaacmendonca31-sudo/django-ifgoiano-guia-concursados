@@ -22,7 +22,7 @@ Por enquanto, nada de `collectstatic`.
 5. No template, carregue com `{% load static %}` no topo e referencie com `{% static 'css/estilo.css' %}`.
 6. Não rode `collectstatic` agora. Ele é para produção. No `runserver`, os arquivos estáticos dos apps já são servidos sozinhos.
 
-Se quiser ver cada passo com calma, com o que deve aparecer na tela e os
+Se quiser ver cada passo com calma, com o que deve aparecer na tela e as
 blocos **Se der errado**, abra a parte correspondente do [GUIA.md](../../GUIA.md).
 
 ## Resultado esperado
