@@ -73,7 +73,7 @@
     const titulos = { "comecando": "Antes de começar", "ambiente": "Preparar o computador", "modulos-1-a-3": "Primeira página", "modulo-4-partes-1-a-3": "Templates e Admin", "modulo-4-partes-4-a-7": "Modelos, cadastro e login", "modulo-4-partes-8-a-11": "Formulários e listas", "avaliacao-e-suap": "Avaliação e SUAP", "adaptacoes-e-erros": "Erros rápidos" };
     const concluido = count === chapterIds.length;
     const banner = $("[data-path-banner]");
-    if (banner) { banner.hidden = count === 0;
+    if (banner) { banner.hidden = count === 0 || concluido; /* 8/8: selo + botao bastam, banner repetia a frase */
       const bt = banner.querySelector(".index-title");
       if (bt) bt.textContent = concluido ? "Você concluiu o guia" : "Continue de onde parou";
       const ba = banner.querySelector(".path-banner-apoio");
