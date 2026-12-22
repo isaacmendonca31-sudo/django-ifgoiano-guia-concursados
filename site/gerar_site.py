@@ -118,6 +118,7 @@ def slugify(text: str) -> str:
 
 
 def plain(text: str) -> str:
+    text = re.sub(r"</?(?:details|summary)>", " ", text)
     text = re.sub(r"\[\[video:[^\]]+\]\]", " ", text)
     text = re.sub(r"```.*?```", " ", text, flags=re.S)
     text = re.sub(r"`([^`]*)`", r"\1", text)
