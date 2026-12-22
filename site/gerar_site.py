@@ -7,6 +7,7 @@ A saída vai para docs/, que é a pasta publicada no GitHub Pages.
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import re
@@ -19,6 +20,7 @@ FONTE = ROOT / "fonte"
 SAIDA = ROOT.parent / "docs"
 REPO = "https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados"
 CURSO = "https://mooc.ifgoiano.edu.br/enrol/index.php?id=394"
+ASSET_VERSION = "dev"
 
 CHAPTERS = [
     {
@@ -772,7 +774,7 @@ def shell(*, title: str, description: str, prefix: str, current: str | None, mai
 <meta name="description" content="{html.escape(description, quote=True)}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='10' fill='%230c4b33'/%3E%3Cpath d='M15 13v18M15 13h7a9 9 0 0 1 0 18h-7' fill='none' stroke='%23b8f1cc' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <script>try{{var t=localStorage.getItem('guia-django-tema');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';var l=JSON.parse(localStorage.getItem('guia-django-layout-v2')||'null');if(l&&typeof l==='object'){{var lw=Math.min(360,Math.max(220,Number(l.leftW)||264));var tw=Math.min(340,Math.max(180,Number(l.tocW)||240));document.documentElement.style.setProperty('--sidebar-w',lw+'px');document.documentElement.style.setProperty('--toc-w',tw+'px');}}}}catch(e){{}}</script>
-<link rel="stylesheet" href="{prefix}assets/style.css">
+<link rel="stylesheet" href="{prefix}assets/style.css?v={ASSET_VERSION}">
 </head>
 <body class="{body_class}" data-current="{current or 'inicio'}">
 <script>try{{var l=JSON.parse(localStorage.getItem('guia-django-layout-v2')||'null');if(l&&typeof l==='object'){{if(l.leftCollapsed===true)document.body.classList.add('left-collapsed');if(l.tocCollapsed===true)document.body.classList.add('toc-collapsed');}}}}catch(e){{}}</script>
@@ -808,8 +810,8 @@ def shell(*, title: str, description: str, prefix: str, current: str | None, mai
   </footer>
 </div>
 <button type="button" class="to-top" data-to-top aria-label="Voltar ao topo">{ICONS['top']}</button>
-<script src="{prefix}assets/search-index.js"></script>
-<script src="{prefix}assets/app.js"></script>
+<script src="{prefix}assets/search-index.js?v={ASSET_VERSION}"></script>
+<script src="{prefix}assets/app.js?v={ASSET_VERSION}"></script>
 </body>
 </html>
 """
@@ -1043,8 +1045,16 @@ def home_page(intro_text: str) -> str:
                  prefix="", current=None, main=main, body_class="home-page")
 
 def main() -> None:
+    global ASSET_VERSION
     texts = {ch["slug"]: (FONTE / ch["file"]).read_text(encoding="utf-8") for ch in CHAPTERS}
     intro = (FONTE / "inicio.md").read_text(encoding="utf-8")
+    digest = hashlib.sha256()
+    for asset in ("style.css", "app.js"):
+        digest.update((FONTE / "assets" / asset).read_bytes())
+    digest.update(intro.encode("utf-8"))
+    for ch in CHAPTERS:
+        digest.update(texts[ch["slug"]].encode("utf-8"))
+    ASSET_VERSION = digest.hexdigest()[:12]
     for ch in CHAPTERS:
         words = len(plain(texts[ch["slug"]]).split())
         ch["reading_minutes"] = max(1, round(words / 170))
