@@ -79,6 +79,275 @@ CHAPTERS = [
     },
 ]
 
+CHAPTER_META = [
+    ("Orientação", "Leitura + método", "Entender o caminho antes de abrir o editor"),
+    ("Preparação", "Instalação guiada", "Deixar Windows, VS Code e .venv prontos"),
+    ("Módulos 1–3", "Aula + prática", "Subir o projeto e criar as primeiras páginas"),
+    ("Módulo 4 · 4.1–4.3", "Aula + prática", "Organizar templates e trabalhar no Admin"),
+    ("Módulo 4 · 4.4–4.7", "Aula + prática", "Modelar dados, cursos e formulários"),
+    ("Módulo 4 · 4.8–4.11", "Projeto guiado", "Fechar autenticação, matrícula e cadastro"),
+    ("Avaliação", "Análise + decisão", "Entender notas, limites e ponte com o SUAP"),
+    ("Consulta", "Referência rápida", "Corrigir adaptações e destravar erros"),
+]
+for _ch, (_module, _activity, _objective) in zip(CHAPTERS, CHAPTER_META):
+    _ch.update(module=_module, activity=_activity, objective=_objective)
+
+ADAPTATIONS = {
+    "comecando": [("Material antigo como referência única", "Mapa do que será traduzido para o ambiente atual"), ("Conceitos soltos", "Objetivo, método e marcos de leitura")],
+    "ambiente": [("Ubuntu + PyCharm", "Windows 11 + VS Code"), ("Django 3.2 / Python antigo", "Django 5.2 LTS / Python atual"), ("PostgreSQL como ponto de partida", "SQLite primeiro; PostgreSQL opcional")],
+    "modulos-1-a-3": [("Ubuntu/PyCharm no vídeo", "PowerShell e VS Code aqui"), ("Django 3.2", "Django 5.2: path(), render() e estáticos atuais")],
+    "modulo-4-partes-1-a-3": [("Link digitado na mão", "{% url %} com nome de rota"), ("Admin só para cadastrar", "Admin com colunas, busca e filtro")],
+    "modulo-4-partes-4-a-7": [("psycopg2 e caminhos antigos", "psycopg atual e media/ separado de static/"), ("Login sem proteção clara", "POST + {% csrf_token %}, sem senha na URL")],
+    "modulo-4-partes-8-a-11": [("Logout/exclusão por GET", "POST com confirmação"), ("Cadastro que salva pela metade", "Validação + usuário e aluno juntos")],
+    "avaliacao-e-suap": [("Impressão geral do curso", "Notas por critério e limites claros"), ("SUAP como caixa-preta", "Ponte conceitual sem inventar versão interna")],
+    "adaptacoes-e-erros": [("Correções espalhadas", "Tabela única de adaptações e sintomas"), ("Erro sem contexto", "Sintoma → causa provável → correção")],
+}
+
+# Missões práticas: o guia não vira curso novo nem executa Django no navegador.
+# Fluxo do Isaac: vídeo do IF Goiano -> material -> guia -> programar no VS Code.
+MISSIONS = {
+    "comecando": {
+        "goal": "Montar seu mapa de estudo antes de programar",
+        "gate": "Ficou claro?",
+        "checks": [
+            "Confirmei os pré-requisitos: Python e HTML básicos e acesso ao curso",
+            "Localizei vídeo, material, etapas/ e projeto-final/",
+            "Escrevi nas anotações o caminho rota → view → model/banco → template → navegador",
+            "Sei que dados de teste são fictícios e que o código real fica no VS Code",
+        ],
+        "expected": "Você sabe onde assistir, onde conferir a adaptação, onde comparar código e onde programar.",
+        "command": None,
+        "links": [("Curso oficial", CURSO), ("Código por etapa", f"{REPO}/tree/main/etapas"), ("Projeto final", f"{REPO}/tree/main/projeto-final")],
+        "lab": "flow",
+        "expected_code": "# Mapa conferido:\n# vídeo do IF Goiano → material → guia adaptado → seu projeto no VS Code",        "symptoms": ["Não acho o material: volte ao painel do curso oficial e procure a disciplina/módulo atual.", "Não sei onde comparar: etapas/ mostra a fase; projeto-final/ mostra o sistema completo."],
+    },
+    "ambiente": {
+        "goal": "Deixar o ambiente pronto e provar as versões",
+        "gate": "Seu ambiente respondeu?",
+        "checks": [
+            "python --version responde 3.12.x ou 3.13.x",
+            "Terminal mostra (.venv) e o VS Code usa o interpretador da .venv",
+            "python -m django --version responde 5.2.x",
+            ".gitignore existe com ponto e traz .venv/ na primeira linha",
+        ],
+        "expected": "Versões certas dentro da .venv, antes de criar o projeto no próximo capítulo.",
+        "command": ".venv\\Scripts\\Activate.ps1\npython --version\npython -m django --version",        "links": [("Código por etapa", f"{REPO}/tree/main/etapas"), ("Projeto final", f"{REPO}/tree/main/projeto-final")],
+        "lab": "command",
+        "expected_code": "(.venv) PS ...\\curso-django> python -m django --version\n5.2.x",        "symptoms": ["ExecutionPolicy: libere scripts para o usuário atual e ative a .venv de novo.", "Django não encontrado: confira (.venv) e instale pelo requirements.txt.", "python abre a Microsoft Store: Python não está no PATH ou foi instalado pela loja."],
+    },
+    "modulos-1-a-3": {
+        "goal": "Fazer a primeira página responder por rota, view e template",
+        "gate": "Seu código funcionou?",
+        "checks": [
+            "[M1] manage.py está na raiz, migrate rodou e o foguete abre em http://127.0.0.1:8000/",
+            "[M1] LANGUAGE_CODE e TIME_ZONE estão em pt-br e America/Sao_Paulo",
+            "[M2] A rota '' chama views.home e a tela troca o foguete pela página do app edu",
+            "[M3] A view renderiza edu/home.html, sem HTML solto em HttpResponse",
+            "[M3] O log do runserver mostra GET /static/... 200 e nenhum 404 de estático",
+        ],
+        "expected": "Página própria abre na raiz, com template e estático servidos pelo Django.",
+        "command": "python manage.py migrate\npython manage.py runserver",        "links": [("Etapa módulo 1", f"{REPO}/tree/main/etapas/modulo-01"), ("Etapa módulo 2", f"{REPO}/tree/main/etapas/modulo-02"), ("Etapa módulo 3", f"{REPO}/tree/main/etapas/modulo-03")],
+        "lab": "route",
+        "expected_code": "path('', views.home, name='home')\nreturn render(request, 'edu/home.html')",        "symptoms": ["404 na raiz: confira path('', include('edu.urls')) no urls.py do projeto.", "TemplateDoesNotExist: confira templates/edu/home.html e o caminho do render().", "CSS 404: confira {% load static %} no topo e o caminho em {% static %}."],
+    },
+    "modulo-4-partes-1-a-3": {
+        "goal": "Organizar templates e enxergar dados reais no Admin e na tela",
+        "gate": "Seu código funcionou?",
+        "checks": [
+            "[4.1] Base e partials evitam repetir cabeçalho/rodapé e o contexto aparece na home",
+            "[4.1] Links internos usam {% url %} com nome de rota",
+            "[4.2] createsuperuser feito e registro cadastrado pelo Admin sem virar Matricula object (1)",
+            "[4.2] Registro aparece na lista e abre na página de detalhe",
+            "[4.3] Admin mostra colunas nomeadas, busca por nome/matrícula e filtra por curso",
+        ],
+        "expected": "Template limpo, Admin de trabalho e dado aparecendo fora do Admin.",
+        "command": "python manage.py runserver",        "links": [("Etapa 4.1", f"{REPO}/tree/main/etapas/modulo-04-01"), ("Etapa 4.2", f"{REPO}/tree/main/etapas/modulo-04-02"), ("Etapa 4.3", f"{REPO}/tree/main/etapas/modulo-04-03")],
+        "lab": "template",
+        "expected_code": "{% url 'matricula_detalhe' matricula.id %}\nclass AdminMatriculas(admin.ModelAdmin):\n    list_display = ('id', 'nome_aluno', 'curso')\n    search_fields = ('nome_aluno', 'matricula')",        "symptoms": ["NoReverseMatch: confira name= da rota e os parâmetros do {% url %}.", "Admin vazio: confira admin.site.register e se o app está em INSTALLED_APPS.", "Matricula object (1): falta __str__ no model."],
+    },
+    "modulo-4-partes-4-a-7": {
+        "goal": "Modelar aluno/curso e enviar formulário sem cair no CSRF",
+        "gate": "Seu código funcionou?",
+        "checks": [
+            "[4.4] Aluno está ligado ao User por OneToOne e Matricula aponta para Aluno; migração aplicada",
+            "[4.5] Curso virou modelo próprio e a home lista só cursos ativos em ordem de código",
+            "[4.5] Foto/PPC enviados ficam em media/ e a foto aparece na tela",
+            "[4.6] /comum/cadastro/, /comum/login/ e /comum/dashboard/ abrem pelo menu",
+            "[4.7] Enviar o login por POST redireciona para a home, sem 403 e sem senha na URL/terminal",
+        ],
+        "expected": "Dados relacionados, mídia separada de estáticos e POST protegido aceito.",
+        "command": "python manage.py check\npython manage.py runserver",        "links": [("Etapa 4.4", f"{REPO}/tree/main/etapas/modulo-04-04"), ("Etapa 4.5", f"{REPO}/tree/main/etapas/modulo-04-05"), ("Etapa 4.6", f"{REPO}/tree/main/etapas/modulo-04-06"), ("Etapa 4.7", f"{REPO}/tree/main/etapas/modulo-04-07")],
+        "lab": "csrf",
+        "expected_code": "<form method=\"post\">\n  {% csrf_token %}\n  ...\n</form>\n# enviar login -> redireciona para a home, sem senha na URL",        "symptoms": ["403 Forbidden: token CSRF precisa estar dentro do <form method=\"post\">.", "Foto não aparece: confira MEDIA_ROOT, MEDIA_URL, static() em desenvolvimento e foto.url.", "Migração pede padrão estranho: confira FK nova e registros de teste antes de responder."],
+    },
+    "modulo-4-partes-8-a-11": {
+        "goal": "Fechar o ciclo: entrar, matricular, buscar e cadastrar com validação",
+        "gate": "Seu código funcionou?",
+        "checks": [
+            "[4.8] Login errado mostra mensagem genérica; login certo cai na dashboard e o menu muda",
+            "[4.8] Deslogado, /comum/dashboard/ redireciona para o login; logout é POST",
+            "[4.8] Matricular duas vezes não duplica nem dá 500; desmatricular confirma e usa POST",
+            "[4.9] Busca filtra pelo termo na URL e a home pagina de 3 em 3 sem repetir item",
+            "[4.10–4.11] Cadastro inválido mostra erro no campo; válido cria usuário + aluno e esse login entra",
+        ],
+        "expected": "Fluxo completo no VS Code: autenticação, matrícula, busca, mensagens, paginação e cadastro validado.",
+        "command": "python manage.py makemigrations\npython manage.py migrate\npython manage.py runserver",        "links": [("Etapa 4.8", f"{REPO}/tree/main/etapas/modulo-04-08"), ("Etapa 4.9", f"{REPO}/tree/main/etapas/modulo-04-09"), ("Etapa 4.10", f"{REPO}/tree/main/etapas/modulo-04-10"), ("Etapa 4.11", f"{REPO}/tree/main/etapas/modulo-04-11"), ("Projeto final", f"{REPO}/tree/main/projeto-final")],
+        "lab": "enroll",
+        "expected_code": "# prova manual:\n# login errado -> mensagem genérica\n# login certo -> dashboard\n# matrícula repetida -> não duplica\n# cadastro válido -> novo login entra",        "symptoms": ["Login sempre falha: confira authenticate/login e se o usuário foi criado com senha com hash.", "Matrícula duplicada: confira UniqueConstraint/get_or_create e migração aplicada.", "Cadastro salva pela metade: usuário e aluno precisam nascer juntos, com validação antes."],
+    },
+    "avaliacao-e-suap": {
+        "goal": "Decidir com critério o que o curso entrega para o SUAP",
+        "gate": "Ficou claro?",
+        "checks": [
+            "Sei dizer os 5 critérios da régua e onde o curso perde pontos",
+            "Nas anotações, registrei para qual perfil ele serve e qual ressalva mais pesa para mim",
+            "Sei uma coisa que o curso não cobre para o SUAP, como testes, produção ou arquitetura interna",
+            "Anotei meu próximo estudo a partir da seção de estudos seguintes",
+        ],
+        "expected": "Decisão sua, com critério: para quem serve, quais ressalvas e qual próximo passo.",
+        "command": None,
+        "links": [("Projeto final", f"{REPO}/tree/main/projeto-final"), ("Repositório", REPO)],
+        "lab": "decision",
+        "expected_code": "# Minha decisão:\n# serve para: ...\n# maior ressalva: ...\n# próximo estudo: ...",        "symptoms": ["Confundiu nota com gosto pessoal: volte à régua e ao porquê de cada nota.", "SUAP virou promessa: o curso dá base Django; versão e regras internas não são públicas aqui."],
+    },
+    "adaptacoes-e-erros": {
+        "goal": "Destravar pelo sintoma, sem reler o guia inteiro",
+        "gate": "Resolveu ou achou o próximo passo?",
+        "checks": [
+            "Achei na tabela o sintoma exato, ou um parecido, e sei a causa provável",
+            "Sei em qual parte do guia está o passo completo da correção",
+            "Se eu tinha o erro, apliquei a correção no VS Code",
+            "Se eu tinha o erro, a tela voltou a funcionar, não só o check passou",
+        ],
+        "expected": "Erro resolvido na tela ou próximo passo claro, sem chute.",
+        "command": None,
+        "links": [("Código por etapa", f"{REPO}/tree/main/etapas"), ("Projeto final", f"{REPO}/tree/main/projeto-final")],
+        "lab": "error",
+        "expected_code": "# sintoma -> causa provável -> correção -> tela funcionando\n# manage.py check sozinho não prova a tela",        "symptoms": ["Check passa e a tela quebra: procure pelo sintoma exato, não pelo comando.", "Erro voltou depois da correção: compare com a etapa correspondente e confira se salvou o arquivo certo."],
+    },
+}
+
+
+def lab_html(kind: str, slug: str) -> str:
+    """Laboratório rápido e honesto: simulação local, sem Django/servidor/banco."""
+    labs = {
+        "flow": ("Monte o fluxo", "Escolha a ordem que o guia propõe e veja se o caminho fecha.", """
+          <label>Primeiro passo <select data-lab-field="a"><option value="">Escolha…</option><option>VS Code</option><option>Vídeo do IF Goiano</option><option>Guia</option><option>Material</option></select></label>
+          <label>Depois <select data-lab-field="b"><option value="">Escolha…</option><option>VS Code</option><option>Vídeo do IF Goiano</option><option>Guia</option><option>Material</option></select></label>
+          <label>Em seguida <select data-lab-field="c"><option value="">Escolha…</option><option>VS Code</option><option>Vídeo do IF Goiano</option><option>Guia</option><option>Material</option></select></label>
+          <label>Por fim <select data-lab-field="d"><option value="">Escolha…</option><option>VS Code</option><option>Vídeo do IF Goiano</option><option>Guia</option><option>Material</option></select></label>"""),
+        "command": ("Qual comando prova o ambiente?", "Escolha o comando e veja o que ele deveria mostrar no terminal do VS Code.", """
+          <label>Comando <select data-lab-field="command"><option value="check">python manage.py check</option><option value="run">python manage.py runserver</option><option value="migrate">python manage.py migrate</option><option value="pip">pip install django</option></select></label>"""),
+        "route": ("Simulador de rota", "Digite um caminho e veja qual view responderia neste mapa simplificado.", """
+          <label>Caminho <input data-lab-field="path" type="text" value="/cursos/3/" autocomplete="off" spellcheck="false"></label>
+          <p class="lab-hint">Teste também <code>/</code>, <code>/buscar/</code>, <code>/admin/</code> e um endereço inventado.</p>"""),
+        "template": ("Variável e filtro de template", "Treine a leitura de <code>{{ nome|filtro }}</code> sem rodar o Django.", """
+          <label>Valor de <code>nome</code> <input data-lab-field="name" type="text" value="isaac mendonça" autocomplete="off"></label>
+          <label>Filtro <select data-lab-field="filter"><option value="title">title</option><option value="upper">upper</option><option value="lower">lower</option><option value="length">length</option><option value="default">default:\"aluno\"</option></select></label>"""),
+        "csrf": ("GET, POST e CSRF", "Simule o envio do formulário e veja quando o Django barraria com 403.", """
+          <label>Método <select data-lab-field="method"><option>POST</option><option>GET</option></select></label>
+          <label class="lab-check"><input data-lab-field="csrf" type="checkbox" checked> Formulário tem {% csrf_token %}</label>
+          <label class="lab-check"><input data-lab-field="password" type="checkbox"> Tem campo de senha</label>"""),
+        "enroll": ("Estado da matrícula", "Mexa nos interruptores e veja qual botão/mensagem faria sentido na tela.", """
+          <label class="lab-check"><input data-lab-field="logged" type="checkbox" checked> Usuário logado</label>
+          <label class="lab-check"><input data-lab-field="active" type="checkbox" checked> Curso ativo</label>
+          <label class="lab-check"><input data-lab-field="enrolled" type="checkbox"> Já matriculado</label>"""),
+        "decision": ("Para qual objetivo?", "Escolha o objetivo e veja a leitura recomendada do veredito.", """
+          <label>Objetivo <select data-lab-field="goal"><option value="ambientacao">Ambientação em Django</option><option value="suap">Entender o SUAP</option><option value="producao">Manter sistema em produção</option><option value="certificado">Certificado rápido</option></select></label>"""),
+        "error": ("Busca pelo sintoma", "Escolha o erro e veja causa provável e primeiro passo.", """
+          <label>Erro <select data-lab-field="error"><option>NoReverseMatch</option><option>TemplateDoesNotExist</option><option>403 Forbidden</option><option>ExecutionPolicy</option><option>ModuleNotFoundError</option></select></label>"""),
+    }
+    title, intro, controls = labs[kind]
+    return f"""
+      <section class="lab-card" data-lab="{kind}" aria-labelledby="lab-{slug}">
+        <div class="lab-head">
+          <div><p class="eyebrow">Laboratório rápido · simulação</p><h3 id="lab-{slug}">{title}</h3><p>{intro}</p></div>
+          <span class="lab-badge">Não roda Django</span>
+        </div>
+        <div class="lab-grid">
+          <div class="lab-controls">{controls}</div>
+          <output class="lab-output" data-lab-output></output>
+        </div>
+        <p class="lab-limit">Treino rápido no navegador. O projeto real, com servidor, banco e arquivos, roda no seu <strong>VS Code</strong>.</p>
+      </section>"""
+
+
+def mission_html(ch: dict) -> str:
+    mission = MISSIONS[ch["slug"]]
+    checks = "".join(
+        f'<li><label><input type="checkbox" data-mission-check="{ch["slug"]}" data-mission-index="{i}"> <span>{html.escape(item)}</span></label></li>'
+        for i, item in enumerate(mission["checks"])
+    )
+    links = "".join(
+        f'<a class="btn btn-ghost btn-small" href="{url}" target="_blank" rel="noopener noreferrer">{html.escape(label)} {ICONS["external"]}<span class="sr-only"> (abre em nova aba)</span></a>'
+        for label, url in mission["links"]
+    )
+    command = ""
+    if mission.get("command"):
+        command = f"""
+        <figure class="codeblock mission-command"><figcaption><span>Confira no terminal do VS Code</span><button type="button" class="copy-btn" data-copy>Copiar</button></figcaption><pre><code>{html.escape(mission['command'])}</code></pre></figure>"""
+    return f"""
+      <section class="mission-card" id="missao-pratica" aria-labelledby="missao-{ch['slug']}">
+        <div class="mission-head">
+          <div>
+            <p class="eyebrow">Missão prática · faça no VS Code</p>
+            <h2 id="missao-{ch['slug']}">{html.escape(mission['goal'])}</h2>
+            <p>Fluxo: <strong>vídeo → material → guia → VS Code</strong>. O guia assimila e adapta; quem executa o projeto é você, no editor.</p>
+          </div>
+          <div class="mission-progress" aria-label="Progresso da missão">
+            <strong data-mission-count="{ch['slug']}">0 de {len(mission['checks'])}</strong>
+            <span>checks feitos</span>
+            <div class="progress-track" role="progressbar" aria-label="Checks da missão" aria-valuemin="0" aria-valuemax="{len(mission['checks'])}" aria-valuenow="0" data-mission-bar="{ch['slug']}"><span></span></div>
+          </div>
+        </div>
+        <ol class="mission-checks">{checks}</ol>
+        <div class="mission-expected"><strong>Checkpoint · resultado esperado:</strong> {html.escape(mission['expected'])}</div>
+        <figure class="codeblock mission-command"><figcaption><span>Código/resultado final para conferir</span><button type="button" class="copy-btn" data-copy>Copiar</button></figcaption><pre><code>{html.escape(mission.get('expected_code', ''))}</code></pre></figure>
+        {command}
+        <div class="mission-actions">{links}</div>
+        <div class="mission-code">
+          <label for="missao-codigo-{ch['slug']}">Seu código ou observação <span>(opcional, só neste navegador)</span></label>
+          <textarea id="missao-codigo-{ch['slug']}" data-mission-code="{ch['slug']}" rows="6" spellcheck="false" placeholder="Cole aqui o trecho que você fez no VS Code ou anote o que aconteceu. Nada é enviado para servidor e nada é corrigido automaticamente."></textarea>
+          <p>Comparação é visual e sua: confira com o código da etapa/projeto final. O guia não executa nem corrige seu Django.</p>
+        </div>
+        {lab_html(mission['lab'], ch['slug'])}
+        <fieldset class="mission-worked">
+          <legend>{html.escape(mission.get('gate', 'Seu código funcionou?'))}</legend>
+          <label><input type="radio" name="missao-funcionou-{ch['slug']}" value="sim" data-mission-worked="{ch['slug']}"> Funcionou</label>
+          <label><input type="radio" name="missao-funcionou-{ch['slug']}" value="nao" data-mission-worked="{ch['slug']}"> Ainda não</label>
+        </fieldset>
+        <div class="mission-unlock" data-mission-unlock="{ch['slug']}" hidden>
+          <strong>Quebrou? Caminho de destrave</strong>
+          <ol>
+            <li>Compare com o checkpoint e o código final esperado acima.</li>
+            {''.join(f'<li>{html.escape(item)}</li>' for item in mission.get('symptoms', []))}
+            <li>Busque pelo sintoma exato na busca do topo e abra <a href="adaptacoes-e-erros.html#10-apêndice-de-erros-rápidos">erros rápidos</a>.</li>
+            <li>Confira o código da etapa e volte ao vídeo no trecho do passo.</li>
+          </ol>
+          <div class="mission-ai-help">
+            <p><strong>Se nada resolver, peça ajuda com contexto.</strong> Copie o erro completo do terminal ou tire um print e mande para uma IA da sua preferência — ChatGPT, Claude, Muse ou outra. Quanto mais contexto, melhor a resposta.</p>
+            <p class="mission-ai-warning">Antes de enviar, apague senha, token, chave secreta e dados pessoais do texto ou do print.</p>
+            <figure class="codeblock mission-command"><figcaption><span>Modelo copiável de pedido de ajuda</span><button type="button" class="copy-btn" data-copy>Copiar modelo</button></figcaption><pre><code>Estou seguindo o guia de Django do IF Goiano adaptado para Windows 11, VS Code e Django 5.2.
+
+Capítulo/missão: {html.escape(ch['title'])} — {html.escape(mission['goal'])}
+Comando que rodei: {html.escape(mission.get('command') or '[cole o comando]')}
+Resultado esperado: {html.escape(mission['expected'])}
+O que já tentei: [conte em 2 ou 3 linhas]
+
+Erro completo do terminal:
+[cole o erro inteiro aqui]
+
+Arquivo e trecho relevante do meu código:
+[arquivo: caminho/nome.py]
+[cole só o trecho ligado ao erro]
+
+Me explique a causa provável e o próximo passo, sem refazer o projeto inteiro.</code></pre></figure>
+          </div>
+        </div>
+        <p class="mission-status" id="missao-status-{ch['slug']}" data-mission-status="{ch['slug']}" aria-live="polite">Para concluir o capítulo: checks essenciais + “Funcionou”. Ler e navegar continua livre.</p>
+      </section>"""
+
+
 # slug do título -> (capítulo, slug) para reescrever links internos do GUIA.md
 HEADING_MAP: dict[str, tuple[str, str]] = {}
 CURRENT_CHAPTER = ""
@@ -136,20 +405,26 @@ def inline(text: str) -> str:
     # links
     def link(m: re.Match) -> str:
         label, url = m.group(1), m.group(2).strip()
-        href = html.escape(rewrite_url(url), quote=True)
-        external = ' target="_blank" rel="noopener noreferrer"' if url.startswith("http") else ""
-        return keep(f'<a href="{href}"{external}>{inline(label)}</a>')
+        final_url = rewrite_url(url)
+        href = html.escape(final_url, quote=True)
+        external = ' target="_blank" rel="noopener noreferrer"' if final_url.startswith("http") else ""
+        suffix = '<span class="sr-only"> (abre em nova aba)</span>' if external else ""
+        return keep(f'<a href="{href}"{external}>{inline(label)}{suffix}</a>')
     text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", link, text)
     # autolinks <https://...>
     text = re.sub(r"<(https?://[^>\s]+)>",
-                  lambda m: keep(f'<a href="{html.escape(m.group(1), quote=True)}" target="_blank" rel="noopener noreferrer">{html.escape(m.group(1))}</a>'),
+                  lambda m: keep(f'<a href="{html.escape(m.group(1), quote=True)}" target="_blank" rel="noopener noreferrer">{html.escape(m.group(1))}<span class="sr-only"> (abre em nova aba)</span></a>'),
                   text)
     text = html.escape(text)
     text = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"(?<!\w)\*([^*\n]+)\*(?!\w)", r"<em>\1</em>", text)
     text = re.sub(r"~~([^~]+)~~", r"<del>\1</del>", text)
-    for i, value in enumerate(stash):
-        text = text.replace(f"\x00{i}\x00", value)
+    # Links podem conter código inline já guardado; repetir até resolver aninhados.
+    for _ in range(len(stash) + 1):
+        if "\x00" not in text:
+            break
+        for i, value in enumerate(stash):
+            text = text.replace(f"\x00{i}\x00", value)
     return text
 
 
@@ -203,7 +478,7 @@ def render_list(lines: list[str], i: int, base_indent: int, offset: int) -> tupl
         break
     tag = "ol" if ordered else "ul"
     start_attr = f' start="{start}"' if ordered and start != 1 else ""
-    out = [f"<{tag}{start_attr}>"]
+    out = [f"<{tag} class=\"steps\"{start_attr}>" if ordered else f"<{tag}{start_attr}>"]
     for item in items:
         body = render_blocks(item, offset, in_list=True)
         # item simples não precisa de <p> dentro do <li>
@@ -246,7 +521,7 @@ def render_blocks(lines: list[str], offset: int = 0, in_list: bool = False) -> s
             title = heading.group(2).strip()
             anchor = slugify(title)
             out.append(
-                f'<h{level} id="{anchor}"><a class="anchor" href="#{anchor}" '
+                f'<h{level} id="{anchor}"><a class="anchor" href="#{anchor}" tabindex="-1" '
                 f'aria-label="Link direto para {html.escape(title, quote=True)}">#</a>{inline(title)}</h{level}>'
             )
             i += 1
@@ -267,7 +542,8 @@ def render_blocks(lines: list[str], offset: int = 0, in_list: bool = False) -> s
             text_plain = plain(" ".join(buf)).lower()
             kind = "warning" if text_plain.startswith("aviso") else "note"
             label = "Aviso" if kind == "warning" else "Para situar"
-            out.append(f'<aside class="callout callout-{kind}"><p class="callout-label">{label}</p>{inner}</aside>')
+            icon = "!" if kind == "warning" else "i"
+            out.append(f'<aside class="callout callout-{kind}"><p class="callout-label"><span class="callout-icon" aria-hidden="true">{icon}</span>{label}</p>{inner}</aside>')
             continue
         if "|" in line and i + 1 < len(lines) and is_table_sep(lines[i + 1]):
             headers = split_row(line)
@@ -314,21 +590,31 @@ def render_blocks(lines: list[str], offset: int = 0, in_list: bool = False) -> s
         text = " ".join(buf)
         rendered = inline(text)
         if text.startswith("**Resultado esperado:**"):
-            out.append(f'<aside class="callout callout-success"><p class="callout-label">Resultado esperado</p><p>{rendered}</p></aside>')
+            clean = re.sub(r"^<strong>Resultado esperado:</strong>\s*", "", rendered)
+            out.append(f'<aside class="callout callout-success"><p class="callout-label"><span class="callout-icon" aria-hidden="true">✓</span>Checkpoint · resultado esperado</p><p>{clean}</p></aside>')
         elif text.startswith("**Se der errado:**") and text.rstrip().endswith(":**"):
             # título do bloco; a lista seguinte é agrupada no pós-processamento
-            out.append('<div class="callout callout-danger"><p class="callout-label">Se der errado</p><!--danger-list--></div>')
+            out.append( '<div class="callout callout-danger"><p class="callout-label"><span class="callout-icon" aria-hidden="true">×</span>Quebrou?</p><!--danger-list--></div>')
         elif text.startswith("**Se der errado:**"):
-            out.append(f'<aside class="callout callout-danger"><p class="callout-label">Se der errado</p><p>{rendered}</p></aside>')
+            clean = re.sub(r"^<strong>Se der errado:</strong>\s*", "", rendered)
+            out.append(f'<aside class="callout callout-danger"><p class="callout-label"><span class="callout-icon" aria-hidden="true">×</span>Quebrou?</p><p>{clean}</p></aside>')
         elif re.match(r"^\*\*(Objetivo|Arquivos|Ação|Resultado|Importante|Atenção|Dica):\*\*", text):
-            out.append(f'<p class="lead-label">{rendered}</p>')
+            label = re.match(r"^\*\*([^:]+):\*\*", text).group(1)
+            kinds = {"Objetivo":"objective","Atenção":"warning","Importante":"warning","Dica":"tip"}
+            icons = {"objective":"◎","warning":"!","tip":"✦"}
+            kind = kinds.get(label)
+            if kind:
+                clean = re.sub(r"^<strong>[^<]+:</strong>\s*", "", rendered)
+                out.append(f'<aside class="callout callout-{kind}"><p class="callout-label"><span class="callout-icon" aria-hidden="true">{icons[kind]}</span>{label}</p><p>{clean}</p></aside>')
+            else:
+                out.append(f'<p class="lead-label">{rendered}</p>')
         else:
             out.append(f"<p>{rendered}</p>")
     result = "\n".join(out)
     # agrupa a lista que vem logo depois de um título "Se der errado"
     result = re.sub(
-        r'<div class="callout callout-danger"><p class="callout-label">Se der errado</p><!--danger-list--></div>\s*(<ul>.*?</ul>)',
-        r'<aside class="callout callout-danger"><p class="callout-label">Se der errado</p>\1</aside>',
+        r'<div class="callout callout-danger"><p class="callout-label"><span class="callout-icon" aria-hidden="true">×</span>Quebrou\?</p><!--danger-list--></div>\s*(<ul>.*?</ul>)',
+        r'<aside class="callout callout-danger"><p class="callout-label"><span class="callout-icon" aria-hidden="true">×</span>Quebrou?</p>\1</aside>',
         result, flags=re.S)
     result = result.replace("<!--danger-list-->", "")
     return result
@@ -363,7 +649,7 @@ def search_entries(chapter: dict, text: str) -> list[dict]:
             entries.append({
                 "chapter": chapter["short"], "title": current_title,
                 "url": f"capitulos/{chapter['slug']}.html" + (f"#{current_anchor}" if current_anchor else ""),
-                "text": body[:1400],
+                "text": body,
             })
 
     in_code = False
@@ -383,6 +669,35 @@ def search_entries(chapter: dict, text: str) -> list[dict]:
     return entries
 
 
+
+# Busca pelos três vocabulários: termo atual, termo do vídeo/material antigo e sintoma.
+SEARCH_ALIASES = [
+    ("Ambiente", "No vídeo: Linux/Ubuntu e PyCharm", "capitulos/ambiente.html#4-ambiente-no-windows-11-com-vs-code",
+     "Ubuntu PyCharm Linux terminal bash apt ambiente antigo vídeo material tradução Windows VS Code"),
+    ("Ambiente", "Django 3.2, Python antigo e psycopg2 no material", "capitulos/ambiente.html#46-instalar-as-dependências",
+     "Django 3.2 Python 3.9 versão antiga psycopg2 psycopg requirements instalar dependências"),
+    ("Ambiente", "runserver: porta ocupada / servidor não sobe", "capitulos/ambiente.html#49-dois-servidores-diferentes-aplicação-e-banco-de-dados",
+     "porta ocupada 8000 runserver endereço já em uso servidor não sobe connection refused"),
+    ("Adaptações e erros", "Quebrou? Buscar pelo sintoma", "capitulos/adaptacoes-e-erros.html#10-apêndice-de-erros-rápidos",
+     "erro sintoma NoReverseMatch TemplateDoesNotExist 403 CSRF ModuleNotFoundError ExecutionPolicy"),
+    ("Adaptações e erros", "TemplateDoesNotExist: destrave rápido", "capitulos/adaptacoes-e-erros.html#10-apêndice-de-erros-rápidos",
+     "TemplateDoesNotExist template não encontrado pasta nome render caminho"),
+    ("Adaptações e erros", "NoReverseMatch: destrave rápido", "capitulos/adaptacoes-e-erros.html#10-apêndice-de-erros-rápidos",
+     "NoReverseMatch rota nomeada name url parâmetros namespace"),
+    ("Ambiente", "ExecutionPolicy: PowerShell bloqueou o script", "capitulos/ambiente.html#45-ativar-o-ambiente-virtual",
+     "ExecutionPolicy PowerShell script bloqueado ativar venv Activate.ps1"),
+    ("Adaptações e erros", "ModuleNotFoundError: pacote fora da .venv", "capitulos/adaptacoes-e-erros.html#10-apêndice-de-erros-rápidos",
+     "ModuleNotFoundError módulo não encontrado pacote venv requirements"),
+    ("Módulo 4 · 4.4–4.7", "403 Forbidden: provável token CSRF", "capitulos/modulo-4-partes-4-a-7.html#missao-pratica",
+     "403 forbidden csrf token formulário post login cadastro destrave"),
+    ("Módulo 4 · 4.4–4.7", "Senha na URL: troque GET por POST", "capitulos/modulo-4-partes-4-a-7.html#missao-pratica",
+     "senha url get post login formulário csrf segurança"),
+    ("Módulo 4 · 4.8–4.11", "Matrícula duplicada: destrave rápido", "capitulos/modulo-4-partes-8-a-11.html#missao-pratica",
+     "matrícula duplicada repetida uniqueconstraint get_or_create banco"),
+    ("Módulos 1–3", "Termo do vídeo: aplicação, rota e view", "capitulos/modulos-1-a-3.html",
+     "app aplicação rota url view template MVT startapp include path"),
+]
+
 LOGO = """<svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true"><rect x="3" y="3" width="38" height="38" rx="10"/><path d="M15 13v18M15 13h7a9 9 0 0 1 0 18h-7" fill="none"/></svg>"""
 
 ICONS = {
@@ -398,6 +713,11 @@ ICONS = {
     "focus": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
     "toc": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>',
     "close": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>',
+    "play": '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4Z"/></svg>',
+    "book": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 18V5.5M20 18H6.5"/></svg>',
+    "code": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-2-13-4 18"/></svg>',
+    "note": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5Z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>',
+    "target": '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>',
 }
 
 
@@ -413,7 +733,7 @@ def sidebar(prefix: str, current: str | None) -> str:
         label = html.escape(ch["short"])
         items.append(
             f'<li><a class="nav-link{" is-current" if current == ch["slug"] else ""}" href="{prefix}capitulos/{ch["slug"]}.html"{cur} aria-label="Capítulo {ch["number"]}: {label}" title="Capítulo {ch["number"]}: {label}">'
-            f'<span class="nav-num" aria-hidden="true">{ch["number"]}</span><span class="nav-label">{label}</span>'
+            f'<span class="nav-num" aria-hidden="true">{ch["number"]}</span><span class="nav-main"><span class="nav-label">{label}</span><small class="nav-status" data-status-for="{ch["slug"]}">Não iniciado</small></span>'
             f'<span class="nav-check" data-check-for="{ch["slug"]}" aria-hidden="true">{ICONS["check"]}</span></a></li>'
         )
     links = [
@@ -433,11 +753,11 @@ def sidebar(prefix: str, current: str | None) -> str:
     <button type="button" class="rail-btn" data-collapse-left aria-expanded="true" aria-controls="sidebar" aria-label="Recolher barra de capítulos" title="Recolher capítulos">{ICONS['collapse-left']}</button>
   </div>
   <div class="progress" aria-label="Progresso nos capítulos">
-    <div class="progress-head"><span class="nav-label">Progresso</span><strong data-progress-label>0 de {len(CHAPTERS)}</strong></div>
+    <div class="progress-head"><span class="nav-label">Seu progresso</span><strong><span data-progress-percent>0%</span> · <span data-progress-label>0 de {len(CHAPTERS)}</span></strong></div>
     <div class="progress-track" role="progressbar" aria-label="Capítulos concluídos" aria-valuemin="0" aria-valuemax="{len(CHAPTERS)}" aria-valuenow="0" data-progress-bar><span></span></div>
   </div>
-  <nav aria-label="Capítulos"><ol class="nav-list">{''.join(items)}</ol></nav>
-  <div class="sidebar-links">{links_html}</div>
+  <p class="sidebar-section nav-label">Currículo do guia</p><nav aria-label="Capítulos"><ol class="nav-list">{''.join(items)}</ol></nav>
+  <p class="sidebar-section nav-label">Recursos</p><div class="sidebar-links">{links_html}</div>
   <div class="resize-handle handle-left" data-resize="left" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Redimensionar barra de capítulos. Use as setas do teclado ou arraste. Duplo clique restaura o padrão." aria-valuemin="220" aria-valuemax="360" aria-valuenow="264" title="Arraste para redimensionar · duplo clique restaura"></div>
 </aside>
 <div class="scrim" data-close-menu hidden></div>"""
@@ -450,11 +770,12 @@ def shell(*, title: str, description: str, prefix: str, current: str | None, mai
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(description, quote=True)}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='10' fill='%2314532d'/%3E%3Cpath d='M15 13v18M15 13h7a9 9 0 0 1 0 18h-7' fill='none' stroke='%23ffffff' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='10' fill='%230c4b33'/%3E%3Cpath d='M15 13v18M15 13h7a9 9 0 0 1 0 18h-7' fill='none' stroke='%23b8f1cc' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <script>try{{var t=localStorage.getItem('guia-django-tema');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';var l=JSON.parse(localStorage.getItem('guia-django-layout-v2')||'null');if(l&&typeof l==='object'){{var lw=Math.min(360,Math.max(220,Number(l.leftW)||264));var tw=Math.min(340,Math.max(180,Number(l.tocW)||240));document.documentElement.style.setProperty('--sidebar-w',lw+'px');document.documentElement.style.setProperty('--toc-w',tw+'px');}}}}catch(e){{}}</script>
 <link rel="stylesheet" href="{prefix}assets/style.css">
 </head>
 <body class="{body_class}" data-current="{current or 'inicio'}">
+<script>try{{var l=JSON.parse(localStorage.getItem('guia-django-layout-v2')||'null');if(l&&typeof l==='object'){{if(l.leftCollapsed===true)document.body.classList.add('left-collapsed');if(l.tocCollapsed===true)document.body.classList.add('toc-collapsed');}}}}catch(e){{}}</script>
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>
 {sidebar(prefix, current)}
@@ -465,19 +786,25 @@ def shell(*, title: str, description: str, prefix: str, current: str | None, mai
     <div class="search" role="search">
       <label class="sr-only" for="busca">Buscar no guia</label>
       {ICONS['search']}
-      <input id="busca" type="search" placeholder="Buscar no guia…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="resultados-busca">
-      <kbd aria-hidden="true">/</kbd>
+      <input id="busca" type="search" placeholder="Buscar termo, comando ou erro…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="resultados-busca">
+      <kbd aria-hidden="true">Ctrl K</kbd>
       <div class="search-results" id="resultados-busca" role="listbox" aria-label="Resultados da busca" hidden></div>
     </div>
+    <nav class="platform-nav" aria-label="Áreas do guia">
+      <a href="{prefix}index.html">Painel</a>
+      <a href="{prefix}index.html#trilha">Trilha</a>
+      <a href="{prefix}index.html#recursos">Recursos</a>
+    </nav>
     <button type="button" class="icon-btn" data-focus-toggle aria-pressed="false" aria-label="Modo foco: recolher as barras laterais" title="Modo foco">{ICONS['focus']}</button>
     <button type="button" class="icon-btn" data-theme-toggle aria-label="Alternar tema claro e escuro">{ICONS['theme']}</button>
   </header>
+  <p class="storage-warning" data-storage-warning hidden role="status">Este navegador não está salvando progresso, checks e anotações. Você pode estudar normalmente, mas o estado pode sumir ao fechar a página.</p>
   <main id="conteudo" class="main" tabindex="-1">
 {main}
   </main>
   <footer class="footer">
     <p><strong>Guia de estudo independente.</strong> Não é material oficial do IF Goiano nem da Câmara Municipal de Goiânia e não substitui o curso.</p>
-    <p><a href="{CURSO}" target="_blank" rel="noopener noreferrer">Curso oficial no IF Goiano</a> · <a href="{REPO}" target="_blank" rel="noopener noreferrer">Repositório de referência</a> · Material original sob licença MIT.</p>
+    <p><a href="{CURSO}" target="_blank" rel="noopener noreferrer">Curso oficial no IF Goiano<span class="sr-only"> (abre em nova aba)</span></a> · <a href="{REPO}" target="_blank" rel="noopener noreferrer">Repositório de referência<span class="sr-only"> (abre em nova aba)</span></a> · Material original sob licença MIT.</p>
   </footer>
 </div>
 <button type="button" class="to-top" data-to-top aria-label="Voltar ao topo">{ICONS['top']}</button>
@@ -491,48 +818,122 @@ def chapter_page(ch: dict, text: str, index: int) -> str:
     global CURRENT_CHAPTER
     CURRENT_CHAPTER = ch["slug"]
     body = render_blocks(text.splitlines(), ch["offset"])
-    if ch["slug"] in {"ambiente", "avaliacao-e-suap", "adaptacoes-e-erros"}:
-        # O primeiro título da fonte repete o título da página; mantém só a âncora.
-        body = re.sub(r'<h2 id="([^"]+)">.*?</h2>', r'<span id="\1" class="anchor-target"></span>', body, count=1, flags=re.S)
     heads = [h for h in headings_of(text, ch["offset"]) if h[0] <= 3]
     toc_items = "".join(
         f'<li class="toc-level-{level}"><a href="#{anchor}" data-toc-link="{anchor}">{html.escape(title)}</a></li>'
         for level, title, anchor in heads
     )
+    h2_heads = [(title, anchor) for level, title, anchor in heads if level == 2]
+    milestones = h2_heads if len(h2_heads) >= 2 else [(title, anchor) for level, title, anchor in heads]
+    milestone_items = "".join(
+        f'<li><a href="#{anchor}"><strong>{i:02d}</strong><span>{html.escape(title)}</span></a></li>'
+        for i, (title, anchor) in enumerate(milestones, 1)
+    )
+    adaptation_items = "".join(
+        f'<li><span>{html.escape(old)}</span><strong aria-hidden="true">→</strong><span>{html.escape(new)}</span></li>'
+        for old, new in ADAPTATIONS.get(ch["slug"], [])
+    )
     prev_ch = CHAPTERS[index - 1] if index > 0 else None
     next_ch = CHAPTERS[index + 1] if index + 1 < len(CHAPTERS) else None
-    prev_link = (f'<a class="pager-card" href="{prev_ch["slug"]}.html"><span>← Anterior</span><strong>{html.escape(prev_ch["title"])}</strong></a>'
-                 if prev_ch else '<a class="pager-card" href="../index.html"><span>← Voltar</span><strong>Página inicial</strong></a>')
-    next_link = (f'<a class="pager-card pager-next" href="{next_ch["slug"]}.html"><span>Próximo →</span><strong>{html.escape(next_ch["title"])}</strong></a>'
-                 if next_ch else f'<a class="pager-card pager-next" href="{REPO}" target="_blank" rel="noopener noreferrer"><span>Continuar no código →</span><strong>Repositório de referência</strong></a>')
+    prev_link = (f'<a class="pager-card" href="{prev_ch["slug"]}.html"><span>← Aula anterior</span><strong>{html.escape(prev_ch["title"])}</strong><small>Capítulo {prev_ch["number"]} · {html.escape(prev_ch["activity"])}</small></a>'
+                 if prev_ch else '<a class="pager-card" href="../index.html"><span>← Voltar</span><strong>Painel do curso</strong><small>Progresso e trilha completa</small></a>')
+    next_link = (f'<a class="pager-card pager-next" href="{next_ch["slug"]}.html"><span>Próxima aula →</span><strong>{html.escape(next_ch["title"])}</strong><small>Capítulo {next_ch["number"]} · {html.escape(next_ch["activity"])}</small></a>'
+                 if next_ch else f'<a class="pager-card pager-next" href="{REPO}" target="_blank" rel="noopener noreferrer"><span>Continuar no código →</span><strong>Repositório de referência</strong><small>Projeto final e código por etapa</small><span class="sr-only"> (abre em nova aba)</span></a>')
     main = f"""
 <article class="chapter">
-  <nav class="breadcrumb" aria-label="Você está aqui"><a href="../index.html">Início</a><span aria-hidden="true">/</span><span>Capítulo {ch['number']}</span></nav>
-  <header class="chapter-head">
-    <p class="eyebrow">{html.escape(ch['kicker'])}</p>
-    <h1>{html.escape(ch['title'])}</h1>
-    <p class="chapter-summary">{html.escape(ch['summary'])}</p>
-    <p class="chapter-meta">{html.escape(ch['scope'])} · Windows 11 · VS Code · Django 5.2 LTS</p>
-    <button type="button" class="toc-open-btn" data-open-toc aria-expanded="false" aria-controls="toc">{ICONS['toc']} Nesta página</button>
+  <nav class="breadcrumb" aria-label="Você está aqui"><a href="../index.html">Painel</a><span aria-hidden="true">/</span><a href="../index.html#trilha">Trilha</a><span aria-hidden="true">/</span><span aria-current="page">Capítulo {ch['number']}</span></nav>
+  <header class="chapter-banner">
+    <div class="chapter-banner-main">
+      <p class="eyebrow eyebrow-light">{html.escape(ch['module'])} · Capítulo {ch['number']} de {len(CHAPTERS)}</p>
+      <h1>{html.escape(ch['title'])}</h1>
+      <p class="chapter-summary">{html.escape(ch['summary'])}</p>
+      <div class="meta-chips" aria-label="Informações do capítulo">
+        <span>{ICONS['book']} {html.escape(ch['activity'])}</span>
+        <span>{ICONS['target']} {html.escape(ch['objective'])}</span>
+        <span>≈ {ch.get('reading_minutes', 1)} min de leitura · prática à parte</span><span>{len(heads)} seções</span><span>Django 5.2 LTS</span><span>VS Code</span>
+      </div>
+    </div>
+    <div class="chapter-banner-side">
+      <span class="banner-number" aria-hidden="true">{ch['number']}</span>
+      <p><strong data-chapter-status="{ch['slug']}">Não iniciado</strong><span>{html.escape(ch['scope'])}</span><span data-remaining-chapters>Faltam {len(CHAPTERS) - index} capítulos contando este</span></p>
+      <button type="button" class="toc-open-btn" data-open-toc aria-expanded="false" aria-controls="toc">{ICONS['toc']} Nesta página</button>
+    </div>
   </header>
+
+  <section class="study-strip" aria-label="Como usar este capítulo com a aula">
+    <div class="study-strip-title">{ICONS['play']}<div><strong>Fluxo deste guia</strong><span>Pause quando o código aparecer, faça no VS Code, confira o checkpoint e volte ao vídeo.</span></div></div>
+    <ol aria-label="Vídeo, material, guia e VS Code">
+      <li><strong>1</strong><span>Vídeo do IF Goiano</span></li>
+      <li><strong>2</strong><span>Material da aula</span></li>
+      <li><strong>3</strong><span>Guia: assimilar e adaptar</span></li>
+      <li><strong>4</strong><span>Programar no VS Code</span></li>
+    </ol>
+    <a href="{CURSO}" target="_blank" rel="noopener noreferrer">Abrir curso oficial {ICONS['external']}<span class="sr-only"> (abre em nova aba)</span></a>
+  </section>
+
+  <section class="scan-grid" aria-label="Resumo escaneável do capítulo">
+    <article class="scan-card scan-objective"><p>Objetivo</p><strong>{html.escape(ch['objective'])}</strong><span>Escopo: {html.escape(ch['scope'])}. Ao final: <a href="#missao-pratica">missão prática</a>. Depois: {html.escape(next_ch["title"]) if next_ch else "revisar o projeto final"}.</span></article>
+    <article class="scan-card"><p>Marcos do capítulo</p><ol class="milestone-list">{milestone_items}</ol></article>
+    <article class="scan-card scan-adapted"><p>Adaptação · no vídeo → aqui</p><ul class="adaptation-list">{adaptation_items}</ul></article>
+  </section>
+
   <div class="chapter-layout">
-    <div class="prose">
+    <div class="lesson-surface">
+      <div class="prose">
 {body}
+      </div>
+      {mission_html(ch)}
+      <section class="notes-card" aria-labelledby="anotacoes-{ch['slug']}">
+        <div class="notes-head">
+          <div><p class="eyebrow">Seu caderno</p><h2 id="anotacoes-{ch['slug']}">Anotações deste capítulo</h2></div>
+          <span data-notes-status>Salva automaticamente neste navegador</span>
+        </div>
+        <label class="sr-only" for="notas-{ch['slug']}">Anotações do capítulo {ch['number']}</label>
+        <textarea id="notas-{ch['slug']}" data-notes-for="{ch['slug']}" rows="6" placeholder="Ex.: erro que apareceu, comando que funcionou, dúvida para revisar depois…"></textarea>
+        <div class="notes-actions">
+          <p>Fica só neste aparelho e neste navegador. Não vai para o GitHub.</p>
+          <button type="button" class="btn btn-ghost btn-small" data-notes-clear="{ch['slug']}">Limpar anotações</button>
+        </div>
+      </section>
       <section class="done-card" aria-label="Concluir capítulo">
-        <div><h2>Terminou este capítulo?</h2><p>Marque para acompanhar seu caminho na barra lateral. Você pode desmarcar quando quiser revisar.</p></div>
+        <div><p class="eyebrow">Fechar a aula</p><h2>Terminou este capítulo?</h2><p>Concluir exige missão prática com checks + “Funcionou”. Você pode ler e navegar para os próximos capítulos sem concluir este.</p></div>
         <button type="button" class="done-btn" data-done-toggle="{ch['slug']}" aria-pressed="false">{ICONS['check']}<span>Marcar como concluído</span></button>
       </section>
-      <nav class="pager" aria-label="Capítulo anterior e próximo">{prev_link}{next_link}</nav>
+      <nav class="pager" aria-label="Aula anterior e próxima">{prev_link}{next_link}</nav>
     </div>
-    <aside class="toc" id="toc" aria-label="Neste capítulo">
-      <div class="resize-handle handle-toc" data-resize="toc" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Redimensionar sumário. Use as setas do teclado ou arraste. Duplo clique restaura o padrão." aria-valuemin="180" aria-valuemax="340" aria-valuenow="240" title="Arraste para redimensionar · duplo clique restaura"></div>
+
+    <aside class="toc" id="toc" aria-label="Painel do capítulo">
+      <div class="resize-handle handle-toc" data-resize="toc" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Redimensionar painel do capítulo. Use as setas do teclado ou arraste. Duplo clique restaura o padrão." aria-valuemin="180" aria-valuemax="340" aria-valuenow="240" title="Arraste para redimensionar · duplo clique restaura"></div>
       <div class="toc-head">
-        <p>Neste capítulo</p>
-        <button type="button" class="rail-btn" data-collapse-toc aria-expanded="true" aria-controls="toc" aria-label="Recolher sumário" title="Recolher sumário">{ICONS['collapse-right']}</button>
-        <button type="button" class="rail-btn toc-close" data-close-toc aria-label="Fechar sumário">{ICONS['close']}</button>
+        <p>Painel da aula</p>
+        <button type="button" class="rail-btn" data-collapse-toc aria-expanded="true" aria-controls="toc" aria-label="Recolher painel do capítulo" title="Recolher painel">{ICONS['collapse-right']}</button>
+        <button type="button" class="rail-btn toc-close" data-close-toc aria-label="Fechar painel do capítulo">{ICONS['close']}</button>
       </div>
-      <ol class="toc-list">{toc_items}</ol>
-      <span class="toc-rail-label" aria-hidden="true">Nesta página</span>
+      <div class="toc-panel-content">
+        <section class="toc-card toc-progress-card" aria-label="Progresso">
+          <div class="toc-card-head"><span>Progresso geral</span><strong data-progress-percent>0%</strong></div>
+          <div class="progress-track" role="progressbar" aria-label="Capítulos concluídos" aria-valuemin="0" aria-valuemax="{len(CHAPTERS)}" aria-valuenow="0" data-progress-bar><span></span></div>
+          <p><span data-progress-label>0 de {len(CHAPTERS)}</span> capítulos concluídos</p>
+          <p class="toc-scales">Checks da missão: <strong data-mission-count="{ch['slug']}">0</strong> · capítulo: <strong data-chapter-status="{ch['slug']}">Não iniciado</strong></p>
+          <p class="toc-reading">Leitura desta página: <strong data-reading-label>0%</strong></p>
+        </section>
+        <section class="toc-card" aria-label="Nesta página">
+          <h2>Nesta página</h2>
+          <ol class="toc-list">{toc_items}</ol>
+        </section>
+        <section class="toc-card" aria-label="Recursos do capítulo">
+          <h2>Recursos</h2>
+          <nav class="resource-list" aria-label="Recursos do capítulo">
+            <a href="{CURSO}" target="_blank" rel="noopener noreferrer">{ICONS['play']}<span>Curso oficial</span>{ICONS['external']}<span class="sr-only"> (abre em nova aba)</span></a>
+            <a href="{REPO}/tree/main/etapas" target="_blank" rel="noopener noreferrer">{ICONS['code']}<span>Código por etapa</span>{ICONS['external']}<span class="sr-only"> (abre em nova aba)</span></a>
+            <a href="{REPO}/tree/main/projeto-final" target="_blank" rel="noopener noreferrer">{ICONS['book']}<span>Projeto final</span>{ICONS['external']}<span class="sr-only"> (abre em nova aba)</span></a>
+            <a href="#missao-pratica">{ICONS['target']}<span>Missão prática</span></a>
+            <a href="adaptacoes-e-erros.html#10-apêndice-de-erros-rápidos">{ICONS['note']}<span>Erros rápidos</span></a>
+          </nav>
+        </section>
+        <button type="button" class="done-btn done-btn-panel" data-done-toggle="{ch['slug']}" aria-pressed="false">{ICONS['check']}<span>Marcar como concluído</span></button>
+      </div>
+      <span class="toc-rail-label" aria-hidden="true">Painel da aula</span>
     </aside>
   </div>
 </article>"""
@@ -549,72 +950,105 @@ def home_page(intro_text: str) -> str:
     rows = []
     for ch in CHAPTERS:
         rows.append(f"""
-<a class="chapter-row" href="capitulos/{ch['slug']}.html">
+<a class="chapter-row" href="capitulos/{ch['slug']}.html" data-chapter-card="{ch['slug']}">
   <span class="row-number" aria-hidden="true">{ch['number']}</span>
-  <span class="row-main"><strong>{html.escape(ch['title'])}</strong><span>{html.escape(ch['summary'])}</span></span>
-  <span class="row-scope">{html.escape(ch['scope'])}</span>
+  <span class="row-main">
+    <span class="row-kicker">{html.escape(ch['module'])} · {html.escape(ch['activity'])}</span>
+    <strong>{html.escape(ch['title'])}</strong>
+    <span>{html.escape(ch['summary'])}</span>
+    <span class="row-objective">{ICONS['target']} Objetivo: {html.escape(ch['objective'])}</span>
+    <span class="row-reading">≈ {ch.get('reading_minutes', 1)} min de leitura · prática à parte · {ch.get('section_count', 0)} seções</span>
+  </span>
+  <span class="row-side">
+    <span class="status-pill" data-status-pill="{ch['slug']}">Não iniciado</span>
+    <span class="row-scope">{html.escape(ch['scope'])}</span>
+  </span>
   <span class="row-check" data-check-for="{ch['slug']}" aria-hidden="true">{ICONS['check']}</span>
   <span class="row-arrow" aria-hidden="true">{ICONS['arrow']}</span>
 </a>""")
     main = f"""
-<section class="hero">
-  <p class="eyebrow">Curso do IF Goiano · Windows 11 · VS Code · Django 5.2 LTS</p>
-  <h1>Aprenda Django sem brigar com o ambiente.</h1>
-  <p class="hero-lead">Um guia leve para acompanhar os vídeos e o material do curso no seu computador de hoje: passo a passo no VS Code, código corrigido para as versões atuais, resultado esperado em cada etapa e ajuda rápida quando algo quebra.</p>
-  <div class="hero-actions">
-    <a class="btn btn-primary" href="capitulos/ambiente.html">Começar pelo ambiente {ICONS['arrow']}</a>
-    <a class="btn btn-ghost" href="capitulos/comecando.html">Entender o caminho</a>
+<section class="course-hero" aria-labelledby="titulo-curso">
+  <div class="course-hero-main">
+    <p class="eyebrow eyebrow-light">Ambiente de estudo · Curso do IF Goiano</p>
+    <h1 id="titulo-curso">Django sem brigar com o ambiente.</h1>
+    <p class="hero-adaptation"><strong>No vídeo:</strong> Ubuntu · PyCharm · Django antigo <span aria-hidden="true">→</span> <strong>aqui:</strong> Windows · VS Code · Django 5.2</p>
+    <p class="hero-lead">Acompanhe os vídeos e o material do curso com uma trilha clara no VS Code: objetivo de cada capítulo, passo a passo, código corrigido, resultado esperado e ajuda rápida quando algo quebra.</p>
+    <div class="meta-chips" aria-label="Informações do guia">
+      <span>8 capítulos</span><span>Módulos 1–4</span><span>Django 5.2 LTS</span><span>Windows 11 + VS Code</span><span>Projeto final comentado</span>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-lime" data-continue-link href="capitulos/comecando.html"><span data-continue-label>Começar a trilha</span> {ICONS['arrow']}</a>
+      <a class="btn btn-outline-light" href="{CURSO}" target="_blank" rel="noopener noreferrer">Abrir curso oficial {ICONS['external']}<span class="sr-only"> (abre em nova aba)</span></a>
+    </div>
+    <p class="continue-note" data-continue-note>Seu progresso fica salvo neste navegador.</p>
   </div>
-  <ul class="hero-points">
-    <li>Para concursados e quem está chegando ao Django</li>
-    <li>SQLite por padrão, sem servidor de banco</li>
-    <li>Código por etapa e projeto final no GitHub</li>
-  </ul>
-  <ol class="flow" aria-label="Como uma página do Django funciona">
-    <li><strong>rota</strong><span>o endereço</span></li>
-    <li><strong>view</strong><span>recebe e decide</span></li>
-    <li><strong>model</strong><span>dados e banco</span></li>
-    <li><strong>template</strong><span>a tela</span></li>
-  </ol>
-  <p class="flow-note">É esse ciclo que organiza o projeto do curso e também sistemas grandes como o SUAP.</p>
+  <aside class="course-progress-card" aria-label="Seu progresso no guia">
+    <p class="progress-card-kicker">Seu progresso</p>
+    <div class="progress-big"><strong data-progress-percent>0%</strong><span><span data-progress-label>0 de {len(CHAPTERS)}</span> capítulos</span></div>
+    <div class="progress-track progress-track-large" role="progressbar" aria-label="Capítulos concluídos" aria-valuemin="0" aria-valuemax="{len(CHAPTERS)}" aria-valuenow="0" data-progress-bar><span></span></div>
+    <dl class="progress-facts">
+      <div><dt>Onde você está</dt><dd data-current-place>Começo da trilha</dd></div>
+      <div><dt>Próximo passo</dt><dd data-next-step>Capítulo 01 · Começando</dd></div>
+      <div><dt>Faltam</dt><dd data-remaining>8 capítulos</dd></div>
+      <div><dt>Checkpoints</dt><dd data-checkpoints-total>0 checks de missão</dd></div>
+    </dl>
+  </aside>
 </section>
 
-<section class="path-section" aria-labelledby="caminho">
-  <div class="section-head">
-    <h2 id="caminho">Caminho recomendado</h2>
-    <p>Um capítulo de cada vez, junto da aula. Deixe o vídeo de um lado e o capítulo do outro; quando a aula fizer algo no PyCharm ou no Ubuntu, faça aqui do jeito Windows e VS Code.</p>
-  </div>
-  <div class="chapter-list">{''.join(rows)}</div>
-</section>
+<div class="dashboard-grid">
+  <section class="path-section" id="trilha" aria-labelledby="caminho">
+    <div class="section-head">
+      <div><p class="eyebrow">Trilha de estudo</p><h2 id="caminho">Currículo do guia</h2></div>
+      <p>Um capítulo de cada vez, junto da aula. O status muda quando você visita e marca a conclusão.</p>
+    </div>
+    <div class="chapter-list">{''.join(rows)}</div>
+  </section>
 
-<section class="home-notes">
-  <article>
-    <h2>Código para conferir</h2>
-    <p>A ideia é digitar junto com a aula. Use o código das etapas para conferir cada fase e o projeto final para ver o sistema completo, comentado e testado.</p>
-    <p class="note-links">
-      <a href="{REPO}/tree/main/etapas" target="_blank" rel="noopener noreferrer">Código por etapa</a>
-      <a href="{REPO}/tree/main/projeto-final" target="_blank" rel="noopener noreferrer">Projeto final</a>
-      <a href="{REPO}" target="_blank" rel="noopener noreferrer">Repositório completo</a>
-    </p>
-  </article>
-  <article>
-    <h2>Travou em algum erro?</h2>
-    <p>Procure pelo sintoma, não pelo capítulo. Use a busca no topo — experimente <button type="button" class="inline-search" data-search-term="NoReverseMatch">NoReverseMatch</button>, <button type="button" class="inline-search" data-search-term="ExecutionPolicy">ExecutionPolicy</button> ou <button type="button" class="inline-search" data-search-term="TemplateDoesNotExist">TemplateDoesNotExist</button> — ou abra a tabela de erros rápidos.</p>
-    <p class="note-links"><a href="capitulos/adaptacoes-e-erros.html#10-apêndice-de-erros-rápidos">Abrir erros rápidos</a></p>
-  </article>
-</section>
+  <aside class="dashboard-side" id="recursos" aria-label="Recursos e atalhos">
+    <section class="side-card side-card-dark">
+      <p class="eyebrow eyebrow-light">Método</p>
+      <h2>Vídeo → material → guia → VS Code</h2>
+      <ol class="method-list">
+        <li><strong>Vídeo do IF Goiano</strong><span>Assista à aula oficial.</span></li>
+        <li><strong>Material</strong><span>Leia o texto da aula.</span></li>
+        <li><strong>Guia</strong><span>Assimile e veja o que foi adaptado.</span></li>
+        <li><strong>VS Code</strong><span>Faça a missão e confira o resultado.</span></li>
+      </ol>
+      <p class="method-note">O laboratório rápido é só simulação. Projeto de verdade roda no VS Code.</p>
+    </section>
+    <section class="side-card">
+      <p class="eyebrow">Recursos</p>
+      <h2>Material de apoio</h2>
+      <nav class="resource-list resource-list-large" aria-label="Material de apoio">
+        <a href="{REPO}/tree/main/projeto-final" target="_blank" rel="noopener noreferrer">{ICONS['book']}<span><strong>Projeto final</strong><small>Sistema completo e comentado</small></span>{ICONS['external']}<span class="sr-only"> (abre em nova aba)</span></a>
+        <a href="{REPO}/tree/main/etapas" target="_blank" rel="noopener noreferrer">{ICONS['code']}<span><strong>Código por etapa</strong><small>Confira cada fase</small></span>{ICONS['external']}<span class="sr-only"> (abre em nova aba)</span></a>
+        <a href="capitulos/adaptacoes-e-erros.html#10-apêndice-de-erros-rápidos">{ICONS['note']}<span><strong>Erros rápidos</strong><small>Procure pelo sintoma</small></span></a>
+        <a href="{CURSO}" target="_blank" rel="noopener noreferrer">{ICONS['play']}<span><strong>Curso oficial</strong><small>Vídeos e material do IF Goiano</small></span>{ICONS['external']}<span class="sr-only"> (abre em nova aba)</span></a>
+      </nav>
+    </section>
+    <section class="side-card help-card">
+      <p class="eyebrow">Travou?</p>
+      <h2>Busque pelo erro</h2>
+      <p>Experimente <button type="button" class="inline-search" data-search-term="NoReverseMatch">NoReverseMatch</button>, <button type="button" class="inline-search" data-search-term="ExecutionPolicy">ExecutionPolicy</button> ou <button type="button" class="inline-search" data-search-term="TemplateDoesNotExist">TemplateDoesNotExist</button>.</p>
+    </section>
+  </aside>
+</div>
 
 <section class="intro-section" aria-labelledby="sobre-guia">
-  <h2 id="sobre-guia">Sobre este guia</h2>
+  <div class="section-head"><div><p class="eyebrow">Antes de começar</p><h2 id="sobre-guia">Sobre este guia</h2></div></div>
   <div class="prose intro-prose">{intro_html}</div>
 </section>"""
     return shell(title="Guia Django do IF Goiano no VS Code",
-                 description="Mini site de estudo para acompanhar o curso de Django do IF Goiano no Windows 11 com VS Code e Django 5.2 LTS.",
+                 description="Ambiente de estudo para acompanhar o curso de Django do IF Goiano no Windows 11 com VS Code e Django 5.2 LTS.",
                  prefix="", current=None, main=main, body_class="home-page")
 
 def main() -> None:
     texts = {ch["slug"]: (FONTE / ch["file"]).read_text(encoding="utf-8") for ch in CHAPTERS}
     intro = (FONTE / "inicio.md").read_text(encoding="utf-8")
+    for ch in CHAPTERS:
+        words = len(plain(texts[ch["slug"]]).split())
+        ch["reading_minutes"] = max(1, round(words / 170))
+        ch["section_count"] = len([h for h in headings_of(texts[ch["slug"]], ch["offset"]) if h[0] <= 3])
     for ch in CHAPTERS:
         for _level, _title, anchor in headings_of(texts[ch["slug"]], ch["offset"]):
             HEADING_MAP.setdefault(anchor, (ch["slug"], anchor))
@@ -634,6 +1068,10 @@ def main() -> None:
         page = chapter_page(ch, texts[ch["slug"]], idx)
         (out_chapters / f"{ch['slug']}.html").write_text(page, encoding="utf-8")
         entries.extend(search_entries(ch, texts[ch["slug"]]))
+    entries.extend(
+        {"chapter": chapter, "title": title, "url": url, "text": text}
+        for chapter, title, url, text in SEARCH_ALIASES
+    )
     index_js = "window.GUIA_SEARCH_INDEX = " + json.dumps(entries, ensure_ascii=False, separators=(",", ":")) + ";\n"
     (out_assets / "search-index.js").write_text(index_js, encoding="utf-8")
     print(f"Geradas {len(CHAPTERS) + 1} páginas e {len(entries)} trechos de busca.")
