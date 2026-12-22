@@ -2,137 +2,165 @@
 <html lang="pt-BR" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
-<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Preparar o computador · Guia Django</title>
-<meta name="description" content="Instale VS Code, Python 3.12 e Git. Sem (.venv) no terminal, não rode comando nenhum.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2044%2044%27%3E%3Crect%20width%3D%2744%27%20height%3D%2744%27%20rx%3D%2711%27%20fill%3D%27%232f9e41%27%2F%3E%3Cg%20fill%3D%27%23ffffff%27%3E%3Crect%20x%3D%279%27%20y%3D%279%27%20width%3D%278%27%20height%3D%278%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%2719%27%20y%3D%279%27%20width%3D%278%27%20height%3D%278%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%279%27%20y%3D%2719%27%20width%3D%278%27%20height%3D%278%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%2729%27%20y%3D%2719%27%20width%3D%278%27%20height%3D%278%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%279%27%20y%3D%2729%27%20width%3D%278%27%20height%3D%278%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%2719%27%20y%3D%2729%27%20width%3D%278%27%20height%3D%278%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%2729%27%20y%3D%2729%27%20width%3D%278%27%20height%3D%278%27%20rx%3D%272%27%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2733%27%20cy%3D%2713%27%20r%3D%274.5%27%20fill%3D%27%23cd191e%27%2F%3E%3C%2Fsvg%3E">
-<script>try{var t=localStorage.getItem('guia-django-tema');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css">
-<script>try{var _p=JSON.parse(localStorage.getItem("guia-django-prefs")||"{}");if(_p["sem-movimento"])document.write('<style id="sem-movimento-vt">@view-transition{navigation:none}</style>')}catch(e){}</script>
-<script type="speculationrules">{"prefetch":[{"source":"document","where":{"selector_matches":".pager-next,.chapter-row,.nav-link"},"eagerness":"moderate"}]}</script>
+<meta name="description" content="Python, VS Code, .venv, dependências, Git, SQLite e o caminho opcional com PostgreSQL — sem instalar as versões antigas do material.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='10' fill='%230c4b33'/%3E%3Cpath d='M15 13v18M15 13h7a9 9 0 0 1 0 18h-7' fill='none' stroke='%23b8f1cc' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('guia-django-tema');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';var l=JSON.parse(localStorage.getItem('guia-django-layout-v2')||'null');if(l&&typeof l==='object'){var lw=Math.min(360,Math.max(220,Number(l.leftW)||264));var tw=Math.min(340,Math.max(180,Number(l.tocW)||240));document.documentElement.style.setProperty('--sidebar-w',lw+'px');document.documentElement.style.setProperty('--toc-w',tw+'px');}var pr=JSON.parse(localStorage.getItem('guia-django-preferencias-v4')||'null');if(pr&&typeof pr==='object'){if(pr.textoGrande===true)document.documentElement.dataset.texto='grande';if(pr.reduzirMovimento===true)document.documentElement.dataset.movimento='reduzido';}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css?v=220f6b884be3">
 </head>
 <body class="chapter-page" data-current="ambiente">
+<script>try{var l=JSON.parse(localStorage.getItem('guia-django-layout-v2')||'null');if(l&&typeof l==='object'){if(l.leftCollapsed===true)document.body.classList.add('left-collapsed');if(l.tocCollapsed===true)document.body.classList.add('toc-collapsed');}}catch(e){}</script>
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>
 
 <aside class="sidebar" id="sidebar" aria-label="Capítulos do guia">
-  <div class="sidebar-head"><a class="brand" href="../index.html"><svg class="logo-mark" viewBox="0 0 45 45" aria-hidden="true"><rect class="logo-bg" x="1" y="1" width="43" height="43" rx="9"/><rect class="logo-mod" x="7" y="7" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="18" y="7" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="7" y="18" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="29" y="18" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="7" y="29" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="18" y="29" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="29" y="29" width="9.5" height="9.5" rx="2"/><circle class="logo-ponto" cx="33.8" cy="11.8" r="4.8"/></svg><span><strong>Guia Django</strong><small>IF Goiano · VS Code</small></span></a><button type="button" class="collapse-btn" data-collapse-sidebar aria-label="Recolher capítulos" aria-expanded="true" title="Recolher capítulos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5l-7 7 7 7"/><path d="M19 5v14"/></svg></button></div>
-  <div class="progress-card">
-    <div class="progress-head"><span>Progresso</span><strong data-progress-label>0 de 8 capítulos</strong></div>
-    <div class="progress-track" role="progressbar" aria-label="Progresso nos capítulos" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" data-progress-bar><span></span></div>
-    <p>Marque ao terminar cada capítulo. Fica salvo neste navegador.</p>
+  <div class="sidebar-head">
+    <a class="brand" href="../index.html" aria-label="Guia Django, página inicial"><svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true"><rect x="3" y="3" width="38" height="38" rx="10"/><path d="M15 13v18M15 13h7a9 9 0 0 1 0 18h-7" fill="none"/></svg><span class="brand-text"><strong>Guia Django</strong><small>IF Goiano · VS Code</small></span></a>
+    <button type="button" class="rail-btn" data-collapse-left aria-expanded="true" aria-controls="sidebar" aria-label="Recolher barra de capítulos" title="Recolher capítulos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6M20 5v14"/></svg></button>
   </div>
-  <nav><ol class="nav-list"><li><a class="nav-link" href="../index.html" title="Início"><span class="nav-num nav-home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11 8-7 8 7v9h-6v-6h-4v6H4Z"/></svg></span><span>Início</span><span class="nav-check" data-check-for="inicio" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/comecando.html" title="Antes de começar" aria-label="Capítulo 01: Antes de começar" data-tooltip="Antes de começar"><span class="nav-num">01</span><span class="nav-label">Antes de começar</span><span class="nav-check" data-check-for="comecando" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link is-current" href="../capitulos/ambiente.html" title="Preparar o computador" aria-label="Capítulo 02: Preparar o computador" data-tooltip="Preparar o computador" aria-current="page"><span class="nav-num">02</span><span class="nav-label">Preparar o computador</span><span class="nav-check" data-check-for="ambiente" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/modulos-1-a-3.html" title="Primeira página" aria-label="Capítulo 03: Primeira página" data-tooltip="Primeira página"><span class="nav-num">03</span><span class="nav-label">Primeira página</span><span class="nav-check" data-check-for="modulos-1-a-3" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/modulo-4-partes-1-a-3.html" title="Templates e Admin" aria-label="Capítulo 04: Templates e Admin" data-tooltip="Templates e Admin"><span class="nav-num">04</span><span class="nav-label">Templates e Admin</span><span class="nav-check" data-check-for="modulo-4-partes-1-a-3" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/modulo-4-partes-4-a-7.html" title="Modelos, cadastro e login" aria-label="Capítulo 05: Modelos, cadastro e login" data-tooltip="Modelos, cadastro e login"><span class="nav-num">05</span><span class="nav-label">Modelos, cadastro e login</span><span class="nav-check" data-check-for="modulo-4-partes-4-a-7" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/modulo-4-partes-8-a-11.html" title="Formulários e listas" aria-label="Capítulo 06: Formulários e listas" data-tooltip="Formulários e listas"><span class="nav-num">06</span><span class="nav-label">Formulários e listas</span><span class="nav-check" data-check-for="modulo-4-partes-8-a-11" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/avaliacao-e-suap.html" title="Avaliação e SUAP" aria-label="Capítulo 07: Avaliação e SUAP" data-tooltip="Avaliação e SUAP"><span class="nav-num">07</span><span class="nav-label">Avaliação e SUAP</span><span class="nav-check" data-check-for="avaliacao-e-suap" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/adaptacoes-e-erros.html" title="Erros rápidos" aria-label="Capítulo 08: Erros rápidos" data-tooltip="Erros rápidos"><span class="nav-num">08</span><span class="nav-label">Erros rápidos</span><span class="nav-check" data-check-for="adaptacoes-e-erros" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li></ol></nav>
-  <details class="prefs"><summary>Personalizar</summary>
-    <div class="pref-row"><span>Tema</span><div class="theme-segmented" role="group" aria-label="Tema">
-      <button type="button" data-theme-set="light">Claro</button>
-      <button type="button" data-theme-set="dark">Escuro</button>
-    </div></div>
-    <label class="pref-row"><span>Texto maior</span><button type="button" class="switch" role="switch" aria-checked="false" data-pref="fonte-grande" aria-label="Texto maior"></button></label>
-    <label class="pref-row"><span>Reduzir movimento</span><button type="button" class="switch" role="switch" aria-checked="false" data-pref="sem-movimento" aria-label="Reduzir movimento"></button></label>
-    <p class="login-note">Tema, sidebar, progresso e estas preferências ficam salvos neste navegador.</p>
-  </details>
-  <div class="sidebar-links">
-    <a href="../certificado.html">Certificado de conclusão</a>
-    <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados" target="_blank" rel="noopener noreferrer" aria-label="Repositório no GitHub (abre em nova aba)">Repositório no GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg></a>
-    <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/projeto-final" target="_blank" rel="noopener noreferrer" aria-label="Projeto final no GitHub (abre em nova aba)">Projeto final no GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg></a>
-    <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/etapas" target="_blank" rel="noopener noreferrer" aria-label="Código por etapa no GitHub (abre em nova aba)">Código por etapa no GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg></a>
-    <a href="https://mooc.ifgoiano.edu.br/enrol/index.php?id=394" target="_blank" rel="noopener noreferrer" aria-label="Curso oficial no IF Goiano (abre em nova aba)">Curso oficial no IF Goiano <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg></a>
+  <div class="progress" aria-label="Progresso nos capítulos">
+    <div class="progress-head"><span class="nav-label">Seu progresso</span><strong><span data-progress-percent>0%</span> · <span data-progress-label>0 de 8</span></strong></div>
+    <div class="progress-track" role="progressbar" aria-label="Capítulos concluídos" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" data-progress-bar><span></span></div>
   </div>
+  <p class="sidebar-section nav-label">Currículo do guia</p><nav aria-label="Capítulos"><ol class="nav-list"><li><a class="nav-link" href="../index.html" aria-label="Início" title="Início"><span class="nav-num" aria-hidden="true">⌂</span><span class="nav-label">Início</span></a></li><li><a class="nav-link" href="../capitulos/comecando.html" aria-label="Capítulo 01: Antes de começar" title="Capítulo 01: Antes de começar"><span class="nav-num" aria-hidden="true">01</span><span class="nav-main"><span class="nav-label">Antes de começar</span><small class="nav-status" data-status-for="comecando">Não iniciado</small></span><span class="nav-check" data-check-for="comecando" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link is-current" href="../capitulos/ambiente.html" aria-current="page" aria-label="Capítulo 02: Preparar o computador" title="Capítulo 02: Preparar o computador"><span class="nav-num" aria-hidden="true">02</span><span class="nav-main"><span class="nav-label">Preparar o computador</span><small class="nav-status" data-status-for="ambiente">Não iniciado</small></span><span class="nav-check" data-check-for="ambiente" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/modulos-1-a-3.html" aria-label="Capítulo 03: Primeira página" title="Capítulo 03: Primeira página"><span class="nav-num" aria-hidden="true">03</span><span class="nav-main"><span class="nav-label">Primeira página</span><small class="nav-status" data-status-for="modulos-1-a-3">Não iniciado</small></span><span class="nav-check" data-check-for="modulos-1-a-3" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/modulo-4-partes-1-a-3.html" aria-label="Capítulo 04: Templates e Admin" title="Capítulo 04: Templates e Admin"><span class="nav-num" aria-hidden="true">04</span><span class="nav-main"><span class="nav-label">Templates e Admin</span><small class="nav-status" data-status-for="modulo-4-partes-1-a-3">Não iniciado</small></span><span class="nav-check" data-check-for="modulo-4-partes-1-a-3" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/modulo-4-partes-4-a-7.html" aria-label="Capítulo 05: Modelos e login" title="Capítulo 05: Modelos e login"><span class="nav-num" aria-hidden="true">05</span><span class="nav-main"><span class="nav-label">Modelos e login</span><small class="nav-status" data-status-for="modulo-4-partes-4-a-7">Não iniciado</small></span><span class="nav-check" data-check-for="modulo-4-partes-4-a-7" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/modulo-4-partes-8-a-11.html" aria-label="Capítulo 06: Fechar o ciclo" title="Capítulo 06: Fechar o ciclo"><span class="nav-num" aria-hidden="true">06</span><span class="nav-main"><span class="nav-label">Fechar o ciclo</span><small class="nav-status" data-status-for="modulo-4-partes-8-a-11">Não iniciado</small></span><span class="nav-check" data-check-for="modulo-4-partes-8-a-11" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/avaliacao-e-suap.html" aria-label="Capítulo 07: Avaliação e SUAP" title="Capítulo 07: Avaliação e SUAP"><span class="nav-num" aria-hidden="true">07</span><span class="nav-main"><span class="nav-label">Avaliação e SUAP</span><small class="nav-status" data-status-for="avaliacao-e-suap">Não iniciado</small></span><span class="nav-check" data-check-for="avaliacao-e-suap" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/adaptacoes-e-erros.html" aria-label="Capítulo 08: Erros rápidos" title="Capítulo 08: Erros rápidos"><span class="nav-num" aria-hidden="true">08</span><span class="nav-main"><span class="nav-label">Erros rápidos</span><small class="nav-status" data-status-for="adaptacoes-e-erros">Não iniciado</small></span><span class="nav-check" data-check-for="adaptacoes-e-erros" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li></ol></nav>
+  <p class="sidebar-section nav-label">Recursos</p><div class="sidebar-links"><a href="../certificado.html" aria-label="Certificado simbólico do guia" title="Certificado simbólico do guia"><span class="nav-label">Certificado do guia</span></a><a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados" target="_blank" rel="noopener noreferrer" aria-label="Repositório (abre em nova aba)" title="Repositório (abre em nova aba)"><span class="nav-label">Repositório</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg></a><a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/projeto-final" target="_blank" rel="noopener noreferrer" aria-label="Projeto final (abre em nova aba)" title="Projeto final (abre em nova aba)"><span class="nav-label">Projeto final</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg></a><a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/etapas" target="_blank" rel="noopener noreferrer" aria-label="Código por etapa (abre em nova aba)" title="Código por etapa (abre em nova aba)"><span class="nav-label">Código por etapa</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg></a><a href="https://mooc.ifgoiano.edu.br/enrol/index.php?id=394" target="_blank" rel="noopener noreferrer" aria-label="Curso oficial (abre em nova aba)" title="Curso oficial (abre em nova aba)"><span class="nav-label">Curso oficial</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg></a></div>
+  <div class="resize-handle handle-left" data-resize="left" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Redimensionar barra de capítulos. Use as setas do teclado ou arraste. Duplo clique restaura o padrão." aria-valuemin="220" aria-valuemax="360" aria-valuenow="264" title="Arraste para redimensionar · duplo clique restaura"></div>
 </aside>
 <div class="scrim" data-close-menu hidden></div>
 <div class="page">
   <header class="topbar">
-    <a class="top-brand" href="../index.html"><svg class="logo-mark" viewBox="0 0 45 45" aria-hidden="true"><rect class="logo-bg" x="1" y="1" width="43" height="43" rx="9"/><rect class="logo-mod" x="7" y="7" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="18" y="7" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="7" y="18" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="29" y="18" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="7" y="29" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="18" y="29" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="29" y="29" width="9.5" height="9.5" rx="2"/><circle class="logo-ponto" cx="33.8" cy="11.8" r="4.8"/></svg><span>Guia Django</span></a>
+    <button type="button" class="icon-btn menu-btn" data-open-menu aria-label="Abrir capítulos" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="top-brand" href="../index.html"><svg class="logo-mark" viewBox="0 0 44 44" aria-hidden="true"><rect x="3" y="3" width="38" height="38" rx="10"/><path d="M15 13v18M15 13h7a9 9 0 0 1 0 18h-7" fill="none"/></svg><span>Guia Django</span></a>
     <div class="search" role="search">
       <label class="sr-only" for="busca">Buscar no guia</label>
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-      <input id="busca" type="search" placeholder="Buscar" autocomplete="off" aria-expanded="false" aria-controls="resultados-busca">
-      <kbd>/</kbd>
+      <input id="busca" type="search" placeholder="Buscar termo, comando ou erro…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="resultados-busca">
+      <kbd aria-hidden="true">Ctrl K</kbd>
       <div class="search-results" id="resultados-busca" role="listbox" aria-label="Resultados da busca" hidden></div>
     </div>
-    <button type="button" class="login-btn" data-open-login aria-label="Meu progresso e identificação local">Meu progresso</button>
-    <button type="button" class="icon-btn" data-theme-toggle aria-label="Alternar tema claro e escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg><span data-tema-rotulo>Tema: claro</span></button>
+    <nav class="platform-nav" aria-label="Áreas do guia">
+      <a href="../index.html">Painel</a>
+      <a href="../index.html#trilha">Trilha</a>
+      <a href="../index.html#recursos">Recursos</a>
+    </nav>
+    <button type="button" class="icon-btn icon-btn-text" data-pref-texto aria-pressed="false" aria-label="Texto maior" title="Texto maior">A+</button>
+    <button type="button" class="icon-btn icon-btn-text" data-pref-movimento aria-pressed="false" aria-label="Reduzir movimento" title="Reduzir movimento">◐</button>
+    <button type="button" class="icon-btn" data-focus-toggle aria-pressed="false" aria-label="Modo foco: recolher as barras laterais" title="Modo foco"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <button type="button" class="icon-btn" data-theme-toggle aria-label="Alternar tema claro e escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></button>
   </header>
-  <main id="conteudo" class="main">
+  <p class="storage-warning" data-storage-warning hidden role="status">Este navegador não está salvando progresso, checks e anotações. Você pode estudar normalmente, mas o estado pode sumir ao fechar a página.</p>
+  <main id="conteudo" class="main" tabindex="-1">
 
 <article class="chapter">
-  <nav class="breadcrumb"><a href="../index.html">‹ Capítulos</a></nav>
-  <header class="chapter-head">
-    <h1>Preparar o computador</h1>
-    
+  <nav class="breadcrumb" aria-label="Você está aqui"><a href="../index.html">Painel</a><span aria-hidden="true">/</span><a href="../index.html#trilha">Trilha</a><span aria-hidden="true">/</span><span aria-current="page">Capítulo 02</span></nav>
+  <header class="chapter-banner">
+    <div class="chapter-banner-main">
+      <p class="eyebrow eyebrow-light">Preparação · Capítulo 02 de 8</p>
+      <h1>Preparar o computador</h1>
+      <p class="chapter-summary">Python, VS Code, .venv, dependências, Git, SQLite e o caminho opcional com PostgreSQL — sem instalar as versões antigas do material.</p>
+      <div class="meta-chips" aria-label="Informações do capítulo">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 18V5.5M20 18H6.5"/></svg> Instalação guiada</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg> Deixar Windows, VS Code e .venv prontos</span>
+        <span>≈ 16 min de leitura · prática à parte</span><span>14 seções</span><span>Django 5.2 LTS</span><span>VS Code</span>
+      </div>
+    </div>
+    <div class="chapter-banner-side">
+      <span class="banner-number" aria-hidden="true">02</span>
+      <p><strong data-chapter-status="ambiente">Não iniciado</strong><span>Instalação · .venv · banco</span><span data-remaining-chapters>Faltam 7 capítulos contando este</span></p>
+      <button type="button" class="toc-open-btn" data-open-toc aria-expanded="false" aria-controls="toc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg> Nesta página</button>
+    </div>
   </header>
-  
+
+  <section class="study-strip" aria-label="Como usar este capítulo com a aula">
+    <div class="study-strip-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4Z"/></svg><div><strong>Fluxo deste guia</strong><span>Pause quando o código aparecer, faça no VS Code, confira o checkpoint e volte ao vídeo.</span></div></div>
+    <ol aria-label="Vídeo, material, guia e VS Code">
+      <li><strong>1</strong><span>Vídeo do IF Goiano</span></li>
+      <li><strong>2</strong><span>Material da aula</span></li>
+      <li><strong>3</strong><span>Guia: assimilar e adaptar</span></li>
+      <li><strong>4</strong><span>Programar no VS Code</span></li>
+    </ol>
+    <a href="https://mooc.ifgoiano.edu.br/enrol/index.php?id=394" target="_blank" rel="noopener noreferrer">Abrir curso oficial <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg><span class="sr-only"> (abre em nova aba)</span></a>
+  </section>
+
+  <section class="scan-grid" aria-label="Resumo escaneável do capítulo">
+    <article class="scan-card scan-objective"><p>Objetivo</p><strong>Deixar Windows, VS Code e .venv prontos</strong><span>Escopo: Instalação · .venv · banco. Ao final: <a href="#missao-pratica">missão prática</a>. Depois: Primeira página e a base do sistema.</span></article>
+    <article class="scan-card"><p>Marcos do capítulo</p><ol class="milestone-list"><li><a href="#4-ambiente-no-windows-11-com-vs-code"><strong>01</strong><span>4. Ambiente no Windows 11 com VS Code</span></a></li><li><a href="#41-instalar-as-ferramentas"><strong>02</strong><span>4.1 Instalar as ferramentas</span></a></li><li><a href="#42-extensões-do-vs-code"><strong>03</strong><span>4.2 Extensões do VS Code</span></a></li><li><a href="#43-criar-a-pasta-de-trabalho-e-abrir-no-vs-code"><strong>04</strong><span>4.3 Criar a pasta de trabalho e abrir no VS Code</span></a></li><li><a href="#44-criar-o-ambiente-virtual-venv"><strong>05</strong><span>4.4 Criar o ambiente virtual (.venv)</span></a></li><li><a href="#45-ativar-o-ambiente-virtual"><strong>06</strong><span>4.5 Ativar o ambiente virtual</span></a></li><li><a href="#46-instalar-as-dependências"><strong>07</strong><span>4.6 Instalar as dependências</span></a></li><li><a href="#47-selecionar-o-interpretador-e-o-ritual-de-cada-sessão"><strong>08</strong><span>4.7 Selecionar o interpretador e o ritual de cada sessão</span></a></li><li><a href="#48-git-sem-enviar-o-ambiente-virtual"><strong>09</strong><span>4.8 Git sem enviar o ambiente virtual</span></a></li><li><a href="#49-dois-servidores-diferentes-aplicação-e-banco-de-dados"><strong>10</strong><span>4.9 Dois servidores diferentes: aplicação e banco de dados</span></a></li><li><a href="#410-banco-padrão-sqlite-sem-servidor-de-banco"><strong>11</strong><span>4.10 Banco padrão: SQLite, sem servidor de banco</span></a></li><li><a href="#411-opcional-postgresql-como-no-curso-e-no-suap"><strong>12</strong><span>4.11 Opcional: PostgreSQL, como no curso e no SUAP</span></a></li><li><a href="#412-desenvolvimento-e-produção-são-ambientes-diferentes"><strong>13</strong><span>4.12 Desenvolvimento e produção são ambientes diferentes</span></a></li><li><a href="#413-confira-o-ambiente-está-pronto"><strong>14</strong><span>4.13 Confira: o ambiente está pronto?</span></a></li></ol></article>
+    <article class="scan-card scan-adapted"><p>Adaptação · no vídeo → aqui</p><ul class="adaptation-list"><li><span>Ubuntu + PyCharm</span><strong aria-hidden="true">→</strong><span>Windows 11 + VS Code</span></li><li><span>Django 3.2 / Python antigo</span><strong aria-hidden="true">→</strong><span>Django 5.2 LTS / Python atual</span></li><li><span>PostgreSQL como ponto de partida</span><strong aria-hidden="true">→</strong><span>SQLite primeiro; PostgreSQL opcional</span></li></ul></article>
+  </section>
+
   <div class="chapter-layout">
-    <div class="prose">
-<span id="4-ambiente-no-windows-11-com-vs-code" class="anchor-target"></span>
-<p><strong>Cola:</strong> sem (.venv), não rodo comando do projeto.</p>
-<figure class="video-capitulo"><figcaption>Vídeo parte 1: instalar os programas</figcaption><p class="video-nota">Assista no computador, ao lado do VS Code, pausando pra fazer junto.</p><video controls preload="metadata" playsinline src="../videos/cap2a-instalar-programas.mp4"></video></figure>
-<p><strong>Faça agora:</strong> instale o VS Code (User setup). No PowerShell, um comando por vez:</p>
-<figure class="codeblock"><figcaption><span>Digite no terminal (PowerShell)</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-powershell">winget install Microsoft.VisualStudioCode
-winget install Python.Python.3.12
-winget install Git.Git</code></pre></figure><details class="detalhes-capitulo"><summary>Objetivo, aviso e detalhes</summary>
-    <p class="objetivo"><strong>Objetivo:</strong> Deixar Windows, VS Code e Django prontos. <span class="objetivo-meta">40 a 60 min</span></p>
-    <p class="antes-instalar"><strong>Antes de instalar:</strong> pediu senha de administrador ou bloqueou? Para, não contorna, e chama o TI/GSOF com esta tela aberta.</p>
-    <details class="revisao-anterior"><summary>Revisão rápida</summary><p>Sem olhar, qual era a cola do capítulo anterior?</p><p tabindex="-1">Aula de um lado, guia do outro. Não avance com o resultado errado.</p></details>
-    <p class="cola-falada"><strong>Cola falada:</strong> Instala, confere a versão, só então avança; sem (.venv), não rodo comando do projeto.</p>
-    <dl class="carimbo"><div><dt>Antes dele</dt><dd>capítulo 01 — Antes de começar</dd></div><div><dt>Objetivo completo</dt><dd>Instale VS Code, Python 3.12 e Git. Sem (.venv) no terminal, não rode comando nenhum.</dd></div><div><dt>Ao final você terá</dt><dd>Instala, confere a versão, só então avança; sem (.venv), não rodo comando do projeto.</dd></div><div><dt>Código da etapa</dt><dd><a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/etapas" target="_blank" rel="noopener noreferrer">etapas no GitHub</a></dd></div></dl></details>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Tabela rolável"><table><thead><tr><th scope="col" style="text-align:left">Ferramenta</th><th scope="col" style="text-align:left">Versão recomendada</th><th scope="col" style="text-align:left">Para quê</th></tr></thead><tbody><tr><td style="text-align:left">VS Code</td><td style="text-align:left">Última</td><td style="text-align:left">Editor (substitui o PyCharm Edu do curso)</td></tr><tr><td style="text-align:left">Python</td><td style="text-align:left"><strong>3.12 (64 bits)</strong> — é o padrão deste guia e dos vídeos; use esta versão</td><td style="text-align:left">Linguagem do curso</td></tr><tr><td style="text-align:left">Git</td><td style="text-align:left">Última</td><td style="text-align:left">Versionamento (opcional, recomendado)</td></tr><tr><td style="text-align:left">PostgreSQL</td><td style="text-align:left">16 ou 17, com pgAdmin 4</td><td style="text-align:left"><strong>Opcional.</strong> Só para a subseção 4.11; o padrão deste guia é SQLite (seção 4.10)</td></tr></tbody></table></div>
-<p><strong>Caminho recomendado (um só, para não misturar):</strong> baixe o Python 3.12 no site oficial (python.org). Na <strong>primeira tela</strong> do instalador, antes de clicar em qualquer botão, marque a caixinha <strong>&quot;Add python.exe to PATH&quot;</strong> no rodapé da janela — PATH é a lista de pastas onde o Windows procura programas pelo nome; sem essa caixinha, o comando <code>python</code> não é encontrado depois. Só então clique em <strong>Install Now</strong>. Instale também o VS Code e o Git pelos sites oficiais.</p>
-<p><strong>Alternativa, só se você já usa terminal:</strong> o comando <code>winget</code> acima instala os três. Escolha um caminho ou outro, não os dois.</p>
-<aside class="callout callout-success"><p class="callout-label">✓ Resultado esperado — confira antes de avançar</p><p>Em um terminal novo, <code>python --version</code> responde <code>Python 3.12.x</code>.</p></aside>
-<details class="callout callout-danger"><summary class="callout-label">Se der errado — abrir a correção</summary><p>Você digita <code>python</code> e abre a Microsoft Store, ou aparece &quot;python não é reconhecido&quot;. Em geral, o Python ficou fora do PATH ou nem foi instalado. Reinstale marcando &quot;Add python.exe to PATH&quot;, feche e reabra o VS Code e teste de novo.</p></details>
-<h3 id="extensões-do-vs-code"><a class="anchor" href="#extensões-do-vs-code" aria-label="Link direto para esta seção">#</a>Extensões do VS Code</h3>
-<aside class="callout callout-action"><p class="callout-label">Faça agora</p><p>No VS Code, clique no ícone de blocos (Extensões) na barra esquerda, busque e instale: <strong>Python</strong> (Microsoft), <strong>Pylance</strong> (vem junto com a extensão Python) e <strong>Django</strong> (Baptiste Darthenay).</p></aside>
-<aside class="callout callout-success"><p class="callout-label">✓ Resultado esperado — confira antes de avançar</p><p>As três extensões aparecem como instaladas.</p></aside>
-<figure class="video-capitulo"><figcaption>Vídeo parte 2: mochila (.venv) e conferência</figcaption><p class="video-nota">Assista no computador, ao lado do VS Code, pausando pra fazer junto.</p><video controls preload="metadata" playsinline src="../videos/cap2b-mochila-conferir.mp4"></video></figure>
-<h3 id="criar-a-pasta-de-trabalho-e-abrir-no-vs-code"><a class="anchor" href="#criar-a-pasta-de-trabalho-e-abrir-no-vs-code" aria-label="Link direto para esta seção">#</a>Criar a pasta de trabalho e abrir no VS Code</h3>
-<p><strong>Decida a pasta agora (uma das duas):</strong></p>
+    <div class="lesson-surface">
+      <div class="prose">
+<h2 id="4-ambiente-no-windows-11-com-vs-code"><a class="anchor" href="#4-ambiente-no-windows-11-com-vs-code" tabindex="-1" aria-label="Link direto para 4. Ambiente no Windows 11 com VS Code">#</a>4. Ambiente no Windows 11 com VS Code</h2>
+<p>No curso, o PyCharm cria o ambiente virtual, escolhe o interpretador e abre o terminal sozinho. O VS Code não faz nada disso por conta própria, então você faz os passos abaixo uma única vez. Cada passo mostra o que fazer, o comando e o que deve acontecer.</p>
+<h3 id="41-instalar-as-ferramentas"><a class="anchor" href="#41-instalar-as-ferramentas" tabindex="-1" aria-label="Link direto para 4.1 Instalar as ferramentas">#</a>4.1 Instalar as ferramentas</h3>
+
+      <figure class="video-card">
+        <figcaption><strong>Vídeo de revisão · Instalar os programas</strong><span>Assista ao lado do VS Code, pausando para fazer junto. Legenda/transcrição: pendente.</span></figcaption>
+        <video controls preload="metadata" playsinline src="../videos/cap2a-instalar-programas.mp4"></video>
+      </figure>
+<aside class="callout callout-warning"><p class="callout-label"><span class="callout-icon" aria-hidden="true">!</span>Aviso</p><p><strong>Aviso:</strong> se algum instalador pedir <strong>senha de administrador</strong> e você não tiver, pare aqui, não contorne o bloqueio e chame o <strong>TI/GSOF</strong> mostrando esta página. O estudo pode seguir em SQLite (seção 4.10) enquanto o PostgreSQL espera o TI.</p></aside>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Tabela rolável"><table><thead><tr><th scope="col" style="text-align:left">Ferramenta</th><th scope="col" style="text-align:left">Versão recomendada</th><th scope="col" style="text-align:left">Para quê</th></tr></thead><tbody><tr><td style="text-align:left">Python</td><td style="text-align:left">3.12 ou 3.13 (64 bits)</td><td style="text-align:left">Linguagem do curso</td></tr><tr><td style="text-align:left">VS Code</td><td style="text-align:left">Última</td><td style="text-align:left">Editor (substitui o PyCharm Edu do curso)</td></tr><tr><td style="text-align:left">Git</td><td style="text-align:left">Última</td><td style="text-align:left">Versionamento (opcional, recomendado)</td></tr><tr><td style="text-align:left">PostgreSQL</td><td style="text-align:left">16 ou 17, com pgAdmin 4</td><td style="text-align:left"><strong>Opcional.</strong> Só para a subseção 4.11; o padrão deste guia é SQLite (seção 4.10)</td></tr></tbody></table></div>
+<p class="lead-label"><strong>Ação:</strong> instale o Python pelo site oficial e, na <strong>primeira tela</strong> do instalador, antes de qualquer botão, marque <strong>&quot;Add python.exe to PATH&quot;</strong> no rodapé. PATH é a lista de pastas onde o Windows procura programas pelo nome; sem essa caixinha, o comando <code>python</code> não é encontrado depois. Só então clique em <strong>Install Now</strong>. Um caminho só, para não misturar: site oficial <strong>ou</strong> terminal — se já usa terminal, dá para instalar pelo PowerShell:</p>
+<figure class="codeblock"><figcaption><span>powershell</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-powershell">winget install Python.Python.3.12
+winget install Microsoft.VisualStudioCode
+winget install Git.Git</code></pre></figure>
+<aside class="callout callout-success"><p class="callout-label"><span class="callout-icon" aria-hidden="true">✓</span>Checkpoint · resultado esperado</p><p>em um terminal novo, <code>python --version</code> responde <code>Python 3.12.x</code> (ou 3.13.x).</p></aside>
+<aside class="callout callout-danger"><p class="callout-label"><span class="callout-icon" aria-hidden="true">×</span>Quebrou?</p><p>você digita <code>python</code> e abre a Microsoft Store, ou aparece &quot;python não é reconhecido&quot;. Em geral, o Python ficou fora do PATH ou nem foi instalado. Reinstale marcando &quot;Add python.exe to PATH&quot;, feche e reabra o VS Code e teste de novo.</p></aside>
+<h3 id="42-extensões-do-vs-code"><a class="anchor" href="#42-extensões-do-vs-code" tabindex="-1" aria-label="Link direto para 4.2 Extensões do VS Code">#</a>4.2 Extensões do VS Code</h3>
+<p class="lead-label"><strong>Ação:</strong> no VS Code, clique no ícone de blocos (Extensões) na barra esquerda, busque e instale: <strong>Python</strong> (Microsoft), <strong>Pylance</strong> (vem junto com a extensão Python) e <strong>Django</strong> (Baptiste Darthenay).</p>
+<aside class="callout callout-success"><p class="callout-label"><span class="callout-icon" aria-hidden="true">✓</span>Checkpoint · resultado esperado</p><p>as três extensões aparecem como instaladas.</p></aside>
+<h3 id="43-criar-a-pasta-de-trabalho-e-abrir-no-vs-code"><a class="anchor" href="#43-criar-a-pasta-de-trabalho-e-abrir-no-vs-code" tabindex="-1" aria-label="Link direto para 4.3 Criar a pasta de trabalho e abrir no VS Code">#</a>4.3 Criar a pasta de trabalho e abrir no VS Code</h3>
+<p><strong>Decida a pasta agora (uma das duas, sem misturar):</strong></p>
 <ul>
 <li><strong>Acompanhando o curso (recomendado):</strong> crie a pasta <code>Documentos\curso-django</code>. É nela que você digita tudo.</li>
-<li><strong>Só conferindo o código pronto:</strong> abra a raiz do repositório de referência, clonado ou descompactado. Não misture os dois: o projeto que você digita não vai dentro do repositório de referência.</li>
+<li><strong>Só conferindo o código pronto:</strong> abra a raiz do repositório de referência, clonado ou descompactado. O projeto que você digita não vai dentro do repositório de referência.</li>
 </ul>
-<p>No VS Code, vá em <strong>Arquivo &gt; Abrir Pasta</strong> e selecione a pasta escolhida. Se ele perguntar se você confia nos autores, confirme.</p>
-<aside class="callout callout-success"><p class="callout-label">✓ Resultado esperado — confira antes de avançar</p><p>O nome da pasta aparece no topo do Explorer, à esquerda.</p></aside>
-<h3 id="criar-o-ambiente-virtual-venv"><a class="anchor" href="#criar-o-ambiente-virtual-venv" aria-label="Link direto para esta seção">#</a>Criar o ambiente virtual (.venv)</h3>
-<p>Um <strong>ambiente virtual (.venv)</strong> — a mochila do projeto — é uma pasta com uma cópia isolada do Python e das bibliotecas de um projeto. Na prática, é ali que o Django deste curso vai morar, sem mexer com outros projetos nem com o Python do sistema. A pasta se chama <code>.venv</code>, com ponto no início.</p>
-<aside class="callout callout-action"><p class="callout-label">Faça agora</p><p>Abra o terminal integrado com <strong>Ctrl + `</strong> (a tecla do acento grave, acima do Tab) ou em <strong>Terminal &gt; Novo Terminal</strong>. Confira se o terminal abriu dentro da pasta de trabalho — o caminho aparece na linha do prompt — e crie o ambiente:</p></aside>
-<figure class="codeblock"><figcaption><span>Digite no terminal (PowerShell)</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-powershell">py -3.12 -m venv .venv</code></pre></figure>
-<aside class="callout callout-success"><p class="callout-label">✓ Resultado esperado — confira antes de avançar</p><p>Aparece uma pasta <code>.venv</code> nova no Explorer, com milhares de arquivos dentro. Isso é normal: é a cópia isolada do Python. Essa pasta não é código do projeto e nunca vai para o Git (seção 4.8).</p></aside>
-<h3 id="ativar-o-ambiente-virtual"><a class="anchor" href="#ativar-o-ambiente-virtual" aria-label="Link direto para esta seção">#</a>Ativar o ambiente virtual</h3>
-<p>Criar não basta. Cada terminal novo começa <strong>sem</strong> o ambiente ativo, então ativar faz parte do início de cada sessão (seção 4.7).</p>
-<aside class="callout callout-action"><p class="callout-label">Faça agora</p><p></p></aside>
-<figure class="codeblock"><figcaption><span>Digite no terminal (PowerShell)</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-powershell">.venv\Scripts\Activate.ps1</code></pre></figure>
-<aside class="callout callout-success"><p class="callout-label">✓ Resultado esperado — confira antes de avançar</p><p><code>(.venv)</code> aparece no começo da linha do terminal. Sem esse sinal, nenhum comando de instalação vale para o projeto: o <code>pip</code> instala fora do ambiente isolado.</p></aside>
-<details class="callout callout-danger"><summary class="callout-label">Se der errado — abrir a correção</summary><p>Erro de <strong>ExecutionPolicy</strong> (&quot;a execução de scripts foi desabilitada neste sistema&quot;). O PowerShell barrou o script de ativação, mas o seu <code>.venv</code> está certo. Libere a política uma única vez para o seu usuário e ative de novo:</p></details>
-<figure class="codeblock"><figcaption><span>Digite no terminal (PowerShell)</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-powershell">Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+<p class="lead-label"><strong>Ação:</strong> no VS Code, vá em <strong>Arquivo &gt; Abrir Pasta</strong> e selecione a pasta escolhida. Se ele perguntar se você confia nos autores, confirme.</p>
+<aside class="callout callout-success"><p class="callout-label"><span class="callout-icon" aria-hidden="true">✓</span>Checkpoint · resultado esperado</p><p>o nome da pasta aparece no topo do Explorer, à esquerda.</p></aside>
+<h3 id="44-criar-o-ambiente-virtual-venv"><a class="anchor" href="#44-criar-o-ambiente-virtual-venv" tabindex="-1" aria-label="Link direto para 4.4 Criar o ambiente virtual (.venv)">#</a>4.4 Criar o ambiente virtual (.venv)</h3>
+
+      <figure class="video-card">
+        <figcaption><strong>Vídeo de revisão · A mochila (.venv) e a conferência</strong><span>Assista ao lado do VS Code, pausando para fazer junto. Legenda/transcrição: pendente.</span></figcaption>
+        <video controls preload="metadata" playsinline src="../videos/cap2b-mochila-conferir.mp4"></video>
+      </figure>
+<p>Um <strong>ambiente virtual</strong> é uma pasta com uma cópia isolada do Python e das bibliotecas de um projeto. Na prática, é ali que o Django deste curso vai morar, sem mexer com outros projetos nem com o Python do sistema. A pasta se chama <code>.venv</code>, com ponto no início.</p>
+<p class="lead-label"><strong>Ação:</strong> abra o terminal integrado com <strong>Ctrl + `</strong> (a tecla do acento grave, acima do Tab) ou em <strong>Terminal &gt; Novo Terminal</strong>. Confira se o terminal abriu dentro da pasta de trabalho — o caminho aparece na linha do prompt — e crie o ambiente:</p>
+<figure class="codeblock"><figcaption><span>powershell</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-powershell">py -3.12 -m venv .venv</code></pre></figure>
+<aside class="callout callout-success"><p class="callout-label"><span class="callout-icon" aria-hidden="true">✓</span>Checkpoint · resultado esperado</p><p>aparece uma pasta <code>.venv</code> nova no Explorer, com milhares de arquivos dentro. Isso é normal: é a cópia isolada do Python. Essa pasta não é código do projeto e nunca vai para o Git (seção 4.8).</p></aside>
+<h3 id="45-ativar-o-ambiente-virtual"><a class="anchor" href="#45-ativar-o-ambiente-virtual" tabindex="-1" aria-label="Link direto para 4.5 Ativar o ambiente virtual">#</a>4.5 Ativar o ambiente virtual</h3>
+<p>Criar não basta. Cada terminal novo começa <strong>sem</strong> o ambiente ativo, então ativar faz parte do ritual de cada sessão (seção 4.7).</p>
+<p class="lead-label"><strong>Ação:</strong></p>
+<figure class="codeblock"><figcaption><span>powershell</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-powershell">.venv\Scripts\Activate.ps1</code></pre></figure>
+<aside class="callout callout-success"><p class="callout-label"><span class="callout-icon" aria-hidden="true">✓</span>Checkpoint · resultado esperado</p><p><code>(.venv)</code> aparece no começo da linha do terminal. Sem esse sinal, nenhum comando de instalação vale para o projeto: o <code>pip</code> instala fora do ambiente isolado.</p></aside>
+<aside class="callout callout-note"><p class="callout-label"><span class="callout-icon" aria-hidden="true">i</span>Para situar</p><p><strong>Cola:</strong> sem <code>(.venv)</code>, não rodo comando do projeto.</p></aside>
+<aside class="callout callout-danger"><p class="callout-label"><span class="callout-icon" aria-hidden="true">×</span>Quebrou?</p><p>erro de <strong>ExecutionPolicy</strong> (&quot;a execução de scripts foi desabilitada neste sistema&quot;). O PowerShell barrou o script de ativação, mas o seu <code>.venv</code> está certo. Libere a política uma única vez para o seu usuário e ative de novo:</p></aside>
+<figure class="codeblock"><figcaption><span>powershell</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-powershell">Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 .venv\Scripts\Activate.ps1</code></pre></figure>
-<p><strong>O que esse comando faz, sem susto:</strong> o Windows bloqueia scripts por segurança. <code>RemoteSigned</code>, só para o seu usuário (<code>-Scope CurrentUser</code>), permite rodar scripts criados no seu computador — como o de ativar o <code>.venv</code> — e continua exigindo assinatura de scripts baixados da internet. Não desliga antivírus nem abre o computador inteiro. Você não precisa trocar para o Command Prompt; liberar uma vez resolve de vez.</p>
-<h3 id="instalar-as-dependências"><a class="anchor" href="#instalar-as-dependências" aria-label="Link direto para esta seção">#</a>Instalar as dependências</h3>
-<aside class="callout callout-action"><p class="callout-label">Faça agora</p><p>Com <code>(.venv)</code> visível no terminal:</p></aside>
+<p>Você não precisa trocar para o Command Prompt. Liberar a política uma vez resolve de vez. E sem susto: <code>RemoteSigned</code>, só para o seu usuário (<code>-Scope CurrentUser</code>), permite rodar scripts criados no seu computador — como o de ativar a <code>.venv</code> — e continua exigindo assinatura de scripts baixados da internet. Não desliga antivírus nem abre o computador inteiro, e não precisa de senha de administrador.</p>
+<h3 id="46-instalar-as-dependências"><a class="anchor" href="#46-instalar-as-dependências" tabindex="-1" aria-label="Link direto para 4.6 Instalar as dependências">#</a>4.6 Instalar as dependências</h3>
 <p><strong>Decida pelo seu caso (um caminho só):</strong> pasta própria do curso, use o comando direto abaixo. Clonou o repositório de referência, use o <code>requirements.txt</code> dele, mais abaixo. Não rode os dois.</p>
-<figure class="codeblock"><figcaption><span>Digite no terminal (PowerShell)</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-powershell">python -m pip install --upgrade pip
-pip install &quot;Django==5.2.*&quot; pillow</code></pre></figure>
+<p class="lead-label"><strong>Ação:</strong> com <code>(.venv)</code> visível no terminal:</p>
+<figure class="codeblock"><figcaption><span>powershell</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-powershell">python -m pip install --upgrade pip
+pip install &quot;Django==5.2.*&quot; &quot;psycopg[binary]&quot; pillow</code></pre></figure>
 <ul>
 <li><strong>Django 5.2 LTS</strong> é a versão atual de suporte longo. Não instale o Django 3.2.7 do material, que nem roda no Python 3.12, nem o 5.1 de alguns manuais, que já saiu de suporte.</li>
-<li><strong>psycopg</strong> é o driver de PostgreSQL para Python (substitui o <code>psycopg2</code> do material). Ele é <strong>opcional</strong> e só entra na seção 4.11, se você for usar PostgreSQL. Para estudar com SQLite, não instale agora.</li>
+<li><strong>psycopg</strong> é o driver atual de PostgreSQL para Python, no lugar do <code>psycopg2</code> do material. Mesmo com o SQLite como padrão, deixar o driver instalado prepara o ambiente para a seção 4.11.</li>
 <li><strong>Pillow</strong> é exigido pelo campo de imagem (<code>ImageField</code>) da foto do aluno (parte 4.5).</li>
 </ul>
-<aside class="callout callout-success"><p class="callout-label">✓ Resultado esperado — confira antes de avançar</p><p>Linhas <code>Successfully installed Django-5.2.x</code> e <code>pillow-...</code>. Confira com <code>python -m django --version</code>, que responde <code>5.2.x</code>.</p></aside>
+<aside class="callout callout-success"><p class="callout-label"><span class="callout-icon" aria-hidden="true">✓</span>Checkpoint · resultado esperado</p><p>linhas <code>Successfully installed Django-5.2.x</code>, <code>psycopg-3.x</code> e <code>pillow-...</code>. Confira com <code>python -m django --version</code>, que responde <code>5.2.x</code>.</p></aside>
 <p>Se a sua pasta já tem um <code>requirements.txt</code>, como no repositório de referência, o caminho equivalente é:</p>
-<figure class="codeblock"><figcaption><span>Digite no terminal (PowerShell)</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-powershell">pip install -r requirements.txt</code></pre></figure>
-<p>Registre manualmente no <code>requirements.txt</code> só as linhas curadas:</p>
-<figure class="codeblock"><figcaption><span>text</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-text">Django&gt;=5.2,&lt;5.3
-psycopg[binary]&gt;=3.2,&lt;4</code></pre></figure>
+<figure class="codeblock"><figcaption><span>powershell</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-powershell">pip install -r requirements.txt</code></pre></figure>
+<p>E, depois de instalar qualquer biblioteca nova, registre a lista:</p>
+<figure class="codeblock"><figcaption><span>powershell</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-powershell">pip freeze &gt; requirements.txt</code></pre></figure>
 <p>É o <code>requirements.txt</code> que permite a outra pessoa recriar o seu ambiente: ela cria o próprio <code>.venv</code> e roda <code>pip install -r requirements.txt</code>. Por isso o <code>.venv</code> em si nunca é compartilhado nem versionado.</p>
-<details class="callout callout-danger"><summary class="callout-label">Se der errado — abrir a correção</summary><p><code>django-admin</code> não é reconhecido depois da instalação. Se der errado assim, geralmente é porque o <code>.venv</code> não estava ativo na hora de instalar. Confira o <code>(.venv)</code>, ative e instale de novo.</p></details>
-<h3 id="interpretador-do-vs-code-e-início-de-cada-sessão"><a class="anchor" href="#interpretador-do-vs-code-e-início-de-cada-sessão" aria-label="Link direto para esta seção">#</a>Interpretador do VS Code e início de cada sessão</h3>
-<aside class="callout callout-action"><p class="callout-label">Faça agora</p><p>Pressione <strong>Ctrl+Shift+P</strong>, digite <code>Python: Select Interpreter</code> e escolha a opção com <code>.venv</code> no caminho (algo como <code>.\.venv\Scripts\python.exe</code>).</p></aside>
-<aside class="callout callout-success"><p class="callout-label">✓ Resultado esperado — confira antes de avançar</p><p>O canto inferior direito do VS Code mostra a versão do Python com <code>(&#x27;.venv&#x27;: venv)</code>. É isso que faz o editor enxergar o Django instalado. Sem isso, os imports aparecem sublinhados mesmo com tudo certo no terminal.</p></aside>
+<aside class="callout callout-danger"><p class="callout-label"><span class="callout-icon" aria-hidden="true">×</span>Quebrou?</p><p><code>django-admin</code> não é reconhecido depois da instalação. Se der errado assim, geralmente é porque o <code>.venv</code> não estava ativo na hora de instalar. Confira o <code>(.venv)</code>, ative e instale de novo.</p></aside>
+<h3 id="47-selecionar-o-interpretador-e-o-ritual-de-cada-sessão"><a class="anchor" href="#47-selecionar-o-interpretador-e-o-ritual-de-cada-sessão" tabindex="-1" aria-label="Link direto para 4.7 Selecionar o interpretador e o ritual de cada sessão">#</a>4.7 Selecionar o interpretador e o ritual de cada sessão</h3>
+<p class="lead-label"><strong>Ação:</strong> pressione <strong>Ctrl+Shift+P</strong>, digite <code>Python: Select Interpreter</code> e escolha a opção com <code>.venv</code> no caminho (algo como <code>.\.venv\Scripts\python.exe</code>).</p>
+<aside class="callout callout-success"><p class="callout-label"><span class="callout-icon" aria-hidden="true">✓</span>Checkpoint · resultado esperado</p><p>o canto inferior direito do VS Code mostra a versão do Python com <code>(&#x27;.venv&#x27;: venv)</code>. É isso que faz o editor enxergar o Django instalado. Sem isso, os imports aparecem sublinhados mesmo com tudo certo no terminal.</p></aside>
 <p><strong>Ritual de cada sessão de estudo</strong>, sempre nesta ordem:</p>
-<ol>
+<ol class="steps">
 <li>Abra a pasta de trabalho no VS Code.</li>
 <li>Abra o terminal com <strong>Ctrl + `</strong>.</li>
 <li>Ative o ambiente: <code>.venv\Scripts\Activate.ps1</code> e confira o <code>(.venv)</code>.</li>
@@ -141,9 +169,13 @@ psycopg[binary]&gt;=3.2,&lt;4</code></pre></figure>
 </ol>
 <p>Enquanto roda, o <code>runserver</code> ocupa o terminal. Para rodar outro comando, abra um segundo terminal no botão <strong>+</strong> do painel e ative o <code>.venv</code> nele também. <strong>Ctrl+C</strong> encerra o servidor.</p>
 <p>Guarde esta frase: comando do Django é sempre <code>python manage.py &lt;comando&gt;</code>, de dentro da pasta do <code>manage.py</code>, com o <code>(.venv)</code> ativo. Metade dos erros do curso é essa frase quebrada.</p>
-<figure class="video-capitulo"><figcaption>Vídeo complementar: Git sem enviar a .venv</figcaption><p class="video-nota">Assista no computador, ao lado do VS Code, pausando pra fazer junto.</p><video controls preload="metadata" playsinline src="../videos/git-complementar.mp4"></video></figure>
-<h3 id="git-sem-enviar-o-ambiente-virtual"><a class="anchor" href="#git-sem-enviar-o-ambiente-virtual" aria-label="Link direto para esta seção">#</a>Git sem enviar o ambiente virtual</h3>
-<aside class="callout callout-action"><p class="callout-label">Faça agora</p><p>Antes do primeiro commit, crie um arquivo <code>.gitignore</code> na raiz da pasta de trabalho, <strong>com o ponto no nome</strong>:</p></aside>
+<h3 id="48-git-sem-enviar-o-ambiente-virtual"><a class="anchor" href="#48-git-sem-enviar-o-ambiente-virtual" tabindex="-1" aria-label="Link direto para 4.8 Git sem enviar o ambiente virtual">#</a>4.8 Git sem enviar o ambiente virtual</h3>
+
+      <figure class="video-card">
+        <figcaption><strong>Vídeo de revisão · Git sem enviar a .venv (complementar)</strong><span>Assista ao lado do VS Code, pausando para fazer junto. Legenda/transcrição: pendente.</span></figcaption>
+        <video controls preload="metadata" playsinline src="../videos/git-complementar.mp4"></video>
+      </figure>
+<p class="lead-label"><strong>Ação:</strong> antes do primeiro commit, crie um arquivo <code>.gitignore</code> na raiz da pasta de trabalho, <strong>com o ponto no nome</strong>:</p>
 <figure class="codeblock"><figcaption><span>gitignore</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-gitignore">.venv/
 __pycache__/
 *.pyc
@@ -152,14 +184,14 @@ db.sqlite3
 media/
 staticfiles/</code></pre></figure>
 <p>Cada linha tem um motivo. O <code>.venv/</code> é o ambiente isolado, que dá para recriar pelo <code>requirements.txt</code>. <code>__pycache__/</code> e <code>*.pyc</code> são arquivos que o Python gera sozinho. <code>db.sqlite3</code> é o banco local de estudo. O <code>.env</code> guarda segredos. <code>media/</code> guarda os uploads dos usuários. E <code>staticfiles/</code> é a pasta que o <code>collectstatic</code> gera em produção (seção 4.12): é cópia, não código.</p>
-<aside class="callout callout-success"><p class="callout-label">✓ Resultado esperado — confira antes de avançar</p><p>O painel de Controle do Código-Fonte lista apenas os arquivos do projeto, em número pequeno.</p></aside>
-<details class="callout callout-danger"><summary class="callout-label">Se der errado — abrir a correção</summary><p>O painel mostra <strong>milhares de arquivos</strong> para commitar. Isso quer dizer que o <code>.venv</code> inteiro entrou, porque o <code>.gitignore</code> não existia ou foi criado sem o ponto — <code>gitignore</code>, sem ponto, o Git simplesmente ignora. Não confirme esse commit. Crie ou corrija o <code>.gitignore</code>, rode <code>git reset</code> no terminal para desfazer a preparação e confira: a lista tem que cair para só os arquivos do projeto.</p></details>
-<h3 id="dois-servidores-diferentes-aplicação-e-banco-de-dados"><a class="anchor" href="#dois-servidores-diferentes-aplicação-e-banco-de-dados" aria-label="Link direto para esta seção">#</a>Dois servidores diferentes: aplicação e banco de dados</h3>
+<aside class="callout callout-success"><p class="callout-label"><span class="callout-icon" aria-hidden="true">✓</span>Checkpoint · resultado esperado</p><p>o painel de Controle do Código-Fonte lista apenas os arquivos do projeto, em número pequeno.</p></aside>
+<aside class="callout callout-danger"><p class="callout-label"><span class="callout-icon" aria-hidden="true">×</span>Quebrou?</p><p>o painel mostra <strong>milhares de arquivos</strong> para commitar. Isso quer dizer que o <code>.venv</code> inteiro entrou, porque o <code>.gitignore</code> não existia ou foi criado sem o ponto — <code>gitignore</code>, sem ponto, o Git simplesmente ignora. Não confirme esse commit. Crie ou corrija o <code>.gitignore</code>, rode <code>git reset</code> no terminal para desfazer a preparação e confira: a lista tem que cair para só os arquivos do projeto.</p></aside>
+<h3 id="49-dois-servidores-diferentes-aplicação-e-banco-de-dados"><a class="anchor" href="#49-dois-servidores-diferentes-aplicação-e-banco-de-dados" tabindex="-1" aria-label="Link direto para 4.9 Dois servidores diferentes: aplicação e banco de dados">#</a>4.9 Dois servidores diferentes: aplicação e banco de dados</h3>
 <p>A palavra &quot;servidor&quot; aparece no curso com dois sentidos diferentes, e confundir os dois é uma dúvida bem comum. São dois programas diferentes, com papéis diferentes:</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Tabela rolável"><table><thead><tr><th scope="col" style="text-align:left"></th><th scope="col" style="text-align:left">Servidor de desenvolvimento (Django)</th><th scope="col" style="text-align:left">Servidor de banco de dados</th></tr></thead><tbody><tr><td style="text-align:left">O que é</td><td style="text-align:left">O comando <code>python manage.py runserver</code></td><td style="text-align:left">Um programa separado, como o PostgreSQL, que guarda os dados e responde consultas</td></tr><tr><td style="text-align:left">Papel</td><td style="text-align:left">Receber os acessos do navegador, executar as views e entregar as páginas</td><td style="text-align:left">Guardar as tabelas e executar os comandos SQL que o Django envia</td></tr><tr><td style="text-align:left">Endereço neste guia</td><td style="text-align:left"><code>http://127.0.0.1:8000/</code> (o próprio computador, porta 8000)</td><td style="text-align:left">No PostgreSQL local, em geral <code>127.0.0.1</code>, porta 5432</td></tr><tr><td style="text-align:left">Precisa instalar algo a mais?</td><td style="text-align:left">Não: vem com o Django</td><td style="text-align:left">Depende do banco escolhido (seções 4.10 e 4.11)</td></tr></tbody></table></div>
 <p>Resumindo: o <strong>runserver entrega páginas</strong> e o <strong>banco guarda dados</strong>. Quando uma view precisa de dados, o Django conversa com o banco, recebe o resultado e monta a página que o runserver entrega ao navegador.</p>
 <p>A conversa com o banco acontece em <strong>SQL</strong>, a linguagem padrão dos bancos relacionais (<code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>). No Django, em geral, você não escreve SQL na mão: os <strong>models</strong> descrevem as tabelas em Python e o <strong>ORM</strong> gera o SQL de cada operação. Por exemplo, <code>Curso.objects.filter(ativo=True)</code> vira uma consulta SQL que seleciona os cursos ativos. Saber que existe SQL por baixo ajuda a ler mensagens de erro e, mais tarde, a investigar consulta lenta. Mas escrever o SQL na mão não é preciso neste curso.</p>
-<h3 id="banco-padrão-sqlite-sem-servidor-de-banco"><a class="anchor" href="#banco-padrão-sqlite-sem-servidor-de-banco" aria-label="Link direto para esta seção">#</a>Banco padrão: SQLite, sem servidor de banco</h3>
+<h3 id="410-banco-padrão-sqlite-sem-servidor-de-banco"><a class="anchor" href="#410-banco-padrão-sqlite-sem-servidor-de-banco" tabindex="-1" aria-label="Link direto para 4.10 Banco padrão: SQLite, sem servidor de banco">#</a>4.10 Banco padrão: SQLite, sem servidor de banco</h3>
 <p>A referência deste guia usa <strong>SQLite por padrão</strong>. Repare que o SQLite não é um servidor: é um único arquivo local (<code>db.sqlite3</code>, criado na raiz do projeto), que o próprio Django lê e escreve com uma biblioteca que já vem no Python.</p>
 <p>Na prática, isso quer dizer:</p>
 <ul>
@@ -168,42 +200,32 @@ staticfiles/</code></pre></figure>
 <li>O arquivo <code>db.sqlite3</code> é dado local de estudo: fica fora do Git (seção 4.8) e pode ser apagado e recriado com <code>migrate</code> quando um exercício pedir para começar do zero.</li>
 </ul>
 <p>O SQLite dá conta do curso inteiro. A troca para PostgreSQL, a seguir, é opcional e serve para deixar o estudo mais parecido com o ambiente do curso original e com o do SUAP.</p>
-<h3 id="opcional-postgresql-como-no-curso-e-no-suap"><a class="anchor" href="#opcional-postgresql-como-no-curso-e-no-suap" aria-label="Link direto para esta seção">#</a>Opcional: PostgreSQL, como no curso e no SUAP</h3>
-<aside class="callout callout-note"><p class="callout-label">Informação</p><p><strong>Seguindo na ordem? Pule esta subseção agora e volte depois do capítulo 3.</strong> Os comandos <code>python manage.py ...</code> daqui só funcionam com o projeto já criado; antes disso, o padrão do guia é SQLite e nada aqui é necessário.</p></aside>
-<p>O curso original e o SUAP usam <strong>PostgreSQL</strong>, que é um servidor de banco de verdade: um programa separado, que precisa estar instalado e rodando para o Django conseguir conectar. Esta subseção é opcional. Se você ficar no SQLite, acompanha o curso inteiro sem perder conteúdo. O caminho abaixo é o previsto pela referência, mas <strong>foi testado</strong> em 20/12/2026 (PostgreSQL 16.2, Django 5.2, <code>psycopg[binary]</code>): banco e usuário criados, <code>migrate</code> criou as tabelas, <code>createsuperuser</code> cadastrou o administrador e o login no admin funcionou. Se algo sair diferente na sua máquina, confira a documentação do PostgreSQL e do Django para a sua versão.</p>
+<h3 id="411-opcional-postgresql-como-no-curso-e-no-suap"><a class="anchor" href="#411-opcional-postgresql-como-no-curso-e-no-suap" tabindex="-1" aria-label="Link direto para 4.11 Opcional: PostgreSQL, como no curso e no SUAP">#</a>4.11 Opcional: PostgreSQL, como no curso e no SUAP</h3>
+<aside class="callout callout-note"><p class="callout-label"><span class="callout-icon" aria-hidden="true">i</span>Para situar</p><p><strong>Seguindo na ordem?</strong> Pule esta subseção agora e volte depois do capítulo de módulos 1 a 3: os comandos <code>manage.py</code> daqui pressupõem um projeto já criado. E, sem senha de administrador, para antes de baixar, segue em SQLite e chama o TI/GSOF — não existe PostgreSQL portable de iniciante.</p></aside>
+<p>O curso original e o SUAP usam <strong>PostgreSQL</strong>, que é um servidor de banco de verdade: um programa separado, que precisa estar instalado e rodando para o Django conseguir conectar. Esta subseção é opcional. Se você ficar no SQLite, acompanha o curso inteiro sem perder conteúdo. O caminho abaixo é o previsto pela referência, mas <strong>não foi testado</strong> na preparação deste guia. Se algo sair diferente na sua máquina, confira a documentação do PostgreSQL e do Django para a sua versão.</p>
 <p><strong>Passo 1 — Instalar o PostgreSQL.</strong> Instale a versão 16 ou 17 com o pgAdmin 4 (seção 4.1). Durante a instalação, defina e guarde a senha do usuário administrador <code>postgres</code>. No fim, o serviço do PostgreSQL fica rodando no Windows.</p>
 <p><strong>Passo 2 — Criar banco e usuário do projeto.</strong> No pgAdmin, ou pela ferramenta de linha de comando <code>psql</code>, crie um banco e um usuário próprios para o projeto (não use o usuário <code>postgres</code> no dia a dia):</p>
-<figure class="codeblock"><figcaption><span>sql</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-sql">CREATE DATABASE db_academico;
-CREATE USER academico WITH PASSWORD &#x27;defina-uma-senha&#x27;;
-GRANT ALL PRIVILEGES ON DATABASE db_academico TO academico;
-\c db_academico
-GRANT ALL ON SCHEMA public TO academico;</code></pre></figure>
-<p>A última linha é necessária no PostgreSQL 15 ou mais novo: sem ela, o <code>migrate</code> falha com <code>permission denied for schema public</code> (testado em 20/12/2026, PostgreSQL 16.2 + Django 5.2).</p>
+<figure class="codeblock"><figcaption><span>sql</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-sql">CREATE USER academico WITH PASSWORD &#x27;defina-uma-senha&#x27;;
+CREATE DATABASE db_academico OWNER academico;</code></pre></figure>
+<p>O <code>OWNER academico</code> importa: do PostgreSQL 15 em diante, só o dono do banco cria tabelas no schema <code>public</code>. Sem isso, o <code>migrate</code> volta <code>permission denied for schema public</code>.</p>
 <p><strong>Alternativa com Docker (opcional).</strong> Se você já usa Docker, dá para subir só o PostgreSQL pelo <code>docker-compose.yml</code> da raiz do repositório, sem instalar o banco no Windows. Na raiz, <code>docker compose up -d</code> cria o banco e o usuário a partir das variáveis <code>DB_NAME</code>, <code>DB_USER</code> e <code>DB_PASSWORD</code> (com valores de estudo como padrão) e expõe a porta <code>5432</code>. Nesse caso, o contêiner substitui os passos 1 e 2, e o resto é igual. Docker continua <strong>não</strong> sendo requisito: é só um caminho a mais para quem já tem.</p>
 <p><strong>Passo 3 — Configurar as variáveis de ambiente.</strong> A referência lê a configuração do banco de variáveis de ambiente, para nenhuma senha ficar escrita no código nem ir parar no Git. Os nomes são exatamente estes:</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Tabela rolável"><table><thead><tr><th scope="col" style="text-align:left">Variável</th><th scope="col" style="text-align:left">Significado</th><th scope="col" style="text-align:left">Exemplo</th></tr></thead><tbody><tr><td style="text-align:left"><code>DB_ENGINE</code></td><td style="text-align:left">Qual banco usar: <code>sqlite</code> ou <code>postgresql</code></td><td style="text-align:left"><code>postgresql</code></td></tr><tr><td style="text-align:left"><code>DB_NAME</code></td><td style="text-align:left">Nome do banco</td><td style="text-align:left"><code>db_academico</code></td></tr><tr><td style="text-align:left"><code>DB_USER</code></td><td style="text-align:left">Usuário do banco</td><td style="text-align:left"><code>academico</code></td></tr><tr><td style="text-align:left"><code>DB_PASSWORD</code></td><td style="text-align:left">Senha do usuário</td><td style="text-align:left">(a senha definida no passo 2)</td></tr><tr><td style="text-align:left"><code>DB_HOST</code></td><td style="text-align:left">Endereço do servidor de banco</td><td style="text-align:left"><code>127.0.0.1</code></td></tr><tr><td style="text-align:left"><code>DB_PORT</code></td><td style="text-align:left">Porta do servidor de banco</td><td style="text-align:left"><code>5432</code></td></tr></tbody></table></div>
 <p>Sem nenhuma variável definida, o padrão é <code>DB_ENGINE=sqlite</code>, ou seja, o comportamento da seção 4.10. Para usar o PostgreSQL, defina as variáveis no PowerShell <strong>antes</strong> de rodar os comandos do Django, no mesmo terminal:</p>
-<figure class="codeblock"><figcaption><span>Digite no terminal (PowerShell)</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-powershell">$env:DB_ENGINE = &#x27;postgresql&#x27;
+<figure class="codeblock"><figcaption><span>powershell</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-powershell">$env:DB_ENGINE = &#x27;postgresql&#x27;
 $env:DB_NAME = &#x27;db_academico&#x27;
 $env:DB_USER = &#x27;academico&#x27;
 $env:DB_PASSWORD = &#x27;defina-uma-senha&#x27;
 $env:DB_HOST = &#x27;127.0.0.1&#x27;
 $env:DB_PORT = &#x27;5432&#x27;</code></pre></figure>
 <p>Variáveis definidas assim valem só para aquele terminal e somem quando você fecha. Então é preciso repetir a cada sessão em que for usar o PostgreSQL. <strong>Nunca</strong> escreva a senha em arquivo versionado (<code>settings.py</code>, README, commit). Se você usar um arquivo <code>.env</code> para guardar os valores, ele já está no <code>.gitignore</code> (seção 4.8).</p>
-<p><strong>Passo 4 — Driver e criação das tabelas.</strong> O driver é o <strong>psycopg</strong> (ele substitui o <code>psycopg2</code> do material). Se você seguiu o guia com SQLite, ele ainda não está instalado: instale agora com <code>pip install &quot;psycopg[binary]&quot;</code> dentro do <code>.venv</code> ativo. Com as variáveis definidas e o <code>(.venv)</code> ativo, na pasta do <code>manage.py</code>:</p>
-<figure class="codeblock"><figcaption><span>Digite no terminal (PowerShell)</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-powershell">python manage.py migrate
+<p><strong>Passo 4 — Driver e criação das tabelas.</strong> O driver é o <strong>psycopg</strong> (já instalado na seção 4.6; ele substitui o <code>psycopg2</code> do material). Com as variáveis definidas e o <code>(.venv)</code> ativo, na pasta do <code>manage.py</code>:</p>
+<figure class="codeblock"><figcaption><span>powershell</span><button type="button" class="copy-btn" data-copy aria-label="Copiar código">Copiar</button></figcaption><pre><code class="language-powershell">python manage.py migrate
 python manage.py createsuperuser
 python manage.py runserver</code></pre></figure>
-<aside class="callout callout-success"><p class="callout-label">✓ Resultado esperado — confira antes de avançar</p><p>O <code>migrate</code> cria as tabelas no banco <code>db_academico</code> (dá para ver no pgAdmin), o <code>createsuperuser</code> cadastra o administrador nesse banco e o <code>runserver</code> entrega as páginas em <code>http://127.0.0.1:8000/</code>, como sempre. Repare na divisão de papéis: quem guarda os dados agora é o PostgreSQL; quem entrega as páginas continua sendo o runserver.</p></aside>
-<details class="callout callout-danger"><summary class="callout-label">Se der errado — abrir a correção</summary><p>Confira nesta ordem, sem chutar:</p></details>
-<ol>
-<li><strong>Serviço ligado?</strong> <code>could not connect</code> na porta 5432 quase sempre é o serviço do PostgreSQL parado (ou o contêiner do Docker desligado). Ligue o serviço e tente de novo.</li>
-<li><strong>Variáveis neste terminal?</strong> As variáveis <code>DB_*</code> valem só para o terminal em que foram definidas. Terminal novo, variáveis novas.</li>
-<li><strong>Banco, usuário e senha batem?</strong> <code>password authentication failed</code> quer dizer que o servidor respondeu, mas recusou a combinação usuário e senha. Confira o que foi criado no passo 2 — a senha é a do usuário do projeto, não a do <code>postgres</code>.</li>
-<li><strong>Driver instalado?</strong> <code>No module named &#x27;psycopg&#x27;</code> quer dizer que o driver não está no <code>.venv</code> ativo. Ative o <code>.venv</code> e instale as dependências de novo (seção 4.6).</li>
-<li><strong>Tabelas criadas neste banco?</strong> Trocar de banco não leva as tabelas junto: o PostgreSQL novo começa vazio, mesmo com as migrations antigas no projeto. Rode <code>python manage.py migrate</code> com as variáveis definidas. Se aparecer <code>relation &quot;...&quot; does not exist</code>, é exatamente isso: falta migrar neste banco. Os dados do SQLite também não migram sozinhos — crie o superuser (<code>createsuperuser</code>) e os dados de exemplo de novo neste banco.</li>
-</ol>
-<h3 id="desenvolvimento-e-produção-são-ambientes-diferentes"><a class="anchor" href="#desenvolvimento-e-produção-são-ambientes-diferentes" aria-label="Link direto para esta seção">#</a>Desenvolvimento e produção são ambientes diferentes</h3>
+<aside class="callout callout-success"><p class="callout-label"><span class="callout-icon" aria-hidden="true">✓</span>Checkpoint · resultado esperado</p><p>o <code>migrate</code> cria as tabelas no banco <code>db_academico</code> (dá para ver no pgAdmin), o <code>createsuperuser</code> cadastra o administrador nesse banco e o <code>runserver</code> entrega as páginas em <code>http://127.0.0.1:8000/</code>, como sempre. Repare na divisão de papéis: quem guarda os dados agora é o PostgreSQL; quem entrega as páginas continua sendo o runserver.</p></aside>
+<aside class="callout callout-danger"><p class="callout-label"><span class="callout-icon" aria-hidden="true">×</span>Quebrou?</p><p>erro de conexão (<code>could not connect</code>, <code>password authentication failed</code>) geralmente é, nesta ordem: serviço do PostgreSQL parado, variáveis não definidas neste terminal, ou nome de banco, usuário e senha diferentes dos que você criou no passo 2. Já <code>No module named &#x27;psycopg&#x27;</code> quer dizer que o driver não está instalado no <code>.venv</code> ativo.</p></aside>
+<h3 id="412-desenvolvimento-e-produção-são-ambientes-diferentes"><a class="anchor" href="#412-desenvolvimento-e-produção-são-ambientes-diferentes" tabindex="-1" aria-label="Link direto para 4.12 Desenvolvimento e produção são ambientes diferentes">#</a>4.12 Desenvolvimento e produção são ambientes diferentes</h3>
 <p>Tudo neste guia é <strong>desenvolvimento</strong>: o <code>runserver</code> serve as páginas e também os arquivos estáticos e de mídia, com <code>DEBUG = True</code> mostrando páginas de erro bem detalhadas. Isso é de propósito, para estudar. <strong>Não</strong> é o ambiente de um sistema no ar.</p>
 <p>Em <strong>produção</strong>, como no SUAP:</p>
 <ul>
@@ -214,75 +236,196 @@ python manage.py runserver</code></pre></figure>
 <li>segredos (chave do Django, senha do banco) vêm de variáveis de ambiente, nunca do código versionado.</li>
 </ul>
 <p>O curso não cobre publicação em produção. O ponto aqui é você reconhecer essa fronteira: comando e configuração de estudo não se copiam para um servidor real sem essa troca de ambiente.</p>
-<h3 id="confira-o-ambiente-está-pronto"><a class="anchor" href="#confira-o-ambiente-está-pronto" aria-label="Link direto para esta seção">#</a>Confira: o ambiente está pronto?</h3>
-<p>Antes de ir para o módulo 1, confira estes cinco sinais. Se algum faltar, volte à subseção indicada:</p>
-<ul>
-<li>[ ] <code>python --version</code> responde 3.12.x.</li>
-<li>[ ] A pasta <code>.venv</code> existe e o terminal mostra <code>(.venv)</code> (4.4 e 4.5).</li>
-<li>[ ] <code>python -m django --version</code> responde <code>5.2.x</code> (4.6).</li>
-<li>[ ] O canto do VS Code mostra o interpretador com <code>.venv</code> (4.7).</li>
-<li>[ ] Você sabe em qual pasta está trabalhando: o prompt do terminal mostra <code>Documentos\curso-django</code> (ou a raiz do repositório de referência) (4.3).</li>
-</ul>
-<p>O <code>runserver</code> ainda <strong>não</strong> entra aqui: o projeto Django só é criado no módulo 1. Lá, o sinal de que deu certo é o servidor subir e o navegador abrir <code>http://127.0.0.1:8000/</code>.</p>
-<p>Com os cinco sinais, o ambiente está pronto. PostgreSQL continua opcional: ele é a ponte para o ambiente do curso original e do SUAP, não um requisito para estudar.</p>
-<aside class="callout callout-note"><p class="callout-label">Informação</p><p>SQLite primeiro para você destravar. PostgreSQL é a ponte depois, com admin/TI ou máquina própria. Sem senha de administrador, para antes de baixar, segue em SQLite e chama o TI/GSOF. Não existe PostgreSQL portable de iniciante.</p></aside>
-<aside class="callout callout-note"><p class="callout-label">Informação</p><p>SECRET_KEY mora no ambiente/cofre, nunca no código nem no Git. Se vazar, gera outra e troca no cofre; sessões antigas podem cair.</p></aside>
-      <section class="minigame" data-minigame="ambiente"><h2>Grava jogando <span class="xp-pop" data-xp-pop hidden>+5 XP</span></h2><p>O terminal não mostra (.venv). Você roda o comando?</p><div class="minigame-opcoes"><button type="button" data-minigame-option data-correct="0">Rodo assim mesmo</button><button type="button" data-minigame-option data-correct="1">Não. Ativo a .venv primeiro</button><button type="button" data-minigame-option data-correct="0">Fecho o VS Code</button></div><p class="minigame-feedback" data-minigame-feedback hidden></p><p data-feedback-errado hidden>Sem (.venv), o comando vai pro lugar errado.</p><p data-feedback-certo hidden>Sem (.venv), o comando vai pro lugar errado.</p><details><summary>Ver resposta</summary><p><strong>Cola:</strong> Instala, confere a versão, só então avança; sem (.venv), não rodo comando do projeto.</p></details></section><aside class="advance-check">
-        <p class="cola-falada"><strong>Cola falada, de novo:</strong> Instala, confere a versão, só então avança; sem (.venv), não rodo comando do projeto.</p>
-        <p><strong>Exercício mínimo:</strong> feche o guia e refaça o último passo sozinho, explicando em voz alta o que cada parte faz. Travou? Volte um passo — é assim que fixa pra trabalhar na Câmara sem depender de ninguém.</p>
-        <h2>Confira antes de concluir</h2>
-        <ul>
-          <li>rodei o passo e vi o <strong>resultado esperado</strong> na tela;</li>
-          <li>sei explicar com minhas palavras o que esse passo faz;</li>
-          <li>mudei alguma coisa sozinho (um texto, um nome, um valor) e continuou funcionando.</li>
-        </ul>
-        <p>Não deu algum dos três? Volte um passo, sem pressa. É assim que fixa.</p>
-        <h3>Faça comigo</h3><p>Refaça o passo principal deste capítulo seguindo o guia, conferindo o resultado esperado.</p>
-        <h3>Faça sozinho</h3><p>Reabrir o VS Code, abrir terminal novo e provar o ambiente ativo sem olhar o passo a passo.</p><label class="faca-check"><input type="checkbox" data-faca-sozinho> Fiz sozinho, sem copiar, e conferi que funciona</label>
-        <h3>Lembre amanhã</h3>
-        <ol><li>Qual é a cola falada deste capítulo, sem olhar?</li><li>O que você construiu aqui e pra que serve no trabalho?</li><li>Se der o erro mais comum daqui, qual é a correção?</li></ol>
-      </aside>
+<h3 id="413-confira-o-ambiente-está-pronto"><a class="anchor" href="#413-confira-o-ambiente-está-pronto" tabindex="-1" aria-label="Link direto para 4.13 Confira: o ambiente está pronto?">#</a>4.13 Confira: o ambiente está pronto?</h3>
+<p>Antes de seguir, confira os cinco sinais:</p>
+<ol class="steps">
+<li><code>python --version</code> responde <code>Python 3.12.x</code> (ou 3.13.x).</li>
+<li>A pasta <code>.venv</code> existe e o terminal mostra <code>(.venv)</code>.</li>
+<li><code>python -m django --version</code> responde <code>5.2.x</code>.</li>
+<li>O canto inferior direito do VS Code mostra o interpretador com <code>.venv</code> no caminho.</li>
+<li>Você sabe em qual pasta está: a do curso, onde você digita, ou a do repositório de referência, só para conferir.</li>
+</ol>
+<p>O que <strong>não</strong> conferir ainda: o <code>runserver</code> e a página do foguete são do módulo 1. Ambiente pronto é isto aqui.</p>
+      </div>
+      
+      <section class="mission-card" id="missao-pratica" aria-labelledby="missao-ambiente">
+        <div class="mission-head">
+          <div>
+            <p class="eyebrow">Missão prática · faça no VS Code</p>
+            <h2 id="missao-ambiente">Deixar o ambiente pronto e provar as versões</h2>
+            <p>Fluxo: <strong>vídeo → material → guia → VS Code</strong>. O guia assimila e adapta; quem executa o projeto é você, no editor.</p>
+          </div>
+          <div class="mission-progress" aria-label="Progresso da missão">
+            <strong data-mission-count="ambiente">0 de 4</strong>
+            <span>checks feitos</span>
+            <div class="progress-track" role="progressbar" aria-label="Checks da missão" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" data-mission-bar="ambiente"><span></span></div>
+          </div>
+        </div>
+        <ol class="mission-checks"><li><label><input type="checkbox" data-mission-check="ambiente" data-mission-index="0"> <span>python --version responde 3.12.x ou 3.13.x</span></label></li><li><label><input type="checkbox" data-mission-check="ambiente" data-mission-index="1"> <span>Terminal mostra (.venv) e o VS Code usa o interpretador da .venv</span></label></li><li><label><input type="checkbox" data-mission-check="ambiente" data-mission-index="2"> <span>python -m django --version responde 5.2.x</span></label></li><li><label><input type="checkbox" data-mission-check="ambiente" data-mission-index="3"> <span>.gitignore existe com ponto e traz .venv/ na primeira linha</span></label></li></ol>
+        <div class="mission-expected"><strong>Checkpoint · resultado esperado:</strong> Versões certas dentro da .venv, antes de criar o projeto no próximo capítulo.</div>
+        <figure class="codeblock mission-command"><figcaption><span>Código/resultado final para conferir</span><button type="button" class="copy-btn" data-copy>Copiar</button></figcaption><pre><code>(.venv) PS ...\curso-django&gt; python -m django --version
+5.2.x</code></pre></figure>
+        
+        <figure class="codeblock mission-command"><figcaption><span>Confira no terminal do VS Code</span><button type="button" class="copy-btn" data-copy>Copiar</button></figcaption><pre><code>.venv\Scripts\Activate.ps1
+python --version
+python -m django --version</code></pre></figure>
+        <div class="mission-actions"><a class="btn btn-ghost btn-small" href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/etapas" target="_blank" rel="noopener noreferrer">Código por etapa <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg><span class="sr-only"> (abre em nova aba)</span></a><a class="btn btn-ghost btn-small" href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/projeto-final" target="_blank" rel="noopener noreferrer">Projeto final <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg><span class="sr-only"> (abre em nova aba)</span></a></div>
+        <div class="mission-code">
+          <label for="missao-codigo-ambiente">Seu código ou observação <span>(opcional, só neste navegador)</span></label>
+          <textarea id="missao-codigo-ambiente" data-mission-code="ambiente" rows="6" spellcheck="false" placeholder="Cole aqui o trecho que você fez no VS Code ou anote o que aconteceu. Nada é enviado para servidor e nada é corrigido automaticamente."></textarea>
+          <p>Comparação é visual e sua: confira com o código da etapa/projeto final. O guia não executa nem corrige seu Django.</p>
+        </div>
+        
+      <section class="lab-card" data-lab="command" aria-labelledby="lab-ambiente">
+        <div class="lab-head">
+          <div><p class="eyebrow">Laboratório rápido · simulação</p><h3 id="lab-ambiente">Qual comando prova o ambiente?</h3><p>Escolha o comando e veja o que ele deveria mostrar no terminal do VS Code.</p></div>
+          <span class="lab-badge">Não roda Django</span>
+        </div>
+        <div class="lab-grid">
+          <div class="lab-controls">
+          <label>Comando <select data-lab-field="command"><option value="check">python manage.py check</option><option value="run">python manage.py runserver</option><option value="migrate">python manage.py migrate</option><option value="pip">pip install django</option></select></label></div>
+          <output class="lab-output" data-lab-output></output>
+        </div>
+        <p class="lab-limit">Treino rápido no navegador. O projeto real, com servidor, banco e arquivos, roda no seu <strong>VS Code</strong>.</p>
+      </section>
+        <fieldset class="mission-worked">
+          <legend>Seu ambiente respondeu?</legend>
+          <label><input type="radio" name="missao-funcionou-ambiente" value="sim" data-mission-worked="ambiente"> Funcionou</label>
+          <label><input type="radio" name="missao-funcionou-ambiente" value="nao" data-mission-worked="ambiente"> Ainda não</label>
+        </fieldset>
+        <div class="mission-unlock" data-mission-unlock="ambiente" hidden>
+          <strong>Quebrou? Caminho de destrave</strong>
+          <ol>
+            <li>Compare com o checkpoint e o código final esperado acima.</li>
+            <li>ExecutionPolicy: libere scripts para o usuário atual e ative a .venv de novo.</li><li>Django não encontrado: confira (.venv) e instale pelo requirements.txt.</li><li>python abre a Microsoft Store: Python não está no PATH ou foi instalado pela loja.</li>
+            <li>Busque pelo sintoma exato na busca do topo e abra <a href="adaptacoes-e-erros.html#10-apêndice-de-erros-rápidos">erros rápidos</a>.</li>
+            <li>Confira o código da etapa e volte ao vídeo no trecho do passo.</li>
+          </ol>
+          <div class="mission-ai-help">
+            <p><strong>Se nada resolver, peça ajuda com contexto.</strong> Copie o erro completo do terminal ou tire um print e mande para uma IA da sua preferência — ChatGPT, Claude, Muse ou outra. Quanto mais contexto, melhor a resposta.</p>
+            <p class="mission-ai-warning">Antes de enviar, apague senha, token, chave secreta e dados pessoais do texto ou do print.</p>
+            <figure class="codeblock mission-command"><figcaption><span>Modelo copiável de pedido de ajuda</span><button type="button" class="copy-btn" data-copy>Copiar modelo</button></figcaption><pre><code>Estou seguindo o guia de Django do IF Goiano adaptado para Windows 11, VS Code e Django 5.2.
+
+Capítulo/missão: Preparar o computador — Deixar o ambiente pronto e provar as versões
+Comando que rodei: .venv\Scripts\Activate.ps1
+python --version
+python -m django --version
+Resultado esperado: Versões certas dentro da .venv, antes de criar o projeto no próximo capítulo.
+O que já tentei: [conte em 2 ou 3 linhas]
+
+Erro completo do terminal:
+[cole o erro inteiro aqui]
+
+Arquivo e trecho relevante do meu código:
+[arquivo: caminho/nome.py]
+[cole só o trecho ligado ao erro]
+
+Me explique a causa provável e o próximo passo, sem refazer o projeto inteiro.</code></pre></figure>
+          </div>
+        </div>
+        <p class="mission-status" id="missao-status-ambiente" data-mission-status="ambiente" aria-live="polite">Para concluir o capítulo: checks essenciais + “Funcionou”. Ler e navegar continua livre.</p>
+      </section>
+      
+      <section class="minigames-card" id="revisao-jogando" aria-labelledby="revisao-ambiente">
+        <div class="minigames-head">
+          <div><p class="eyebrow">Revisão depois da missão · opcional</p><h2 id="revisao-ambiente">Grava jogando</h2>
+          <p>Jogos curtos de revisão deste capítulo. Não travam a leitura nem a conclusão; o XP é só um marcador seu, neste navegador.</p></div>
+          <span class="xp-chip" data-xp-total>0 XP</span>
+        </div>
+        
+        <article class="game-card" data-game="ambiente:flashcards-ambiente" data-game-type="flashcards" data-game-xp="10">
+          <div class="game-head"><h3>Flashcards: ambiente sem briga</h3><span class="game-xp" data-game-xp-label>+10 XP</span></div>
+          <ul class="flashcards"><li class="flashcard"><button type="button" class="flashcard-btn" data-flashcard aria-expanded="false"><span class="flashcard-front">Para que serve a .venv?</span><span class="flashcard-back" hidden>É a mochila do projeto: guarda as bibliotecas dele separadas do resto do computador.</span><span class="flashcard-hint">Toque para virar</span></button></li><li class="flashcard"><button type="button" class="flashcard-btn" data-flashcard aria-expanded="false"><span class="flashcard-front">Como sei que a .venv está ativa?</span><span class="flashcard-back" hidden>O terminal mostra (.venv) no começo da linha.</span><span class="flashcard-hint">Toque para virar</span></button></li><li class="flashcard"><button type="button" class="flashcard-btn" data-flashcard aria-expanded="false"><span class="flashcard-front">O instalador pediu senha de administrador e você não tem. E agora?</span><span class="flashcard-back" hidden>Para, não contorna, segue em SQLite e chama o TI/GSOF mostrando a página.</span><span class="flashcard-hint">Toque para virar</span></button></li><li class="flashcard"><button type="button" class="flashcard-btn" data-flashcard aria-expanded="false"><span class="flashcard-front">A .venv vai para o Git?</span><span class="flashcard-back" hidden>Não. Ela fica no .gitignore; o que viaja é o requirements.txt.</span><span class="flashcard-hint">Toque para virar</span></button></li></ul><p class="game-note">Vire todos os cartões para fechar o jogo.</p>
+          
+          <p class="game-status" data-game-status aria-live="polite"></p>
+        </article>
+        <article class="game-card" data-game="ambiente:ordenar-ritual" data-game-type="ordenar" data-game-xp="10">
+          <div class="game-head"><h3>Ordene o ritual de início de sessão</h3><span class="game-xp" data-game-xp-label>+10 XP</span></div>
+          <p class="game-note">A ordem que evita metade dos erros de ambiente.</p><ol class="order-list" data-order-list><li data-order-item="3"><span class="order-text">Rodar python manage.py runserver</span><span class="order-btns"><button type="button" data-order-up aria-label="Subir: Rodar python manage.py runserver">↑</button><button type="button" data-order-down aria-label="Descer: Rodar python manage.py runserver">↓</button></span></li><li data-order-item="2"><span class="order-text">Conferir (.venv) e o interpretador selecionado</span><span class="order-btns"><button type="button" data-order-up aria-label="Subir: Conferir (.venv) e o interpretador selecionado">↑</button><button type="button" data-order-down aria-label="Descer: Conferir (.venv) e o interpretador selecionado">↓</button></span></li><li data-order-item="1"><span class="order-text">Ativar a .venv no terminal</span><span class="order-btns"><button type="button" data-order-up aria-label="Subir: Ativar a .venv no terminal">↑</button><button type="button" data-order-down aria-label="Descer: Ativar a .venv no terminal">↓</button></span></li><li data-order-item="0"><span class="order-text">Abrir a pasta do projeto no VS Code</span><span class="order-btns"><button type="button" data-order-up aria-label="Subir: Abrir a pasta do projeto no VS Code">↑</button><button type="button" data-order-down aria-label="Descer: Abrir a pasta do projeto no VS Code">↓</button></span></li></ol><button type="button" class="btn btn-ghost btn-small" data-order-check>Conferir ordem</button>
+          
+          <p class="game-status" data-game-status aria-live="polite"></p>
+        </article>
+        <article class="game-card" data-game="ambiente:caca-erro-ambiente" data-game-type="caca-erro" data-game-xp="10">
+          <div class="game-head"><h3>Caça-erro: qual linha quebra?</h3><span class="game-xp" data-game-xp-label>+10 XP</span></div>
+          <p class="game-note">Toque na linha que está errada.</p><ol class="code-lines" data-error-lines data-correct-line="1"><li><button type="button" class="code-line" data-error-line="0"><code>PS C:\curso-django&gt; .venv\Scripts\Activate.ps1</code></button></li><li><button type="button" class="code-line" data-error-line="1"><code>(.venv) PS C:\curso-django&gt; pip install django==3.2.7</code></button></li><li><button type="button" class="code-line" data-error-line="2"><code>(.venv) PS C:\curso-django&gt; python -m django --version</code></button></li><li><button type="button" class="code-line" data-error-line="3"><code>(.venv) PS C:\curso-django&gt; python manage.py runserver</code></button></li></ol>
+          <p class="game-feedback" data-feedback-certo hidden>Achou: Django 3.2.7 é a versão antiga do material. Aqui é Django 5.2, pelo requirements.txt.</p><p class="game-feedback" data-feedback-errado hidden>Essa linha está ok. Procure a versão que o guia manda não instalar.</p>
+          <p class="game-status" data-game-status aria-live="polite"></p>
+        </article>
+        <article class="game-card" data-game="ambiente:quiz-ambiente" data-game-type="quiz" data-game-xp="5">
+          <div class="game-head"><h3>Quiz rápido</h3><span class="game-xp" data-game-xp-label>+5 XP</span></div>
+          <p class="quiz-question">Deu ModuleNotFoundError: No module named &#x27;django&#x27;. Primeira conferência?</p><ul class="quiz-options"><li><button type="button" class="quiz-option" data-quiz-option data-correct="0">Reinstalar o Windows</button></li><li><button type="button" class="quiz-option" data-quiz-option data-correct="1">Ver se o terminal mostra (.venv) e instalar pelo requirements.txt</button></li><li><button type="button" class="quiz-option" data-quiz-option data-correct="0">Apagar a pasta do projeto</button></li></ul>
+          <p class="game-feedback" data-feedback-certo hidden>Isso. Quase sempre é terminal fora da .venv ou dependência não instalada nela.</p><p class="game-feedback" data-feedback-errado hidden>Antes de tudo: confira o (.venv) no terminal. Pacote instalado fora da mochila não aparece dentro dela.</p>
+          <p class="game-status" data-game-status aria-live="polite"></p>
+        </article>
+        <article class="game-card" data-game="ambiente:checkpoint-luis" data-game-type="quiz" data-game-xp="5">
+          <div class="game-head"><h3>Checkpoint rápido (do Luis)</h3><span class="game-xp" data-game-xp-label>+5 XP</span></div>
+          <p class="quiz-question">Sem (.venv) no terminal, você…</p><ul class="quiz-options"><li><button type="button" class="quiz-option" data-quiz-option data-correct="0">Roda o comando mesmo assim</button></li><li><button type="button" class="quiz-option" data-quiz-option data-correct="1">Não roda comando nenhum do projeto: ativa a .venv antes</button></li><li><button type="button" class="quiz-option" data-quiz-option data-correct="0">Apaga o projeto</button></li></ul>
+          <p class="game-feedback" data-feedback-certo hidden>Sem (.venv) ativo, nenhum comando do projeto. O comando iria para o lugar errado.</p><p class="game-feedback" data-feedback-errado hidden>Sem a mochila ativa, o Python do projeto não é o que responde.</p>
+          <p class="game-status" data-game-status aria-live="polite"></p>
+        </article>
+      </section>
+      <section class="notes-card" aria-labelledby="anotacoes-ambiente">
+        <div class="notes-head">
+          <div><p class="eyebrow">Seu caderno</p><h2 id="anotacoes-ambiente">Anotações deste capítulo</h2></div>
+          <span data-notes-status>Salva automaticamente neste navegador</span>
+        </div>
+        <label class="sr-only" for="notas-ambiente">Anotações do capítulo 02</label>
+        <textarea id="notas-ambiente" data-notes-for="ambiente" rows="6" placeholder="Ex.: erro que apareceu, comando que funcionou, dúvida para revisar depois…"></textarea>
+        <div class="notes-actions">
+          <p>Fica só neste aparelho e neste navegador. Não vai para o GitHub.</p>
+          <button type="button" class="btn btn-ghost btn-small" data-notes-clear="ambiente">Limpar anotações</button>
+        </div>
+      </section>
       <section class="done-card" aria-label="Concluir capítulo">
-        <div><h2>Terminou este capítulo?</h2><p>Marque pra registrar seu progresso (<span data-progress-label>0 de 8 capítulos</span>). O próximo capítulo está logo abaixo, quando quiser. Você pode desmarcar quando quiser revisar.</p></div>
+        <div><p class="eyebrow">Fechar a aula</p><h2>Terminou este capítulo?</h2><p>Concluir exige missão prática com checks + “Funcionou”. Você pode ler e navegar para os próximos capítulos sem concluir este.</p></div>
         <button type="button" class="done-btn" data-done-toggle="ambiente" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Marcar como concluído</span></button>
       </section>
-      <nav class="pager" aria-label="Capítulo anterior e próximo"><a class="pager-card" href="comecando.html"><span>← Anterior</span><strong>Antes de começar</strong></a><a class="pager-card pager-next" href="modulos-1-a-3.html"><span>Próximo →</span><strong>Primeira página</strong></a></nav>
+      <nav class="pager" aria-label="Aula anterior e próxima"><a class="pager-card" href="comecando.html"><span>← Aula anterior</span><strong>Antes de começar</strong><small>Capítulo 01 · Leitura + método</small></a><a class="pager-card pager-next" href="modulos-1-a-3.html"><span>Próxima aula →</span><strong>Primeira página e a base do sistema</strong><small>Capítulo 03 · Aula + prática</small></a></nav>
     </div>
-    <aside class="toc" aria-label="Neste capítulo">
-      <p>Neste capítulo</p>
-      <ol><li class="toc-level-2"><a href="#4-ambiente-no-windows-11-com-vs-code" data-toc-link="4-ambiente-no-windows-11-com-vs-code">4. Ambiente no Windows 11 com VS Code</a></li><li class="toc-level-3"><a href="#extensões-do-vs-code" data-toc-link="extensões-do-vs-code">Extensões do VS Code</a></li><li class="toc-level-3"><a href="#criar-a-pasta-de-trabalho-e-abrir-no-vs-code" data-toc-link="criar-a-pasta-de-trabalho-e-abrir-no-vs-code">Criar a pasta de trabalho e abrir no VS Code</a></li><li class="toc-level-3"><a href="#criar-o-ambiente-virtual-venv" data-toc-link="criar-o-ambiente-virtual-venv">Criar o ambiente virtual (.venv)</a></li><li class="toc-level-3"><a href="#ativar-o-ambiente-virtual" data-toc-link="ativar-o-ambiente-virtual">Ativar o ambiente virtual</a></li><li class="toc-level-3"><a href="#instalar-as-dependências" data-toc-link="instalar-as-dependências">Instalar as dependências</a></li><li class="toc-level-3"><a href="#interpretador-do-vs-code-e-início-de-cada-sessão" data-toc-link="interpretador-do-vs-code-e-início-de-cada-sessão">Interpretador do VS Code e início de cada sessão</a></li><li class="toc-level-3"><a href="#git-sem-enviar-o-ambiente-virtual" data-toc-link="git-sem-enviar-o-ambiente-virtual">Git sem enviar o ambiente virtual</a></li><li class="toc-level-3"><a href="#dois-servidores-diferentes-aplicação-e-banco-de-dados" data-toc-link="dois-servidores-diferentes-aplicação-e-banco-de-dados">Dois servidores diferentes: aplicação e banco de dados</a></li><li class="toc-level-3"><a href="#banco-padrão-sqlite-sem-servidor-de-banco" data-toc-link="banco-padrão-sqlite-sem-servidor-de-banco">Banco padrão: SQLite, sem servidor de banco</a></li><li class="toc-level-3"><a href="#opcional-postgresql-como-no-curso-e-no-suap" data-toc-link="opcional-postgresql-como-no-curso-e-no-suap">Opcional: PostgreSQL, como no curso e no SUAP</a></li><li class="toc-level-3"><a href="#desenvolvimento-e-produção-são-ambientes-diferentes" data-toc-link="desenvolvimento-e-produção-são-ambientes-diferentes">Desenvolvimento e produção são ambientes diferentes</a></li><li class="toc-level-3"><a href="#confira-o-ambiente-está-pronto" data-toc-link="confira-o-ambiente-está-pronto">Confira: o ambiente está pronto?</a></li></ol>
+
+    <aside class="toc" id="toc" aria-label="Painel do capítulo">
+      <div class="resize-handle handle-toc" data-resize="toc" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Redimensionar painel do capítulo. Use as setas do teclado ou arraste. Duplo clique restaura o padrão." aria-valuemin="180" aria-valuemax="340" aria-valuenow="240" title="Arraste para redimensionar · duplo clique restaura"></div>
+      <div class="toc-head">
+        <p>Painel da aula</p>
+        <button type="button" class="rail-btn" data-collapse-toc aria-expanded="true" aria-controls="toc" aria-label="Recolher painel do capítulo" title="Recolher painel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6M4 5v14"/></svg></button>
+        <button type="button" class="rail-btn toc-close" data-close-toc aria-label="Fechar painel do capítulo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="toc-panel-content">
+        <section class="toc-card toc-progress-card" aria-label="Progresso">
+          <div class="toc-card-head"><span>Progresso geral</span><strong data-progress-percent>0%</strong></div>
+          <div class="progress-track" role="progressbar" aria-label="Capítulos concluídos" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" data-progress-bar><span></span></div>
+          <p><span data-progress-label>0 de 8</span> capítulos concluídos</p>
+          <p class="toc-scales">Checks da missão: <strong data-mission-count="ambiente">0</strong> · capítulo: <strong data-chapter-status="ambiente">Não iniciado</strong></p>
+          <p class="toc-reading">Leitura desta página: <strong data-reading-label>0%</strong></p>
+        </section>
+        <section class="toc-card" aria-label="Nesta página">
+          <h2>Nesta página</h2>
+          <ol class="toc-list"><li class="toc-level-2"><a href="#4-ambiente-no-windows-11-com-vs-code" data-toc-link="4-ambiente-no-windows-11-com-vs-code">4. Ambiente no Windows 11 com VS Code</a></li><li class="toc-level-3"><a href="#41-instalar-as-ferramentas" data-toc-link="41-instalar-as-ferramentas">4.1 Instalar as ferramentas</a></li><li class="toc-level-3"><a href="#42-extensões-do-vs-code" data-toc-link="42-extensões-do-vs-code">4.2 Extensões do VS Code</a></li><li class="toc-level-3"><a href="#43-criar-a-pasta-de-trabalho-e-abrir-no-vs-code" data-toc-link="43-criar-a-pasta-de-trabalho-e-abrir-no-vs-code">4.3 Criar a pasta de trabalho e abrir no VS Code</a></li><li class="toc-level-3"><a href="#44-criar-o-ambiente-virtual-venv" data-toc-link="44-criar-o-ambiente-virtual-venv">4.4 Criar o ambiente virtual (.venv)</a></li><li class="toc-level-3"><a href="#45-ativar-o-ambiente-virtual" data-toc-link="45-ativar-o-ambiente-virtual">4.5 Ativar o ambiente virtual</a></li><li class="toc-level-3"><a href="#46-instalar-as-dependências" data-toc-link="46-instalar-as-dependências">4.6 Instalar as dependências</a></li><li class="toc-level-3"><a href="#47-selecionar-o-interpretador-e-o-ritual-de-cada-sessão" data-toc-link="47-selecionar-o-interpretador-e-o-ritual-de-cada-sessão">4.7 Selecionar o interpretador e o ritual de cada sessão</a></li><li class="toc-level-3"><a href="#48-git-sem-enviar-o-ambiente-virtual" data-toc-link="48-git-sem-enviar-o-ambiente-virtual">4.8 Git sem enviar o ambiente virtual</a></li><li class="toc-level-3"><a href="#49-dois-servidores-diferentes-aplicação-e-banco-de-dados" data-toc-link="49-dois-servidores-diferentes-aplicação-e-banco-de-dados">4.9 Dois servidores diferentes: aplicação e banco de dados</a></li><li class="toc-level-3"><a href="#410-banco-padrão-sqlite-sem-servidor-de-banco" data-toc-link="410-banco-padrão-sqlite-sem-servidor-de-banco">4.10 Banco padrão: SQLite, sem servidor de banco</a></li><li class="toc-level-3"><a href="#411-opcional-postgresql-como-no-curso-e-no-suap" data-toc-link="411-opcional-postgresql-como-no-curso-e-no-suap">4.11 Opcional: PostgreSQL, como no curso e no SUAP</a></li><li class="toc-level-3"><a href="#412-desenvolvimento-e-produção-são-ambientes-diferentes" data-toc-link="412-desenvolvimento-e-produção-são-ambientes-diferentes">4.12 Desenvolvimento e produção são ambientes diferentes</a></li><li class="toc-level-3"><a href="#413-confira-o-ambiente-está-pronto" data-toc-link="413-confira-o-ambiente-está-pronto">4.13 Confira: o ambiente está pronto?</a></li></ol>
+        </section>
+        <section class="toc-card" aria-label="Recursos do capítulo">
+          <h2>Recursos</h2>
+          <nav class="resource-list" aria-label="Recursos do capítulo">
+            <a href="https://mooc.ifgoiano.edu.br/enrol/index.php?id=394" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4Z"/></svg><span>Curso oficial</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg><span class="sr-only"> (abre em nova aba)</span></a>
+            <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/etapas" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-2-13-4 18"/></svg><span>Código por etapa</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg><span class="sr-only"> (abre em nova aba)</span></a>
+            <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/projeto-final" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 18V5.5M20 18H6.5"/></svg><span>Projeto final</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg><span class="sr-only"> (abre em nova aba)</span></a>
+            <a href="#missao-pratica"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>Missão prática</span></a>
+            <a href="adaptacoes-e-erros.html#10-apêndice-de-erros-rápidos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5Z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Erros rápidos</span></a>
+          </nav>
+        </section>
+        <button type="button" class="done-btn done-btn-panel" data-done-toggle="ambiente" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Marcar como concluído</span></button>
+      </div>
+      <span class="toc-rail-label" aria-hidden="true">Painel da aula</span>
     </aside>
   </div>
 </article>
   </main>
   <footer class="footer">
     <p><strong>Guia de estudo independente.</strong> Não é material oficial do IF Goiano nem da Câmara Municipal de Goiânia e não substitui o curso.</p>
-    <p><a href="https://mooc.ifgoiano.edu.br/enrol/index.php?id=394" target="_blank" rel="noopener noreferrer">Curso oficial no IF Goiano</a> · <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados" target="_blank" rel="noopener noreferrer">Repositório de referência</a> · Material original sob licença MIT.</p>
+    <p><a href="https://mooc.ifgoiano.edu.br/enrol/index.php?id=394" target="_blank" rel="noopener noreferrer">Curso oficial no IF Goiano<span class="sr-only"> (abre em nova aba)</span></a> · <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados" target="_blank" rel="noopener noreferrer">Repositório de referência<span class="sr-only"> (abre em nova aba)</span></a> · Material original sob licença MIT. Conteúdo, vídeos de revisão e minigames com colaboração de Luis Renato.</p>
   </footer>
 </div>
 <button type="button" class="to-top" data-to-top aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
-<dialog class="login-dialog" data-login-dialog aria-labelledby="login-titulo">
-  <form method="dialog" class="login-form" data-login-form>
-    <h2 id="login-titulo">Identificação local</h2>
-    <p class="login-note"><strong>Não é login do IFG</strong> e não há verificação: é só para deixar seu progresso salvo neste navegador. Em computador compartilhado, saia e apague seus dados ao terminar.</p>
-    <label>Nome<input name="nome" autocomplete="name" placeholder="Seu nome" required></label>
-    <label>E-mail do IFG<input name="email" type="email" autocomplete="email" placeholder="seu.nome@ifgoiano.edu.br" required></label>
-    <p class="cert-aviso"><strong>Este certificado é do guia. Não substitui o certificado oficial do IFG.</strong></p><div class="login-actions">
-      <p class="login-error" data-login-error role="alert" hidden></p>
-      <button type="submit" class="btn btn-primary login-submit">Salvar meu progresso</button>
-      <button type="button" class="btn" data-close-login>Cancelar</button>
-    </div>
-    <details class="login-how"><summary>Como funciona a identificação</summary><p class="login-note">Login oficial do IFG (Google institucional/SUAP) exige registro OAuth da instituição e um servidor para validar — o caminho está documentado no README. Aqui, nada sai do seu navegador e nenhuma senha é pedida ou guardada.</p></details>
-    <div class="login-extra" data-login-extra hidden>
-      <button type="button" class="btn" data-export-progress>Exportar progresso</button>
-      <label class="btn import-btn">Importar progresso<input type="file" accept="application/json" data-import-progress hidden></label>
-      <a class="btn" href="../certificado.html">Certificado</a>
-      <button type="button" class="btn" data-logout>Sair</button>
-      <button type="button" class="btn" data-wipe>Apagar meus dados</button>
-    </div>
-  </form>
-</dialog>
-<script src="../assets/search-index.js"></script>
-<script src="../assets/app.js"></script>
+<script src="../assets/search-index.js?v=220f6b884be3"></script>
+<script src="../assets/app.js?v=220f6b884be3"></script>
 </body>
 </html>
