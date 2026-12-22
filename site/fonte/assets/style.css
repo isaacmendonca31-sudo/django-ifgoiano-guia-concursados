@@ -540,9 +540,9 @@ html[data-theme="dark"] .is-done-card .status-pill{color:#071a10}
 .side-card-dark{background:var(--panel);color:var(--panel-ink);border-color:var(--panel)}
 .side-card-dark h2{color:#fff}
 .method-list{list-style:none;padding:0;margin:0;display:grid;gap:14px;counter-reset:method}
-.method-list li{display:grid;grid-template-columns:34px 1fr;gap:12px;counter-increment:method}
-.method-list li::before{content:counter(method);display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--lime);color:#102018;font-weight:900}
-.method-list strong{display:block;color:#fff}.method-list span{color:var(--panel-muted);font-size:.92rem}
+.method-list li{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:12px;row-gap:2px;counter-increment:method}
+.method-list li::before{content:counter(method);grid-row:1/span 2;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--lime);color:#102018;font-weight:900}
+.method-list strong{grid-column:2;display:block;color:#fff}.method-list span{grid-column:2;color:var(--panel-muted);font-size:.92rem}
 .resource-list{display:grid;gap:6px}
 .resource-list a{display:flex;align-items:center;gap:11px;padding:11px;border-radius:13px;color:var(--ink);text-decoration:none;border:1px solid transparent}
 .resource-list a:hover{background:var(--surface-2);border-color:var(--line)}
