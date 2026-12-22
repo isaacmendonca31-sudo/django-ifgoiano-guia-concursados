@@ -526,7 +526,7 @@
         box.querySelectorAll("[data-minigame-option]").forEach((b) => b.classList.remove("erro"));
         if (certo) {
           btn.classList.add("acerto"); btn.textContent = btn.textContent.replace(/ ✓$/,"") + " ✓";
-          if (fb) { fb.hidden = false; fb.textContent = box.querySelector("[data-feedback-certo]")?.textContent || ""; }
+          if (fb) { fb.hidden = false; fb.textContent = "Isso aí — " + (box.querySelector("[data-feedback-certo]")?.textContent || "você acertou."); }
           const chave = "guia-minigame-xp:" + slug;
           if (!store.get(chave, false)) { store.set(chave, true); const xp = box.querySelector("[data-xp-pop]"); if (xp) { xp.hidden = false; xp.classList.add("pop"); } const pill = document.querySelector(".xp-pill"); if (pill) { pill.textContent = `★ ${xpTotal()} XP`; pill.setAttribute("aria-label", `${xpTotal()} pontos de experiência`); } }
         } else {
