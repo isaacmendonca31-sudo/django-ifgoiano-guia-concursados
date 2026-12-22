@@ -150,7 +150,7 @@ USE_TZ = True
 # Arquivos estáticos são do projeto (CSS, avatar padrão) e vão para
 # o Git. Mídia é arquivo enviado por usuário (foto, PPC): fica fora
 # do Git e, em produção, quem serve é o servidor web, não o Django.
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 

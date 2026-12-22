@@ -1,3 +1,7 @@
+**Cola:** formulário confere, lista encontra, matrícula confirma.
+
+**Faça agora:** entre com seu usuário e abra a lista de cursos.
+
 ### Parte 4.8 Autenticação, dashboard, matrícula e desmatrícula
 
 **Objetivo:** login por e-mail com sessão, menu que muda conforme a

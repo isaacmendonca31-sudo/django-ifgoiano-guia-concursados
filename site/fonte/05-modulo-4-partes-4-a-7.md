@@ -1,4 +1,8 @@
-### Parte 4.4 Novos modelos e relacionamentos
+**Cola:** model guarda, tela mostra, cadastro e login entram aqui (Parte 4.6).
+
+**Neste capítulo:** você cria o app `comum` e liga aluno, curso e matrícula — o comando de criar o app está na Parte 4.4, passo 1, rode ele uma vez só, lá.
+
+### Parte 4.4 App comum, model Aluno e relacionamentos
 
 **Objetivo:** criar o app `comum`, com o model `Aluno` ligado ao
 usuário do Django, e relacionar `Matricula` com `Aluno`.
@@ -107,7 +111,7 @@ apagar quem tem relação, `SET_NULL` anula a referência (e exige
 `null=True`), `SET_DEFAULT` usa um padrão e `DO_NOTHING` não faz
 nada, o que pode gerar erro de integridade.
 
-### Parte 4.5 Evoluindo o sistema
+### Parte 4.5 Model Curso, filtros e mídia (upload)
 
 **Objetivo:** transformar o curso em tabela própria (`Curso`),
 filtrar e ordenar a listagem e trabalhar com upload de arquivo e de
@@ -393,3 +397,6 @@ aparecer na URL ou no terminal.
 **Se der errado:** erro 403 ao enviar geralmente é o
 `{% csrf_token %}` faltando ou fora do `<form>`. E senha visível na
 barra de endereços quer dizer formulário sem `method="post"`.
+
+
+> O curso tem telas chamadas `perfil` e `confirma_cadastro`. Neste guia, esse caminho foi reorganizado para cadastro, login e dashboard com nomes claros. Não procure a tela antiga pelo nome; siga a rota nomeada deste capítulo e confira o resultado esperado.

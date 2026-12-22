@@ -1,13 +1,19 @@
+**Cola:** curso de um lado, guia do outro. Use as versões deste guia.
+
+**Faça agora:** abra o curso e este guia lado a lado.
+
 ## 1. Público, objetivo e pré-requisitos
 
 ### Público
 
-Este guia é para quem acabou de entrar no serviço público — e para
-qualquer pessoa que vai trabalhar com sistemas web em Python e
-Django, em especial com o SUAP (Sistema Unificado de Administração
-Pública) — e vai fazer o curso do IF Goiano no Windows 11, com o VS
-Code. Também serve se você já programa em outra linguagem e quer uma
-primeira experiência prática e completa com Django.
+Este guia é para você se:
+
+- acabou de entrar no **serviço público** e vai fazer o curso do
+  IF Goiano no Windows 11, com o VS Code;
+- vai trabalhar com sistemas web em **Python e Django** — em especial
+  com o **SUAP** (Sistema Unificado de Administração Pública);
+- já programa em outra linguagem e quer uma primeira experiência
+  prática e completa com Django.
 
 ### Objetivo
 
@@ -43,11 +49,29 @@ Você não precisa saber Django, banco de dados ou Git para começar.
 
 ## 2. Como usar este guia
 
-Deixe a aula (vídeo ou texto) de um lado e este guia do outro. As
-seções 4 e 6 seguem a ordem das aulas. Quando a aula fizer algo no
-PyCharm ou no Ubuntu, procure o passo correspondente aqui e faça do
-jeito Windows/VS Code. Na prática, a ideia é a mesma; só mudam o
-lugar do clique e o comando.
+1. Deixe a aula (vídeo ou texto) de um lado e este guia do outro.
+2. Siga as seções 4 e 6 — elas acompanham a ordem das aulas.
+3. Quando a aula fizer algo no PyCharm ou no Ubuntu, procure o passo
+   correspondente aqui e faça do jeito **Windows/VS Code**.
+
+Na prática, a ideia é a mesma; só mudam o lugar do clique e o
+comando.
+
+### Como ler cada passo
+
+Cada passo deste guia segue a mesma ordem, para você nunca ficar no
+escuro:
+
+1. **O curso mostra** — o que a aula faz, no PyCharm, no Ubuntu ou
+   nas versões antigas.
+2. **Por que quebra hoje** — versão fora de suporte, comando de outro
+   sistema ou clique que não existe no VS Code.
+3. **A correção** — o comando ou o código certo para Windows, VS Code
+   e Django 5.2 LTS, com o **resultado esperado** logo depois.
+
+Se o resultado esperado não apareceu, pare ali e abra o bloco **Se
+der errado** do próprio passo. Não avance com o ambiente quebrado:
+erro de ambiente ignorado vira erro misterioso três aulas à frente.
 
 ### O que há no repositório de referência
 
@@ -57,11 +81,12 @@ lugar do clique e o comando.
 | `etapas/modulo-01/` a `etapas/modulo-03/` | `README.md` da etapa e pasta `codigo/` com o projeto como ele fica no fim do módulo | Conferir o código esperado ao terminar cada módulo |
 | `etapas/modulo-04-01/` a `etapas/modulo-04-11/` | Idem, uma pasta para cada parte do módulo 4 | Conferir o código esperado ao terminar cada parte |
 
-A ideia aqui é você digitar o código junto com a aula e com este
-guia. Use `etapas/` e `projeto-final/` para conferir e para
-destravar quando algo não sair — não para copiar tudo sem ler. Os
-arquivos do projeto final são comentados justamente para essa
-conferência.
+**Digite o código junto com a aula e com este guia.**
+
+- Use `etapas/` e `projeto-final/` para **conferir** o resultado.
+- Use os dois para **destravar** quando algo não sair.
+- Não copie tudo sem ler: os arquivos do projeto final são comentados
+  justamente para essa conferência.
 
 ### Segurança, privacidade e licença do material de referência
 
@@ -139,7 +164,7 @@ com busca e paginação. O cadastro em `/comum/cadastro/` cria uma
 conta de aluno e, depois do login, a dashboard mostra as
 matrículas.
 
-## 3. Conceitos essenciais
+## 3. Conceitos: venv, rota, view, model, migration e template
 
 Aqui vão definições curtas, em linguagem simples. Cada conceito
 volta a aparecer na etapa em que ele entra em cena pela primeira
@@ -173,3 +198,25 @@ O caminho de uma página, do clique até a tela, é sempre o mesmo:
 **rota → view → model/banco → template → navegador**. Esse é o
 padrão MVT (Model-View-Template), que o módulo 1 apresenta. É ele
 que organiza também sistemas grandes, como o SUAP.
+
+
+## Palavras que você vai ver (sempre com o mesmo nome)
+
+- **VS Code** — o editor onde você escreve o código.
+- **Django** — o molde (framework) em Python que organiza o sistema web.
+- **PATH** — a lista de pastas que o Windows consulta pra achar um programa pelo nome.
+- **Ambiente virtual (.venv)** — a mochila do projeto: pasta com as bibliotecas só deste projeto. É esse o nome usado no guia inteiro.
+- **ORM** — a ponte que transforma classes Python em tabelas do banco.
+- **SUAP** — o sistema administrativo usado na Câmara; este guia prepara você pra ele.
+
+## No computador da Câmara
+
+- Se o Windows pedir **senha de administrador** pra instalar, não tente adivinhar: chame o **TI** e mostre esta página.
+- O erro de **ExecutionPolicy** no terminal tem correção completa no capítulo de ambiente, com comando copiável — não precisa de admin pra ela.
+- Travou em qualquer tela? Anote o texto exato do erro e busque em **Erros rápidos**: sintoma, causa e correção no mesmo cartão.
+
+## Créditos do curso original
+
+- Proposta original Python/Django: **Mauro Soares de Lima** (Edital 16/2021).
+- Professores listados no Moodle: **Douglas de França Alves**, **Frederico do Carmo Leite** e **Dorgival Fidellis de Souza**.
+- Este guia é material de apoio independente, feito a partir do curso — não substitui o curso nem o certificado dele.

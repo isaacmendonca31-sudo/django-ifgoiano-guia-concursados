@@ -1,4 +1,58 @@
-## 9. Adaptações e correções em relação ao material
+**Cola:** leia o erro, ache a linha, corrija uma coisa.
+
+**Faça agora:** copie só o nome do erro e busque aqui.
+
+## 10. Erros rápidos: sintoma, causa e correção
+
+
+Aqui você encontra o sintoma, a causa mais provável e a correção.
+Para o passo completo, volte à etapa indicada.
+
+| Sintoma | Causa provável | Correção |
+|---|---|---|
+| `python` abre a Microsoft Store ou "não é reconhecido" | Python fora do PATH | Modify → Optional Features → Next → Advanced Options → Add Python to environment variables, reabrir o VS Code |
+| Erro de ExecutionPolicy ao ativar o `.venv` | PowerShell bloqueou o script | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` uma vez (4.5) |
+| Sem `(.venv)` no terminal | Ambiente não ativado neste terminal | `.venv\Scripts\Activate.ps1` antes de qualquer comando (4.7) |
+| `ModuleNotFoundError: No module named 'distutils'` ao instalar o Django do material | Django 3.2 não roda no Python atual | Instalar `Django==5.2.*` (4.6) |
+| `django-admin` não reconhecido | Instalação fora do `.venv` ativo | Ativar o `.venv` e instalar de novo (4.6) |
+| `manage.py` não reconhecido | Faltou `python` ou pasta errada | `python manage.py <comando>` na pasta do `manage.py` (4.7) |
+| Conexão recusada no navegador | Servidor desligado | `python manage.py runserver` e manter o terminal aberto (módulo 1) |
+| "That port is already in use" | Outro servidor rodando | Ctrl+C no outro terminal ou `runserver 8001` (módulo 1) |
+| 404 na raiz listando `edu/` | Rota registrada com prefixo | `path('', include('edu.urls'))` (módulo 2) |
+| `TemplateDoesNotExist` | Caminho ou nome do template errado | Conferir `templates/edu/home.html` e o nome no `render` (módulo 3) |
+| CSS ou favicon não carrega | Falta `{% load static %}`, caminho errado ou `static/static/` | Conferir topo do template, caminho e log do runserver (módulo 3) |
+| `NoReverseMatch` | `{% url %}` com nome inexistente, sem o identificador exigido ou com aspas curvas | Conferir nome e parâmetros da rota; aspas retas (4.1, 4.2) |
+| Registro aparece como `Matricula object (1)` | Falta `__str__` no model | Adicionar `__str__` (4.2) |
+| "No changes detected" no `makemigrations` | Model não salvo, app não registrado ou pasta errada | Salvar, conferir `INSTALLED_APPS` e rodar na pasta do `manage.py` (4.2) |
+| Admin vazio ou `FieldError` ao subir | Registro fora do `admin.py` ou campo inexistente nas listas | Registrar no `admin.py` do app, só com campos reais (4.3) |
+| Senha do `createsuperuser` não aparece | É o comportamento normal | Digite mesmo sem aparecer; e-mail completo (4.2) |
+| Migração pede valor padrão para chave estrangeira | Registros de teste existentes | Apagar os registros de teste e migrar (4.4) |
+| Foto enviada não aparece | Mídia não configurada ou campo sem `.url` | `MEDIA_ROOT`/`MEDIA_URL`, `static()` em `urls.py` e `{{ foto.url }}` (4.5) |
+| Erro 403 ao enviar formulário | Falta `{% csrf_token %}` | Token dentro do `<form method="post">` (4.7) |
+| Senha visível na barra de endereços | Formulário sem `method="post"` | Adicionar `method="post"` (4.6) |
+| Login falha com credenciais certas | E-mail diferente do cadastrado ou senha sem hash | Conferir o cadastro; criar usuário pelo Admin, `createsuperuser` ou cadastro (4.8, 4.11) |
+| Menu não muda após o login | `user.authenticated` sem o `is_` | `user.is_authenticated` (4.8) |
+| Busca retorna tudo sempre | Teste da função em vez do termo | Testar o termo recebido (4.9) |
+| Item repetido entre páginas | Paginação sem ordenação | `order_by` antes de paginar (4.9) |
+| Erro 500 ao enviar campo vazio | Validação sem tratar valor ausente | Conferir ausência antes de validar (4.10) |
+| Formulário válido mas nada salvo | Falta salvar antes de redirecionar | Salvar dentro do `if form.is_valid():` (4.11) |
+| Milhares de arquivos para commitar | `.venv` entrou no Git | `.gitignore` com ponto na raiz e `git reset` (4.8) |
+| Erro de conexão com PostgreSQL | Serviço parado, variáveis ausentes ou credenciais diferentes | Conferir serviço, variáveis `DB_*` neste terminal e banco/usuário criados (4.11) |
+| `could not connect` na porta 5432 | Serviço do PostgreSQL parado ou contêiner desligado | Ligar o serviço (ou `docker compose up -d`) e tentar de novo (4.11) |
+| `password authentication failed` | Servidor respondeu, mas usuário e senha não batem | Conferir usuário e senha criados no passo 2; não é a senha do `postgres` (4.11) |
+| `relation "..." does not exist` ou `no such table` | Banco novo ou trocado, tabelas ainda não criadas nele | `python manage.py migrate` com as variáveis `DB_*` definidas neste terminal (4.11) |
+| `No module named 'psycopg'` | Driver fora do `.venv` ativo | Ativar o `.venv` e instalar as dependências de novo (4.6) |
+| `git push` recusado ou "nothing to commit" | Commit não feito, branch errada ou repositório à frente | Conferir `git status` (branch e arquivos) e fazer `git add` + `git commit` antes do `git push`; se recusar com "rejected / non-fast-forward", o repositório remoto tem commit que você não tem: rode `git pull --rebase`, resolva conflito se houver e envie de novo — nunca `git push --force` (4.8) |
+
+---
+
+Guia de estudo independente, sem vínculo oficial com o IF Goiano
+nem com a Câmara Municipal de Goiânia. Curso oficial:
+[Desenvolvimento Web com Python e Framework Django](https://mooc.ifgoiano.edu.br/enrol/index.php?id=394).
+Material original sob licença MIT; curso, vídeos e marcas pertencem
+aos respectivos titulares.
+
+## 9. O que muda em relação ao material do curso
 
 Aqui está, tema por tema, tudo que este guia e o repositório de
 referência fazem de diferente em relação ao material do curso. Na
@@ -10,11 +64,11 @@ o que você deve fazer.
 | Tema | Material | Referência |
 |---|---|---|
 | Sistema e editor | Ubuntu 18.04 e PyCharm Edu | Windows 11 e VS Code, com extensões Python, Pylance e Django |
-| Versões | Python 3.9.7, Django 3.2.7, PostgreSQL 13, todos fora de suporte | Python 3.12 ou 3.13, Django 5.2 LTS, PostgreSQL 16 ou 17 quando usado |
+| Versões | Python 3.9.7, Django 3.2.7, PostgreSQL 13, todos fora de suporte | Python 3.12, Django 5.2 LTS, PostgreSQL 16 ou 17 quando usado |
 | Driver de PostgreSQL | `psycopg2` | `psycopg[binary]`, o driver atual |
 | Comandos | Linux: `python3`, `source venv/bin/activate`, `sudo apt-get` | PowerShell: `python`, `.venv\Scripts\Activate.ps1`, instaladores do Windows |
 | Ambiente virtual | Supõe que o editor já criou | `.venv` criado por você, ativado a cada sessão, com liberação da ExecutionPolicy quando precisa |
-| Dependências | Instaladas sem registro | `requirements.txt` gerado com `pip freeze`, usado para recriar o ambiente; `.venv` nunca versionado |
+| Dependências | Instaladas sem registro | `requirements.txt` com linhas curadas `Django>=5.2,<5.3` e `psycopg[binary]>=3.2,<4`, usado para recriar o ambiente; `.venv` nunca versionado |
 | Banco padrão | PostgreSQL desde o início | SQLite por padrão, sem servidor de banco; PostgreSQL opcional, por variáveis de ambiente (`DB_ENGINE`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT`), sem senha no código |
 | Visual | Arquivos e estilo do pacote do curso | Material original: CSS próprio e leve, sem arquivos do curso e sem CDN |
 
@@ -99,46 +153,42 @@ mensagem de senhas diferentes com texto de campo vazio; nomes de app
 e de campo trocados no meio do texto; e endereço local escrito com
 `https`, que não abre.
 
-## 10. Apêndice de erros rápidos
+## `python` não é reconhecido ou abre a Microsoft Store
 
-Aqui você encontra o sintoma, a causa mais provável e a correção.
-Para o passo completo, volte à etapa indicada.
+**Causa:** o Python ficou fora do PATH — a lista de pastas onde o Windows procura programas pelo nome.
 
-| Sintoma | Causa provável | Correção |
-|---|---|---|
-| `python` abre a Microsoft Store ou "não é reconhecido" | Python fora do PATH | Reinstalar marcando "Add python.exe to PATH" e reabrir o VS Code (4.1) |
-| Erro de ExecutionPolicy ao ativar o `.venv` | PowerShell bloqueou o script | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` uma vez (4.5) |
-| Sem `(.venv)` no terminal | Ambiente não ativado neste terminal | `.venv\Scripts\Activate.ps1` antes de qualquer comando (4.7) |
-| `ModuleNotFoundError: No module named 'distutils'` ao instalar o Django do material | Django 3.2 não roda no Python atual | Instalar `Django==5.2.*` (4.6) |
-| `django-admin` não reconhecido | Instalação fora do `.venv` ativo | Ativar o `.venv` e instalar de novo (4.6) |
-| `manage.py` não reconhecido | Faltou `python` ou pasta errada | `python manage.py <comando>` na pasta do `manage.py` (4.7) |
-| Conexão recusada no navegador | Servidor desligado | `python manage.py runserver` e manter o terminal aberto (módulo 1) |
-| "That port is already in use" | Outro servidor rodando | Ctrl+C no outro terminal ou `runserver 8001` (módulo 1) |
-| 404 na raiz listando `edu/` | Rota registrada com prefixo | `path('', include('edu.urls'))` (módulo 2) |
-| `TemplateDoesNotExist` | Caminho ou nome do template errado | Conferir `templates/edu/home.html` e o nome no `render` (módulo 3) |
-| CSS ou favicon não carrega | Falta `{% load static %}`, caminho errado ou `static/static/` | Conferir topo do template, caminho e log do runserver (módulo 3) |
-| `NoReverseMatch` | `{% url %}` com nome inexistente, sem o identificador exigido ou com aspas curvas | Conferir nome e parâmetros da rota; aspas retas (4.1, 4.2) |
-| Registro aparece como `Matricula object (1)` | Falta `__str__` no model | Adicionar `__str__` (4.2) |
-| "No changes detected" no `makemigrations` | Model não salvo, app não registrado ou pasta errada | Salvar, conferir `INSTALLED_APPS` e rodar na pasta do `manage.py` (4.2) |
-| Admin vazio ou `FieldError` ao subir | Registro fora do `admin.py` ou campo inexistente nas listas | Registrar no `admin.py` do app, só com campos reais (4.3) |
-| Senha do `createsuperuser` não aparece | É o comportamento normal | Digite mesmo sem aparecer; e-mail completo (4.2) |
-| Migração pede valor padrão para chave estrangeira | Registros de teste existentes | Apagar os registros de teste e migrar (4.4) |
-| Foto enviada não aparece | Mídia não configurada ou campo sem `.url` | `MEDIA_ROOT`/`MEDIA_URL`, `static()` em `urls.py` e `{{ foto.url }}` (4.5) |
-| Erro 403 ao enviar formulário | Falta `{% csrf_token %}` | Token dentro do `<form method="post">` (4.7) |
-| Senha visível na barra de endereços | Formulário sem `method="post"` | Adicionar `method="post"` (4.6) |
-| Login falha com credenciais certas | E-mail diferente do cadastrado ou senha sem hash | Conferir o cadastro; criar usuário pelo Admin, `createsuperuser` ou cadastro (4.8, 4.11) |
-| Menu não muda após o login | `user.authenticated` sem o `is_` | `user.is_authenticated` (4.8) |
-| Busca retorna tudo sempre | Teste da função em vez do termo | Testar o termo recebido (4.9) |
-| Item repetido entre páginas | Paginação sem ordenação | `order_by` antes de paginar (4.9) |
-| Erro 500 ao enviar campo vazio | Validação sem tratar valor ausente | Conferir ausência antes de validar (4.10) |
-| Formulário válido mas nada salvo | Falta salvar antes de redirecionar | Salvar dentro do `if form.is_valid():` (4.11) |
-| Milhares de arquivos para commitar | `.venv` entrou no Git | `.gitignore` com ponto na raiz e `git reset` (4.8) |
-| Erro de conexão com PostgreSQL | Serviço parado, variáveis ausentes ou credenciais diferentes | Conferir serviço, variáveis `DB_*` neste terminal e banco/usuário criados (4.11) |
+**Correção, sem reinstalar:**
 
----
+1. Fecha o VS Code.
+2. Abre **Configurações → Aplicativos → Aplicativos instalados**, acha a entrada **Python 3.12** e clica nos três pontos → **Desinstalar/Alterar**. Calma: isso **não desinstala** — abre a tela de manutenção. Ou abre o instalador do Python 3.12 de novo.
+3. Na tela de manutenção, clica em **Modify**.
+4. Em **Optional Features**, confere o **Python Launcher** marcado. Clica em **Next**.
+5. Em **Advanced Options**, marca **Add Python to environment variables**.
+6. Antes de confirmar: instalação só pro seu usuário não deve pedir senha de administrador. Se pedir e você não tiver, **para e chama o TI/GSOF**.
+7. Clica em **Install** pra confirmar a alteração.
+8. Reabre o VS Code, abre um **terminal novo** (menu Terminal → Novo Terminal) e testa: `python --version`
 
-Guia de estudo independente, sem vínculo oficial com o IF Goiano
-nem com a Câmara Municipal de Goiânia. Curso oficial:
-[Desenvolvimento Web com Python e Framework Django](https://mooc.ifgoiano.edu.br/enrol/index.php?id=394).
-Material original sob licença MIT; curso, vídeos e marcas pertencem
-aos respectivos titulares.
+**Resultado esperado:** `Python 3.12.x`.
+
+> A caixinha **Add python.exe to PATH** só existe na primeira tela da instalação nova. No **Modify** ela não aparece igual — não procura ela lá. Não adianta só repetir o comando.
+
+**Cola falada:** fora do PATH, Modify resolve — Optional Features, Next, Advanced Options.
+
+[Voltar pra etapa: Preparar o computador](https://luisrenaato.github.io/django-ifgoiano-guia-concursados/capitulos/ambiente.html)
+
+## PostgreSQL sem administrador: para aqui
+
+**Sintoma:** o instalador do PostgreSQL — o banco de dados do curso e do SUAP — pede senha de administrador e você não tem.
+
+**Causa:** PostgreSQL local precisa de instalação com permissão de administrador. Não existe PostgreSQL portable de iniciante.
+
+**O que fazer:**
+
+1. Para antes de baixar qualquer pacote.
+2. Continua estudando em **SQLite** — o banco em arquivo local que já funciona sem instalar nada.
+3. Chama o **TI/GSOF** mostrando esta página.
+4. Não baixa zip/portable de outro site nem tenta contornar a permissão.
+
+**Resultado esperado:** estudo segue em SQLite, sem travar, até o TI instalar o PostgreSQL com você.
+
+> **Cola falada:** sem admin, SQLite segue — PostgreSQL espera o TI.
