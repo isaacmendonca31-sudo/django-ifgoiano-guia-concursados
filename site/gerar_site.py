@@ -118,6 +118,7 @@ def slugify(text: str) -> str:
 
 
 def plain(text: str) -> str:
+    text = re.sub(r"\[\[video:[^\]]+\]\]", " ", text)
     text = re.sub(r"```.*?```", " ", text, flags=re.S)
     text = re.sub(r"`([^`]*)`", r"\1", text)
     text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
@@ -268,6 +269,11 @@ def render_blocks(lines: list[str], offset: int = 0, in_list: bool = False) -> s
                 f'<pre><code class="language-{html.escape(lang, quote=True)}">{html.escape(code)}</code></pre></figure>'
             )
             continue
+        marcador = re.fullmatch(r"\s*\[\[video:([A-Za-z0-9._-]+)\]\]\s*", line)
+        if marcador:
+            out.append(video_figure(marcador.group(1)))
+            i += 1
+            continue
         heading = HEADING_RE.match(line)
         if heading:
             level = min(6, max(2, len(heading.group(1)) + offset))
@@ -337,6 +343,7 @@ def render_blocks(lines: list[str], offset: int = 0, in_list: bool = False) -> s
         while i < len(lines) and lines[i].strip():
             nxt = lines[i]
             if (HEADING_RE.match(nxt) or re.match(r"^\s*```", nxt) or LIST_RE.match(nxt)
+                    or re.fullmatch(r"\s*\[\[video:[A-Za-z0-9._-]+\]\]\s*", nxt)
                     or nxt.lstrip().startswith(">") or ("|" in nxt and i + 1 < len(lines) and is_table_sep(lines[i + 1]))):
                 break
             buf.append(nxt.strip())
@@ -578,12 +585,12 @@ def faca_sozinho(ch):
 
 VIDEOS = {
     "comecando": [("cap1-antes-de-comecar.mp4", "Vídeo: antes de começar")],
-    "ambiente": [("cap2a-instalar-programas.mp4", "Vídeo parte 1: preparar o computador"),
-                 ("cap2b-mochila-conferir.mp4", "Vídeo parte 2: preparar o computador"),
-                 ("git-complementar.mp4", "Vídeo complementar: Git")],
+    "ambiente": [("cap2a-instalar-programas.mp4", "Vídeo parte 1: instalar os programas"),
+                 ("cap2b-mochila-conferir.mp4", "Vídeo parte 2: mochila (.venv) e conferência"),
+                 ("git-complementar.mp4", "Vídeo complementar: Git sem enviar a .venv")],
     "modulos-1-a-3": [("cap3-primeira-pagina.mp4", "Vídeo: primeira página")],
-    "modulo-4-partes-1-a-3": [("cap4a-templates.mp4", "Vídeo: templates"),
-                              ("cap4b-admin.mp4", "Vídeo: admin")],
+    "modulo-4-partes-1-a-3": [("cap4a-templates.mp4", "Vídeo: templates (parte 4.1)"),
+                              ("cap4b-admin.mp4", "Vídeo: admin (parte 4.2)")],
     "modulo-4-partes-4-a-7": [("cap5-modelos-login.mp4", "Vídeo: modelos, cadastro e login")],
     "modulo-4-partes-8-a-11": [("cap6-formularios-listas.mp4", "Vídeo: formulários e listas")],
     "avaliacao-e-suap": [("cap7-avaliacao-suap.mp4", "Vídeo: avaliação e SUAP")],
@@ -591,18 +598,49 @@ VIDEOS = {
 }
 
 
+# Vídeos já posicionados por marcador [[video:...]] no capítulo atual.
+VIDEOS_POSICIONADOS: set[str] = set()
+
+
+def video_figure(arquivo: str) -> str:
+    """Figure do vídeo marcado na fonte, na seção onde o leitor faz junto.
+
+    Falha alto: marcador pra arquivo fora do capítulo atual, duplicado
+    ou sem o mp4 em site/fonte/videos/ quebra a geração em vez de
+    sumir com o vídeo em silêncio.
+    """
+    titulos = dict(VIDEOS.get(CURRENT_CHAPTER, []))
+    if arquivo not in titulos:
+        raise SystemExit(f"Marcador [[video:{arquivo}]] fora do capítulo {CURRENT_CHAPTER!r}: "
+                         "confira o nome e o dict VIDEOS.")
+    if arquivo in VIDEOS_POSICIONADOS:
+        raise SystemExit(f"Vídeo {arquivo} marcado duas vezes no capítulo {CURRENT_CHAPTER!r}.")
+    if not (FONTE / "videos" / arquivo).exists():
+        raise SystemExit(f"Vídeo {arquivo} marcado na fonte, mas site/fonte/videos/{arquivo} não existe.")
+    VIDEOS_POSICIONADOS.add(arquivo)
+    return (f'<figure class="video-capitulo"><figcaption>{html.escape(titulos[arquivo])}</figcaption>'
+            f'<p class="video-nota">Assista no computador, ao lado do VS Code, pausando pra fazer junto.</p>'
+            f'<video controls preload="metadata" playsinline src="../videos/{arquivo}"></video></figure>')
+
+
 def video_html(ch: dict) -> str:
-    itens = []
-    for arquivo, titulo in VIDEOS.get(ch["slug"], []):
-        if (FONTE / "videos" / arquivo).exists():
-            itens.append(f'<figure class="video-capitulo"><figcaption>{html.escape(titulo)}</figcaption>'
-                         f'<p class="video-nota">Assista no computador, ao lado do VS Code, pausando pra fazer junto.</p><video controls preload="metadata" playsinline src="../videos/{arquivo}"></video></figure>')
-    return "".join(itens)
+    # Topo do capítulo: só vídeo sem marcador na fonte (capítulo de um
+    # vídeo só, como introdução). Capítulo com vários vídeos exige
+    # marcador pra cada um — empilhar no topo é o defeito que o Luis
+    # mandou tirar; sem marcador, a geração falha em vez de empilhar.
+    videos = VIDEOS.get(ch["slug"], [])
+    sem_marcador = [a for a, _t in videos if a not in VIDEOS_POSICIONADOS]
+    if len(videos) > 1 and sem_marcador:
+        raise SystemExit(f"Capítulo {ch['slug']!r} tem {len(videos)} vídeos e estes estão sem "
+                         f"marcador [[video:...]] na fonte: {', '.join(sem_marcador)}")
+    return "".join(video_figure(a) for a in sem_marcador
+                   if (FONTE / "videos" / a).exists())
 
 
 def chapter_page(ch: dict, text: str, index: int) -> str:
     global CURRENT_CHAPTER
     CURRENT_CHAPTER = ch["slug"]
+    VIDEOS_POSICIONADOS.clear()
     body = render_blocks(text.splitlines(), ch["offset"])
     if ch["slug"] in {"ambiente", "avaliacao-e-suap", "adaptacoes-e-erros"}:
         # O primeiro título da fonte repete o título da página; mantém só a âncora.
@@ -640,8 +678,9 @@ def chapter_page(ch: dict, text: str, index: int) -> str:
     {'' if ch['slug']=='adaptacoes-e-erros' else revisao_anterior}
     {'' if ch['slug']=='adaptacoes-e-erros' else f'<p class="cola-falada"><strong>Cola falada:</strong> {html.escape(ch["key"])}</p>'}
     <dl class="carimbo"><div><dt>Antes dele</dt><dd>{antes}</dd></div><div><dt>Objetivo completo</dt><dd>{html.escape(ch['summary'])}</dd></div><div><dt>Ao final você terá</dt><dd>{html.escape(ch['key'])}</dd></div><div><dt>Código da etapa</dt><dd><a href="{REPO}/tree/main/{etapa}" target="_blank" rel="noopener noreferrer">{etapa} no GitHub</a></dd></div></dl></details>"""
-    if '</figure>' in body:
-        body = body.replace('</figure>', '</figure>' + extras, 1)
+    bloco_codigo = re.search(r'<figure class="codeblock">.*?</figure>', body, flags=re.S)
+    if bloco_codigo:
+        body = body[:bloco_codigo.end()] + extras + body[bloco_codigo.end():]
     else:
         body = body + extras
     main = f"""

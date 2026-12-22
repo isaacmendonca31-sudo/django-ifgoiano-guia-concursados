@@ -2,6 +2,8 @@
 
 **Faça agora:** crie `templates/edu/home.html` na raiz.
 
+[[video:cap4a-templates.mp4]]
+
 ### Parte 4.1 Herança, partials, contexto e URLs nomeadas
 
 O módulo 4 é o módulo grande do curso. Ele começa otimizando os
@@ -106,6 +108,8 @@ template com dados.
 `{% url %}` com um nome que não existe nas rotas, ou com aspas curvas
 coladas do material. Confira o nome cadastrado em `edu/urls.py` e
 troque as aspas por aspas retas.
+
+[[video:cap4b-admin.mp4]]
 
 ### Parte 4.2 Admin, dados e página de detalhe
 

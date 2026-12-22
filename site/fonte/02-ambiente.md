@@ -3,6 +3,8 @@
 
 **Cola:** sem (.venv), não rodo comando do projeto.
 
+[[video:cap2a-instalar-programas.mp4]]
+
 **Faça agora:** instale o VS Code (User setup). No PowerShell, um comando por vez:
 
 ```powershell
@@ -44,6 +46,8 @@ esquerda, busque e instale: **Python** (Microsoft), **Pylance** (vem
 junto com a extensão Python) e **Django** (Baptiste Darthenay).
 
 **Resultado esperado:** as três extensões aparecem como instaladas.
+
+[[video:cap2b-mochila-conferir.mp4]]
 
 ### Criar a pasta de trabalho e abrir no VS Code
 
@@ -197,6 +201,8 @@ comando, abra um segundo terminal no botão **+** do painel e ative o
 Guarde esta frase: comando do Django é sempre
 `python manage.py <comando>`, de dentro da pasta do `manage.py`, com
 o `(.venv)` ativo. Metade dos erros do curso é essa frase quebrada.
+
+[[video:git-complementar.mp4]]
 
 ### Git sem enviar o ambiente virtual
 

@@ -64,11 +64,12 @@
     <h1>Templates e Admin</h1>
     
   </header>
-  <figure class="video-capitulo"><figcaption>Vídeo: templates</figcaption><p class="video-nota">Assista no computador, ao lado do VS Code, pausando pra fazer junto.</p><video controls preload="metadata" playsinline src="../videos/cap4a-templates.mp4"></video></figure><figure class="video-capitulo"><figcaption>Vídeo: admin</figcaption><p class="video-nota">Assista no computador, ao lado do VS Code, pausando pra fazer junto.</p><video controls preload="metadata" playsinline src="../videos/cap4b-admin.mp4"></video></figure>
+  
   <div class="chapter-layout">
     <div class="prose">
 <p><strong>Cola:</strong> template desenha, contexto entrega, Admin cadastra.</p>
 <p><strong>Faça agora:</strong> crie <code>templates/edu/home.html</code> na raiz.</p>
+<figure class="video-capitulo"><figcaption>Vídeo: templates (parte 4.1)</figcaption><p class="video-nota">Assista no computador, ao lado do VS Code, pausando pra fazer junto.</p><video controls preload="metadata" playsinline src="../videos/cap4a-templates.mp4"></video></figure>
 <h2 id="parte-41-herança-partials-contexto-e-urls-nomeadas"><a class="anchor" href="#parte-41-herança-partials-contexto-e-urls-nomeadas" aria-label="Link direto para esta seção">#</a>Parte 4.1 Herança, partials, contexto e URLs nomeadas</h2>
 <p>O módulo 4 é o módulo grande do curso. Ele começa otimizando os templates e segue por Admin, modelos e relacionamentos, autenticação, busca, mensagens, paginação e formulários, até o cadastro completo salvo no banco. Aqui, ele está dividido em partes de 4.1 a 4.11, na ordem do material.</p>
 <p class="goal"><strong>Neste passo você vai:</strong> Fazer os links pelo nome da rota, reaproveitar HTML com herança e partials e mandar dados da view para o template, pelo contexto.</p>
@@ -121,6 +122,7 @@
 </ol>
 <aside class="callout callout-success"><p class="callout-label">✓ Resultado esperado — confira antes de avançar</p><p>A página inicial com cabeçalho, menu e rodapé vindos do base, o link do menu funcionando e os dados do contexto impressos na página. Com isso, fecha o ciclo rota → view → template com dados.</p></aside>
 <details class="callout callout-danger"><summary class="callout-label">Se der errado — abrir a correção</summary><p><code>NoReverseMatch</code> ao abrir a página geralmente é <code>{% url %}</code> com um nome que não existe nas rotas, ou com aspas curvas coladas do material. Confira o nome cadastrado em <code>edu/urls.py</code> e troque as aspas por aspas retas.</p></details>
+<figure class="video-capitulo"><figcaption>Vídeo: admin (parte 4.2)</figcaption><p class="video-nota">Assista no computador, ao lado do VS Code, pausando pra fazer junto.</p><video controls preload="metadata" playsinline src="../videos/cap4b-admin.mp4"></video></figure>
 <h2 id="parte-42-admin-dados-e-página-de-detalhe"><a class="anchor" href="#parte-42-admin-dados-e-página-de-detalhe" aria-label="Link direto para esta seção">#</a>Parte 4.2 Admin, dados e página de detalhe</h2>
 <p class="goal"><strong>Neste passo você vai:</strong> Criar o primeiro model, cadastrar registros pelo Admin, listar os dados na página inicial e abrir uma página de detalhe para cada registro.</p>
 <p class="files-line"><strong>Arquivos desta parte:</strong> <code>edu/models.py</code>, <code>edu/admin.py</code>, <code>edu/views.py</code>, <code>edu/urls.py</code>, <code>templates/edu/home.html</code>. Conferência: <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/blob/main/etapas/modulo-04-02/README.md"> 5 </a> e <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/etapas/modulo-04-02/codigo"> 6 </a>.</p>
