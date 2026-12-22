@@ -1389,3 +1389,8 @@ body.sidebar-collapsed .prefs{display:none}
 @media(min-width:901px){
   .home-page .chapter-list,.home-page .trilha-nota,.home-page .path-banner{display:none!important}
 }
+/* botão de tema sempre visível no topo (estava escondido por regra antiga) */
+.topbar [data-theme-toggle]{display:inline-flex!important;align-items:center;gap:2px;flex:none;
+  border:1px solid var(--linha-forte);background:var(--superficie,#fff);color:var(--texto);
+  border-radius:10px;min-height:44px;padding:0 12px;cursor:pointer}
+html[data-theme="dark"] .topbar [data-theme-toggle]{background:#1a221c}
