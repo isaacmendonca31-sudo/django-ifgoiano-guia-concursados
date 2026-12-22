@@ -1394,3 +1394,22 @@ body.sidebar-collapsed .prefs{display:none}
   border:1px solid var(--linha-forte);background:var(--superficie,#fff);color:var(--texto);
   border-radius:10px;min-height:44px;padding:0 12px;cursor:pointer}
 html[data-theme="dark"] .topbar [data-theme-toggle]{background:#1a221c}
+
+/* correção 19c97e2 (Luis): home desktop sem capítulos — nem trilha, nem sidebar, nem topo */
+@media(min-width:901px){
+  body.home-page .sidebar,
+  body.home-page.sidebar-collapsed .sidebar,
+  body.home-page .collapse-btn,
+  body.home-page .top-chapters,
+  body.home-page .chapter-list,
+  body.home-page .trilha-nota,
+  body.home-page .path-banner{display:none!important}
+  body.home-page .page{margin-left:0!important}
+}
+/* selo de conclusão na home (8/8), claro + escuro */
+.home-concluido{display:flex;align-items:center;gap:10px;max-width:640px;
+  margin:18px 0 0;padding:14px 18px;border:2px solid #2f9e41;border-radius:16px;
+  background:#e6f4e9;color:#14532d;font-weight:700;font-size:16px;line-height:1.4}
+html[data-theme="dark"] .home-concluido{background:#1a221c;color:#4cc263;border-color:#2f9e41}
+.home-concluido[hidden]{display:none!important}
+@media(max-width:640px){.home-concluido{font-size:15px;padding:12px 14px}}

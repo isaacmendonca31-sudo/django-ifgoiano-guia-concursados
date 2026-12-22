@@ -748,6 +748,7 @@ def home_page(intro_text: str) -> str:
     <a class="btn btn-primary btn-comecar" data-comecar href="capitulos/comecando.html">Começar: Antes de começar</a>
     <a class="hero-erros" href="capitulos/adaptacoes-e-erros.html#10-apêndice-de-erros-rápidos">Travou num erro? Ir direto à correção</a>
   </div>
+  <p class="home-concluido" data-home-concluido hidden>✓ Você concluiu os 8 capítulos. Seu certificado do guia está liberado.</p>
 </section>
 <section class="path-section" aria-labelledby="caminho">
   <div class="path-banner" data-path-banner hidden><span class="path-banner-logo" aria-hidden="true">{LOGO}</span><span class="path-banner-texto"><h2 id="caminho" class="index-title">Continue de onde parou</h2><span class="path-banner-apoio">8 capítulos, um passo por vez</span></span></div>

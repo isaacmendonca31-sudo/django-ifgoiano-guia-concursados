@@ -70,17 +70,28 @@
       el.classList.toggle("is-next", !done.has(id) && id !== atual && id !== "adaptacoes-e-erros");
       el.classList.toggle("is-open", id === "adaptacoes-e-erros" && !done.has(id) && id !== atual);
     });
+    const titulos = { "comecando": "Antes de começar", "ambiente": "Preparar o computador", "modulos-1-a-3": "Primeira página", "modulo-4-partes-1-a-3": "Templates e Admin", "modulo-4-partes-4-a-7": "Modelos, cadastro e login", "modulo-4-partes-8-a-11": "Formulários e listas", "avaliacao-e-suap": "Avaliação e SUAP", "adaptacoes-e-erros": "Erros rápidos" };
+    const concluido = count === chapterIds.length;
     const banner = $("[data-path-banner]");
     if (banner) { banner.hidden = count === 0;
       const bt = banner.querySelector(".index-title");
-      if (bt && atual) bt.textContent = `Continue de onde parou`;
+      if (bt) bt.textContent = concluido ? "Você concluiu o guia" : "Continue de onde parou";
       const ba = banner.querySelector(".path-banner-apoio");
-      if (ba && atual) ba.textContent = `${count} de 8 concluídos · próximo: ${{ "comecando": "Antes de começar", "ambiente": "Preparar o computador", "modulos-1-a-3": "Primeira página", "modulo-4-partes-1-a-3": "Templates e Admin", "modulo-4-partes-4-a-7": "Modelos, cadastro e login", "modulo-4-partes-8-a-11": "Formulários e listas", "avaliacao-e-suap": "Avaliação e SUAP", "adaptacoes-e-erros": "Erros rápidos" }[atual]}`;
+      if (ba) ba.textContent = concluido
+        ? "8 de 8 concluídos · certificado liberado"
+        : `${count} de 8 concluídos · próximo: ${titulos[atual]}`;
     }
-    const titulos = { "comecando": "Antes de começar", "ambiente": "Preparar o computador", "modulos-1-a-3": "Primeira página", "modulo-4-partes-1-a-3": "Templates e Admin", "modulo-4-partes-4-a-7": "Modelos, cadastro e login", "modulo-4-partes-8-a-11": "Formulários e listas", "avaliacao-e-suap": "Avaliação e SUAP", "adaptacoes-e-erros": "Erros rápidos" };
     $$("[data-comecar]").forEach((el) => {
-      if (atual) { el.href = `${location.pathname.includes("/capitulos/") ? "../" : ""}capitulos/${atual}.html`; el.textContent = `${done.size ? "Continuar" : "Começar"}: ${titulos[atual]}`; }
+      if (atual) {
+        el.href = `${location.pathname.includes("/capitulos/") ? "../" : ""}capitulos/${atual}.html`;
+        el.textContent = `${count ? "Continuar" : "Começar"}: ${titulos[atual]}`;
+      } else if (concluido) {
+        el.href = `${location.pathname.includes("/capitulos/") ? "../" : ""}certificado.html`;
+        el.textContent = "Ver meu certificado — 8 de 8 concluídos";
+      }
     });
+    const selo = $("[data-home-concluido]");
+    if (selo) selo.hidden = !concluido;
     $$("[data-progress-label]").forEach((el) => {
       const de = el.dataset.n === undefined ? count : Number(el.dataset.n);
       if (matchMedia("(prefers-reduced-motion: reduce)").matches || document.body.classList.contains("sem-movimento")) { el.textContent = `${count} de ${chapterIds.length} capítulos`; }
