@@ -281,10 +281,13 @@ ferramenta de linha de comando `psql`, crie um banco e um usuário
 próprios para o projeto (não use o usuário `postgres` no dia a dia):
 
 ```sql
-CREATE DATABASE db_academico;
 CREATE USER academico WITH PASSWORD 'defina-uma-senha';
-GRANT ALL PRIVILEGES ON DATABASE db_academico TO academico;
+CREATE DATABASE db_academico OWNER academico;
 ```
+
+O `OWNER academico` importa: do PostgreSQL 15 em diante, só o dono do
+banco cria tabelas no schema `public`. Sem isso, o `migrate` volta
+`permission denied for schema public`.
 
 **Alternativa com Docker (opcional).** Se você já usa Docker, dá
 para subir só o PostgreSQL pelo `docker-compose.yml` da raiz do
