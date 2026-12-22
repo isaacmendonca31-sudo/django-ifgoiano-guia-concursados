@@ -23,7 +23,7 @@ envia nada.
 5. Adicione Cadastro e Entrar ao menu do `_header.html`, sempre com `{% url %}`.
 6. Monte o template de login estendendo `base.html`, com os campos de e-mail e senha (o envio é a próxima parte).
 
-Se quiser ver cada passo com calma, com o que deve aparecer na tela e os
+Se quiser ver cada passo com calma, com o que deve aparecer na tela e as
 blocos **Se der errado**, abra a parte correspondente do [GUIA.md](../../GUIA.md).
 
 ## Resultado esperado
