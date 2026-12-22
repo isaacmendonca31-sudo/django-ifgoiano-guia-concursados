@@ -1137,3 +1137,11 @@ html[data-theme="dark"][data-paleta="grafite"]{--bg:#000000; --surface:#101828; 
 .chapter-banner-side{border-left-color:color-mix(in srgb,var(--panel-ink) 28%,transparent)}
 @media(max-width:980px){.chapter-banner-side{border-top-color:color-mix(in srgb,var(--panel-ink) 28%,transparent)}}
 
+
+/* v4.2.2 — texto flexível e justificado, ocupando a caixa toda */
+.prose{max-width:none}
+.prose p,.prose li,.chapter-summary,.hero-lead,.intro-prose p{
+  text-align:justify;hyphens:auto;-webkit-hyphens:auto;text-justify:inter-word}
+.prose h2,.prose h3,.prose h4,.prose figcaption,.prose .callout-label,
+.prose code,.prose pre,.prose table{text-align:left}
+.chapter-summary,.hero-lead{max-width:none}
