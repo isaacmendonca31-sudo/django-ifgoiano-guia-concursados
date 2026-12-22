@@ -528,7 +528,7 @@
           btn.classList.add("acerto"); btn.textContent = btn.textContent.replace(/ ✓$/,"") + " ✓";
           if (fb) { fb.hidden = false; fb.textContent = box.querySelector("[data-feedback-certo]")?.textContent || ""; }
           const chave = "guia-minigame-xp:" + slug;
-          if (!store.get(chave, false)) { store.set(chave, true); const xp = box.querySelector("[data-xp-pop]"); if (xp) { xp.hidden = false; xp.classList.add("pop"); } }
+          if (!store.get(chave, false)) { store.set(chave, true); const xp = box.querySelector("[data-xp-pop]"); if (xp) { xp.hidden = false; xp.classList.add("pop"); } const pill = document.querySelector(".xp-pill"); if (pill) { pill.textContent = `★ ${xpTotal()} XP`; pill.setAttribute("aria-label", `${xpTotal()} pontos de experiência`); } }
         } else {
           btn.classList.add("erro");
           if (fb) { fb.hidden = false; fb.textContent = "Não foi dessa vez — " + (box.querySelector("[data-feedback-errado]")?.textContent || "tenta de novo."); }
@@ -540,7 +540,8 @@
 
   /* Trilha + XP + celebração + checkpoint (Designer) */
   const xpCheck = new Set(store.get("guia-django-checkpoints", []));
-  const xpTotal = () => done.size * 20 + xpCheck.size * 5;
+  const xpTotal = () => done.size * 20 + xpCheck.size * 5
+    + chapterIds.filter((id) => store.get("guia-minigame-xp:" + id, false)).length * 5;
   const topbar = document.querySelector(".topbar");
   if (topbar && !document.querySelector(".xp-pill")) {
     const pill = document.createElement("span");
