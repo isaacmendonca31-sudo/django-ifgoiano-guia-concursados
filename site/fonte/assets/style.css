@@ -1422,3 +1422,7 @@ html[data-theme="dark"] .home-concluido{background:#1a221c;color:#4cc263;border-
 html[data-theme="dark"] .resposta-recolhivel{border-color:#2c3a2f;color:inherit}
 html[data-theme="dark"] .resposta-recolhivel>summary{color:#4cc263}
 @media(max-width:640px){.resposta-recolhivel{padding:4px 14px;border-radius:14px}}
+
+/* previa do certificado no celular e miniatura: rotulo so onde ela encolhe */
+.cert-previa-nota{display:none}
+@media(max-width:640px){.cert-previa-nota{display:block;margin:-6px 0 14px;font-size:14px;line-height:1.4;color:var(--apoio)}}

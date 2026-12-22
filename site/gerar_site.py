@@ -789,6 +789,7 @@ def certificate_page() -> str:
   <p class="cert-previa-selo">PRÉVIA</p><p class="cert-status" data-cert-status>Conclua os 8 capítulos para liberar seu certificado.</p>
   <label class="cert-nome" data-cert-nome-wrap hidden>Nome no certificado<input type="text" data-cert-nome autocomplete="name" placeholder="Seu nome completo"><small>Digite seu nome e confira na prévia abaixo. Os botões liberam depois disso.</small></label>
   <div class="cert-wrap"><canvas id="certificado" width="2480" height="1754" aria-label="Certificado de conclusão do Guia Django"></canvas></div>
+  <p class="cert-previa-nota">Prévia — o arquivo sai em tamanho real</p>
   <p class="cert-aviso"><strong>Este certificado é do guia. Não substitui o certificado oficial do IFG.</strong></p><p data-cert-comecar><a class="btn btn-primary btn-comecar btn-comecar-total" data-comecar href="capitulos/comecando.html">Começar: Antes de começar</a></p>
   <div class="login-actions">
     <button type="button" class="btn btn-primary" data-cert-download disabled>Baixar certificado (PNG)</button>
