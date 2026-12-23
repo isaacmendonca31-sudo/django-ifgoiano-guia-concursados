@@ -8,6 +8,13 @@ Dentro de cada uma, você encontra:
 - uma pasta `codigo/`, com os arquivos daquela fase em código próprio,
   simples e comentado.
 
+> **Aviso sobre nomes:** as etapas são fotos simplificadas de cada fase e
+> alguns nomes de campos, rotas e templates nelas podem diferir do guia e
+> do projeto-final (ex.: uma etapa antiga pode chamar um campo de um jeito
+> e a versão final de outro). A referência oficial de nomes é o **guia**
+> (`site/fonte/`, o mini site) junto do **projeto-final/**. Se um nome da
+> etapa não bater com o do capítulo que você está lendo, siga o capítulo.
+>
 > **Importante:** os arquivos de `codigo/` são versões simplificadas, para
 > você ler e comparar com o seu código. Eles **não foram feitos para rodar
 > sozinhos**. Os trechos de `settings.py`, por exemplo, mostram só as linhas
