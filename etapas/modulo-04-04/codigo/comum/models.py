@@ -9,7 +9,7 @@ from django.db import models
 
 
 class Aluno(models.Model):
-    usuario = models.OneToOneField(
+    user = models.OneToOneField(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
         related_name="aluno",
@@ -19,4 +19,4 @@ class Aluno(models.Model):
     data_nascimento = models.DateField(null=True, blank=True)
 
     def __str__(self):
-        return self.usuario.get_full_name() or self.usuario.username
+        return self.user.get_full_name() or self.user.username
