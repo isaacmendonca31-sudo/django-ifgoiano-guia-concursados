@@ -146,10 +146,30 @@ e [`projeto-final/edu/views.py`](projeto-final/edu/views.py).
          ]
      ```
 
-     E a view usa `get_or_create`, ou trata o caso de quem já está
-     matriculado com uma mensagem, sem erro 500. Número de matrícula
-     gerado a partir de ano e identificadores, como no material, pode
-     colidir. Em sistema real, número oficial vem de uma sequência
+     Na view, confira antes se a pessoa já está matriculada e avise
+     com uma mensagem, sem erro 500:
+
+     ```python
+     if aluno.matriculas.filter(curso=curso).exists():
+         messages.warning(request, 'Você já está matriculado neste curso.')
+         return redirect('curso_detalhe', curso_id=curso.pk)
+     ```
+
+     E crie a matrícula já com número gerado, como no projeto-final
+     (função `gerar_numero_matricula`, que monta ano + id do aluno +
+     id do curso e tenta um sufixo se colidir):
+
+     ```python
+     Matricula.objects.create(
+         aluno=aluno, curso=curso,
+         matricula=gerar_numero_matricula(aluno, curso),
+         observacao=observacao)
+     ```
+
+     Cuidado com o atalho `get_or_create` sem `defaults`: ele cria o
+     registro sem número, grava `matricula=''` e a segunda matrícula
+     de qualquer pessoa estoura o `unique=True` do campo, com erro
+     500. Em sistema real, número oficial vem de uma sequência
      controlada, com `unique=True`.
 6. **Desmatricular.** Ação que apaga ou cancela registro é POST com
    confirmação, nunca link GET. Qualquer visita ao endereço,

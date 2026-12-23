@@ -87,6 +87,12 @@ aparece na linha do prompt — e crie o ambiente:
 py -3.12 -m venv .venv
 ```
 
+O `3.12` aí é a versão que você instalou no passo anterior. Se o
+seu Python for o 3.13, o comando é o mesmo trocando o número:
+`py -3.13 -m venv .venv`. As duas versões servem para o curso; o que
+não pode é misturar: o número do comando tem que ser o da versão
+instalada.
+
 **Resultado esperado:** aparece uma pasta `.venv` nova no Explorer,
 com milhares de arquivos dentro. Isso é normal: é a cópia isolada do
 Python. Essa pasta não é código do projeto e nunca vai para o Git

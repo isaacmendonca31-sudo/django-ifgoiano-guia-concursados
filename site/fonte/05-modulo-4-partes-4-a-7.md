@@ -99,11 +99,17 @@ apontando para `comum_aluno`. E o Admin de alunos funcionando, com
 busca por nome.
 
 **Se der errado:** ao rodar `makemigrations`, o Django pergunta qual
-valor padrão usar nas linhas que já existem. O material manda
-informar texto vazio para um campo de chave estrangeira, o que não
-faz sentido: `aluno_id` espera o identificador de um aluno que
-existe. Em estudo, o caminho limpo é o do passo 5: apague os
-registros de teste antes de migrar, e a pergunta nem aparece. Sobre
+valor padrão usar nas linhas que já existem — e ele pergunta mesmo
+com a tabela vazia, porque a nova chave estrangeira não aceita
+vazio. Aparecem duas opções: `1) Provide a one-off default now` e
+`2) Quit and manually define a default value`. O material manda
+informar texto vazio, o que não faz sentido: `aluno_id` espera o
+identificador de um aluno que existe. Em estudo, responda com
+segurança assim: digite `1`, Enter, e informe o id de um aluno que
+já existe (o número que aparece no Admin). Se não houver aluno
+nenhum, escolha `2`, crie um aluno de teste pelo Admin e rode de
+novo. Apagar as matrículas de teste antes (passo 5) continua valendo
+para não sobrar registro órfão, mas não faz a pergunta sumir. Sobre
 as opções de `on_delete`: `CASCADE` apaga junto, `PROTECT` impede
 apagar quem tem relação, `SET_NULL` anula a referência (e exige
 `null=True`), `SET_DEFAULT` usa um padrão e `DO_NOTHING` não faz

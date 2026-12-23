@@ -130,9 +130,11 @@ Para o passo completo, volte à etapa indicada.
 | "No changes detected" no `makemigrations` | Model não salvo, app não registrado ou pasta errada | Salvar, conferir `INSTALLED_APPS` e rodar na pasta do `manage.py` (4.2) |
 | Admin vazio ou `FieldError` ao subir | Registro fora do `admin.py` ou campo inexistente nas listas | Registrar no `admin.py` do app, só com campos reais (4.3) |
 | Senha do `createsuperuser` não aparece | É o comportamento normal | Digite mesmo sem aparecer; e-mail completo (4.2) |
-| Migração pede valor padrão para chave estrangeira | Registros de teste existentes | Apagar os registros de teste e migrar (4.4) |
+| Migração pede valor padrão para chave estrangeira | Campo novo obrigatório; a pergunta aparece mesmo com tabela vazia | Digitar `1` e informar o id de um aluno existente; nunca texto vazio (4.4) |
 | Foto enviada não aparece | Mídia não configurada ou campo sem `.url` | `MEDIA_ROOT`/`MEDIA_URL`, `static()` em `urls.py` e `{{ foto.url }}` (4.5) |
 | Erro 403 ao enviar formulário | Falta `{% csrf_token %}` | Token dentro do `<form method="post">` (4.7) |
+| `CSRF verification failed` (403) ao enviar formulário | Falta `{% csrf_token %}` no form, ou a página ficou aberta tempo demais e o token venceu | Token dentro do `<form method="post">`; recarregar a página e enviar de novo (4.7) |
+| `OperationalError` (ex.: `no such table`, `unable to open database file`) | Banco não migrado, pasta errada ou arquivo do SQLite fora do lugar | Rodar na pasta do `manage.py`, `python manage.py migrate` e conferir o caminho do banco no `settings.py` (4.2, 4.11) |
 | Senha visível na barra de endereços | Formulário sem `method="post"` | Adicionar `method="post"` (4.6) |
 | Login falha com credenciais certas | E-mail diferente do cadastrado ou senha sem hash | Conferir o cadastro; criar usuário pelo Admin, `createsuperuser` ou cadastro (4.8, 4.11) |
 | Menu não muda após o login | `user.authenticated` sem o `is_` | `user.is_authenticated` (4.8) |
