@@ -1150,3 +1150,23 @@ html[data-theme="dark"][data-paleta="grafite"]{--bg:#000000; --surface:#101828; 
 .logo-mark .logo-bg{fill:var(--panel);stroke:none}
 .logo-mark .logo-mod{fill:var(--lime);stroke:none}
 .logo-mark .logo-ponto{fill:var(--accent);stroke:none}
+
+/* v4.3 — home sem espremer em 900–1200px, contraste do botão concluir e paleta laranja */
+/* com a barra lateral fixa, o painel direito empilha antes de espremer o texto */
+@media(max-width:1240px){
+  .course-hero{grid-template-columns:minmax(0,1fr) minmax(260px,340px)}
+  .dashboard-grid{grid-template-columns:minmax(0,1fr) minmax(260px,320px)}
+}
+@media(max-width:1120px){
+  .course-hero{grid-template-columns:1fr}
+  .dashboard-grid{grid-template-columns:1fr}
+  .dashboard-side{position:static;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+}
+/* botão concluir: cor do tema, legível no claro e no escuro */
+.done-btn,.done-btn-panel{border-color:var(--primary-strong);color:var(--primary-strong);background:var(--primary-soft)}
+.done-btn:hover,.done-btn-panel:hover{background:var(--surface-2);color:var(--primary-strong)}
+.done-btn[aria-pressed="true"],.done-btn-panel[aria-pressed="true"]{background:var(--primary-strong);color:#fff;border-color:var(--primary-strong)}
+html[data-theme="dark"] .done-btn,html[data-theme="dark"] .done-btn-panel{color:var(--primary);border-color:var(--primary)}
+html[data-theme="dark"] .done-btn[aria-pressed="true"],html[data-theme="dark"] .done-btn-panel[aria-pressed="true"]{background:var(--primary);color:#0b1220}
+/* laranja: tons mais escuros no claro para passar no contraste, mesma identidade */
+html[data-paleta="laranja"]{--primary:#c2410c;--primary-strong:#9a3412;--focus:#c2410c;--emerald:#c2410c;--muted:#6b4a2f}
