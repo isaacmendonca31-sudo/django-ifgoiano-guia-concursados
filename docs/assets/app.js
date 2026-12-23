@@ -36,181 +36,22 @@
     syncThemeLabel();
   });
 
-  /* Layout: barras laterais recolhíveis e redimensionáveis */
-  const LAYOUT_KEY = "guia-django-layout-v2";
-  const LIMITS = { left: { min: 220, max: 360, def: 264 }, toc: { min: 180, max: 340, def: 240 } };
-  const clampW = (side, w) => Math.round(Math.min(LIMITS[side].max, Math.max(LIMITS[side].min, w)));
-  const rawLayout = store.get(LAYOUT_KEY, null);
-  const savedLayout = rawLayout && typeof rawLayout === "object" && !Array.isArray(rawLayout) ? rawLayout : null;
-  const layout = {
-    leftW: clampW("left", Number(savedLayout?.leftW) || LIMITS.left.def),
-    leftCollapsed: savedLayout?.leftCollapsed === true,
-    tocW: clampW("toc", Number(savedLayout?.tocW) || LIMITS.toc.def),
-    // Em telas médias, sem preferência salva, o sumário começa recolhido.
-    tocCollapsed: savedLayout ? savedLayout.tocCollapsed === true
-      : window.innerWidth <= 1180 && window.innerWidth > 900,
-  };
-  const collapseLeftBtn = $("[data-collapse-left]");
-  const collapseTocBtn = $("[data-collapse-toc]");
-  const focusBtn = $("[data-focus-toggle]");
-  const hasToc = Boolean($(".toc"));
-  let focusActive = false;
-  const applyLayout = (save = true) => {
-    document.documentElement.style.setProperty("--sidebar-w", `${layout.leftW}px`);
-    document.documentElement.style.setProperty("--toc-w", `${layout.tocW}px`);
-    document.body.classList.toggle("left-collapsed", layout.leftCollapsed);
-    document.body.classList.toggle("toc-collapsed", layout.tocCollapsed);
-    collapseLeftBtn?.setAttribute("aria-expanded", String(!layout.leftCollapsed));
-    collapseLeftBtn?.setAttribute("aria-label", layout.leftCollapsed ? "Expandir barra de capítulos" : "Recolher barra de capítulos");
-    collapseLeftBtn?.setAttribute("title", layout.leftCollapsed ? "Expandir capítulos" : "Recolher capítulos");
-    collapseTocBtn?.setAttribute("aria-expanded", String(!layout.tocCollapsed));
-    collapseTocBtn?.setAttribute("aria-label", layout.tocCollapsed ? "Expandir sumário" : "Recolher sumário");
-    collapseTocBtn?.setAttribute("title", layout.tocCollapsed ? "Expandir sumário" : "Recolher sumário");
-    focusBtn?.setAttribute("aria-pressed", String(focusActive));
-    focusBtn?.setAttribute("aria-label", focusActive ? "Sair do modo foco" : "Modo foco: recolher as barras laterais");
-    focusBtn?.setAttribute("title", focusActive ? "Sair do modo foco" : "Modo foco");
-    $$("[data-resize]").forEach((h) => {
-      const side = h.dataset.resize;
-      h.setAttribute("aria-valuenow", String(side === "left" ? layout.leftW : layout.tocW));
-    });
-    if (save) store.set(LAYOUT_KEY, layout);
-  };
-  collapseLeftBtn?.addEventListener("click", () => { focusActive = false; layout.leftCollapsed = !layout.leftCollapsed; applyLayout(); });
-  collapseTocBtn?.addEventListener("click", () => { focusActive = false; layout.tocCollapsed = !layout.tocCollapsed; applyLayout(); });
-  let beforeFocus = null;
-  focusBtn?.addEventListener("click", () => {
-    if (focusActive) {
-      const prev = beforeFocus || { leftCollapsed: false, tocCollapsed: false };
-      layout.leftCollapsed = prev.leftCollapsed;
-      if (hasToc) layout.tocCollapsed = prev.tocCollapsed;
-      beforeFocus = null;
-      focusActive = false;
-    } else {
-      beforeFocus = { leftCollapsed: layout.leftCollapsed, tocCollapsed: layout.tocCollapsed };
-      layout.leftCollapsed = true;
-      if (hasToc) layout.tocCollapsed = true;
-      focusActive = true;
-    }
-    applyLayout();
-  });
-  $$("[data-resize]").forEach((handle) => {
-    const side = handle.dataset.resize;
-    handle.addEventListener("pointerdown", (event) => {
-      if (window.innerWidth <= 900) return;
-      event.preventDefault();
-      const startX = event.clientX;
-      const startW = side === "left" ? layout.leftW : layout.tocW;
-      document.body.classList.add("resizing");
-      handle.setPointerCapture?.(event.pointerId);
-      const move = (e) => {
-        const delta = e.clientX - startX;
-        const next = clampW(side, side === "left" ? startW + delta : startW - delta);
-        focusActive = false;
-        if (side === "left") { layout.leftW = next; layout.leftCollapsed = false; }
-        else { layout.tocW = next; layout.tocCollapsed = false; }
-        applyLayout(false);
-      };
-      const up = () => {
-        document.body.classList.remove("resizing");
-        handle.removeEventListener("pointermove", move);
-        handle.removeEventListener("pointerup", up);
-        handle.removeEventListener("pointercancel", up);
-        applyLayout();
-      };
-      handle.addEventListener("pointermove", move);
-      handle.addEventListener("pointerup", up);
-      handle.addEventListener("pointercancel", up);
-    });
-    handle.addEventListener("dblclick", () => {
-      focusActive = false;
-      if (side === "left") { layout.leftW = LIMITS.left.def; layout.leftCollapsed = false; }
-      else { layout.tocW = LIMITS.toc.def; layout.tocCollapsed = false; }
-      applyLayout();
-    });
-    handle.addEventListener("keydown", (event) => {
-      const step = event.shiftKey ? 28 : 12;
-      let handled = true;
-      if (event.key === "ArrowRight") {
-        if (side === "left") layout.leftW = clampW(side, layout.leftW + step);
-        else layout.tocW = clampW(side, layout.tocW - step);
-      } else if (event.key === "ArrowLeft") {
-        if (side === "left") layout.leftW = clampW(side, layout.leftW - step);
-        else layout.tocW = clampW(side, layout.tocW + step);
-      } else if (event.key === "Home") {
-        if (side === "left") layout.leftW = LIMITS.left.min; else layout.tocW = LIMITS.toc.min;
-      } else if (event.key === "End") {
-        if (side === "left") layout.leftW = LIMITS.left.max; else layout.tocW = LIMITS.toc.max;
-      } else if (event.key === "Enter" || event.key === " ") {
-        if (side === "left") layout.leftCollapsed = !layout.leftCollapsed;
-        else layout.tocCollapsed = !layout.tocCollapsed;
-      } else handled = false;
-      if (handled && event.key !== "Enter" && event.key !== " ") {
-        focusActive = false;
-        if (side === "left") layout.leftCollapsed = false; else layout.tocCollapsed = false;
-      }
-      if (handled) { event.preventDefault(); applyLayout(); }
-    });
-  });
-  applyLayout(false);
-
-  /* Gavetas mobile: capítulos e sumário */
+  /* Menu de capítulos (gaveta no mobile) */
   const openBtn = $("[data-open-menu]");
   const scrim = $("[data-close-menu]");
-  const tocOpenBtn = $("[data-open-toc]");
-  const syncScrim = () => {
-    const menuOpen = document.body.classList.contains("menu-open");
-    const tocOpen = document.body.classList.contains("toc-open");
-    const anyOpen = menuOpen || tocOpen;
-    if (scrim) scrim.hidden = !anyOpen;
-    document.body.style.overflow = anyOpen ? "hidden" : "";
-    const page = $(".page");
-    if (page) page.inert = anyOpen;
-    const sidebarEl = $(".sidebar");
-    if (sidebarEl) sidebarEl.inert = tocOpen;
-    const tocEl = $(".toc");
-    if (tocEl) tocEl.inert = menuOpen;
-  };
   const setMenu = (open, returnFocus = true) => {
     const wasOpen = document.body.classList.contains("menu-open");
-    if (open) setTocDrawer(false, false);
     document.body.classList.toggle("menu-open", open);
     openBtn?.setAttribute("aria-expanded", String(open));
-    syncScrim();
-    if (open) $(".sidebar .nav-link.is-current, .sidebar .nav-link")?.focus();
+    if (scrim) scrim.hidden = !open;
+    document.body.style.overflow = open ? "hidden" : "";
+    if (open) $(".chapter-menu .menu-link.is-current, .chapter-menu .menu-link")?.focus();
     else if (wasOpen && returnFocus) openBtn?.focus();
   };
-  const setTocDrawer = (open, returnFocus = true) => {
-    const wasOpen = document.body.classList.contains("toc-open");
-    if (open && document.body.classList.contains("menu-open")) setMenu(false, false);
-    document.body.classList.toggle("toc-open", open);
-    tocOpenBtn?.setAttribute("aria-expanded", String(open));
-    syncScrim();
-    if (open) $("[data-close-toc]")?.focus();
-    else if (wasOpen && returnFocus) tocOpenBtn?.focus();
-  };
-  const trapDrawerTab = (event) => {
-    if (event.key !== "Tab") return;
-    const drawer = document.body.classList.contains("menu-open") ? $(".sidebar")
-      : document.body.classList.contains("toc-open") ? $(".toc") : null;
-    if (!drawer) return;
-    const focusable = $$("a[href], button:not([disabled]), [tabindex]:not([tabindex='-1'])", drawer)
-      .filter((el) => el.getClientRects().length && getComputedStyle(el).visibility !== "hidden");
-    if (!focusable.length) return;
-    const first = focusable[0], last = focusable[focusable.length - 1];
-    if (!drawer.contains(document.activeElement)) { event.preventDefault(); (event.shiftKey ? last : first).focus(); }
-    else if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-  };
-  document.addEventListener("keydown", trapDrawerTab);
-  window.matchMedia("(min-width: 901px)").addEventListener?.("change", (event) => {
-    if (event.matches) { setMenu(false, false); setTocDrawer(false, false); }
-  });
   openBtn?.addEventListener("click", () => setMenu(true));
-  scrim?.addEventListener("click", () => { setMenu(false); setTocDrawer(false); });
-  $$(".sidebar a").forEach((a) => a.addEventListener("click", () => setMenu(false, false)));
-  tocOpenBtn?.addEventListener("click", () => setTocDrawer(true));
-  $("[data-close-toc]")?.addEventListener("click", () => setTocDrawer(false));
-  $$(".toc a").forEach((a) => a.addEventListener("click", () => setTocDrawer(false, false)));
+  scrim?.addEventListener("click", () => setMenu(false));
+  $$(".chapter-menu a").forEach((a) => a.addEventListener("click", () => setMenu(false, false)));
+  window.matchMedia("(min-width: 1021px)").addEventListener?.("change", (e) => { if (e.matches) setMenu(false, false); });
 
   /* Progresso de capítulos */
   const DONE_KEY = "guia-django-concluidos";
@@ -349,7 +190,7 @@
     activeIndex = currentResults.length ? 0 : -1;
     resultsBox.innerHTML = currentResults.length
       ? currentResults.map((entry, i) => `
-        <a id="resultado-busca-${i}" class="search-result${i === activeIndex ? " is-active" : ""}" role="option" tabindex="-1" aria-selected="${i === activeIndex}" href="${prefix}${escapeHtml(entry.url)}">
+        <a id="resultado-busca-${i}" class="search-result${i === activeIndex ? " is-active" : ""}" role="option" tabindex="-1" aria-selected="${i === activeIndex}" href="${prefix}${escapeHtml(entry.url.includes("#") ? entry.url.replace("#", `?busca=${encodeURIComponent(query)}#`) : `${entry.url}?busca=${encodeURIComponent(query)}`)}">
           <small>${escapeHtml(entry.chapter)}</small>
           <strong>${highlight(entry.title, terms)}</strong>
           <span>${highlight(snippetFor(entry, terms), terms)}</span>
@@ -360,6 +201,58 @@
     if (activeIndex >= 0) input.setAttribute("aria-activedescendant", `resultado-busca-${activeIndex}`);
     else input.removeAttribute("aria-activedescendant");
   };
+  /* Destaque temporário do termo ao chegar de um resultado (?busca=...) */
+  (() => {
+    const query = new URLSearchParams(location.search).get("busca");
+    const main = document.querySelector("main");
+    if (!query || !main) return;
+    const stopwords = new Set(["a","o","as","os","de","da","do","das","dos","e","em","na","no","nas","nos","um","uma","para","por"]);
+    const raw = query.split(/\s+/).filter(Boolean);
+    const useful = raw.filter((term) => !stopwords.has(normalize(term)));
+    const terms = [...new Set((useful.length ? useful : raw).map(normalize).filter((term) => term.length >= 2))]
+      .sort((a, b) => b.length - a.length);
+    if (!terms.length) return;
+    const pattern = new RegExp(`(${terms.map(accentPattern).join("|")})`, "ig");
+    const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, {
+      acceptNode: (node) => node.parentElement?.closest("script,style,textarea,input,mark,.search-results")
+        ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    let first = null;
+    let count = 0;
+    for (const node of nodes) {
+      if (count >= 40) break;
+      const text = node.nodeValue;
+      pattern.lastIndex = 0;
+      if (!pattern.test(text)) continue;
+      pattern.lastIndex = 0;
+      const frag = document.createDocumentFragment();
+      let last = 0;
+      for (const match of text.matchAll(pattern)) {
+        if (count >= 40) break;
+        frag.append(text.slice(last, match.index));
+        const mark = document.createElement("mark");
+        mark.className = "search-hit";
+        mark.textContent = match[0];
+        frag.append(mark);
+        if (!first) first = mark;
+        count++;
+        last = match.index + match[0].length;
+      }
+      frag.append(text.slice(last));
+      node.replaceWith(frag);
+    }
+    if (!first) return;
+    window.__guiaBuscaMark = first; // a leitura por passos rola até ele após montar
+    if (!document.querySelector("[data-steps-content]")) {
+      first.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
+    }
+    setTimeout(() => {
+      $$("mark.search-hit", main).forEach((mark) => mark.replaceWith(document.createTextNode(mark.textContent)));
+      main.normalize();
+    }, 8000);
+  })();
   input?.addEventListener("input", renderSearch);
   input?.addEventListener("focus", () => { if (input.value.trim().length >= 2) renderSearch(); });
   input?.addEventListener("keydown", (event) => {
@@ -396,36 +289,9 @@
   document.addEventListener("keydown", (event) => {
     const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || "") || document.activeElement?.isContentEditable;
     if (event.key === "/" && !event.ctrlKey && !event.metaKey && !event.altKey && !typing) { event.preventDefault(); input?.focus(); input?.select(); }
-    if (event.key === "Escape") { setMenu(false); setTocDrawer(false); }
+    if (event.key === "Escape") setMenu(false);
   });
 
-  /* Progresso de leitura e voltar ao topo */
-  const progress = $("[data-reading-progress]");
-  const toTop = $("[data-to-top]");
-  const onScroll = () => {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0;
-    if (progress) progress.style.width = `${pct}%`;
-    toTop?.classList.toggle("is-visible", window.scrollY > 700);
-  };
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-  toTop?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: scrollBehavior() }));
-
-  /* Destacar seção atual no sumário */
-  const tocLinks = new Map($$("[data-toc-link]").map((a) => [a.dataset.tocLink, a]));
-  if (tocLinks.size && "IntersectionObserver" in window) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        tocLinks.forEach((link) => { link.classList.remove("is-active"); link.removeAttribute("aria-current"); });
-        const active = tocLinks.get(entry.target.id);
-        active?.classList.add("is-active");
-        active?.setAttribute("aria-current", "location");
-      });
-    }, { rootMargin: "-18% 0px -72% 0px" });
-    tocLinks.forEach((_, id) => { const el = document.getElementById(id); if (el) observer.observe(el); });
-  }
 })();
 
 /* v3 — painel de estudo: continuar, status e anotações locais */
@@ -494,11 +360,15 @@
         label.textContent = "Revisar a avaliação e o SUAP";
         if (note) note.textContent = "Você marcou todos os capítulos como concluídos. Dá para revisar qualquer um na trilha.";
       } else {
-        link.href = `capitulos/${continueChapter[0]}.html`;
+        const savedStep = readJson("guia-django-ultimo-passo", null);
+        const resumeStep = savedStep && savedStep.capitulo === continueChapter[0]
+          && Number.isInteger(savedStep.passo) && savedStep.passo > 0 ? savedStep.passo : 0;
+        link.href = `capitulos/${continueChapter[0]}.html${resumeStep ? `?passo=${resumeStep + 1}` : ""}`;
         const resuming = ids.includes(last) && continueChapter[0] === last && visited.includes(last);
         label.textContent = resuming ? "Continuar de onde parou" : count ? "Ir para o próximo capítulo" : "Começar a trilha";
         if (note) note.textContent = resuming && firstOpen && firstOpen[0] !== continueChapter[0]
           ? `Você parou no capítulo ${continueChapter[1]}. O capítulo ${firstOpen[1]} continua aberto na trilha.`
+          : resuming && resumeStep ? `Você parou no capítulo ${continueChapter[1]}, passo ${resumeStep + 1}.`
           : resuming ? `Continue pelo capítulo ${continueChapter[1]} · ${continueChapter[2]}.`
           : count || visited.length ? "O botão leva ao primeiro capítulo ainda não concluído."
           : "Seu progresso fica salvo neste navegador.";
@@ -529,7 +399,7 @@
   $$("[data-notes-for]").forEach((textarea) => {
     const id = textarea.dataset.notesFor;
     const key = `guia-django-notas-${id}`;
-    const status = textarea.closest(".notes-card")?.querySelector("[data-notes-status]");
+    const status = textarea.closest(".notes")?.querySelector("[data-notes-status]");
     try { textarea.value = localStorage.getItem(key) || ""; } catch (_) {}
     if (status && textarea.value.trim()) status.textContent = "Anotação salva neste navegador";
     let timer = 0;
@@ -1105,5 +975,99 @@
       $("[data-cert-card]")?.classList.add("is-preview");
     }
     printBtn?.addEventListener("click", () => window.print());
+  }
+
+  /* Leitura por passos: fatia o capítulo pelas seções (h2, ou h3 se faltar h2) */
+  const stepsContent = $("[data-steps-content]");
+  if (stepsContent) {
+    const kids = [...stepsContent.children];
+    const splitTag = "H2,H3";
+    const groups = [];
+    let current = null;
+    kids.forEach((el) => {
+      if (el.matches(splitTag) || !current) {
+        current = document.createElement("section");
+        current.className = "step";
+        groups.push(current);
+      }
+      current.appendChild(el);
+    });
+    // Passo inicial só com intro curta funde com o seguinte se for muito pequeno
+    if (groups.length > 1 && groups[0].textContent.trim().length < 120 && groups[0].querySelector("h2,h3") === null) {
+      while (groups[0].firstChild) groups[1].prepend(groups[0].lastChild);
+      groups.shift();
+    }
+    groups.forEach((g, i) => { g.dataset.stepIndex = String(i); stepsContent.appendChild(g); });
+    const total = groups.length;
+    const indicator = $("[data-steps-indicator]");
+    const nav = $("[data-steps-nav]");
+    const toggle = $("[data-steps-toggle]");
+    const prevBtn = $("[data-step-prev]");
+    const nextBtn = $("[data-step-next]");
+    const okBtn = $("[data-step-ok]");
+    const errBtn = $("[data-step-error]");
+    let mode = prefs.modoLeitura === "corrida" ? "corrida" : "passos";
+    let index = 0;
+    const stepOfHash = () => {
+      if (!location.hash) return -1;
+      let id; try { id = decodeURIComponent(location.hash.slice(1)); } catch (_) { return -1; }
+      const el = document.getElementById(id);
+      const step = el?.closest(".step");
+      return step ? Number(step.dataset.stepIndex) : -1;
+    };
+    const saveStep = () => writeJson("guia-django-ultimo-passo",
+      { capitulo: document.body.dataset.current, passo: index, total });
+    const render = (scroll = false) => {
+      const passos = mode === "passos" && total > 1;
+      groups.forEach((g, i) => { g.hidden = passos && i !== index; });
+      if (nav) nav.hidden = !passos;
+      if (indicator) indicator.textContent = passos ? `Passo ${index + 1} de ${total}` : "Capítulo inteiro";
+      if (toggle) {
+        toggle.textContent = passos ? "Ver capítulo inteiro" : "Ler por passos";
+        toggle.setAttribute("aria-pressed", String(passos));
+      }
+      if (prevBtn) prevBtn.disabled = index === 0;
+      if (nextBtn) nextBtn.disabled = index === total - 1;
+      if (okBtn) okBtn.textContent = index === total - 1 ? "Deu certo — ir à missão" : "Deu certo";
+      document.body.classList.toggle("steps-mode", passos);
+      if (scroll) $("[data-steps-bar]")?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
+    };
+    const go = (i, scroll = true) => { index = Math.min(total - 1, Math.max(0, i)); saveStep(); render(scroll); };
+    prevBtn?.addEventListener("click", () => go(index - 1));
+    nextBtn?.addEventListener("click", () => go(index + 1));
+    okBtn?.addEventListener("click", () => {
+      if (index < total - 1) go(index + 1);
+      else document.getElementById("missao-pratica")?.scrollIntoView({ behavior: scrollBehavior() });
+    });
+    errBtn?.addEventListener("click", () => {
+      const help = groups.findIndex((g) => /se der errado|erros/i.test(g.querySelector("h2,h3")?.textContent || ""));
+      if (help >= 0 && help !== index) { go(help); return; }
+      window.location.href = "adaptacoes-e-erros.html#10-apêndice-de-erros-rápidos";
+    });
+    toggle?.addEventListener("click", () => {
+      mode = mode === "passos" ? "corrida" : "passos";
+      prefs.modoLeitura = mode; writeJson(PREF_KEY, prefs);
+      render(true);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (mode !== "passos" || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || "")) return;
+      if (e.key === "ArrowRight") go(index + 1);
+      if (e.key === "ArrowLeft") go(index - 1);
+    });
+    const fromHash = stepOfHash();
+    if (fromHash >= 0) index = fromHash;
+    const passoParam = Number(new URLSearchParams(location.search).get("passo"));
+    if (Number.isInteger(passoParam) && passoParam >= 1) index = Math.min(total - 1, passoParam - 1);
+    const buscaMark = window.__guiaBuscaMark;
+    const buscaStep = buscaMark?.closest(".step");
+    if (buscaStep) index = Number(buscaStep.dataset.stepIndex);
+    window.addEventListener("hashchange", () => {
+      const i = stepOfHash();
+      if (i >= 0 && mode === "passos") { index = i; saveStep(); render(false); }
+    });
+    render(false);
+    if (buscaMark) buscaMark.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
+    else if (fromHash >= 0) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
   }
 })();
